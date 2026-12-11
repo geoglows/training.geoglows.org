@@ -42,39 +42,22 @@ regions you add are stored by your browser on your computer, and you keep a copy
 
 ## What this documentation covers
 
-**Part 1, Getting Started,** is a tour of the app with its Sample Data, so there is nothing to load. [The App Interface](start/interface.md)
-explains the panel, the map and the chart, and [Sample Data and My Data](start/my-data.md) explains where the regions you add are kept
-and how to back them up. [Exploring a Region](start/exploring.md) opens a region and its aquifers, selects wells and filters what the
-map shows.
+**Part 1, Getting Started,** tours the app with its Sample Data: [the interface](start/interface.md), [where your data is
+kept](start/my-data.md) and [exploring a region](start/exploring.md).
 
-**Part 2, Adding Your Data,** builds a region for Monterey County, California, from practice files you can download, in the order the
-app needs them. It starts with [the files themselves](data/preparing-files.md): the columns, coordinate systems, dates and units they
-may use. Then come [the region and its aquifers](data/regions-aquifers.md), [the wells](data/wells.md), with their ground elevations and
-wells from the USGS, and [the measurements](data/measurements.md), with how each row finds its well and water levels from the USGS.
-[Water Quality](data/water-quality.md) adds parameters such as nitrate, from a file or from the Water Quality Portal, and [Editing and
-Exporting](data/editing.md) shows how to correct or delete measurements and export what the chart shows.
+**Part 2, Adding Your Data,** builds a Monterey County region from [practice files](data/preparing-files.md), from its outline and
+aquifers to its wells and water levels, and covers water quality data.
 
-**Part 3, Time Series and Trends,** reads the water levels themselves. [The Time Series Chart](timeseries/chart.md) explains the curve
-the chart draws between measurements and what it can and cannot tell you, along with the ground surface, the moving average and trend
-lines. [Trends](timeseries/trends.md) shows how Analyze Trends rates every well and aquifer, from Extreme Decline to Extreme Increase,
-over a window of years you set.
+**Part 3, Time Series and Trends,** covers [the well chart](timeseries/chart.md) and how [Analyze Trends](timeseries/trends.md) rates
+wells and aquifers by how fast their water levels change.
 
-**Part 4, Filling Gaps,** deals with the gaps in well records, which carry straight into any map made from them. [Gaps in Well
-Records](imputation/gaps.md) explains where the gaps come from, what Impute Gaps puts in their place and how close its values come.
-[Running an Imputation](imputation/running.md) walks through the wizard, [How MC+LNN Works](imputation/method.md) gives the method in
-full, and [Reading the Results](imputation/results.md) shows the filled records on the chart and how to map them.
+**Part 4, Filling Gaps,** explains [why well records have gaps](imputation/gaps.md) and how Impute Gaps fills them with
+[MC+LNN](imputation/method.md).
 
-**Part 5, Water Table Maps,** interpolates the water table between wells on a series of dates and measures from the maps how much water
-the aquifer has gained or lost. [Running a Spatial Analysis](spatial/running.md) goes through the wizard, and [Wells at One
-Place](spatial/places.md) explains how it keeps one well where nested wells stand together. [Interpolation Methods](spatial/interpolation.md)
-gives kriging and inverse distance weighting in full, with the test behind the default settings. [Viewing the Maps](spatial/maps.md),
-[Storage Change](spatial/storage.md) and [Cross Sections](spatial/cross-sections.md) cover what to do with a finished set: play through
-its dates, compute the volume gained or lost, and draw the water table along a line.
+**Part 5, Water Table Maps,** [maps the water table](spatial/running.md) between wells over time and computes [how much water the
+aquifer has gained or lost](spatial/storage.md).
 
-**Part 6, Case Studies,** takes the Monterey County region from Part 2 through everything after it. [The East Side
-Aquifer](case-studies/east-side.md) of the Salinas Valley goes from two of its wells and the trends of all of them to maps from the
-measurements and from a gap-filling model, the storage change of each set, and a cross section. Readers who skipped Part 2 can download
-the region and restore it.
+**Part 6, Case Studies,** follows [the East Side Aquifer](case-studies/east-side.md) of the Salinas Valley from its wells to maps and
+storage change.
 
-**Reference** holds [Troubleshooting](reference/troubleshooting.md), the app's messages and other problems with what causes them and
-what to do, and the [Glossary](reference/glossary.md) of the terms the app and this documentation use.
+**Reference** holds [Troubleshooting](reference/troubleshooting.md) and the [Glossary](reference/glossary.md).
