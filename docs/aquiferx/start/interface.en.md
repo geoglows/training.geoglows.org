@@ -26,7 +26,10 @@ From top to bottom:
   with a line saying when you last backed up. See [Sample Data and My Data](my-data.md).
 - **Regions.** The tree of regions. Click a region to open it and list its aquifers, and an aquifer to show its wells. Under an aquifer
   are the water table maps and gap-filling models saved for it. Pointing at a region, map or model shows three dots at the end of its
-  row, as on Oregon in the picture, and clicking them opens its menu. In My Data, aquifers have a menu too.
+  row, as on Oregon in the picture, and clicking them opens its menu. In Sample Data, a region's menu copies it to My Data, downloads
+  it or hides its outline, and a map's or model's menu has **Get Info**, which shows its settings. In My Data the menus also edit and
+  delete, a region's can look up missing well elevations, and aquifers have a menu too, to rename or delete them (see [Sample Data and
+  My Data](my-data.md#copying-a-sample-region)).
 - **Data type.** Shown only when the open region holds more than one kind of measurement, such as water levels and nitrate. It picks
   which one the map, the chart and the analyses use.
 - **Show on map.** Turns the wells on and off, and labels each aquifer or well with its name or ID. The label size is in Settings.
