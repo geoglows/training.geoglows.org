@@ -8,8 +8,8 @@ apps.geoglows.org; nothing in Aquifer Analyst requires it.
 
 ![Aquifer Analyst on opening](../../static/images/aquiferx/app-home.webp)
 
-The window has a **control panel** on the left and the **map** on the right. Selecting a well opens a **chart panel** under the map. Drag
-the bar between the map and the chart to give either one more room.
+The window opens with a **control panel** on the left and a **map** of the regions on the right. Once a region is open, selecting one
+of its wells adds a **chart panel** under the map (see [Chart panel](#chart-panel)).
 
 ## Control panel
 
@@ -94,7 +94,8 @@ Three buttons at the top right start the analyses. Each appears once there is so
 
 ![The chart panel](../../static/images/aquiferx/app-chart.webp)
 
-The chart panel plots the measurements of the selected wells. Along its top:
+The chart panel opens under the map when you select a well, and plots the measurements of the selected wells. Drag the bar between
+the map and the chart to give either one more room. Along the top of the chart:
 
 - **GSE** adds a line for each well's ground surface elevation.
 - **PCHIP** draws a smooth curve through the measurements. [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements) explains the method.
