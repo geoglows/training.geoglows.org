@@ -46,7 +46,7 @@ La aplicación es gratuita y funciona en un navegador web en
 - estimar la recarga anual de agua subterránea con el método de fluctuación del nivel freático
 - descargar los valores mensuales de cualquier región o celda como archivo CSV para tu propio análisis
 
-## Qué cubre esta capacitación { #what-this-training-covers }
+## Qué cubre esta documentación { #what-this-documentation-covers }
 
 **La Parte 1, La Misión GRACE,** trata de la medición: qué es, hasta dónde se la puede llevar y dónde tiene huecos:
 

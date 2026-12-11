@@ -49,7 +49,7 @@ L’application est gratuite et s’exécute dans un navigateur web à l’adres
 - estimer la recharge annuelle des eaux souterraines par la méthode de fluctuation de la nappe
 - télécharger les valeurs mensuelles de n’importe quelle région ou maille dans un fichier CSV pour vos propres analyses
 
-## Contenu de cette formation { #what-this-training-covers }
+## Contenu de cette documentation { #what-this-documentation-covers }
 
 **Partie 1, La Mission GRACE,** porte sur la mesure : ce qu’elle est, jusqu’où on peut la pousser, et où elle est trouée :
 

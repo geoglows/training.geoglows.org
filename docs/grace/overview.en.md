@@ -44,7 +44,7 @@ The app is free and runs in a web browser at
 - estimate annual groundwater recharge with the water table fluctuation method
 - download the monthly values for any region or cell as a CSV file for your own analysis
 
-## What this training covers
+## What this documentation covers
 
 **Part 1, The GRACE Mission,** is about the measurement — what it is, how far it can be pushed, and where it has holes:
 
