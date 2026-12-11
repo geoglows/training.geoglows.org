@@ -48,7 +48,7 @@ the result for each well and Get Info for the aquifer (see [Reading the Results]
 
 A gap-filling method can be tested by hiding readings that exist, filling them, and comparing. Two tests did this with a Python copy
 of the method, on every well with at least 8 readings that does not share its site with another well, in 51 aquifers of eight
-regions: the three Sample Data regions and five others in the Caribbean, the Middle East and West Africa.
+regions: Utah, Oregon and Arizona, and five others in the Caribbean, the Middle East and West Africa.
 
 The first hid a stretch of 3 months, 6 months, 1, 2 or 3 years from the middle of each well's record, 16,494 stretches at 4,415
 wells, and compared MC+LNN with the PCHIP curve across the gap the hiding left, at each hidden reading:

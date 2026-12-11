@@ -84,7 +84,7 @@ at a well's location is the well's value. With it, the map smooths across the we
 ### Why exponential without a nugget
 
 The default comes from a leave-one-out test of the six combinations of model and nugget, with the range on Auto, in 45 aquifers of
-seven regions: the three Sample Data regions and four others in the Caribbean, the Middle East and West Africa. For each aquifer the
+seven regions: Utah, Oregon and Arizona, and four others in the Caribbean, the Middle East and West Africa. For each aquifer the
 test made maps from the measurements on January 1 of each year, with the wells of at least 5 readings over at least 5 years, 2,201
 maps in all. On each map with at least 10 wells it left out each well in turn, made the map from the rest and read it at the missing
 well (Dubrule, 1983). The RMSE over all the wells left out, as a share of that of the Gaussian model with a nugget, which was the app's

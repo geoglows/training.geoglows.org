@@ -153,7 +153,7 @@ region's unit (see [How MC+LNN Works](../imputation/method.md#the-fit-statistics
 
 ## S–Z
 
-**Sample Data.** The three regions that come with the app, Utah, Oregon and Arizona. They cannot be changed, and a copy in My Data can
+**Sample Data.** The ready-made regions that come with the app. They cannot be changed, and a copy in My Data can
 (see [Sample Data and My Data](../start/my-data.md#sample-data)).
 
 **Set of maps.** The maps one run of Spatial Analysis saves, one for each date, listed under the aquifer by the data type's code and

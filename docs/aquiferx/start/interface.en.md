@@ -21,7 +21,7 @@ From top to bottom:
 - **Sign in.** Your GEOGLOWS account, as above.
 - **Settings** (the gear). Light or dark colors, the size of map labels, how much space My Data takes in the browser, and deleting all of
   My Data. See [Sample Data and My Data](my-data.md#settings).
-- **Sample Data / My Data.** Which set of regions the tree and the map show. Sample Data holds three ready-made regions that cannot be
+- **Sample Data / My Data.** Which set of regions the tree and the map show. Sample Data holds ready-made regions that cannot be
   changed; My Data holds the regions you add. In My Data, three buttons sit under the switch: **Add Data**, **Back up** and **Restore**,
   with a line saying when you last backed up. See [Sample Data and My Data](my-data.md).
 - **Regions.** The tree of regions. Click a region to open it and list its aquifers, and an aquifer to show its wells. Under an aquifer

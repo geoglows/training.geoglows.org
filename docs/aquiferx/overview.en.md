@@ -29,7 +29,7 @@ The app is free and runs in a web browser at
 [apps.geoglows.org/previews/aquiferx](https://apps.geoglows.org/previews/aquiferx){:target="_blank"}. It has no server of its own: the
 regions you add are stored by your browser on your computer, and you keep a copy by downloading a backup. With it you can:
 
-- explore three ready-made regions, Utah, Oregon and Arizona, without loading anything
+- explore the ready-made Sample Data regions without loading anything
 - bring in your own regions, aquifer outlines, wells and measurements from CSV, GeoJSON and shapefiles, in the coordinate system they
   came in
 - download wells and water levels from the USGS, and water quality samples from the Water Quality Portal
