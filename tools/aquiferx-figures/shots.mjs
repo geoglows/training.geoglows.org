@@ -296,7 +296,13 @@ if (want('panel')) {
   await page.setViewport({ width: 1440, height: 800, deviceScaleFactor: 2 });
   await load();
   await treeItem('Oregon'); await treeItem('Williamson'); await clearFilters();
-  await page.mouse.move(5, 5);
+  // Point at the Oregon row, so its menu's three dots show as the page describes (the pointer itself is not captured).
+  // Aquifers of a Sample Data region have no menu.
+  const row = await page.evaluate(() => {
+    const r = [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === 'Oregon').getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  });
+  await page.mouse.move(row.x, row.y); await sleep(400);
   await shot('app-panel', { x: 0, y: 0, width: 320, height: 800 });
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
