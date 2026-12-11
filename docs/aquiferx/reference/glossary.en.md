@@ -1,6 +1,6 @@
 # Glossary
 
-Terms as Aquifer Analyst and this training use them, each with a link to the page that covers it.
+Terms as Aquifer Analyst and this documentation use them, each with a link to the page that covers it.
 
 ## A–C
 

@@ -40,7 +40,7 @@ regions you add are stored by your browser on your computer, and you keep a copy
 - interpolate maps of the water table by kriging or inverse distance weighting, animate them through time, draw cross sections through
   them, and compute how much water the aquifer has gained or lost
 
-## What this training covers
+## What this documentation covers
 
 **Part 1, Getting Started,** is a tour of the app:
 
@@ -87,4 +87,4 @@ from the maps:
   to maps from the measurements and from a gap-filling model, the storage change of each, and a cross section.
 
 **Reference** holds [Troubleshooting](reference/troubleshooting.md), the app's messages and other problems with what causes them and
-what to do, and the [Glossary](reference/glossary.md) of the terms the app and this training use.
+what to do, and the [Glossary](reference/glossary.md) of the terms the app and this documentation use.
