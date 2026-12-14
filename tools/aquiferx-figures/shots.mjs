@@ -21,7 +21,7 @@ const PRACTICE_WELL = { name: '367886N1216748W001', lat: 36.7886, lng: -121.6748
 const browser = await puppeteer.launch({
   executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new',
   // Without the GPU, which left loaded basemap tiles unpainted more often (shot() checks for them)
-  args: ['--window-size=1440,900', '--disable-gpu'], userDataDir: './.chrome-profile', protocolTimeout: 600000,
+  args: ['--window-size=1440,900', '--disable-gpu', '--use-mock-keychain', '--password-store=basic'], userDataDir: './.chrome-profile', protocolTimeout: 600000,
 });
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
