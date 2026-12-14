@@ -78,13 +78,14 @@ in [Settings](my-data.md#settings).
 ## Data types
 
 ![The Data type list with the Oregon region open](../../static/images/aquiferx/panel-datatype.webp){ align=left width="300" style="margin: 0 18px 12px 0" }
-Some regions have other measurements besides water levels, such as water quality samples. These regions show a **Data type** list in
-the control panel, under the region tree. The list names each type and its unit.
+Some regions have measurements other than water levels, such as nitrate or arsenic. These regions show a **Data type** list under the
+region tree, with each type and its unit.
 
 <div style="clear: both"></div>
 
-Pick a type to switch the map colors, the chart and the analyses to it. Filling gaps works only on water table elevation. To try this,
-open a Sample Data region that shows the list, as Oregon does in the picture.
+Pick a type to see its measurements. The well colors then show how many measurements of that type each well has, the chart plots them,
+and **Spatial Analysis** maps them. **Analyze Trends** and **Impute Gaps** work only on water table elevation. [Water Quality](../data/water-quality.md)
+explains the data types.
 
 ## The region menu
 

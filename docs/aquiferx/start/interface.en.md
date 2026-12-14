@@ -31,7 +31,7 @@ From top to bottom:
   also edit and delete, a region's menu can look up missing well elevations, and aquifers have a menu too, to rename or delete them
   (see [Exploring a Region](exploring.md#the-region-menu)).
 - **Data type.** Shown only when the open region has more than one kind of measurement, such as water levels and nitrate. It picks
-  which one the map, the chart and the analyses use.
+  which one the map, the chart and Spatial Analysis use.
 - **Show on map.** Turns the wells on and off, and labels each aquifer or well with its name or ID. The label size is in Settings.
 - **Filter wells.** Hides wells with fewer than a given number of measurements, or wells with no measurement in a span of
   years. See [Exploring a Region](exploring.md#labels-and-filters).
