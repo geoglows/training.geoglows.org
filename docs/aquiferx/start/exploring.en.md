@@ -34,22 +34,11 @@ selection, click an empty spot in the aquifer.
 The chart shows the well's measurements over time as dots joined by a line. The title gives the data type and the well's name, and the
 unit is at the right end. Point at the chart to see the date and value at that spot, as for February 1992 in the picture.
 
-Check **GSE** above the chart to add the well's ground surface elevation as a dashed line. The distance from that line down to the
-water level is the depth to water. GSE is there only for water table elevation.
-
-**PCHIP**, on by default, draws a smooth curve through the dots. The curve never overshoots: between two measurements it stays between
-their values. Turn it off to join the dots with straight lines.
-
-**Trend Line** fits a straight line to the well's measurements. Its slope is the well's average rate of rise or fall, so the line shows
-at a glance whether the water level has gone up or down over the record, and how fast. For water levels, its color gives the rate's
-class, from red for a fast decline to blue for a fast rise (see [Trends](../timeseries/trends.md#the-classes)). A well whose
-measurements span less than two years gets no line.
-
-**MAvg** adds a moving average as a dashed orange line. Each point on it averages the measurements around that date, giving the
-nearest the most weight. The box next to it sets how wide that window is, in months. A 12-month window smooths out the rise and fall
-within each year, such as a well drawn down every summer, and leaves the change from one year to the next.
-
-[The Time Series Chart](../timeseries/chart.md) explains how each line is computed.
+Above the chart, **GSE** adds the well's ground surface elevation as a dashed line, for water levels only. **PCHIP**, on by default,
+joins the measurements with a smooth curve instead of straight lines. **Trend Line** adds the straight line that best fits the
+measurements, which shows how fast the water level is rising or falling. **MAvg** adds a moving average over the number of months in
+the box beside it, which smooths out short-term ups and downs. [The Time Series Chart](../timeseries/chart.md) explains each one, and
+how Analyze Trends changes the trend line.
 
 To give the chart more room, drag the bar between the map and the chart. The arrows at the right open the chart in a larger window. To
 zoom in on a stretch of time, drag across the chart, and click **Reset Zoom** to go back.
