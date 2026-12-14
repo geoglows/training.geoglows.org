@@ -2,9 +2,8 @@
 
 ## Opening a model
 
-A saved model appears in the tree under its aquifer, beside the aquifer's water table maps. In the Utah sample, Escalante
-Valley-Beryl-Enterprise, East Shore Area and Central Sevier Valley each have one named `mc_lnn`, built with the default settings, and
-so does Williamson in the Oregon sample. Click a model to open it and again to close it; a dot marks the open one. Pointing at it
+A saved model appears in the tree under its aquifer, beside the aquifer's water table maps. Some Sample Data aquifers have one,
+named `mc_lnn` and built with the default settings, among them Escalante Valley-Beryl-Enterprise in the Utah sample. Click a model to open it and again to close it; a dot marks the open one. Pointing at it
 shows its months, how many wells it fills and how many of them by MC+LNN, and when it was made.
 
 While a model is open, the map colors each well by how the model filled it, in the chart's colors: blue for MC+LNN, red for PCHIP
@@ -101,7 +100,7 @@ In Spatial Analysis, an aquifer with a saved model offers a **Data Source** choi
 Imputed Data, each map takes its well values from the chosen model's saved series instead of from the readings: **Direct** takes the
 series' value in the map's month, and **Moving Average** a moving average of it over a window you set. The wells on the maps are the
 model's, and each keeps a value as long as its series runs, so the same wells stay on the maps from one year to the next. The
-`kriging_mc_lnn` maps of Williamson, Central Sevier Valley and East Shore Area in the Sample Data were made this way with Direct.
+Sample Data maps named `wte_kriging_mc_lnn` were made this way, with Direct.
 [Running a Spatial Analysis](../spatial/running.md) covers the wizard in full.
 
 ## Reading a model with care

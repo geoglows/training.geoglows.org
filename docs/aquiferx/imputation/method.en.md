@@ -202,7 +202,8 @@ $$
 $$
 
 where *e*′ and *p*′ are made without the hidden readings. Both are saved with the well, and Get Info gives for the aquifer how many
-wells were checked, at how many MC+LNN came closer, and the median of each RMSE. In the Sample Data models:
+wells were checked, at how many MC+LNN came closer, and the median of each RMSE. Models of four aquifers, built with the default
+settings, gave:
 
 | Aquifer | Wells filled | By MC+LNN | Wells checked | MC+LNN closer | Median RMSE, MC+LNN | Median RMSE, PCHIP |
 |---|--:|--:|--:|--:|--:|--:|

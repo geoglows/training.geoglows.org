@@ -9,7 +9,7 @@ The button is at the top right once an aquifer is open, and it maps the data typ
 water quality parameter. The maps are saved in the aquifer, so the region has to be in My Data. On a Sample Data region the button
 offers **Copy to My Data**, which copies the region and opens the copy (see
 [Sample Data and My Data](../start/my-data.md#copying-a-sample-region)); open the aquifer in the copy and click **Spatial Analysis**
-again. The Sample Data comes with a map of each of eleven aquifers, which you can open without copying (see
+again. Some Sample Data aquifers come with a set of maps already made, which you can open without copying (see
 [Viewing the Maps](maps.md)).
 
 The wizard, **Build Spatial Raster**, has up to four steps: **Temporal**, **Wells at One Place**, **Spatial** and **Title & Run**. The

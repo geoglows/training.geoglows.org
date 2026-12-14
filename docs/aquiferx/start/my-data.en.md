@@ -5,11 +5,8 @@ and **My Data** holds the regions you add.
 
 ## Sample Data
 
-The Sample Data regions come with the app, and each is downloaded the first time you open it. They include **Utah** and **Arizona**,
-which hold water levels for many aquifers, some with records going back to the 1940s or earlier. **Oregon** is small, with two
-aquifers, and holds water quality samples as well as water levels, so it is the one to open to see how the app handles water quality.
-
-Some aquifers already have saved water table maps and gap-filling models, which appear under the aquifer in the tree.
+The Sample Data regions come with the app, and each is downloaded the first time you open it. Some of their aquifers already have
+saved water table maps and gap-filling models, which appear under the aquifer in the tree.
 
 Sample Data cannot be changed. Anything that would change a region, such as editing measurements, filling gaps or saving a water table
 map, offers to copy the region to My Data first. The copy is yours to change, and the sample stays as it was.

@@ -7,12 +7,9 @@ region itself in a single-unit region. Its name is the data type's code and the 
 its first and last date, the interval, the resolution, the data type and when it was made. Click it to open the maps and again to
 close them; a dot marks the open set. Opening an aquifer again reopens the set that was last open in it.
 
-The Sample Data has a set in each of eleven aquifers, all made with the defaults (exponential kriging without a nugget, the busiest
-month, the default years, readings held up to 10 years):
-
-- from the measurements, named `kriging`: Cache Valley, Cedar Valley, Escalante Valley-Beryl-Enterprise, Juab Valley, Northern Utah
-  Valley-east, Pahvant Valley and Parowan Valley in Utah, and Prescott AMA in Arizona;
-- from the gap-filling model, named `kriging_mc_lnn`: Central Sevier Valley and East Shore Area in Utah, and Williamson in Oregon.
+Some aquifers in the Sample Data come with a set made with the defaults (exponential kriging without a nugget, the busiest month, the
+default years, readings held up to 10 years). A set named `wte_kriging` was made from the measurements, and one named
+`wte_kriging_mc_lnn` from the aquifer's gap-filling model.
 
 ![The Escalante Valley-Beryl-Enterprise maps in March 1960, with the storage change curve below](../../static/images/aquiferx/map-view.webp)
 

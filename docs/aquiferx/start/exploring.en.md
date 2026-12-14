@@ -71,4 +71,4 @@ region tree and above **Show on map**. It names each type with its unit, and sta
 <div style="clear: both"></div>
 
 Picking a type changes everything at once: the marker colors count that type, the chart plots it, and the analyses use it. Filling gaps
-works on water table elevation only. The Oregon sample region has water levels and six water quality parameters to try this on.
+works on water table elevation only. To try it, open a Sample Data region that shows the list, as Oregon does in the picture.
