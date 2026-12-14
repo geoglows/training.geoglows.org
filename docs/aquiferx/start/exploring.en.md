@@ -75,8 +75,10 @@ back to 0 to see all the wells again. **Measured** starts unchecked each time.
 
 ## Labels
 
-Use the **Show on map** checkboxes to show or hide the wells, and to label aquifers and wells by name or ID. Well labels get crowded,
-so they work best when you are zoomed in or have a filter on. You can change the label size in [Settings](my-data.md#settings).
+Under **Show on map** in the panel, **Wells** shows or hides the well dots. **Aquifer names** labels the aquifers of the open region,
+except the one you have open. **Well names** labels the wells of the open aquifer. **Aquifer IDs** and **Well IDs** label them by ID,
+and with both a name box and an ID box checked, the label shows both. Well labels overlap where wells are close together, so zoom in or
+use a filter to hide some wells. You can change the label size in [Settings](my-data.md#settings).
 
 ## Data types
 
