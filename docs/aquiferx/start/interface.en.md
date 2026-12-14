@@ -3,8 +3,8 @@
 ## Opening the app
 
 Open [apps.geoglows.org/previews/aquiferx](https://apps.geoglows.org/previews/aquiferx){:target="_blank"} in a current version of
-Chrome, Edge, Firefox or Safari. Nothing needs to be installed. **Sign in** connects your GEOGLOWS account, which is shared by the apps on
-apps.geoglows.org; nothing in Aquifer Analyst requires it.
+Chrome, Edge, Firefox or Safari. Nothing needs to be installed. **Sign in** connects your GEOGLOWS account, which all the apps on
+apps.geoglows.org share. You don't need it for anything in Aquifer Analyst.
 
 ![Aquifer Analyst on opening](../../static/images/aquiferx/app-home.webp)
 
@@ -21,16 +21,16 @@ From top to bottom:
 - **Sign in.** Your GEOGLOWS account, as above.
 - **Settings** (the gear). Light or dark colors, the size of map labels, how much space My Data takes in the browser, and deleting all of
   My Data. See [Sample Data and My Data](my-data.md#settings).
-- **Sample Data / My Data.** Which set of regions the tree and the map show. Sample Data holds ready-made regions that cannot be
-  changed; My Data holds the regions you add. In My Data, three buttons sit under the switch: **Add Data**, **Back up** and **Restore**,
-  with a line saying when you last backed up. See [Sample Data and My Data](my-data.md).
-- **Regions.** The tree of regions. Click a region to open it and list its aquifers, and an aquifer to show its wells. Under an aquifer
-  are the water table maps and gap-filling models saved for it. Pointing at a region, map or model shows three dots at the end of its
-  row, as on Oregon in the picture, and clicking them opens its menu. In Sample Data, a region's menu copies it to My Data, downloads
-  it or hides its outline, and a map's or model's menu has **Get Info**, which shows its settings. In My Data the menus also edit and
-  delete, a region's can look up missing well elevations, and aquifers have a menu too, to rename or delete them (see [Sample Data and
-  My Data](my-data.md#copying-a-sample-region)).
-- **Data type.** Shown only when the open region holds more than one kind of measurement, such as water levels and nitrate. It picks
+- **Sample Data / My Data.** Switches which set of regions the tree and the map show. Sample Data holds ready-made regions that can't
+  be changed. My Data holds the regions you add. In My Data, three buttons sit under the switch, **Add Data**, **Back up** and
+  **Restore**, with a line that says when you last backed up. See [Sample Data and My Data](my-data.md).
+- **Regions.** The tree of regions. Click a region to open it and list its aquifers, and click an aquifer to show its wells. Under each
+  aquifer are the water table maps and gap-filling models saved for it. Point at a region, map or model to see three dots at the end of
+  its row, as on Oregon in the picture, and click them to open its menu. In Sample Data, a region's menu can copy it to My Data,
+  download it, or hide its outline, and a map's or model's menu has **Get Info**, which shows its settings. In My Data, the menus can
+  also edit and delete, a region's menu can look up missing well elevations, and aquifers have a menu too, to rename or delete them
+  (see [Sample Data and My Data](my-data.md#copying-a-sample-region)).
+- **Data type.** Shown only when the open region has more than one kind of measurement, such as water levels and nitrate. It picks
   which one the map, the chart and the analyses use.
 - **Show on map.** Turns the wells on and off, and labels each aquifer or well with its name or ID. The label size is in Settings.
 - **Filter wells.** Hides wells with fewer than a given number of measurements, or wells never measured between two years. See
@@ -44,18 +44,16 @@ The bar along the top of the map shows where you are: **Home**, then the open re
 
 ![The location bar with a well selected](../../static/images/aquiferx/map-breadcrumb.webp){ width="542" }
 
-The controls on the map:
-
 ![Zoom buttons and the frame button](../../static/images/aquiferx/map-zoom.webp){ align=left width="46" style="margin: 0 18px 12px 0" }
-**Zoom** with the **+** and **−** buttons, the mouse wheel, or a pinch on a trackpad. Drag the map to pan. The button under them
-zooms back to fit whatever is open: the aquifer, the region, or all regions at Home. When the chart panel opens, the map refits on its
-own to keep the aquifer in view, unless you have zoomed or panned since it was framed.
+**Zoom** with the **+** and **−** buttons, the mouse wheel, or a pinch on a trackpad, and drag the map to pan. The button under them
+zooms back to fit whatever is open: the aquifer, the region, or all regions at Home. When the chart panel opens, the map refits by
+itself to keep the aquifer in view, unless you have zoomed or panned since.
 
 <div style="clear: both"></div>
 
 ![The basemap menu](../../static/images/aquiferx/map-basemap.webp){ align=left width="259" style="margin: 0 18px 12px 0" }
-**Basemap**, the button at the top right, opens the list of background maps: Esri's topographic map, which is the default,
-Esri imagery, streets, light gray, dark gray and terrain, and OpenStreetMap.
+**Basemap**, the button at the top right, opens the list of background maps: Esri's topographic map (the default), Esri
+imagery, streets, light gray, dark gray and terrain, and OpenStreetMap.
 
 <div style="clear: both"></div>
 
@@ -66,13 +64,13 @@ the arrow keys and **Enter**, or click a match, to select the well and zoom to i
 <div style="clear: both"></div>
 
 ![The wells legend](../../static/images/aquiferx/map-legend.webp){ align=left width="192" style="margin: 0 18px 12px 0" }
-**The legend** explains the colors of the well markers. The colors change when trends are shown (see [Trends](../timeseries/trends.md)).
+**The legend** explains the colors of the well markers. The colors change when trends are on (see [Trends](../timeseries/trends.md)).
 
 <div style="clear: both"></div>
 
 **Clicking** on the map opens what you click: a region's outline opens the region, an aquifer shows its wells, and a well is plotted in
-the chart panel. Clicking an empty spot inside the open aquifer clears the selected wells, and clicking a part of the region outside every
-aquifer goes back to the region. A click inside the open region keeps you in it, even where another region's outline overlaps it.
+the chart panel. Clicking an empty spot inside the open aquifer clears the selected wells. Clicking part of the region outside every aquifer
+goes back to the region. A click inside the open region keeps you in it, even where another region's outline overlaps it.
 
 ## Analysis buttons
 
@@ -104,7 +102,7 @@ The panel can hold more than one chart. When it does, tabs above the chart switc
 
 - **Water Level**, or the name of the data type, plots the selected wells, as above.
 - **Storage Change** plots the change in groundwater storage when a water table map is open.
-- **Raster Statistics** plots, for each date of an open map, the spread of the well values it was built from: median, quartiles and range.
+- **Raster Statistics** plots, for each date of an open map, the mean and spread of the well values the map was made from.
 - **Cross Section** plots a profile through the map once you draw one.
 
 [The Time Series Chart](../timeseries/chart.md) covers the well chart in detail, and [Viewing the Maps](../spatial/maps.md) the charts that come with a map.
