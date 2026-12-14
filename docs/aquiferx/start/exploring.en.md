@@ -77,7 +77,8 @@ in [Settings](my-data.md#settings).
 
 ## Data types
 
-![The Data type list with the Oregon region open](../../static/images/aquiferx/panel-datatype.webp){ align=left width="300" style="margin: 0 18px 12px 0" }
+![The Data type list with the Oregon region open](../../static/images/aquiferx/panel-datatype.webp){ align=right width="300" }
+
 Some regions have measurements other than water levels, such as nitrate or arsenic. These regions show a **Data type** list under the
 region tree, with each type and its unit.
 
