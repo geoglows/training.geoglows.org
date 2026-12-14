@@ -7,9 +7,9 @@ appear in the tree below the region. Click an aquifer, in the tree or on the map
 
 ![The Escalante Valley-Beryl-Enterprise aquifer in the Utah sample region](../../static/images/aquiferx/app-aquifer.webp)
 
-A region can also be **single-unit**, with no aquifers inside it: the whole region is one aquifer, for a study area you treat as a
-whole, such as one basin (see [Regions and Aquifers](../data/regions-aquifers.md#single-unit-or-with-aquifers)). Opening one shows its
-wells at once, with no aquifer to click, and its saved maps and models appear right below it in the tree.
+A **single-unit** region has no aquifers inside it and is treated as one whole, as for a single basin (see
+[Regions and Aquifers](../data/regions-aquifers.md#single-unit-or-with-aquifers)). Opening one shows its wells at once, and its saved
+maps and models appear right below it in the tree.
 
 ## Well markers
 
@@ -35,10 +35,10 @@ The chart plots the well's measurements of the current data type against time, w
 them. The title names the data type and the well, and the unit is at the right end of the controls. Pointing at the chart shows the
 date and the value under the pointer, as at February 1992 in the picture.
 
-The checkboxes above the chart add to it. **GSE**, for water table elevation, draws the well's ground surface elevation as a dashed
-line, and the gap down to the water level below it is the depth to water. **PCHIP**, checked by default, draws the line through the
-dots as a smooth curve; unchecked, the line runs straight from dot to dot. **Trend Line** fits a straight line through the record, and **MAvg** draws a
-moving average, over the number of months set in the box that appears beside it. [The Time Series Chart](../timeseries/chart.md)
+With water table elevation plotted, checking **GSE** above the chart draws the well's ground surface elevation as a dashed line, and
+the gap down to the water level below it is the depth to water. **PCHIP**, checked by default, draws the line through the dots as a
+smooth curve; unchecked, the line runs straight from dot to dot. **Trend Line** fits a straight line through the record, and **MAvg**
+draws a moving average, over the number of months set in the box that appears beside it. [The Time Series Chart](../timeseries/chart.md)
 explains each of them.
 
 Drag the bar between the map and the chart to give the chart more room, or click the arrows at the right of its controls to open it in
@@ -56,16 +56,16 @@ the map names the first well and counts the others. **View/Edit** works on one w
 
 ## Nested wells
 
-Some wells share a spot on the map: nested wells, finished at different depths in one borehole or a few feet apart. Their markers lie
-on top of each other, and pointing at the spot says how many more wells are there. Clicking it opens a list of them, shallowest first,
-with each well's depth and number of measurements: pick one, or **Select all** to plot them together.
+Nested wells, finished at different depths in one borehole or a few feet apart, share a spot on the map, and their markers lie on top
+of each other. Pointing at the spot says how many more wells are there, and clicking it opens a list of them, shallowest first, with
+each well's depth and number of measurements. Pick one, or **Select all** to plot them together.
 
 ![Three wells of one nest, finished at 180, 264 and 302 ft, at one spot in Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/app-nested.webp){ width="452" }
 
 ## Filtering wells
 
-An aquifer can have hundreds of wells, many with only a reading or two. The **Filter wells** settings at the bottom of the panel hide
-the ones you don't need. **At least *N* measurements** hides wells with fewer measurements of the current data type, and 10 or 20
+The **Filter wells** settings at the bottom of the panel hide wells you don't need, which helps in an aquifer with hundreds of wells,
+many with only a reading or two. **At least *N* measurements** hides wells with fewer measurements of the current data type, and 10 or 20
 leaves the wells with a useful record, as in the picture. **Measured *from* to *to*** keeps only wells with at least one measurement
 between those two years, which separates wells still being measured from wells abandoned long ago.
 
@@ -82,12 +82,11 @@ crowd quickly, so they are most useful zoomed in or with a filter on. The label 
 ## Data types
 
 ![The Data type list with the Oregon region open](../../static/images/aquiferx/panel-datatype.webp){ align=left width="300" style="margin: 0 18px 12px 0" }
-So far the map and the chart have shown water table elevation. When a region holds other kinds of measurement too, such as water
-quality samples, a **Data type** list appears in the control panel, under the region tree and above **Show on map**. It names each type
-with its unit, and stays hidden in a region that holds water levels only.
+When a region holds other measurements besides water levels, such as water quality samples, a **Data type** list appears in the
+control panel, under the region tree and above **Show on map**. It names each type with its unit.
 
 <div style="clear: both"></div>
 
-Picking a type changes everything at once: the marker colors count that type, the chart plots it, and the analyses use it, except
-filling gaps, which works on water table elevation only. To try it, open a Sample Data region that shows the list, as Oregon does in
+Picking a type switches the marker colors, the chart and the analyses to it, except filling gaps, which works on water table
+elevation only. To try it, open a Sample Data region that shows the list, as Oregon does in
 the picture.
