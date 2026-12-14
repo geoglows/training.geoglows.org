@@ -31,13 +31,13 @@ to it. Click an empty spot in the aquifer to clear the selection.
 
 ![(C-36-16)29daa- 1 selected in Escalante Valley-Beryl-Enterprise, with its chart under the map and the pointer at February 1992](../../static/images/aquiferx/app-one-well.webp)
 
-The chart plots the well's measurements of the current data type over time. Each measurement is a dot, and a curve joins the dots.
-The title names the data type and the well, and the right end of the controls gives the unit. Pointing at the chart shows the date and
-the value under the pointer, as at February 1992 in the picture.
+The chart plots the well's measurements of the current data type against time, with a dot at each measurement and a line through
+them. The title names the data type and the well, and the unit is at the right end of the controls. Pointing at the chart shows the
+date and the value under the pointer, as at February 1992 in the picture.
 
-The checkboxes above the chart add to it. **GSE**, for water table elevation, draws the well's ground surface elevation, and the
-distance from that line down to the curve is the depth to water. **PCHIP**, checked by default, makes the curve a smooth one through
-every dot; unchecked, straight lines join the dots. **Trend Line** fits a straight line through the record, and **MAvg** draws a
+The checkboxes above the chart add to it. **GSE**, for water table elevation, draws the well's ground surface elevation as a dashed
+line, and the gap down to the water level below it is the depth to water. **PCHIP**, checked by default, draws the line through the
+dots as a smooth curve; unchecked, the line runs straight from dot to dot. **Trend Line** fits a straight line through the record, and **MAvg** draws a
 moving average, over the number of months set in the box that appears beside it. [The Time Series Chart](../timeseries/chart.md)
 explains each of them.
 

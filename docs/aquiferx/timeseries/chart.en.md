@@ -1,8 +1,8 @@
 # The Time Series Chart
 
-Clicking a well plots its measurements of the current data type in the chart panel (see
-[Exploring a Region](../start/exploring.md#the-chart-panel)). Each measurement is a dot, and a curve joins the dots. This page covers the
-curve, the lines the chart can add to it, and the ways to look closer. Correcting measurements on the chart and exporting what it shows
+Clicking a well plots its measurements of the current data type in the chart panel, with a dot at each measurement and a line through
+them (see [Exploring a Region](../start/exploring.md#the-chart-panel)). This page covers how that line is drawn, the lines the chart can
+add, and the ways to look closer. Correcting measurements on the chart and exporting what it shows
 are in [Editing and Exporting](../data/editing.md).
 
 ![The chart of (C-36-16)29daa- 1 in the Utah sample, 1945 to 2026, with its ground surface elevation](../../static/images/aquiferx/chart-gse.webp)
