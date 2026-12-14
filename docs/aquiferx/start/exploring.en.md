@@ -36,8 +36,8 @@ them. The title names the data type and the well, and the unit is at the right e
 date and the value under the pointer, as at February 1992 in the picture.
 
 With water table elevation plotted, checking **GSE** above the chart draws the well's ground surface elevation as a dashed line, and
-the gap down to the water level below it is the depth to water. **PCHIP**, checked by default, draws the line through the dots as a
-smooth curve; unchecked, the line runs straight from dot to dot. **Trend Line** fits a straight line through the record, and **MAvg**
+the gap down to the water level below it is the depth to water. **PCHIP**, checked by default, draws the line between dots as a
+smooth curve instead of straight segments. **Trend Line** fits a straight line through the record, and **MAvg**
 draws a moving average, over the number of months set in the box that appears beside it. [The Time Series Chart](../timeseries/chart.md)
 explains each of them.
 

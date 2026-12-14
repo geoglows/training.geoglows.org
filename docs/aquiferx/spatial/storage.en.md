@@ -33,7 +33,7 @@ Escalante Valley-Beryl-Enterprise grid has 1,381 cells inside the outline, each 
   every value.
 - The unit list gives the volume in **acre-ft** (the default) or **ft³** in a region measured in feet, and in **MCM** (million cubic
   meters, the default), **m³** or **km³** in a region measured in meters.
-- **PCHIP**, checked to start with, draws a smooth curve through the maps' dates; unchecked, straight lines join them.
+- **PCHIP**, checked to start with, draws the line between the maps' dates as a smooth curve instead of straight segments.
 - **Export CSV** downloads the curve as `storage_change_<code>.csv`, with the date and the volume of each set of maps on the chart.
 
 The note beside the controls gives the set's interval and resolution. The curve has a point for each map; pointing at the chart gives
