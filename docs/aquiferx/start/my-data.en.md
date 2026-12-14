@@ -29,7 +29,7 @@ When My Data is empty, the panel offers three ways to start: **Add a region** op
 [Regions and Aquifers](../data/regions-aquifers.md#the-add-data-window)), **Copy a sample
 region** switches to Sample Data so you can copy one, and **Restore** loads a backup.
 
-## Copying a sample region
+## The region menu
 
 ![The menu of a Sample Data region](../../static/images/aquiferx/app-region-menu.webp){ align=right width="300" }
 

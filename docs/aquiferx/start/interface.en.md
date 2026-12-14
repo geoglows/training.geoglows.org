@@ -29,7 +29,7 @@ From top to bottom:
   its row, as on Oregon in the picture, and click them to open its menu. In Sample Data, a region's menu can copy it to My Data,
   download it, or hide its outline, and a map's or model's menu has **Get Info**, which shows its settings. In My Data, the menus can
   also edit and delete, a region's menu can look up missing well elevations, and aquifers have a menu too, to rename or delete them
-  (see [Sample Data and My Data](my-data.md#copying-a-sample-region)).
+  (see [Sample Data and My Data](my-data.md#the-region-menu)).
 - **Data type.** Shown only when the open region has more than one kind of measurement, such as water levels and nitrate. It picks
   which one the map, the chart and the analyses use.
 - **Show on map.** Turns the wells on and off, and labels each aquifer or well with its name or ID. The label size is in Settings.

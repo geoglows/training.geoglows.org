@@ -3,7 +3,7 @@
 **Impute Gaps** is at the top right once an aquifer is open and water table elevation is the data type. It fills the wells of that one
 aquifer and saves the result in the aquifer, so the region has to be in My Data. In a Sample Data region, the button says that Sample
 Data can't be changed and offers **Copy to My Data**, which copies the region and opens the copy (see
-[Sample Data and My Data](../start/my-data.md#copying-a-sample-region)). Then open the aquifer in the copy and click **Impute Gaps**
+[Sample Data and My Data](../start/my-data.md#the-region-menu)). Then open the aquifer in the copy and click **Impute Gaps**
 again.
 
 The wizard, **Impute WTE Gaps**, has two steps: **Wells & Options** and **Title & Run**. Everything runs in your browser, so it doesn't

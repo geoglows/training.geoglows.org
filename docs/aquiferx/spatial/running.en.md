@@ -8,7 +8,7 @@ are saved together in the aquifer. The storage change curve and cross sections a
 The button is at the top right once an aquifer is open. It maps the data type selected in the panel: water table elevation, or a water
 quality parameter. The maps are saved in the aquifer, so the region has to be in My Data. In a Sample Data region, the button offers
 **Copy to My Data**, which copies the region and opens the copy (see
-[Sample Data and My Data](../start/my-data.md#copying-a-sample-region)). Then open the aquifer in the copy and click
+[Sample Data and My Data](../start/my-data.md#the-region-menu)). Then open the aquifer in the copy and click
 **Spatial Analysis** again. Some Sample Data aquifers come with a set of maps already made, which you can open without copying (see
 [Viewing the Maps](maps.md)).
 

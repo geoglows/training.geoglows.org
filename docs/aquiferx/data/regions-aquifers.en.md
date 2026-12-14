@@ -4,7 +4,7 @@
 
 Everything you add goes into My Data. To open the **Add Data** window, switch the panel to **My Data** and click **Add Data**, or
 **Add a region** when My Data is empty. To add to a Sample Data region, copy it to My Data first (see
-[Sample Data and My Data](../start/my-data.md#copying-a-sample-region)).
+[Sample Data and My Data](../start/my-data.md#the-region-menu)).
 
 ![The Add Data window for a new region with aquifers, before any are added](../../static/images/aquiferx/data-hub-new.webp){ width="800" }
 
