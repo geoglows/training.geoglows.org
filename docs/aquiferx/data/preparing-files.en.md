@@ -1,82 +1,87 @@
 # Preparing Your Files
 
 A region in Aquifer Analyst is built from four kinds of file: an outline of the region, outlines of the aquifers in it, a table of
-wells, and tables of measurements. For regions in the United States, wells and measurements can also be downloaded from the USGS and
-the Water Quality Portal instead (see [Wells](wells.md), [Measurements](measurements.md) and [Water Quality](water-quality.md)).
+wells, and tables of measurements. In the United States you can also download wells and measurements from the USGS and the Water
+Quality Portal (see [Wells](wells.md), [Measurements](measurements.md) and [Water Quality](water-quality.md)).
 
-Column names in your files do not have to follow any convention. Each importer shows which column it will use for each field, guessed
-from common names, and you can change any of them.
+Your files can use any column names. Each importer guesses which column holds each field, shows its guess, and lets you change it.
 
 ## How the files fit together
 
 ![The Monterey County practice region: its outline, nine aquifers, their wells, and the water levels of one well](../../static/images/aquiferx/files-map.png)
 
-The region outline marks out the study area, and the aquifer outlines divide it into the aquifers you want to map and analyze
-separately. Each well belongs to one aquifer, and each measurement is a dated value at one well, of one data type: a water table
-elevation, a nitrate concentration, and so on. A single-unit region has no aquifer outlines, and its wells go straight into the region
-(see [Regions and Aquifers](regions-aquifers.md#single-unit-or-with-aquifers)).
+The region outline marks the study area. The aquifer outlines divide it into the aquifers you want to map and analyze separately. Each
+well belongs to one aquifer. Each measurement is a dated value at one well, of one data type, such as a water table elevation or a
+nitrate concentration. A single-unit region has no aquifer outlines, and its wells go straight into the region (see
+[Regions and Aquifers](regions-aquifers.md#single-unit-or-with-aquifers)).
 
 ![The four files of a region, a few rows of each, and the columns that link them](../../static/images/aquiferx/files-links.png)
 
-Two columns tie the tables to the outlines and to each other. A well's **Aquifer ID** names its aquifer, and a measurement's **Well ID**
-names its well. The app can do without either: it can place each well in the aquifer whose outline it falls inside, and find each
-measurement's well by name or coordinates, making a new well where none matches.
+Two columns link the tables to the outlines and to each other. A well's **Aquifer ID** says which aquifer it is in, and a measurement's
+**Well ID** says which well it belongs to. You can leave either one out. The app can place each well in the aquifer whose outline it
+falls inside, and it can match each measurement to a well by name or coordinates, making a new well when none matches.
 
 ## Practice files
 
-[aquifer-analyst-practice.zip](../../static/files/aquiferx/aquifer-analyst-practice.zip) holds the files the pictures in Part 2 come
-from, so you can follow along in My Data. They make two regions in California from public data, neither of them in the Sample Data:
+[aquifer-analyst-practice.zip](../../static/files/aquiferx/aquifer-analyst-practice.zip) holds the files used for the pictures in Part 2,
+so you can follow along in My Data. They make two regions in California from public data. Neither region is in the Sample Data.
 
-- **Monterey County**, a region with nine aquifers: the county's outline from the US Census Bureau, the outlines of the nine
-  groundwater basins and subbasins in California DWR's Bulletin 118 that lie wholly inside it, 363 of DWR's monitoring wells with their
-  ground surface elevations and, for 325 of them, their depths, and 70,268 water levels from 1916 to 2026. DWR has no monitoring
-  wells in one of the nine, Lockwood Valley, so that aquifer has no wells in the practice region.
-- **Pajaro Valley**, a single-unit region: the outline of the Pajaro Valley subbasin, and 1,564 water quality samples from 161 wells,
-  1971 to 2023, from the Water Quality Portal. Each row gives its well's ID, name, location and, for 103 of the wells, depth, and the
-  import makes the wells from them.
+- **Monterey County** has nine aquifers. Its files hold the county outline from the US Census Bureau, the outlines of the nine
+  groundwater basins and subbasins in California DWR's Bulletin 118 that lie wholly inside the county, 363 DWR monitoring wells with
+  their ground surface elevations (and depths for 325 of them), and 70,268 water levels from 1916 to 2026. DWR has no monitoring wells
+  in one of the nine aquifers, Lockwood Valley, so it has no wells here.
+- **Pajaro Valley** is a single-unit region. Its files hold the outline of the Pajaro Valley subbasin and 1,564 water quality samples
+  from 161 wells, 1971 to 2023, from the Water Quality Portal. Each row gives the well's ID, name, location and, for 103 of the wells,
+  depth. The import makes the wells from these rows.
 
-Both have nested wells, several wells at one place finished at different depths (see [Wells at one place](#wells-at-one-place)). The
+Both regions have nested wells, several wells at one place at different depths (see [Wells at one place](#wells-at-one-place)). The
 README.txt in the zip says where each file comes from.
 
 ## Outlines
 
-The region outline and the aquifer outlines are polygons, in either of two formats:
+Region and aquifer outlines are polygons, in one of two formats:
 
 - **GeoJSON** (`.geojson` or `.json`), with Polygon or MultiPolygon features
-- **a zipped shapefile** (`.zip`) holding the `.shp`, `.shx` and `.dbf` files, and the `.prj` file that says what coordinate system
-  the shapefile uses
+- **a zipped shapefile** (`.zip`) with the `.shp`, `.shx` and `.dbf` files, plus the `.prj` file that gives the shapefile's
+  coordinate system
 
-A region outline can have more than one feature; together they make up the region. An aquifer file has one feature per aquifer, with an
-attribute holding the aquifer's name and, if you have them, an attribute holding its ID.
+A region outline can have more than one feature, and together they make up the region. An aquifer file has one feature per aquifer,
+with an attribute for the aquifer's name and, if you have one, an attribute for its ID.
 
-The app keeps every outline in longitude and latitude (WGS 84). A zipped shapefile is converted from whatever system its `.prj` file
-describes. GeoJSON is longitude and latitude by definition, but files saved by some older software name another system in a `crs`
-member; the app converts those, looking the system up on [epsg.io](https://epsg.io){:target="_blank"} if it doesn't know it. A file
-whose coordinates are plainly not longitude and latitude, and that does not say what they are, is refused with a message. Zip it as a
-shapefile with its `.prj`, or reproject it in QGIS, and import it again.
+The app stores every outline in longitude and latitude (WGS 84). A zipped shapefile is converted from the system its `.prj` file gives.
+GeoJSON is longitude and latitude by definition, but files from some older software name another system in a `crs` member. The app
+converts those, and looks the system up on [epsg.io](https://epsg.io){:target="_blank"} if it doesn't know it. If a file's coordinates
+are clearly not longitude and latitude and the file doesn't say what they are, the app refuses it with a message. Zip it as a shapefile
+with its `.prj`, or reproject it in QGIS, and import it again.
+
+## Units
+
+Each region uses either feet or meters for lengths. You choose when you create the region, and you can change it only until the region
+has wells. Ground surface elevations and water table elevations in your files must be in that unit. Elevations the app looks up or
+downloads are converted to it.
 
 ## Tables
 
-Wells and measurements come as CSV files: plain text, one row per line, with a header row naming the columns. Commas, tabs or semicolons
-all work; the app decides which from the header row. Spaces at the start and end of a cell are ignored, and a cell in quotes can hold a
-comma.
+Wells and measurements come as CSV files: plain text, one row per line, with a header row that names the columns. The columns can be
+separated by commas, tabs or semicolons, and the app tells which from the header row. Spaces at the start and end of a cell are
+ignored, and a cell in quotes can hold a comma.
 
-Spreadsheets set up for languages that write decimals with a comma save CSV with semicolons between the columns. In a file separated
-by semicolons, the app reads a number such as `12,5` as 12.5, and `1.234,5`, with points grouping the thousands, as 1234.5.
+In countries that write decimals with a comma, spreadsheets save CSV files with semicolons between the columns. In a file separated by
+semicolons, the app reads `12,5` as 12.5, and `1.234,5` (with points between the thousands) as 1234.5.
 
-From Excel, use **Save As** and pick **CSV UTF-8**.
+To save a CSV file from Excel, use **Save As** and pick **CSV UTF-8**.
 
 ### Wells
 
 | Field | Needed | What it holds |
 |-------|--------|---------------|
 | Well ID | yes | An identifier unique within the region |
-| Well name | no | A name for labels and charts; the ID is used when there is none |
+| Well name | no | A name for labels and charts. The ID is used if there is none |
 | Latitude | yes | Latitude, or the northing (Y) in a projected system |
 | Longitude | yes | Longitude, or the easting (X) in a projected system |
-| Ground surface elevation | no | In the region's unit, negative below sea level; a blank or 0 counts as none. Looked up from an elevation model when the file has no such column |
-| Well depth | no | How far the finished well goes below the ground, in the region's unit; a water table map can use it to choose among wells at one place |
-| Aquifer ID | no | Which aquifer each well is in; the app can work this out from the locations instead |
+| Ground surface elevation | no | In the region's unit, negative below sea level. A blank or 0 counts as none, and the app looks one up for any well without one |
+| Well depth | no | How deep the finished well goes below the ground, in the region's unit. A water table map can use it to choose among wells at one place |
+| Aquifer ID | no | Which aquifer the well is in. The app can work this out from the well's location instead |
 
 ```
 Well ID,Well Name,Latitude,Longitude,GSE,Well Depth,Aquifer ID
@@ -85,23 +90,16 @@ Well ID,Well Name,Latitude,Longitude,GSE,Well Depth,Aquifer ID
 360137N1208920W001,189,36.0137,-120.89202,478.8,,3-004.05
 ```
 
-Coordinates in a projected system are converted when you import the file; [Wells](wells.md#uploading-a-wells-file) explains how to
-pick the system.
-
-### Wells at one place
-
-Nested wells are wells finished at different depths in one borehole or a few feet apart, and each measures the water at its own depth.
-The app keeps every well, so nested wells can be plotted side by side (see
-[Exploring a Region](../start/exploring.md#nested-wells)). A water table map can use only one of them, and Spatial Analysis keeps
-one well at each place when it makes a map (see [Wells at One Place](../spatial/places.md)). To map wells at different depths
-separately, make each depth an aquifer of its own (see [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)).
+If the coordinates are in a projected system, they are converted when you import the file. [Wells](wells.md#uploading-a-wells-file)
+explains how to pick the system.
 
 ### Measurements
 
-A measurements file has a date and a value on each row, and a way to tell which well the value belongs to: a well ID that matches a
-well already in the region, or a well name or coordinates, which the app matches to the wells it has or uses to make new ones.
+Each row of a measurements file has a date, a value, and something that says which well the value belongs to. That can be a well ID
+that matches a well already in the region, or a well name or coordinates. The app matches a name or coordinates to the wells it has, or
+makes new wells from them.
 
-The values can be laid out in either of two ways. In **long form**, each row holds one measurement:
+The values can be laid out in two ways. In **long form**, each row holds one measurement:
 
 ```
 Well ID,Date,WTE (ft)
@@ -119,23 +117,23 @@ USGS-365709121500401,011S001E23N001M,36.9525833,-121.8345,200,2018-04-04,7,17.5,
 USGS-365722121441601,011S002E22P001M,36.9562222,-121.7378056,300,2013-02-06,7.7,17,538,313,28.1,0.077
 ```
 
-The importer offers every column it has not used for the well or the date as a column of data, and suggests what each one holds: water
-level, one of the standard water quality parameters, or a new type of your own (see [Measurements](measurements.md#data-columns)). A
-unit in parentheses after the name, as in `TDS (mg/L)`, helps it check that the values are in the unit the app expects.
+The importer offers each column it has not used for the well or the date as a data column, and suggests what it holds: water level, one
+of the standard water quality parameters, or a new type of your own (see [Measurements](measurements.md#data-columns)). A unit in
+parentheses after the column name, as in `TDS (mg/L)`, helps it check that the values are in the unit the app expects.
 
-**Water levels** are water table elevations, in the region's unit, measured from the same datum as the ground surface elevations. If your
-file holds depth to water below the ground instead, the importer can convert it, using each well's ground surface elevation.
+**Water levels** are water table elevations, in the region's unit, measured from the same datum as the ground surface elevations. If
+your file has depth to water below the ground instead, the importer can convert it using each well's ground surface elevation.
 
-**Water quality values** must be in the unit the app uses for that parameter, listed in the [catalog](water-quality.md#the-catalog).
-Convert them before importing if they are not, for example arsenic in mg/L to µg/L, or nitrate as the ion to nitrate as N.
+**Water quality values** must be in the unit the app uses for that parameter, which the [catalog](water-quality.md#the-catalog) lists.
+Convert them before importing if they are not: for example, arsenic from mg/L to µg/L, or nitrate as the ion to nitrate as N.
 
-**A value that is not a number**, such as `<0.05`, `ND` or `dry`, is skipped, and the summary after the import says how many were and
-shows a few. If results below a detection limit matter to your work, decide how to record them and enter numbers before importing.
+**Values that are not numbers**, such as `<0.05`, `ND` or `dry`, are skipped. The summary after the import says how many were skipped
+and shows a few. If results below a detection limit matter to your work, decide how to record them and enter numbers before importing.
 Write decimals with a point, unless the file is separated by semicolons (see [Tables](#tables)).
 
 ### Dates
 
-Every date needs a day, month and year, in the same order throughout the file. The importer reads three orders:
+Every date needs a day, a month and a year, in the same order all through the file. The importer reads three orders:
 
 | Format | Examples |
 |--------|----------|
@@ -143,21 +141,23 @@ Every date needs a day, month and year, in the same order throughout the file. T
 | MM/DD/YYYY | `01/15/2024`, `1/15/2024` |
 | DD/MM/YYYY | `15/01/2024`, `15.01.2024`, `15-1-2024` |
 
-The parts can be separated by `/`, `.` or `-`, and the day and month can have one digit or two. A two-digit year at the end is read as
-1950 to 1999 from `50` to `99`, and 2000 to 2049 from `00` to `49`. A time after the date, as in `2024-01-15 10:30`, is dropped, so two
-readings of one well on one day are [duplicates](measurements.md#duplicates).
+The parts can be separated by `/`, `.` or `-`, and the day and month can have one or two digits. A two-digit year at the end is read as
+1950 to 1999 for `50` to `99`, and as 2000 to 2049 for `00` to `49`. A time after the date, as in `2024-01-15 10:30`, is dropped, so two
+readings of one well on the same day are [duplicates](measurements.md#duplicates).
 
-The importer guesses the order from all the dates in the file. A date such as `03/04/2020` could be either March 4 or April 3. A first
-number over 12 anywhere in the column makes the file day first, and a second number over 12 makes it month first. When neither turns up,
-dates written with points are read day first and the others month first. Check the **Date Format** it picked before saving, and change
-it if your file puts the parts in another order.
+The importer guesses the order from all the dates in the file. A date such as `03/04/2020` could be March 4 or April 3. If any date has
+a first number over 12, the file is read day first. If any date has a second number over 12, it is read month first. If neither
+happens, dates written with points are read day first and the others month first. Check the **Date Format** the importer picked before
+you save, and change it if it is wrong.
 
-A date that can't be read in the chosen order is skipped with its row: one written with a month name, such as `15-Jan-2024`, or one
-naming a day the month does not have, such as `31.04.2024`. The Columns panel says how many there are before saving, and the summary
-after saving counts them. Write month names as numbers before importing.
+A date that can't be read in the chosen order is skipped along with its row. That includes dates with a month name, such as
+`15-Jan-2024`, and days the month doesn't have, such as `31.04.2024`. The Columns panel shows how many there are before you save, and
+the summary after saving counts them. Change month names to numbers before importing.
 
-## Units
+### Wells at one place
 
-Each region measures lengths in feet or in meters, chosen when you create it. Ground surface elevations and water table elevations in your
-files must be in that unit. Elevations the app looks up or downloads are converted to it. The unit can be changed only until the region
-has wells.
+Nested wells are wells at different depths in one borehole, or a few feet apart. Each one measures the water at its own depth. The app
+keeps every well, so you can plot nested wells side by side (see [Exploring a Region](../start/exploring.md#nested-wells)). A water
+table map can use only one of them, so Spatial Analysis keeps one well at each place when it makes a map (see
+[Wells at One Place](../spatial/places.md)). To map wells at different depths separately, make each depth its own aquifer (see
+[Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)).
