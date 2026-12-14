@@ -7,8 +7,9 @@ appear in the tree below the region. Click an aquifer to show its wells.
 
 ![The Escalante Valley-Beryl-Enterprise aquifer in the Utah sample region](../../static/images/aquiferx/app-aquifer.webp)
 
-In a region treated as a single unit, the region is its own aquifer: its wells appear as soon as it opens, and its saved maps and
-models sit right below it in the tree.
+A region can also be **single-unit**, with no aquifers inside it: the whole region is one aquifer, for a study area you treat as a
+whole, such as one basin (see [Regions and Aquifers](../data/regions-aquifers.md#single-unit-or-with-aquifers)). Opening one shows its
+wells at once, with no aquifer to click, and its saved maps and models appear right below it in the tree.
 
 ## Well markers
 
