@@ -62,7 +62,8 @@ depth and number of measurements. Pick one, or click **Select all** to plot them
 
 Under **Show on map** in the panel, **Wells** shows or hides the well dots. **Aquifer names** labels the aquifers of the open region,
 except the one you have open. **Well names** labels the wells of the open aquifer. **Aquifer IDs** and **Well IDs** label them by ID,
-and with both a name box and an ID box checked, the label shows both.
+and with both a name box and an ID box checked, the label shows both. You can change the label size in
+[Settings](my-data.md#settings).
 
 The **Filter wells** settings below hide some of the wells. **At least *N* measurements** hides wells with fewer than *N*
 measurements. Set it to 10 or 20 to see only the wells with a long record, as in the picture. **Measured** shows only the wells with at
@@ -70,10 +71,6 @@ least one measurement in a span of years. Check it and enter the first and last 
 measured before 2015. The chart shades the span in gray.
 
 <div style="clear: both"></div>
-
-Hidden wells don't come up in the search or in a box selection, and they get no labels. Both filters start off each time you open the
-app. Well labels overlap where wells are close together, so zoom in or use a filter to hide some wells. You can change the label size
-in [Settings](my-data.md#settings).
 
 ## Data types
 
