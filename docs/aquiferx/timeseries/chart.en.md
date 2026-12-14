@@ -118,7 +118,7 @@ than 25 wells selected, the chart draws straight lines whatever the PCHIP checkb
 
 ## Other marks on the chart
 
-- A gray band marks the years of the **Measured from … to** well filter while it is on (see
+- A gray band marks the years of the **Measured** well filter while it is on (see
   [Exploring a Region](../start/exploring.md#filtering-wells)).
 - With a water table map open, a red dashed line marks the date of the map on screen (see [Viewing the Maps](../spatial/maps.md)).
 - With a gap-filling model open and one well selected, the chart shows the model's series for that well instead (see
