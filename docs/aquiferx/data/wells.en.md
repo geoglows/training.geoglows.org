@@ -26,7 +26,7 @@ your own well IDs and any surveyed ground elevations.
    the first well lands, with a check mark when it is inside the region and a warning when it is not. See the
    [next section](#coordinate-systems).
 
-4. **Ground surface elevation.** When the file has no elevation column, the app looks one up for each well (see
+4. **Ground surface elevation.** For each well the file gives no elevation, the app looks one up (see
    [below](#ground-surface-elevation)).
 
 5. **Save Wells.** Rows without a well ID or usable coordinates are skipped. In a region with aquifers, so are wells that end up in
@@ -73,8 +73,8 @@ choose it yourself, and look at the wells on the map after saving.
 The ground surface elevation (GSE) of each well matters in three places: converting depths to water into water table elevations, the
 USGS water level download, which needs it for the same conversion, and the **GSE** line on the chart.
 
-When the file has no elevation column, the lookup starts once the well ID and coordinates are mapped and the coordinates land inside
-the region. When every well is in the United States, it reads USGS 3DEP elevations from the
+The lookup covers every well the file gives no elevation: all of them when it has no elevation column, and otherwise those whose cell
+is blank or 0. It starts once the well ID and coordinates are mapped and the coordinates land inside the region. When every well is in the United States, it reads USGS 3DEP elevations from the
 [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/){:target="_blank"}, map tiles at about 15 m resolution, each of which
 covers many wells, so a few hundred wells take seconds. For wells spread over a large area it reads coarser tiles, as coarse as about
 70 m, and the panel gives the resolution it used. A well the tiles do not answer gets the Copernicus DEM value through Open-Meteo, about
@@ -82,8 +82,9 @@ covers many wells, so a few hundred wells take seconds. For wells spread over a 
 region's unit.
 
 **Save Wells** does not wait for the lookup: wells it has not reached yet are saved without an elevation. If the lookup fails, **Try
-again** repeats it. For wells already in the region, **Look up missing elevations** in the region's menu, there when some wells have
-none, looks up those wells and keeps the elevations the others have. An elevation from a model can be off by meters, more in steep terrain: at the 363 Monterey County practice wells,
+again** repeats it. A region can also get wells with no elevation from a restored backup or a copied sample. For any of these,
+**Look up missing elevations** in the region's menu, there when some wells have none, looks up those wells and keeps the elevations the
+others have. An elevation from a model can be off by meters, more in steep terrain: at the 363 Monterey County practice wells,
 the tile elevations are within 5.8 ft of DWR's surveyed ones for 90% of the wells. Use surveyed elevations where you have them.
 
 ## Downloading wells from the USGS
@@ -94,7 +95,8 @@ the tile elevations are within 5.8 ft of DWR's surveyed ones for 90% of the well
 - its USGS monitoring location ID, such as `USGS-373236113111401`, as the well ID
 - the USGS site name
 - its location
-- the land surface altitude the USGS gives for the site, converted to the region's unit, as its ground surface elevation
+- the land surface altitude the USGS gives for the site, converted to the region's unit, as its ground surface elevation; a site with
+  none gets one from the lookup [above](#ground-surface-elevation)
 - the depth of the finished well, where the USGS gives one, converted to the region's unit
 
 The USGS service limits how often it can be called. Without a key it allows 30 requests an hour, enough for a small area; with a free

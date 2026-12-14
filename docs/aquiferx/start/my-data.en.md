@@ -47,8 +47,9 @@ A My Data region's menu has **Hide Region** and **Download** too, and these in p
 
 - **Edit.** Renames the region. Its length unit, and whether it is a single-unit region, can be changed until it has wells (see
   [Regions and Aquifers](../data/regions-aquifers.md#changing-a-region)).
-- **Look up missing elevations.** Only there when some of the region's wells have no ground surface elevation, and finds one for each
-  (see [Wells](../data/wells.md#ground-surface-elevation)).
+- **Look up missing elevations.** Finds a ground surface elevation for each well in the region that has none. Adding wells looks them
+  up already, so this is there only when that lookup was cut short or failed, or the wells came from a backup or a sample (see
+  [Wells](../data/wells.md#ground-surface-elevation)).
 - **Delete.** Removes the region and everything in it from My Data.
 
 <div style="clear: both"></div>
