@@ -123,7 +123,7 @@ Point at a region in the tree and click the three dots beside it to open its men
 A My Data region's menu also has **Hide Region** and **Download**. Instead of **Copy to My Data**, it has:
 
 - **Edit.** Renames the region. Its length unit, and whether it is a single-unit region, can be changed until it has wells (see
-  [Regions and Aquifers](../data/regions-aquifers.md#changing-a-region)).
+  [Regions and Aquifers](../data/regions-aquifers.md#editing-a-region)).
 - **Look up missing elevations.** Finds a ground surface elevation for each well in the region that has none. Adding wells looks them
   up already, so this is there only when that lookup was cut short or failed, or the wells came from a backup or a sample (see
   [Wells](../data/wells.md#ground-surface-elevation)).

@@ -57,7 +57,7 @@ To remove a lot of data at once, use these, where the data came in or in the reg
 - **Custom Data Types** deletes a custom type with all its measurements (see
   [Water Quality](water-quality.md#custom-data-types)).
 - **Delete** in the menu of an aquifer or a region in the tree (see
-  [Regions and Aquifers](regions-aquifers.md#changing-a-region)).
+  [Regions and Aquifers](regions-aquifers.md#editing-a-region) and [Exploring a Region](../start/exploring.md#the-region-menu)).
 
 ## Exporting
 

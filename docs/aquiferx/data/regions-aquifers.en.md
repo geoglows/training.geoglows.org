@@ -16,7 +16,7 @@ A card you can't use yet is dimmed, with the reason under it. All three are dimm
 in a single-unit region, which has no aquifers. In a region with aquifers, **Wells** and **Measurements** stay dimmed until you add
 aquifers, because each well has to belong to one.
 
-This window only adds data. To rename or delete, use the menus in the region tree (see [Changing a region](#changing-a-region)).
+This window only adds data. To rename or delete, use the menus in the region tree (see [Editing a region](#editing-a-region)).
 
 ## Creating a region
 
@@ -78,20 +78,14 @@ depth (see [Wells](wells.md#wells-in-two-aquifers-in-a-download)). Give such wel
 
 A single-unit region has only one aquifer, so turn single-unit off for a region you will split by depth.
 
-## Changing a region
+## Editing a region
 
 ![The Edit Region window of a region that has wells](../../static/images/aquiferx/data-edit-region.webp){ align=right width="416" }
 
-Point at a My Data region in the tree and click the three dots to open its menu:
-
-- **Edit.** Change the region's name, length unit and single-unit setting. The unit and single-unit setting are fixed once the region
-  has wells. Turning single-unit on removes the region's aquifers. Turning it off leaves the region with no aquifers until you add some.
-- **Hide Region** and **Show Region.** Take the outline off the map and put it back.
-- **Download.** Save the region as a zip file, in the same layout as a backup.
-- **Look up missing elevations.** Shown only when some of the region's wells have no ground surface elevation. It looks up those wells
-  and keeps the elevations the others have (see [Wells](wells.md#ground-surface-elevation)).
-- **Delete.** Delete the region and everything in it, including saved water table maps and gap-filling models. This cannot be undone,
-  so back up first if you might want any of it.
+To edit a My Data region, click the three dots beside it in the tree and pick **Edit**. In the window you can change the region's name,
+length unit and single-unit setting. The unit and single-unit setting are fixed once the region has wells. Turning single-unit on
+removes the region's aquifers. Turning it off leaves the region with no aquifers until you add some.
+[Exploring a Region](../start/exploring.md#the-region-menu) covers the rest of the region's menu.
 
 <div style="clear: both"></div>
 
