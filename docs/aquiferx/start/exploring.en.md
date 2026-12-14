@@ -2,91 +2,87 @@
 
 ## Opening a region and an aquifer
 
-Click a region in the tree, or its outline on the map, to open it. The map zooms to the region and draws its aquifers, and their names
-appear in the tree below the region. Click an aquifer, in the tree or on the map, to show its wells.
+Click a region in the tree, or its outline on the map, to open it. The map zooms to the region and shows its aquifers, and their names
+appear in the tree under the region. Click an aquifer, in the tree or on the map, to show its wells.
 
 ![The Escalante Valley-Beryl-Enterprise aquifer in the Utah sample region](../../static/images/aquiferx/app-aquifer.webp)
 
-A **single-unit** region has no aquifers inside it and is treated as one whole, as for a single basin (see
-[Regions and Aquifers](../data/regions-aquifers.md#single-unit-or-with-aquifers)). Opening one shows its wells at once, and its saved
-maps and models appear right below it in the tree.
+A **single-unit** region has no aquifers inside it. The whole region is treated as one aquifer (see
+[Regions and Aquifers](../data/regions-aquifers.md#single-unit-or-with-aquifers)). When you open one, its wells show right away, and its
+saved maps and models are listed under it in the tree.
 
 ## Well markers
 
-Each well is a dot colored by how many measurements it has of the current data type, which is water table elevation unless you pick
-another (see [Data types](#data-types)). The **Wells** legend on the map gives the colors: blue for two or more, enough to draw a
-record, gray for one, and red for none of this data type, though the well may have others. Pointing at a well shows its name, ID,
-ground surface elevation, depth where it is known, and number of measurements.
+Each well is a dot on the map. The color shows how many measurements the well has: blue for two or more, gray for one, and red for
+none. The **Wells** legend on the map gives the same key. Only measurements of the current data type count. That is water table
+elevation unless you pick another type (see [Data types](#data-types)), so a red well may still have measurements of another type.
 
-Once you run **Analyze Trends**, the dots show each well's water level trend instead, and the legend changes to match (see
-[Trends](../timeseries/trends.md)).
+Point at a well to see its name, ID, ground surface elevation, depth (if known) and number of measurements.
+
+After you run **Analyze Trends**, the colors show each well's water level trend instead (see [Trends](../timeseries/trends.md)).
 
 ## Selecting a well
 
-Click a well to select it. It gets a gold ring, and the chart panel opens under the map with its measurements. To find a well by name
-or ID instead, type in **Search wells** at the top left of the map and pick it from the list, which selects the well and zooms the map
-to it. Click an empty spot in the aquifer to clear the selection.
+Click a well to select it. A gold ring marks it, and the chart panel opens under the map. To find a well by name or ID, type in
+**Search wells** at the top left of the map and pick the well from the list. The map zooms to the well and selects it. To clear the
+selection, click an empty spot in the aquifer.
 
 ## The chart panel
 
 ![(C-36-16)29daa- 1 selected in Escalante Valley-Beryl-Enterprise, with its chart under the map and the pointer at February 1992](../../static/images/aquiferx/app-one-well.webp)
 
-The chart plots the well's measurements of the current data type against time, with a dot at each measurement and a line through
-them. The title names the data type and the well, and the unit is at the right end of the controls. Pointing at the chart shows the
-date and the value under the pointer, as at February 1992 in the picture.
+The chart shows the well's measurements over time as dots joined by a line. The title gives the data type and the well's name, and the
+unit is at the right end. Point at the chart to see the date and value at that spot, as for February 1992 in the picture.
 
-With water table elevation plotted, checking **GSE** above the chart draws the well's ground surface elevation as a dashed line, and
-the gap down to the water level below it is the depth to water. **PCHIP**, checked by default, draws the line between dots as a
-smooth curve instead of straight segments. **Trend Line** fits a straight line through the record, and **MAvg**
-draws a moving average, over the number of months set in the box that appears beside it. [The Time Series Chart](../timeseries/chart.md)
-explains each of them.
+Check **GSE** above the chart to add the well's ground surface elevation as a dashed line. The distance from that line down to the
+water level is the depth to water. GSE is there only for water table elevation. **PCHIP**, on by default, makes the line smooth.
+**Trend Line** adds a straight-line trend. **MAvg** adds a moving average, and the box next to it sets how many months it averages.
+[The Time Series Chart](../timeseries/chart.md) explains each one.
 
-Drag the bar between the map and the chart to give the chart more room, or click the arrows at the right of its controls to open it in
-a larger window. Drag across the chart to zoom to those dates, and click **Reset Zoom** to go back. **View/Edit** opens a table of the
-well's measurements, where you can correct or delete them, and **Export CSV** downloads what the chart shows. Both are in
-[Editing and Exporting](../data/editing.md).
+To give the chart more room, drag the bar between the map and the chart. The arrows at the right open the chart in a larger window. To
+zoom in on a stretch of time, drag across the chart, and click **Reset Zoom** to go back. **View/Edit** opens a table of the well's
+measurements, where you can fix or delete them. **Export CSV** saves what the chart shows to a file. See
+[Editing and Exporting](../data/editing.md) for both.
 
 ## Comparing wells
 
-To plot more wells on the same chart, **Shift-click** them, and Shift-click a selected well again to drop it. Holding **Shift** and
-dragging a box selects every well inside it. The chart draws each well in its own color, with a legend underneath, and the bar above
-the map names the first well and counts the others. **View/Edit** works on one well at a time.
+To add a well to the chart, **Shift-click** it. Shift-click it again to remove it. To select all the wells in an area, hold **Shift**
+and drag a box. Each well gets its own color, and a legend under the chart names them. The bar above the map shows the first well's
+name and how many others are selected. **View/Edit** works on one well at a time.
 
 ![Two wells selected and plotted together. Both show the aquifer's decline of about 2 ft a year, with a yearly swing on top](../../static/images/aquiferx/app-two-wells.webp)
 
 ## Nested wells
 
-Nested wells, finished at different depths in one borehole or a few feet apart, share a spot on the map, and their markers lie on top
-of each other. Pointing at the spot says how many more wells are there, and clicking it opens a list of them, shallowest first, with
-each well's depth and number of measurements. Pick one, or **Select all** to plot them together.
+Nested wells are wells at different depths in the same borehole, or a few feet apart. They sit at the same spot on the map, so their
+dots overlap. Point at the spot to see how many wells are there. Click it to get a list of them, shallowest first, with each well's
+depth and number of measurements. Pick one, or click **Select all** to plot them together.
 
 ![Three wells of one nest, finished at 180, 264 and 302 ft, at one spot in Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/app-nested.webp){ width="452" }
 
 ## Filtering wells
 
-The **Filter wells** settings at the bottom of the panel hide wells you don't need, which helps in an aquifer with hundreds of wells,
-many with only a reading or two. **At least *N* measurements** hides wells with fewer measurements of the current data type, and 10 or 20
-leaves the wells with a useful record, as in the picture. **Measured *from* to *to*** keeps only wells with at least one measurement
-between those two years, which separates wells still being measured from wells abandoned long ago.
+Use **Filter wells**, at the bottom of the panel, to hide wells you don't need. **At least *N* measurements** hides wells with fewer
+than *N* measurements. Set it to 10 or 20 to keep only wells with a useful record, as in the picture. **Measured *from* to *to*** shows
+only wells measured at least once between those two years. Use it to tell wells that are still measured from wells abandoned long ago.
 
 ![Escalante Valley-Beryl-Enterprise with only the wells that have 20 or more measurements](../../static/images/aquiferx/app-filter.webp)
 
-The filters also decide which wells the search finds and a box selects. The app remembers them between visits, so set **At least**
-back to 0 to see every well again.
+The filters also apply to the search and to box selection. The app keeps them the next time you open it, so set **At least** back to 0
+to see all the wells again.
 
 ## Labels
 
-The **Show on map** checkboxes turn the well markers on and off and label each aquifer and each well with its name or ID. Well labels
-crowd quickly, so they are most useful zoomed in or with a filter on. The label size is in [Settings](my-data.md#settings).
+Use the **Show on map** checkboxes to show or hide the wells, and to label aquifers and wells by name or ID. Well labels get crowded,
+so they work best when you are zoomed in or have a filter on. You can change the label size in [Settings](my-data.md#settings).
 
 ## Data types
 
 ![The Data type list with the Oregon region open](../../static/images/aquiferx/panel-datatype.webp){ align=left width="300" style="margin: 0 18px 12px 0" }
-When a region holds other measurements besides water levels, such as water quality samples, a **Data type** list appears in the
-control panel, under the region tree and above **Show on map**. It names each type with its unit.
+Some regions have other measurements besides water levels, such as water quality samples. These regions show a **Data type** list in
+the control panel, under the region tree. The list names each type and its unit.
 
 <div style="clear: both"></div>
 
-Picking a type switches the marker colors, the chart and the analyses to it, except filling gaps, which works on water table
-elevation only. To try it, open a Sample Data region that shows the list, as Oregon does in
-the picture.
+Pick a type to switch the map colors, the chart and the analyses to it. Filling gaps works only on water table elevation. To try this,
+open a Sample Data region that shows the list, as Oregon does in the picture.
