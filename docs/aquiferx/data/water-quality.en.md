@@ -3,21 +3,21 @@
 ## Data types
 
 Every region has one built-in type of measurement, **water table elevation**, in the region's length unit. Anything else measured in a
-well is another **data type**: one of the standard parameters in the app's **catalog**, or a **custom type** you define for a region. A
-type belongs to a region once the region has measurements of it, and from then on it appears in the **Data type** list of the panel (see
-[Exploring a Region](../start/exploring.md#data-types)). Each type's measurements are kept in their own file in the region,
+well is another **data type**. It is either one of the standard parameters in the app's **catalog**, or a **custom type** you define for
+a region. A region has a type once it has measurements of it, and from then on the type appears in the panel's **Data type** list (see
+[Exploring a Region](../start/exploring.md#data-types)). Each type's measurements are kept in their own file in the region, such as
 `data_nitrate.csv` for nitrate.
 
 ## The catalog
 
-The catalog holds 38 standard parameters, each with a fixed code and unit. Values in a file you import must already be in that unit,
-since the app converts the units of [Water Quality Portal](#downloading-from-the-water-quality-portal) downloads but not of your own
-files. **View Catalog** in Add Measurements and **Browse Catalog** in the Custom Data Types window list the parameters, with a search
-box.
+The catalog holds 38 standard parameters, each with a fixed code and unit. Values in files you import must already be in that unit.
+The app converts units in [Water Quality Portal](#downloading-from-the-water-quality-portal) downloads, but not in your own files.
+**View Catalog** in Add Measurements, and **Browse Catalog** in the [Custom Data Types](#custom-data-types) window, list the parameters
+with a search box.
 
-For reference, the catalog also gives the US EPA drinking water standard and the WHO guideline value where one exists, in the
-parameter's unit. The EPA value is the enforceable maximum contaminant level unless it is marked **S**, a secondary standard set for
-taste, odor or staining, or **AL**, the action level that calls for treatment of lead and copper.
+For reference, the catalog also gives the US EPA drinking water standard and the WHO guideline value where there is one, in the
+parameter's unit. The EPA value is the enforceable maximum contaminant level, unless it is marked **S** or **AL**. **S** is a secondary
+standard, set for taste, odor or staining. **AL** is the action level that calls for treatment, for lead and copper.
 
 | Group | Parameter | Code | Unit | EPA | WHO |
 |-------|-----------|------|------|-----|-----|
@@ -60,69 +60,71 @@ taste, odor or staining, or **AL**, the action level that calls for treatment of
 |  | Biochemical Oxygen Demand | `bod` | mg/L |  |  |
 |  | Chemical Oxygen Demand | `cod` | mg/L |  |  |
 
-Nitrogen and phosphorus compounds are measured as the nitrogen or phosphorus they contain, the usual convention in the United States:
-10 mg/L of nitrate as N is about 44 mg/L of the nitrate ion. The WHO sets its nitrate and nitrite values for the whole ion, 50 mg/L and
-3 mg/L, which the table gives as N.
-
-## Custom data types
-
-A parameter the catalog does not have, such as trichloroethylene or a lab's own index, can be imported as a **custom type**. In **Map
-data columns** of Add Measurements, set the column's type to **+ New custom type** and fill in:
-
-- **Code.** Lowercase letters, digits and underscores, up to 20 characters, such as `tce`. It names the type's file and cannot be a
-  catalog code.
-- **Name.** As it appears in the Data type list and on charts.
-- **Unit.** As it appears beside the name.
-
-A custom type is created only by importing data for it. Once it exists, other regions' imports suggest it for columns with the same name,
-so codes stay consistent across your regions.
-
-The gear on the **Measurements** card of the Add Data window opens **Custom Data Types**, which lists the region's custom types. There
-you can rename one, change its unit, or delete it along with all its measurements. Changing the unit changes only the label shown with
-the values.
+Nitrogen and phosphorus compounds are given as the nitrogen or phosphorus they contain, as is usual in the United States. For example,
+10 mg/L of nitrate as N is about 44 mg/L of the nitrate ion. The WHO gives its nitrate and nitrite values for the whole ion, 50 mg/L and
+3 mg/L, and the table converts them to N.
 
 ## Downloading from the Water Quality Portal
 
-The [Water Quality Portal](https://www.waterqualitydata.us){:target="_blank"} (WQP) gathers results from the USGS, the EPA and more than
-400 state, tribal and local agencies. For a region in the United States, the **Water Quality (WQP)** source in Add Measurements downloads
-results for wells inside the region.
+The [Water Quality Portal](https://www.waterqualitydata.us){:target="_blank"} (WQP) collects results from the USGS, the EPA and more than
+400 state, tribal and local agencies. For a region in the United States, the **Water Quality (WQP)** source in Add Measurements
+downloads results for wells inside the region.
 
 ![Water Quality Portal download, with two parameters picked and an estimate](../../static/images/aquiferx/data-wqp.webp){ width="704" }
 
-1. **Pick parameters** opens the list of catalog parameters the portal carries. Tick the ones you want and click **Apply**.
-2. **Scope**, in a region with aquifers: all of them, or one.
-3. **Start Date** and **End Date**: the last ten years unless you change them.
+1. **Pick parameters** opens the list of catalog parameters the portal has. Tick the ones you want and click **Apply**.
+2. **Scope**, in a region with aquifers: all the aquifers, or one.
+3. **Start Date** and **End Date**: the last ten years, unless you change them.
 4. **Sources**: all agencies, or the USGS only.
-5. **Estimate** asks the portal how many results and sites match. It counts the whole rectangle around the region, so the download, which
-   keeps only wells inside the aquifer outlines, ends with fewer. A query over 250,000 results is refused; narrow the dates, the
-   parameters or the scope.
-6. **Download** fetches the results.
+5. **Estimate** asks the portal how many results and sites match. It counts everything in the rectangle around the region, but the
+   download keeps only wells inside the aquifer outlines, so you end up with fewer. The portal refuses a query of more than 250,000
+   results. If that happens, narrow the dates, the parameters or the scope.
+6. **Download** gets the results.
 
 ![Choosing parameters to download](../../static/images/aquiferx/data-wqp-picker.webp){ width="704" }
 
-The portal's results come from many laboratories, reported in different units and often several to a sample. The download cleans them
-in four steps:
+The portal's results come from many laboratories. They use different units, and often report several results for one sample. The
+download cleans them in four steps:
 
-- **Non-numeric results** are dropped. A result below the detection limit, which the portal reports as text, is lost this way.
-- **Sample fraction.** Where the catalog prefers one fraction, results for the other, or with none given, are dropped. It keeps filtered
-  results, which the portal labels **Dissolved**, for nitrate, nitrite, ammonia, phosphorus, the major ions, the metals, fluoride, boron
-  and silica, and unfiltered results, labeled **Total**, for total nitrogen and total phosphorus.
-- **Units.** Each result is converted to the catalog's unit: mg/L to µg/L, degrees Fahrenheit to Celsius, mS/cm to µS/cm, and nitrogen
-  and phosphorus compounds reported as the ion (`mg/l asNO3`) to N or P. A result whose conversion is uncertain is dropped, such as
-  nitrate in plain `mg/l`, which some laboratories report as N and others as the ion, or dissolved oxygen in percent saturation.
-- **Duplicates.** Of the results left for a well, date and parameter, the first is kept.
+- **Results that aren't numbers** are dropped. The portal reports a result below the detection limit as text, so those are lost.
+- **Sample fraction.** For some parameters the catalog prefers one fraction, and results for the other fraction, or with no fraction
+  given, are dropped. It keeps filtered results (**Dissolved** in the portal) for nitrate, nitrite, ammonia, phosphorus, the major
+  ions, the metals, fluoride, boron and silica. It keeps unfiltered results (**Total**) for total nitrogen and total phosphorus.
+- **Units.** Each result is converted to the catalog's unit: mg/L to µg/L, degrees Fahrenheit to Celsius, mS/cm to µS/cm, and
+  nitrogen and phosphorus compounds reported as the ion (`mg/l asNO3`) to N or P. If a conversion is uncertain, the result is dropped.
+  Examples are nitrate in plain `mg/l`, which some laboratories report as N and others as the ion, and dissolved oxygen in percent
+  saturation.
+- **Duplicates.** If more than one result is left for a well, date and parameter, the first one is kept.
 
-A **WQP cleanup** note counts what was dropped at each step, and under **Details** lists the units converted and dropped.
+A **WQP cleanup** note counts what was dropped at each step. Under **Details** it lists the units that were converted and dropped.
 
-The results then go through the [well matching](measurements.md#how-rows-find-their-wells) of an uploaded file, by ID only. A portal
-site that is also a well in the region, such as one from a [USGS well download](wells.md#downloading-wells-from-the-usgs), matches it by
-ID, and a USGS site number matches with or without its `USGS-` prefix. Every other site becomes a new well, with the portal's site ID,
-which starts with the code of the agency that runs the site, and the well depth the portal gives, where it gives one. Matching by name
-or proximity could join a nested well, at the place of a well in the region but at another depth, to that well's record.
+The results then go through the same [well matching](measurements.md#how-rows-find-their-wells) as an uploaded file, but by ID only. A
+portal site that is already a well in the region, such as one from a [USGS well download](wells.md#downloading-wells-from-the-usgs),
+matches it by ID. A USGS site number matches with or without its `USGS-` prefix. Every other site becomes a new well. It gets the
+portal's site ID, which starts with the code of the agency that runs the site, and the well depth, where the portal gives one. The
+download doesn't match by name or proximity, because that could join a nested well (at the same place as a well in the region, but at
+another depth) to that well's record.
 
-A site inside more than one aquifer outline, as where an aquifer is split by depth, can't be placed by its location. Unless it is a well
-the region already has, the download leaves it out with its results, as a [USGS well download](wells.md#wells-in-two-aquifers-in-a-download)
-does, and **Download the list of wells (CSV)** saves those sites with their depths and an empty `aquifer_id` column. Add them with
-**Add Wells** and their aquifer IDs, then download again: their results then match the wells by ID.
+**Save Measurements** saves the results, as for an upload.
 
-**Save Measurements** saves them, as for an upload.
+A site inside more than one aquifer outline, as where an aquifer is split by depth, can't be placed by its location. Unless the region
+already has it, the download leaves it out with its results, as a [USGS well download](wells.md#wells-in-two-aquifers-in-a-download)
+does. **Download the list of wells (CSV)** saves those sites with their depths and an empty `aquifer_id` column. Add them with
+**Add Wells** and their aquifer IDs, then download again, and their results will match the wells by ID.
+
+## Custom data types
+
+If the catalog doesn't have a parameter, such as trichloroethylene or a lab's own index, import it as a **custom type**. In **Map data
+columns** in Add Measurements, set the column's type to **+ New custom type** and fill in:
+
+- **Code.** Lowercase letters, digits and underscores, up to 20 characters, such as `tce`. It names the type's file, and it can't be a
+  catalog code.
+- **Name.** The name shown in the Data type list and on charts.
+- **Unit.** The unit shown beside the name.
+
+A custom type is created only by importing data for it. After that, imports into your other regions suggest it for columns with the
+same name, so your codes stay the same across regions.
+
+The gear on the **Measurements** card of the Add Data window opens **Custom Data Types**, which lists the region's custom types. There
+you can rename a type, change its unit, or delete it with all its measurements. Changing the unit changes only the label shown with the
+values. It doesn't convert them.
