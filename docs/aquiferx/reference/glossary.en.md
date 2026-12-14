@@ -1,6 +1,6 @@
 # Glossary
 
-Terms as Aquifer Analyst and this documentation use them, each with a link to the page that covers it.
+The terms used in Aquifer Analyst and this documentation, each with a link to the page that covers it.
 
 ## A–C
 
@@ -8,12 +8,12 @@ Terms as Aquifer Analyst and this documentation use them, each with a link to th
 change chart's default unit in a region measured in feet (see [Storage Change](../spatial/storage.md#the-controls)).
 
 **Active Wells.** A button on the card at the top right of an open set of maps. It colors the wells with a value on the date shown green
-and the rest dark gray, to show which wells each map rests on (see [Viewing the Maps](../spatial/maps.md#what-the-map-shows)).
+and the rest dark gray, to show which wells each map is based on (see [Viewing the Maps](../spatial/maps.md#what-the-map-shows)).
 
 **Aquifer.** One of the units a region is divided into, with its own outline. Each well belongs to one aquifer, and gap filling, water
 table maps and storage change work one aquifer at a time (see [Regions and Aquifers](../data/regions-aquifers.md)).
 
-**Aquifer ID.** An aquifer's identifier, from the aquifer file or numbered by the app, and the column of a wells or measurements file
+**Aquifer ID.** An aquifer's identifier, from the aquifer file or numbered by the app. Also the column in a wells or measurements file
 that says which aquifer each row belongs to (see [Preparing Your Files](../data/preparing-files.md#how-the-files-fit-together)).
 
 **Back up.** Download all of My Data as one zip file, with a folder of plain files for each region. **Restore** loads such a file into
@@ -30,7 +30,7 @@ levels on every date (see [Viewing the Maps](../spatial/maps.md#what-the-map-sho
 
 **Coordinate system.** The system a file's coordinates are given in: longitude and latitude, or a projection such as a UTM zone, in
 meters or feet. Each has an **EPSG code**, such as 4326 for longitude and latitude (WGS 84) and 26912 for NAD83 / UTM zone 12N. The
-app keeps every location in longitude and latitude and converts the rest (see [Wells](../data/wells.md#coordinate-systems)).
+app stores every location in longitude and latitude, and converts other systems to it (see [Wells](../data/wells.md#coordinate-systems)).
 
 **Cross section.** A profile of a set of maps along a straight line from A to A′, on the date shown, with the ground surface when
 **GSE** is checked (see [Cross Sections](../spatial/cross-sections.md)).
@@ -85,7 +85,7 @@ with no well that has a rate (see [Trends](../timeseries/trends.md#the-classes))
 [Running a Spatial Analysis](../spatial/running.md#dates)).
 
 **Kriging.** The default interpolation method. It weights each well by how closely its value is expected to agree with the cell's,
-from the distances between the cell and the wells and among the wells themselves (see
+based on the distances between the cell and the wells, and among the wells themselves (see
 [Interpolation Methods](../spatial/interpolation.md#kriging)).
 
 **Length unit.** Feet or meters, chosen when a region is created, for every elevation, depth and water level in it (see
@@ -94,9 +94,9 @@ from the distances between the cell and the wells and among the wells themselves
 **Long form.** A measurements file with one measurement on each row. A **wide form** file has one sample on each row and a column for
 each thing measured (see [Preparing Your Files](../data/preparing-files.md#measurements)).
 
-**MC+LNN.** The method Impute Gaps uses for long gaps and beyond each record. Matrix completion (MC) completes the records of a well's
-neighbors, reservoirs, a kind of liquid neural network (LNN), take those records month by month, and a regression fitted to the well's
-readings turns the reservoirs' states into a water level for each month (see [How MC+LNN Works](../imputation/method.md)).
+**MC+LNN.** The method Impute Gaps uses for long gaps and beyond each record. Matrix completion (MC) fills in the records of a well's
+neighbors. Reservoirs, a kind of liquid neural network (LNN), take in those records month by month. A regression fitted to the well's
+readings then turns the reservoirs' states into a water level for each month (see [How MC+LNN Works](../imputation/method.md)).
 
 **MCM.** Million cubic meters, the storage change chart's default unit in a region measured in meters. One MCM is about 811 acre-ft.
 
@@ -117,11 +117,11 @@ over a window of months (see [The Time Series Chart](../timeseries/chart.md#movi
 **Nested wells.** Wells finished at different depths in one borehole or a few feet apart (see
 [Wells at One Place](../spatial/places.md)).
 
-**Nugget.** In kriging, the part of the variation that appears between readings at almost the same place. Without it, the default,
-a map passes through every well's value (see [Interpolation Methods](../spatial/interpolation.md#the-nugget)).
+**Nugget.** In kriging, how much readings at almost the same place can differ. Without a nugget, which is the default, a map passes
+through every well's value (see [Interpolation Methods](../spatial/interpolation.md#the-nugget)).
 
 **PCHIP.** Piecewise cubic Hermite interpolating polynomial: the smooth curve the chart draws through a well's readings, which never
-rises above the higher or falls below the lower of two neighboring readings. Maps made from the measurements take each well's value
+goes above the higher or below the lower of two neighboring readings. Maps made from the measurements take each well's value
 from it (see [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)).
 
 **Place.** A spot where two or more wells of an aquifer stand closer together than a set distance, 20 m to start with. A set of maps
@@ -153,8 +153,8 @@ region's unit (see [How MC+LNN Works](../imputation/method.md#the-fit-statistics
 
 ## S–Z
 
-**Sample Data.** The ready-made regions that come with the app. They cannot be changed, and a copy in My Data can
-(see [Sample Data and My Data](../start/my-data.md#sample-data)).
+**Sample Data.** The ready-made regions that come with the app. They can't be changed, but you can copy one to My Data and change
+the copy (see [Sample Data and My Data](../start/my-data.md#sample-data)).
 
 **Set of maps.** The maps one run of Spatial Analysis saves, one for each date, listed under the aquifer by the data type's code and
 the title, such as `wte_kriging` (see [Viewing the Maps](../spatial/maps.md)).
@@ -162,7 +162,8 @@ the title, such as `wte_kriging` (see [Viewing the Maps](../spatial/maps.md)).
 **Shapefile.** A GIS format kept in several files. The app reads it zipped, with the `.shp`, `.shx`, `.dbf` and `.prj` files (see
 [Preparing Your Files](../data/preparing-files.md#outlines)).
 
-**Single-unit region.** A region that is one aquifer, its outline also the aquifer's (see
+**Single-unit region.** A region with no aquifers inside it. The whole region is one aquifer, and its outline is the aquifer's outline
+(see
 [Regions and Aquifers](../data/regions-aquifers.md#single-unit-or-with-aquifers)).
 
 **Spatial Analysis.** The analysis that interpolates a set of maps of one aquifer, one for each date in a range (see
@@ -205,7 +206,7 @@ and local agencies, and one of the download sources of Add Measurements (see
 surface elevations. Every region has it as its built-in data type, code `wte` (see
 [Preparing Your Files](../data/preparing-files.md#measurements)).
 
-**Well depth.** How far the finished well goes below the ground, in the region's unit (see [Wells](../data/wells.md#well-depth)).
+**Well depth.** How deep the finished well goes below the ground, in the region's unit (see [Wells](../data/wells.md#well-depth)).
 
 **WGS 84.** The system of longitude and latitude the app keeps every location in, EPSG code 4326.
 
