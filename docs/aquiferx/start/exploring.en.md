@@ -2,13 +2,13 @@
 
 ## Opening a region and an aquifer
 
-Click a region in the tree, or its outline on the map, to open it. The map zooms to the region and draws its aquifers, and the tree
-lists them under it. Click an aquifer to show its wells.
+Click a region in the tree, or its outline on the map, to open it. The map zooms to the region and draws its aquifers, and their names
+appear in the tree below the region. Click an aquifer to show its wells.
 
 ![The Escalante Valley-Beryl-Enterprise aquifer in the Utah sample region](../../static/images/aquiferx/app-aquifer.webp)
 
-In a region treated as a single unit, the region is its own aquifer, so its wells appear as soon as it opens and the tree lists its
-saved maps and models directly under it.
+In a region treated as a single unit, the region is its own aquifer: its wells appear as soon as it opens, and its saved maps and
+models sit right below it in the tree.
 
 ## Well markers
 
