@@ -71,9 +71,9 @@ measured before 2015. The chart shades the span in gray.
 
 <div style="clear: both"></div>
 
-Hidden wells don't come up in the search or in a box selection, and they get no labels. The app remembers **At least** the next time
-you open it, so set it back to 0 to see all the wells again. **Measured** starts unchecked each time. Well labels overlap where wells
-are close together, so zoom in or use a filter to hide some wells. You can change the label size in [Settings](my-data.md#settings).
+Hidden wells don't come up in the search or in a box selection, and they get no labels. Both filters start off each time you open the
+app. Well labels overlap where wells are close together, so zoom in or use a filter to hide some wells. You can change the label size
+in [Settings](my-data.md#settings).
 
 ## Data types
 
