@@ -39,9 +39,19 @@ Point at a region in the tree and click the three dots beside it to open its men
 - **Hide Region.** Takes the region's outline off the map, which helps when regions overlap. **Show Region** puts it back.
 - **Download.** Saves the region as a zip file in the same layout as a backup.
 
-A My Data region's menu also has **Edit**, for its name, unit and whether it is a single unit (see
-[Regions and Aquifers](../data/regions-aquifers.md#changing-a-region)), **Look up missing elevations** when some of its wells have no
-ground surface elevation (see [Wells](../data/wells.md#ground-surface-elevation)), and **Delete**.
+<div style="clear: both"></div>
+
+![The menu of a My Data region](../../static/images/aquiferx/app-mydata-menu.webp){ align=right width="300" }
+
+A My Data region's menu has **Hide Region** and **Download** too, and these in place of Copy to My Data:
+
+- **Edit.** Renames the region. Its length unit, and whether it is a single-unit region, can be changed until it has wells (see
+  [Regions and Aquifers](../data/regions-aquifers.md#changing-a-region)).
+- **Look up missing elevations.** Only there when some of the region's wells have no ground surface elevation, and finds one for each
+  (see [Wells](../data/wells.md#ground-surface-elevation)).
+- **Delete.** Removes the region and everything in it from My Data.
+
+<div style="clear: both"></div>
 
 ## Backing up and restoring
 

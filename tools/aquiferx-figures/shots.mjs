@@ -371,7 +371,40 @@ if (want('menu')) {
     row.nextElementSibling.click();      // the ⋮ trigger beside the name
   }, REGION);
   await sleep(800);
-  await shot('app-region-menu', { x: 0, y: 280, width: 320, height: 260 });
+  // From the row above the region's to the foot of its menu, across the panel
+  const box = await page.evaluate(r => {
+    const rows = [...document.querySelectorAll('span.truncate')];
+    const i = rows.findIndex(x => x.textContent.trim() === r);
+    const top = rows[Math.max(0, i - 1)].getBoundingClientRect().top;
+    const menu = document.querySelector('.rfs-menu').getBoundingClientRect();
+    const p = 14;
+    return { x: 0, y: top - 8, width: 320, height: menu.bottom + p + 8 - top };
+  }, REGION);
+  await shot('app-region-menu', box);
+  await page.keyboard.press('Escape');
+}
+if (want('mymenu')) {
+  // A My Data region's menu. Arizona has wells with no ground surface elevation, so its menu shows Look up missing elevations
+  await clearMyData();
+  await page.evaluate(() => {
+    const row = [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === 'Arizona');
+    row.nextElementSibling.click();
+  });
+  await sleep(600);
+  await clickButton('Copy to My Data'); await sleep(8000);   // the app switches to My Data and opens the copy
+  await page.evaluate(() => {
+    const row = [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === 'Arizona');
+    row.nextElementSibling.click();
+  });
+  await sleep(800);
+  // From the region's row to the foot of its menu, across the panel
+  const box = await page.evaluate(() => {
+    const row = [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === 'Arizona').getBoundingClientRect();
+    const menu = document.querySelector('.rfs-menu').getBoundingClientRect();
+    const p = 14, y = row.top - p;
+    return { x: 0, y, width: 320, height: menu.bottom + p - y };
+  });
+  await shot('app-mydata-menu', box);
   await page.keyboard.press('Escape');
 }
 if (want('multiwell')) {

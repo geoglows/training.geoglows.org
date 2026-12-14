@@ -89,6 +89,8 @@ The menu of a My Data region in the tree, the three dots that appear when you po
   single-unit on removes the region's aquifers, and turning it off leaves the region with no aquifers until you add some.
 - **Hide Region** and **Show Region.** Take the outline off the map and put it back.
 - **Download.** The region as a zip file, in the layout of a backup.
+- **Look up missing elevations.** Only there when some of the region's wells have no ground surface elevation. It looks up those wells
+  and keeps the elevations the others have (see [Wells](wells.md#ground-surface-elevation)).
 - **Delete.** The region and everything in it, including saved water table maps and gap-filling models. It cannot be undone, so back up
   first if you might want any of it.
 
