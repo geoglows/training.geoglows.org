@@ -34,7 +34,7 @@ From top to bottom:
   which one the map, the chart and the analyses use.
 - **Show on map.** Turns the wells on and off, and labels each aquifer or well with its name or ID. The label size is in Settings.
 - **Filter wells.** Hides wells with fewer than a given number of measurements, or wells with no measurement in a span of
-  years. See [Exploring a Region](exploring.md#filtering-wells).
+  years. See [Exploring a Region](exploring.md#labels-and-filters).
 
 <div style="clear: both"></div>
 
