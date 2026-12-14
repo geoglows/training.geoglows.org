@@ -414,6 +414,20 @@ if (want('multiwell')) {
   await clickWell(WELL2, true);
   await shot('app-two-wells');
 }
+if (want('onewell')) {
+  // One well selected, with the pointer on the chart so its date and value show
+  await load();
+  await treeItem(REGION); await treeItem(AQUIFER); await clearFilters();
+  await searchWell(WELL); await zoomOut(4); await tiles();
+  const plot = await rect('.recharts-wrapper');
+  await page.mouse.move(plot.x + plot.width * 0.58, plot.y + plot.height * 0.45); await sleep(800);
+  // The map from a little above the well down, and the chart: the whole window leaves the chart too small to read
+  // Without the wells legend, which the crop would cut in two
+  await page.evaluate(() => { [...document.querySelectorAll('.rfs-card')].find(c => c.textContent.trim().startsWith('Wells')).style.visibility = 'hidden'; });
+  const map = await rect('#map-container'), pt = await toScreen(WELL);
+  const top = Math.round(pt.y - 130);
+  await shot('app-one-well', { x: map.x, y: top, width: 1440 - map.x, height: 900 - top });
+}
 if (want('nested')) {
   // Three wells of one nest, finished at 180, 264 and 302 ft, share a spot in the example aquifer: a click there opens the list
   const NEST = { name: '(C-35-15)28bdc- 3', lat: 37.72886216, lng: -113.5407957 };

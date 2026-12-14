@@ -25,8 +25,8 @@ Point at a well to see its name, ID, ground surface elevation, depth where it is
 
 ## Selecting wells
 
-Click a well to plot its measurements in the chart panel. To find a well by name or ID, type in **Search wells** at the top left of the
-map.
+Click a well to select it, and the chart panel opens under the map with its measurements (see [The chart panel](#the-chart-panel)).
+To find a well by name or ID, type in **Search wells** at the top left of the map.
 
 Nested wells, finished at different depths in one borehole or a few feet apart, share a spot on the map, and their markers lie on top
 of each other. The popup of such a well says how many more wells are there. A click on the spot opens a list of them, shallowest first,
@@ -43,6 +43,25 @@ To compare wells, select more than one:
 
 The selected wells get a gold ring on the map, and the chart draws each one in its own color, with a legend underneath. The bar above
 the map names the first well and counts the others. Click an empty spot in the aquifer to clear the selection.
+
+## The chart panel
+
+![(C-36-16)29daa- 1 selected in Escalante Valley-Beryl-Enterprise, with its chart under the map and the pointer at February 1992](../../static/images/aquiferx/app-one-well.webp)
+
+The chart panel plots the selected wells' measurements of the current data type over time. Its title names the data type and the well,
+and the right end of its controls gives the unit. Each measurement is a dot, and a curve joins the dots. Pointing at the chart shows
+the date and the value there, as at February 1992 in the picture. Drag the bar between the map and the chart to give either one more
+room.
+
+The checkboxes above the chart add to it. **GSE**, for water table elevation, draws the well's ground surface elevation, and the
+distance from that line down to the curve is the depth to water. **PCHIP**, checked by default, makes the curve a smooth one through
+every dot; unchecked, straight lines join the dots. **Trend Line** fits a straight line through the record, and **MAvg** draws a
+moving average, over the number of months set in the box that appears beside it. [The Time Series Chart](../timeseries/chart.md)
+explains each of them.
+
+Drag across the chart to zoom to those dates, and click **Reset Zoom** to go back. The arrows at the right of the controls open the
+chart in a larger window. With one well selected, **View/Edit** opens a table of its measurements, where you can correct or delete
+them. **Export CSV** downloads what the chart shows. Both are in [Editing and Exporting](../data/editing.md).
 
 ## Filtering wells
 

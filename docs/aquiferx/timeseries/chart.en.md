@@ -1,7 +1,7 @@
 # The Time Series Chart
 
 Clicking a well plots its measurements of the current data type in the chart panel (see
-[Exploring a Region](../start/exploring.md#selecting-wells)). Each measurement is a dot, and a curve joins the dots. This page covers the
+[Exploring a Region](../start/exploring.md#the-chart-panel)). Each measurement is a dot, and a curve joins the dots. This page covers the
 curve, the lines the chart can add to it, and the ways to look closer. Correcting measurements on the chart and exporting what it shows
 are in [Editing and Exporting](../data/editing.md).
 
