@@ -28,12 +28,6 @@ Point at a well to see its name, ID, ground surface elevation, depth where it is
 Click a well to select it, and the chart panel opens under the map with its measurements (see [The chart panel](#the-chart-panel)).
 To find a well by name or ID, type in **Search wells** at the top left of the map.
 
-Nested wells, finished at different depths in one borehole or a few feet apart, share a spot on the map, and their markers lie on top
-of each other. The popup of such a well says how many more wells are there. A click on the spot opens a list of them, shallowest first,
-with each well's depth and number of measurements: pick one, or **Select all** to plot them together.
-
-![Three wells of one nest, finished at 180, 264 and 302 ft, at one spot in Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/app-nested.webp){ width="452" }
-
 To compare wells, select more than one:
 
 - **Shift-click** a well to add it to the selection, or to remove it.
@@ -62,6 +56,14 @@ explains each of them.
 Drag across the chart to zoom to those dates, and click **Reset Zoom** to go back. The arrows at the right of the controls open the
 chart in a larger window. With one well selected, **View/Edit** opens a table of its measurements, where you can correct or delete
 them. **Export CSV** downloads what the chart shows. Both are in [Editing and Exporting](../data/editing.md).
+
+## Nested wells
+
+Nested wells, finished at different depths in one borehole or a few feet apart, share a spot on the map, and their markers lie on top
+of each other. The popup of such a well says how many more wells are there. A click on the spot opens a list of them, shallowest first,
+with each well's depth and number of measurements: pick one, or **Select all** to plot them together.
+
+![Three wells of one nest, finished at 180, 264 and 302 ft, at one spot in Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/app-nested.webp){ width="452" }
 
 ## Filtering wells
 

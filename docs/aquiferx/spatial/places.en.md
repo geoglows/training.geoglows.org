@@ -2,7 +2,7 @@
 
 Nested wells are wells finished at different depths in one borehole or a few feet apart, and each measures the water at its own depth.
 The app keeps every well, so nested wells can be plotted side by side (see
-[Exploring a Region](../start/exploring.md#selecting-wells)). A water table map can use only one of them: two water levels from
+[Exploring a Region](../start/exploring.md#nested-wells)). A water table map can use only one of them: two water levels from
 different depths averaged into one point give a value that belongs to neither, and two wells at one spot with different values leave
 the interpolation nothing sensible to draw between them.
 
