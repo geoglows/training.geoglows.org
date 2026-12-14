@@ -52,9 +52,16 @@ within each year, such as a well drawn down every summer, and leaves the change 
 [The Time Series Chart](../timeseries/chart.md) explains how each line is computed.
 
 To give the chart more room, drag the bar between the map and the chart. The arrows at the right open the chart in a larger window. To
-zoom in on a stretch of time, drag across the chart, and click **Reset Zoom** to go back. **View/Edit** opens a table of the well's
-measurements, where you can fix or delete them. **Export CSV** saves what the chart shows to a file. See
-[Editing and Exporting](../data/editing.md) for both.
+zoom in on a stretch of time, drag across the chart, and click **Reset Zoom** to go back.
+
+**View/Edit** opens the well's measurements in a table, one row per date. Type in a value's box to change it, or click the bin at the
+end of a row to delete that measurement. The table marks in red any value that is far from the measurements around it in time, which is
+often a bad reading, and a slider sets how far counts. Nothing changes until you click **Save Changes**, and saved changes cannot be
+undone. In Sample Data, editing first offers to copy the region to My Data. To edit or delete a single measurement, you can also
+right-click its dot on the chart.
+
+**Export CSV** saves the selected wells' measurements to a CSV file, one row per measurement with its date, value, well and aquifer, so
+the app can import it again. [Editing and Exporting](../data/editing.md) covers both buttons.
 
 ## Comparing wells
 
