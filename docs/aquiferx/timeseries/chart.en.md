@@ -2,33 +2,32 @@
 
 Clicking a well plots its measurements of the current data type in the chart panel, with a dot at each measurement and a line through
 them (see [Exploring a Region](../start/exploring.md#the-chart-panel)). This page covers how that line is drawn, the lines the chart can
-add, and the ways to look closer. Correcting measurements on the chart and exporting what it shows
-are in [Editing and Exporting](../data/editing.md).
+add, and the ways to look closer. Changing measurements on the chart and exporting them are in
+[Editing and Exporting](../data/editing.md).
 
 ![The chart of (C-36-16)29daa- 1 in the Utah sample, 1945 to 2026, with its ground surface elevation](../../static/images/aquiferx/chart-gse.webp)
 
 ## The curve between measurements
 
-With **PCHIP** checked, as it is by default, the curve is a PCHIP curve (piecewise cubic Hermite interpolating polynomial) through the
-measurements. Unchecked, straight lines join them. A well with two measurements gets a straight line either way, and a well with one
-gets a dot.
+With **PCHIP** checked, as it is by default, the line through the measurements is a PCHIP curve (piecewise cubic Hermite interpolating
+polynomial). With it unchecked, straight lines join the measurements. A well with two measurements gets a straight line either way, and
+a well with one gets a dot.
 
-The usual smooth curve, a cubic spline, keeps its curvature continuous from one interval to the next, and to do that it bends past the
-measurements, the more so the farther apart they are. PCHIP gives up that second smoothness to stay with the measurements: between two
-neighboring measurements it never rises above the higher one or drops below the lower one, and where the readings turn, at a peak or a
-trough, it is level.
+The usual smooth curve, a cubic spline, bends smoothly from one interval to the next. To do that, it swings past the measurements, and
+the farther apart they are, the more it swings. PCHIP is less smooth but stays with the measurements. Between two neighboring
+measurements it never goes above the higher one or below the lower one, and where the readings turn, at a peak or a low, it is flat.
 
 ![Ten readings of (C-35-16)29ccd- 1 joined by straight lines, a cubic spline and PCHIP](../../static/images/aquiferx/chart-curves.png)
 
 Ten readings of (C-35-16)29ccd- 1 in the Utah sample show the difference. Between 1952 and 1957 the well was read lower in summer than
-in late fall, with no reading at all from December 1953 to December 1955. In that gap a cubic spline rises 14 ft above the highest
-reading, while PCHIP stays between the readings on either side, close to the straight line.
+in late fall, and there is no reading at all from December 1953 to December 1955. In that gap a cubic spline rises 14 ft above the
+highest reading. PCHIP stays between the readings on either side, close to the straight line.
 
 ### How PCHIP is computed
 
-Take the measurements in date order, (*t*<sub>i</sub>, *y*<sub>i</sub>) for *i* = 1, …, *n*, with the interval *h*<sub>i</sub> =
-*t*<sub>i+1</sub> − *t*<sub>i</sub> and the slope *δ*<sub>i</sub> = (*y*<sub>i+1</sub> − *y*<sub>i</sub>) / *h*<sub>i</sub> between
-each pair. On each interval the curve is the cubic that passes through both measurements with slopes *d*<sub>i</sub> and
+Take the measurements in date order, (*t*<sub>i</sub>, *y*<sub>i</sub>) for *i* = 1, …, *n*. Between each pair, the interval is
+*h*<sub>i</sub> = *t*<sub>i+1</sub> − *t*<sub>i</sub> and the slope is *δ*<sub>i</sub> = (*y*<sub>i+1</sub> − *y*<sub>i</sub>) /
+*h*<sub>i</sub>. On each interval, the curve is the cubic that passes through both measurements with slopes *d*<sub>i</sub> and
 *d*<sub>i+1</sub> at them:
 
 $$
@@ -36,84 +35,85 @@ y(t) = (2s^3 - 3s^2 + 1)\, y_i + (s^3 - 2s^2 + s)\, h_i d_i + (-2s^3 + 3s^2)\, y
 \qquad s = \frac{t - t_i}{h_i}
 $$
 
-The slopes at the measurements set its shape. Where the readings turn, where *δ*<sub>i−1</sub> and *δ*<sub>i</sub> differ in sign or
-either is zero, *d*<sub>i</sub> = 0. Elsewhere *d*<sub>i</sub> is a weighted harmonic mean of the slopes on either side:
+The slopes at the measurements set the curve's shape. Where the readings turn, that is, where *δ*<sub>i−1</sub> and *δ*<sub>i</sub>
+differ in sign or either is zero, *d*<sub>i</sub> = 0. Everywhere else, *d*<sub>i</sub> is a weighted harmonic mean of the slopes on
+either side:
 
 $$
 d_i = \frac{w_1 + w_2}{w_1 / \delta_{i-1} + w_2 / \delta_i}, \qquad w_1 = 2h_i + h_{i-1}, \quad w_2 = h_i + 2h_{i-1}
 $$
 
-A harmonic mean leans toward the smaller of the two slopes, which keeps the curve from overshooting beside a steep step. At the first
-measurement the slope comes from the first two intervals,
+A harmonic mean leans toward the smaller of the two slopes, which keeps the curve from overshooting next to a steep step. At the first
+measurement, the slope comes from the first two intervals:
 
 $$
 d_1 = \frac{(2h_1 + h_2)\, \delta_1 - h_1 \delta_2}{h_1 + h_2}
 $$
 
-set to zero if its sign differs from that of *δ*<sub>1</sub>, and to 3*δ*<sub>1</sub> if *δ*<sub>1</sub> and *δ*<sub>2</sub> differ in sign
-and |*d*<sub>1</sub>| is larger than 3|*δ*<sub>1</sub>|. The last measurement is treated the same way from the last two intervals. These
-are the rules of Fritsch and Carlson (1980) and Fritsch and Butland (1984), as SciPy's `PchipInterpolator` applies them, and the app's
-curve matches SciPy's.
+It is set to zero if its sign differs from that of *δ*<sub>1</sub>, and to 3*δ*<sub>1</sub> if *δ*<sub>1</sub> and *δ*<sub>2</sub>
+differ in sign and |*d*<sub>1</sub>| is larger than 3|*δ*<sub>1</sub>|. The last measurement is handled the same way, from the last two
+intervals. These are the rules of Fritsch and Carlson (1980) and Fritsch and Butland (1984), as SciPy's `PchipInterpolator` applies
+them, and the app's curve matches SciPy's.
 
 ### What the curve can tell you
 
 Where measurements are close together, the curve is a fair guess at the water level between them. Across a gap of years it is only a
-smooth join, and a drought, a pumping season or a recovery inside the gap leaves no trace on it. A well read twice a
-year has a curve that swings between its summer and winter levels, so a value read off the curve depends on the date as much as on the
-year. Spatial Analysis reads each well's curve at the dates of its maps (see [Running a Spatial Analysis](../spatial/running.md#the-month)), and gap filling replaces long gaps with a model of the
-well (see [Gaps in Well Records](../imputation/gaps.md)).
-
-With more than 25 wells selected, the chart draws straight lines whatever the checkbox says, to stay quick.
-
-## Several wells
-
-Each selected well gets its own color, eight colors in turn, and a legend under the chart names them. Pointing at the chart shows the
-date and the value of each well's curve there, to two decimals. The title above the chart names up to three wells and counts any more.
-
+smooth join. A drought, a pumping season or a recovery inside the gap leaves no trace on it. In a well read twice a year, the curve
+swings between the summer and winter levels, so a value read off the curve depends on the date as much as on the year. Spatial Analysis
+reads each well's curve at the dates of its maps (see [Running a Spatial Analysis](../spatial/running.md#the-month)), and gap filling
+replaces long gaps with a model of the well (see [Gaps in Well Records](../imputation/gaps.md)).
 
 ## Ground surface elevation
 
-For water table elevation, **GSE** draws each well's ground surface elevation as a dashed brown line, labeled GSE, or GSE and the well's
-name when several wells are selected. The distance from that line down to the curve is the depth to water: at (C-36-16)29daa- 1, whose
-ground is at 5,233 ft, it grew from 87 ft in 1945 to 268 ft in 2026. The y axis stretches to take in the line. A well with no ground
-surface elevation gets no line.
+For water table elevation, **GSE** draws each well's ground surface elevation as a dashed brown line labeled GSE. With several wells
+selected, each label also gives the well's name. The distance from that line down to the curve is the depth to water. At
+(C-36-16)29daa- 1, where the ground is at 5,233 ft, it grew from 87 ft in 1945 to 268 ft in 2026. The y axis stretches to fit the line.
+A well with no ground surface elevation gets no line.
 
 ## Moving average
 
-**MAvg** draws a smoothed copy of each well's record as a dashed orange line, labeled with its window, such as *12-mo MAvg*, and thins
-the well's own curve. The **months** box beside it sets the window *W*, in steps of 3 months from 3.
+**MAvg** draws a smoothed copy of each well's record as a dashed orange line, labeled with its window, such as *12-mo MAvg*. The well's
+own line gets thinner so the average stands out. The **months** box next to it sets the window *W*, in steps of 3 months, starting at 3.
 
 ![A 12-month moving average through the readings of (C-36-16)29daa- 1, 1985 to 2005](../../static/images/aquiferx/chart-mavg.webp)
 
-Despite the name, it is a weighted average rather than a plain one. The smoothed value at each measurement is an average of the
-measurements around it with Gaussian weights (Nadaraya–Watson kernel regression):
+It is a weighted average. The smoothed value at each measurement averages the measurements around it, with weights that fall off with
+time in a bell curve (Gaussian weights, also called Nadaraya–Watson kernel regression):
 
 $$
 \hat{y}_j = \frac{\sum_i w_{ij}\, y_i}{\sum_i w_{ij}}, \qquad w_{ij} = \exp\!\left(-\frac{(t_i - t_j)^2}{2\sigma^2}\right), \qquad
 \sigma = \frac{W}{4}
 $$
 
-About 95% of the weight falls inside a window *W* wide centered on the measurement, and measurements more than *W* away are left out. A
-PCHIP curve through the smoothed values, drawn month by month, makes the line. A 12-month window averages out a yearly swing and leaves
-the change from year to year. From 1989 to 2002, (C-36-16)29daa- 1 was read about 70 times a year, and its water level swung 10 to 19 ft
-within each year; the 12-month average runs through the middle of those swings.
+About 95% of the weight falls inside a window *W* wide, centered on the measurement, and measurements more than *W* away are left out. A
+PCHIP curve through the smoothed values, drawn month by month, makes the line. A 12-month window averages out the swing within each year
+and leaves the change from year to year. From 1989 to 2002, (C-36-16)29daa- 1 was read about 70 times a year, and its water level swung
+10 to 19 ft within each year. The 12-month average runs through the middle of those swings.
 
 ## Trend line
 
-**Trend Line** draws a dashed straight line through each well's measurements, fitted by least squares. For water table elevation the
-line takes the color of its trend class (see [Trends](trends.md)); for other data types it takes the well's color. Without Analyze
-Trends the line is fitted to all of the well's measurements and runs from the first to the last.
-With Analyze Trends on, it is fitted to the measurements inside the trend window and runs from the window's start to today. A well whose
-measurements span less than two years gets no line. Analyze Trends checks **Trend Line** when you turn it on and clears it when you turn it off.
+**Trend Line** draws a dashed straight line through each well's measurements, fitted by least squares. Its slope is the well's average
+rate of rise or fall. For water table elevation, the line takes the color of its trend class (see [Trends](trends.md)). For other data
+types, it takes the well's color.
+
+Before you run Analyze Trends, the line is fitted to all of the well's measurements and runs from the first to the last. With Analyze
+Trends on, it is fitted only to the measurements inside the trend window, and runs from the start of the window to today. A well whose
+measurements span less than two years gets no line. Turning Analyze Trends on checks **Trend Line**, and turning it off clears it.
+
+## Several wells
+
+Each selected well gets its own color, from eight colors in turn, and a legend under the chart names them. Pointing at the chart shows
+the date and each well's value there, to two decimals. The title above the chart names up to three wells and counts the rest. With more
+than 25 wells selected, the chart draws straight lines whatever the PCHIP checkbox says, so it stays quick.
 
 ## Looking closer
 
-- **Zoom:** drag across the chart to zoom to those dates, and **Reset Zoom** at its top right goes back. The y axis keeps its range.
-  Choosing other wells resets the zoom.
-- **A larger window:** the arrows at the right of the chart's controls open the chart in a window over most of the screen. Drag
-  its title bar to move it and its edges to resize it, and press Escape or click X to close it. It draws the same wells with the same
+- **Zoom:** drag across the chart to zoom to those dates, and click **Reset Zoom** at the top right to go back. The y axis keeps its
+  range. Choosing other wells resets the zoom.
+- **A larger window:** the arrows at the right of the chart's controls open the chart in a window that covers most of the screen. Drag
+  its title bar to move it and its edges to resize it. Press Escape or click X to close it. It shows the same wells with the same
   settings.
-- **One measurement:** click a dot to mark it with a gold ring, and right-click it for the menu that corrects or deletes it (see
+- **One measurement:** click a dot to mark it with a gold ring. Right-click it for a menu that changes or deletes it (see
   [Editing and Exporting](../data/editing.md#on-the-chart)).
 
 ## Other marks on the chart
