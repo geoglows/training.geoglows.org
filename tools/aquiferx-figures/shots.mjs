@@ -623,7 +623,14 @@ if (want('filter')) {
   await load();
   await treeItem(REGION); await treeItem(AQUIFER);
   await setMinMeasurements(20);
-  await shot('app-filter');
+  // Only the Filter wells settings: the whole window adds nothing the page needs
+  const box = await page.evaluate(() => {
+    const head = [...document.querySelectorAll('p')].find(p => p.textContent.trim() === 'Filter wells').getBoundingClientRect();
+    const row = document.querySelector('[title="Show only wells measured at some point in these years"]').getBoundingClientRect();
+    const p = 12, x = Math.min(head.left, row.left) - p, y = head.top - p;
+    return { x, y, width: Math.max(head.right, row.right) + p - x, height: row.bottom + p - y };
+  });
+  await shot('panel-filter', box);
 }
 if (want('datatype')) {
   // Oregon has water levels and water quality, so the panel shows the Data type list

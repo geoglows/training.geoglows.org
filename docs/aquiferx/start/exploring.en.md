@@ -58,16 +58,17 @@ depth and number of measurements. Pick one, or click **Select all** to plot them
 
 ## Filtering wells
 
+![The Filter wells settings, with At least set to 20](../../static/images/aquiferx/panel-filter.webp){ align=right width="330" }
+
 The **Filter wells** settings, at the bottom of the panel, hide some of the wells on the map.
 
 **At least *N* measurements** hides wells with fewer than *N* measurements. Set it to 10 or 20 to see only the wells with a long record,
 as in the picture.
 
-![Escalante Valley-Beryl-Enterprise with only the wells that have 20 or more measurements](../../static/images/aquiferx/app-filter.webp)
+<div style="clear: both"></div>
 
-**Measured** shows only the wells whose record runs into a span of years. Check it and enter the first and last year. For example, 2015
-to 2025 hides the wells last measured before 2015. A well measured before and after the span, but not during it, still shows. The chart
-shades the span in gray.
+**Measured** shows only the wells with at least one measurement in a span of years. Check it and enter the first and last year. For
+example, 2015 to 2025 hides the wells last measured before 2015. The chart shades the span in gray.
 
 Hidden wells don't come up in the search or in a box selection. The app remembers **At least** the next time you open it, so set it
 back to 0 to see all the wells again. **Measured** starts unchecked each time.
