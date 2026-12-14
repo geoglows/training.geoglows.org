@@ -34,23 +34,11 @@ selection, click an empty spot in the aquifer.
 The chart shows the well's measurements over time as dots joined by a line. The title gives the data type and the well's name, and the
 unit is at the right end. Point at the chart to see the date and value at that spot, as for February 1992 in the picture.
 
-Above the chart, **GSE** adds the well's ground surface elevation as a dashed line, for water levels only. **PCHIP**, on by default,
-joins the measurements with a smooth curve instead of straight lines. **Trend Line** adds the straight line that best fits the
-measurements, which shows how fast the water level is rising or falling. **MAvg** adds a moving average over the number of months in
-the box beside it, which smooths out short-term ups and downs. [The Time Series Chart](../timeseries/chart.md) explains each one, and
-how Analyze Trends changes the trend line.
-
-To give the chart more room, drag the bar between the map and the chart. The arrows at the right open the chart in a larger window. To
-zoom in on a stretch of time, drag across the chart, and click **Reset Zoom** to go back.
-
-**View/Edit** opens the well's measurements in a table, one row per date. Type in a value's box to change it, or click the bin at the
-end of a row to delete that measurement. The table marks in red any value that is far from the measurements around it in time, which is
-often a bad reading, and a slider sets how far counts. Nothing changes until you click **Save Changes**, and saved changes cannot be
-undone. In Sample Data, editing first offers to copy the region to My Data. To edit or delete a single measurement, you can also
-right-click its dot on the chart.
-
-**Export CSV** saves the selected wells' measurements to a CSV file, one row per measurement with its date, value, well and aquifer, so
-the app can import it again. [Editing and Exporting](../data/editing.md) covers both buttons.
+Above the chart, **GSE** adds the well's ground surface elevation, **PCHIP** draws a smooth curve through the measurements, **Trend
+Line** adds a straight best-fit line, and **MAvg** adds a moving average. **View/Edit** opens the measurements in a table where you can
+change or delete them, and **Export CSV** saves them to a file. Drag across the chart to zoom in, or drag the bar between the map and the
+chart to make the chart taller. [The Time Series Chart](../timeseries/chart.md) and [Editing and Exporting](../data/editing.md) explain
+each of these.
 
 ## Comparing wells
 
