@@ -26,7 +26,7 @@ The file isn't a zip file, or the download was cut short. Download or copy the b
 ### Editing, Impute Gaps or Spatial Analysis offers Copy to My Data
 
 Sample Data can't be changed. Anything that would change a region, including saving a model or a set of maps in it, needs a copy in My
-Data (see [Sample Data and My Data](../start/my-data.md#the-region-menu)). Copy the region and carry on in the copy.
+Data (see [Sample Data and My Data](../start/my-data.md#sample-data)). Copy the region and carry on in the copy.
 
 ### A save fails with "Failed to save"
 
