@@ -1,123 +1,129 @@
 # Wells
 
-On the **Wells** card of the Add Data window, **Add Wells** opens a window with two ways to add wells to a region in the United
-States: **Upload CSV** and **USGS Download**. Elsewhere it takes an upload.
+On the **Wells** card of the Add Data window, click **Add Wells**. For a region in the United States there are two ways to add wells:
+**Upload CSV** and **USGS Download**. Elsewhere you upload a file.
 
-Wells can also come in with their measurements, when the measurements file has well names or coordinates (see
-[Measurements](measurements.md#how-rows-find-their-wells)). A separate wells file is the better route when you have one, because it carries
-your own well IDs and any surveyed ground elevations.
+Wells can also come in with their measurements, if the measurements file has well names or coordinates (see
+[Measurements](measurements.md#how-rows-find-their-wells)). If you have a separate wells file, use it, because it carries your own well
+IDs and any surveyed ground elevations.
 
 ## Uploading a wells file
 
 ![Adding wells from a file](../../static/images/aquiferx/data-wells.webp){ width="544" }
 
 1. **Aquifer Assignment.** In a region with more than one aquifer, choose how each well finds its aquifer:
-    - **Use aquifer_id column from CSV**, when the file has a column of aquifer IDs matching the region's
-    - **Assign all to one aquifer**, picked from a list
-    - **Assign by location**, the aquifer whose outline the well falls inside
+    - **Use aquifer_id column from CSV**, if the file has a column of aquifer IDs that match the region's
+    - **Assign all to one aquifer**, which you pick from a list
+    - **Assign by location**, which puts each well in the aquifer whose outline it falls inside
 
-    A region with one aquifer puts every well in it, and a single-unit region needs no choice.
+    In a region with one aquifer, every well goes in it. A single-unit region needs no choice.
 
 2. **Choose File.** Pick the CSV file. The **Map Well Columns** window asks which column holds the well ID, name, latitude, longitude,
-   ground surface elevation, well depth and, with the first assignment choice, the aquifer ID. The ID, latitude and longitude are
-   required. **Edit Column Mapping** opens it again.
+   ground surface elevation, well depth and, if you chose the aquifer_id column, the aquifer ID. The ID, latitude and longitude are
+   required. **Edit Column Mapping** opens the window again.
 
-3. **Coordinate system.** The panel converts the coordinates to latitude and longitude. Under the system in use, a preview shows where
-   the first well lands, with a check mark when it is inside the region and a warning when it is not. See the
-   [next section](#coordinate-systems).
+3. **Coordinate system.** The panel converts the coordinates to latitude and longitude. A preview under the chosen system shows where
+   the first well lands, with a check mark if it is inside the region and a warning if it is not. See
+   [Coordinate systems](#coordinate-systems).
 
 4. **Ground surface elevation.** For each well the file gives no elevation, the app looks one up (see
-   [below](#ground-surface-elevation)).
+   [Ground surface elevation](#ground-surface-elevation)).
 
-5. **Save Wells.** Rows without a well ID or usable coordinates are skipped. In a region with aquifers, so are wells that end up in
-   none of them, such as wells outside every aquifer outline when assigning by location; a notice above the elevation panel counts them
-   before you save.
+5. **Save Wells.** Rows without a well ID or usable coordinates are skipped. In a region with aquifers, so are wells that end up in no
+   aquifer, such as wells outside every outline when you assign by location. A notice above the elevation panel counts them before you
+   save.
 
 When the region already has wells, an **Import Mode** choice appears above the file:
 
-- **Append** adds the wells in the file and skips any whose ID the region already has. The wells it skips take their depth from the
-  file's well depth column when it has one, and an elevation from the file or the lookup when they have none, which is how to add depths
-  and elevations to wells already in the region.
-- **Replace All** deletes every well in the region, and all of the region's measurements, before saving the new wells. The app asks you
-  to confirm.
-
-### Wells inside two aquifer outlines
-
-With **Assign by location**, a well inside more than one aquifer outline can't be placed, since its location can't say which aquifer it
-is in. A red notice counts such wells and **Save Wells** stays off. **Download the list of wells (CSV)** saves them, one line per well,
-with the IDs of the aquifers around it, its ID, name, coordinates and row in the file. Outlines overlap when an aquifer is split by
-depth (see [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)); give the file an Aquifer ID column and use it.
-
-### Well depth
-
-A well's depth is measured from the ground down to the bottom of the finished well, in the region's unit. It is optional, and a cell
-can be left empty where the depth is not known. The well's popup on the map shows it, and a water table map can use it to choose among
-[wells at one place](../spatial/places.md).
-
-Give the depth of the finished well, not the depth to which its hole was drilled. Several wells at different depths are often built in
-one borehole, and they share its depth.
+- **Append** adds the wells in the file and skips any whose ID the region already has. The wells it skips still take their depth from
+  the file, if the file has a well depth column. If they have no elevation, they take the file's or the looked-up one. Use this to add
+  depths and elevations to wells already in the region.
+- **Replace All** deletes every well in the region, and all of the region's measurements, before it saves the new wells. The app asks
+  you to confirm.
 
 ### Coordinate systems
 
-The menu starts at **WGS84 — latitude / longitude**, the usual choice, and also lists Web Mercator and the UTM zone the region lies in.
-**Enter an EPSG code** takes the number of any other system, such as `26912` for NAD83 / UTM zone 12N, and **Look up** fetches its
-definition from [epsg.io](https://epsg.io){:target="_blank"}.
+The menu starts at **WGS84 — latitude / longitude**, the usual choice. It also lists Web Mercator and the UTM zone the region is in. To
+use another system, choose **Enter an EPSG code**, type its number, such as `26912` for NAD83 / UTM zone 12N, and click **Look up** to
+get its definition from [epsg.io](https://epsg.io){:target="_blank"}.
 
-When the first wells land outside the region, the app runs **Auto-detect** on its own. It tries, in order, latitude and longitude, the
-systems in the menu, the UTM zone of the region's center, and the systems epsg.io lists for that spot, and keeps the first that puts most
-of the first five wells in or near the region. Two systems can both pass that test, so if you know the system your coordinates are in,
-choose it yourself, and look at the wells on the map after saving.
+If the first wells land outside the region, the app runs **Auto-detect** by itself. It tries latitude and longitude, then the systems in
+the menu, then the UTM zone of the region's center, then the systems epsg.io lists for that spot. It keeps the first one that puts most
+of the first five wells in or near the region. More than one system can pass this test, so if you know your system, pick it yourself,
+and check the wells on the map after saving.
 
 ### Ground surface elevation
 
-The ground surface elevation (GSE) of each well matters in three places: converting depths to water into water table elevations, the
-USGS water level download, which needs it for the same conversion, and the **GSE** line on the chart.
+Each well's ground surface elevation (GSE) is used in three places: to turn depths to water into water table elevations, in the USGS
+water level download (for the same reason), and for the **GSE** line on the chart.
 
-The lookup covers every well the file gives no elevation: all of them when it has no elevation column, and otherwise those whose cell
-is blank or 0. It starts once the well ID and coordinates are mapped and the coordinates land inside the region. When every well is in the United States, it reads USGS 3DEP elevations from the
-[Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/){:target="_blank"}, map tiles at about 15 m resolution, each of which
-covers many wells, so a few hundred wells take seconds. For wells spread over a large area it reads coarser tiles, as coarse as about
-70 m, and the panel gives the resolution it used. A well the tiles do not answer gets the Copernicus DEM value through Open-Meteo, about
-90 m, and the panel says how many did. Outside the United States, every well gets the Open-Meteo value. Values are converted to the
-region's unit.
+The app looks up an elevation for every well the file doesn't give one: all the wells if the file has no elevation column, and otherwise
+the wells whose cell is blank or 0. The lookup starts once the well ID and coordinates are mapped and the wells land inside the region.
 
-**Save Wells** does not wait for the lookup: wells it has not reached yet are saved without an elevation. If the lookup fails, **Try
-again** repeats it. A region can also get wells with no elevation from a restored backup or a copied sample. For any of these,
-**Look up missing elevations** in the region's menu, there when some wells have none, looks up those wells and keeps the elevations the
-others have. An elevation from a model can be off by meters, more in steep terrain: at the 363 Monterey County practice wells,
-the tile elevations are within 5.8 ft of DWR's surveyed ones for 90% of the wells. Use surveyed elevations where you have them.
+When all the wells are in the United States, the lookup reads USGS 3DEP elevations from the
+[Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/){:target="_blank"}. These are map tiles at about 15 m resolution, and
+each one covers many wells, so a few hundred wells take seconds. For wells spread over a large area it reads coarser tiles, down to about
+70 m, and the panel shows the resolution it used. If the tiles have no value for a well, the well gets the Copernicus DEM value from
+Open-Meteo, at about 90 m, and the panel says how many wells that happened to. Outside the United States, every well gets the
+Open-Meteo value. All values are converted to the region's unit.
+
+**Save Wells** doesn't wait for the lookup. Wells it hasn't reached yet are saved without an elevation. If the lookup fails, **Try
+again** runs it again. Wells can also arrive without an elevation from a restored backup or a copied sample. In all these cases, use
+**Look up missing elevations** in the region's menu. It appears when some wells have no elevation, looks those up, and keeps the
+elevations the other wells have.
+
+An elevation from a model can be off by several meters, and by more in steep ground. For the 363 Monterey County practice wells, the
+tile elevations are within 5.8 ft of DWR's surveyed elevations for 90% of the wells. Use surveyed elevations where you have them.
+
+### Well depth
+
+A well's depth is measured from the ground down to the bottom of the finished well, in the region's unit. It is optional, so leave the
+cell empty if you don't know it. Pointing at the well on the map shows its depth, and a water table map can use it to choose among
+[wells at one place](../spatial/places.md).
+
+Give the depth of the finished well, not the depth the hole was drilled to. Several wells at different depths are often built in one
+borehole, and with the drilled depth they would all get the same number.
+
+### Wells inside two aquifer outlines
+
+With **Assign by location**, a well inside more than one aquifer outline can't be placed, because its location doesn't say which aquifer
+it is in. A red notice counts these wells, and **Save Wells** stays off. **Download the list of wells (CSV)** saves them, one line per
+well, with the IDs of the aquifers around it and the well's ID, name, coordinates and row in the file. Outlines overlap when an aquifer
+is split by depth (see [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)). In that case, give the file an Aquifer
+ID column and use it.
 
 ## Downloading wells from the USGS
 
-**USGS Download** gets the groundwater sites the USGS Water Data service lists inside the region's aquifers, or inside one aquifer when
-**Download Scope** is set to **Selected Aquifer**. Each well gets:
+**USGS Download** gets the groundwater sites that the USGS Water Data service lists inside the region's aquifers. Set **Download Scope**
+to **Selected Aquifer** to get only one aquifer's wells. Each well gets:
 
 - its USGS monitoring location ID, such as `USGS-373236113111401`, as the well ID
 - the USGS site name
 - its location
-- the land surface altitude the USGS gives for the site, converted to the region's unit, as its ground surface elevation; a site with
-  none gets one from the lookup [above](#ground-surface-elevation)
+- the land surface altitude the USGS gives for the site, converted to the region's unit, as its ground surface elevation. If the USGS
+  gives none, the app looks one up (see [Ground surface elevation](#ground-surface-elevation)).
 - the depth of the finished well, where the USGS gives one, converted to the region's unit
 
-The USGS service limits how often it can be called. Without a key it allows 30 requests an hour, enough for a small area; with a free
-key from api.data.gov, which **Get a free key** links to, it allows 1,000. Paste the key in **API Key**; the browser remembers it.
+The USGS limits how often its service can be called. Without a key it allows 30 requests an hour, which is enough for a small area. With
+a free key from api.data.gov, which **Get a free key** links to, it allows 1,000. Paste the key in **API Key**, and the browser
+remembers it.
 
-**Download All** fetches the wells and shows how many it found; **Save Wells** adds them. Once the region has USGS wells, **Refresh**
-fetches the list again and keeps only wells the region does not have yet.
+**Download All** gets the wells and shows how many it found, and **Save Wells** adds them. Once the region has USGS wells, **Refresh**
+gets the list again and keeps only the wells the region doesn't have yet.
 
 ![Downloading wells from the USGS](../../static/images/aquiferx/data-wells-usgs.webp){ width="544" }
 
-The USGS often lists nested wells, several wells at one place finished at different depths. The download keeps them all, and a water
-table map chooses one at each place (see [Wells at One Place](../spatial/places.md)).
+The USGS often lists nested wells, several wells at different depths at one place. The download keeps them all, and a water table map
+picks one at each place (see [Wells at One Place](../spatial/places.md)).
+
+The download brings the wells without their measurements. To add those, use **USGS Levels** in Add Measurements (see
+[Measurements](measurements.md#downloading-water-levels-from-the-usgs)).
 
 ### Wells in two aquifers in a download
 
 The download places each well in the aquifer whose outline it falls inside. A well inside more than one outline, as where an aquifer is
 split by depth (see [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)), can't be placed that way, so the download
-leaves it out, unless the region already has it. An amber notice counts such wells, and **Download the list of wells (CSV)** saves them
-in the columns of a wells file: ID, name, latitude, longitude, ground surface elevation, depth, an empty `aquifer_id` column, and the
-aquifers whose outlines hold the well. Fill in each well's aquifer, by its depth for an aquifer split by depth, and add the file with
+leaves it out, unless the region already has it. An amber notice counts these wells. **Download the list of wells (CSV)** saves them as
+a wells file: ID, name, latitude, longitude, ground surface elevation, depth, an empty `aquifer_id` column, and the aquifers whose
+outlines hold the well. Fill in each well's aquifer, by its depth if the aquifer is split by depth, and add the file with
 **Upload CSV** and **Use aquifer_id column from CSV**.
-
-The download brings the wells without their measurements. Add those with **USGS Levels** in Add Measurements (see
-[Measurements](measurements.md#downloading-water-levels-from-the-usgs)).
