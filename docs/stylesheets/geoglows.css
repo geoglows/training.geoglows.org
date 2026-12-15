@@ -685,6 +685,15 @@ td, th {
   padding: 8px 14px;
 }
 
+/* The theme keeps every cell on one line, so a long cell pushes the table past the page and adds a scroll bar. Wrap instead. */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+  white-space: normal;
+}
+.rst-content table.docutils td {
+  vertical-align: top;
+}
+
 /* -------------------------------------------------------- admonitions -- */
 
 .rst-content .admonition,

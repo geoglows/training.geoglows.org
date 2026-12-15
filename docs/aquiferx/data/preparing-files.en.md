@@ -77,6 +77,8 @@ these files as they are.
 
 ### Wells
 
+A wells file has one row per well, with these columns. Only the well ID, latitude and longitude are needed.
+
 | Field | Needed | What it holds |
 |-------|--------|---------------|
 | Well ID | yes | An identifier unique within the region |
