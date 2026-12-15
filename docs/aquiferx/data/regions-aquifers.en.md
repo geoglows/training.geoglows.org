@@ -4,9 +4,10 @@ This page shows how to import a region and its aquifers from outline files, in t
 
 ## The Add Data window
 
-Everything you add goes into My Data. To open the **Add Data** window, switch the panel to **My Data** and click **Add Data**, or
-**Add a region** when My Data is empty. To add to a Sample Data region, copy it to My Data first (see
-[Sample Data and My Data](../start/my-data.md#sample-data)).
+![The top of the panel, with My Data chosen and the Add Data button under it](../../static/images/aquiferx/panel-add-data.webp){ align=right width="300" }
+
+Everything you add goes into My Data. To open the **Add Data** window, switch the panel to **My Data** and click **Add Data**.
+To add to a Sample Data region, copy it to My Data first (see [Sample Data and My Data](../start/my-data.md#sample-data)).
 
 ![The Add Data window for a new region with aquifers, before any are added](../../static/images/aquiferx/data-hub-new.webp){ width="800" }
 
