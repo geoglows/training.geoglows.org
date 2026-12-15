@@ -25,7 +25,7 @@ This window only adds data. To rename or delete, use the menus in the region tre
 
 The **Add Region** button opens the **Create New Region** window:
 
-- **Region Name.** The name the region has in the region list, such as Monterey County. Under it is the folder name the region will
+- **Region Name.** The name the region has in the region list, such as "Monterey County". Under it is the folder name the region will
   have in backups.
 - **Length Unit.** Feet or meters. It applies to ground surface elevations, water table elevations, and the maps and storage figures
   made from them.
