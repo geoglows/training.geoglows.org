@@ -54,10 +54,8 @@ Region and aquifer outlines are polygons, in one of two formats:
 - **a zipped shapefile** (`.zip`) with the `.shp`, `.shx` and `.dbf` files, plus the `.prj` file that gives the shapefile's
   coordinate system
 
-A file holds one or more shapes, which GIS software calls features. Each shape is one polygon or a group of polygons, with a row of
-attributes such as a name. A region file can hold several shapes, such as a mainland and its islands, and the region is all of them
-together. An aquifer file has one shape per aquifer, with an attribute for the aquifer's name and, if you have one, an attribute for its
-ID.
+A region file can hold several shapes, such as a mainland and its islands, and the region is all of them together. An aquifer file has
+one shape per aquifer, with an attribute for the aquifer's name and, if you have one, an attribute for its ID.
 
 The app stores every outline in longitude and latitude (WGS 84). A zipped shapefile is converted from the system its `.prj` file gives.
 GeoJSON is longitude and latitude by definition, but files from some older software name another system in a `crs` member. The app
