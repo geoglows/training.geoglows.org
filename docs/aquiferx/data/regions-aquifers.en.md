@@ -29,7 +29,7 @@ The **Add Region** button opens the **Create New Region** window:
   have in backups.
 - **Length Unit.** Feet or meters. It applies to ground surface elevations, water table elevations, and the maps and storage figures
   made from them.
-- **Single-unit region.** On by default. See the next section.
+- **Single-unit region.** Off by default. See the next section.
 
 Click **Next** and pick the outline, a GeoJSON file or a zipped shapefile (see [Preparing Your Files](preparing-files.md#outlines)).
 The **Create Region** button saves the region and selects it in the Add Data window.
@@ -38,10 +38,10 @@ The **Create Region** button saves the region and selects it in the Add Data win
 
 ### Single-unit or with aquifers
 
-A **single-unit** region is one aquifer. Its outline is also the aquifer's outline, and wells go straight into it. Use it for a study
-area you treat as a whole, such as one basin.
+A **single-unit** region is one aquifer. Its outline is also the aquifer's outline, and wells go straight into it. Check **Single-unit
+region** for a study area you treat as a whole, such as one basin.
 
-Turn single-unit off when the region holds several aquifers, such as a state or a large river basin, and you want to explore and map
+Leave single-unit off when the region holds several aquifers, such as a state or a large river basin, and you want to explore and map
 each one separately. The region then needs an aquifer file before it can take wells. Water table maps, storage change and gap filling
 all work on one aquifer at a time, so draw the aquifers the way you want those results split.
 
@@ -77,7 +77,7 @@ and choose **Use aquifer_id column from CSV** (see [Wells](wells.md#uploading-a-
 by its location. The **Assign by location** option refuses it, and a USGS or Water Quality Portal download leaves it out and lists it with its
 depth (see [Wells](wells.md#wells-in-two-aquifers-in-a-download)). Give such wells an Aquifer ID and add them from a file.
 
-A single-unit region has only one aquifer, so turn single-unit off for a region you will split by depth.
+A single-unit region has only one aquifer, so leave single-unit off for a region you will split by depth.
 
 ## Editing a region
 

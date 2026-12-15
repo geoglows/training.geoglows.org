@@ -699,7 +699,7 @@ const cardButton = async (title, button) => {     // a button on one of the Add 
 const newRegion = async (name, file, singleUnit) => {
   await clickButton('Add Region');
   await page.type('input[placeholder="e.g., California Central Valley"]', name);
-  if (!singleUnit) await clickLabel('Single-unit region');
+  if (singleUnit) await clickLabel('Single-unit region');   // it starts unchecked
   await sleep(400);
   return async () => {             // the rest, after any screenshot of the first step
     await clickButton('Next'); await upload(file);
