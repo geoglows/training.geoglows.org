@@ -27,6 +27,8 @@ Escalante Valley-Beryl-Enterprise grid has 1,381 cells inside the outline, each 
 
 ## The controls
 
+The **Storage Change** tab has four controls.
+
 - **Storage Coeff.**, 0.1 to start with, is *S*. The − and + buttons change it by 0.05, and the box takes any value from 0.01 to 1. For an
   unconfined aquifer it is the specific yield: the volume of water drained from a unit area of the aquifer when the water table falls by
   one unit. At 0.1, a 1 ft fall across one acre releases 0.1 acre-ft. The curve is proportional to *S*, so doubling it doubles every
@@ -62,6 +64,8 @@ barely change. Both take their largest step from 1988 to 1989. The model, too, e
 reading, so 29 wells leave its maps that year (see below).
 
 ## Reading the curve
+
+Four things affect what the curve means.
 
 - **The maps cover the whole outline.** Every cell has a value on every map, whether it is near the wells or far from them. Where there
   are no wells nearby, the map follows a weighted mean of all the wells, so those cells rise and fall with the aquifer's wells as a

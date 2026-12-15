@@ -110,6 +110,8 @@ Sample Data maps named `wte_kriging_mc_lnn` were made this way, with Direct (see
 
 ## Reading a model with care
 
+MC+LNN's fills are estimates, so check a model before you rely on it.
+
 - Start with the hidden-readings check, in Get Info for the aquifer and in the band for each well. It tests MC+LNN in a long gap, where
   the neighbors may be estimates themselves.
 - For the wells that matter to you, uncheck **Combined**, check **Test values**, and see how the dots sit against the readings. Where they

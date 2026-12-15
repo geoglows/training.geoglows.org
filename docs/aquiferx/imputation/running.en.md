@@ -21,6 +21,8 @@ all the wells were read once a year, in March, so the bars stand in the first ha
 
 ### The options
 
+Below the two charts are three options.
+
 - **Min Observations / Well** and **Min Time Span / Well (years)**, both 5 to start with, choose the wells to fill: wells with at least
   that many readings, spread over at least that many years. These are the same two settings Spatial Analysis uses to choose the wells
   for its maps (see [Running a Spatial Analysis](../spatial/running.md#which-wells)). The line under them counts the wells that will be

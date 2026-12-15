@@ -138,6 +138,8 @@ dates shows the water table along the line year by year.
 
 ## What the case study shows
 
+The steps above show four things about the East Side Aquifer and about the app's tools.
+
 - From 1953 to 1992, the East Side Aquifer lost about 280,000 acre-ft at a storage coefficient of 0.1, in three spells of falling levels.
   By 2025 nearly half of it had come back. The storage coefficient scales every number on the curve, so the size of the loss is only as
   good as that one value.

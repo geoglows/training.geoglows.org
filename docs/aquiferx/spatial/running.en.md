@@ -38,6 +38,8 @@ to a few wells, because the wells still being read were measured once a year, in
 
 ### Dates
 
+Three settings choose the dates of the maps.
+
 - **Start Year** and **End Year** set the first and last map.
 - **Month** sets the month of every map. Each map falls on the 1st of that month.
 - **Interval** is **1 year**, **6 months** or **3 months**. A 6- or 3-month interval counts from the month, so March gives March and
@@ -73,6 +75,8 @@ With Imputed Data, the years are found the same way from the readings, and the b
 model's months.
 
 ### Which wells
+
+Two settings choose which wells go on the maps, and for how long.
 
 - **Min Observations / Well** and **Min Time Span / Well (years)**, both 5 to start with, choose the wells for the maps: wells with at
   least that many readings, spread over at least that many years. The line under them counts the wells that qualify and the wells left
@@ -116,6 +120,8 @@ When wells that go on the maps are less than 20 m apart, which is mostly nested 
 each such place (see [Wells at One Place](places.md)). Escalante has four such places among its 213 wells.
 
 ## Spatial
+
+The **Spatial** step sets how each map is made.
 
 - **Spatial Method** is **Kriging**, the default, or **IDW (Inverse Distance)**.
 - **Resolution (columns)**, 50 to start with, sets the map grid: that many columns across the aquifer's outline from west to east, with

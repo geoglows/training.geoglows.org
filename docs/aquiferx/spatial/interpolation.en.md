@@ -137,6 +137,8 @@ The tests above did not cover IDW.
 
 ## After either method
 
+Three steps are the same for both methods.
+
 - With **Log Interpolation**, the wells' values are replaced by their natural logarithms before interpolating, and each cell's result is
   converted back with the exponential. A well with a value of zero or less is left out for that date.
 - **Truncate Low** and **Truncate High** then clip each cell to the values given.

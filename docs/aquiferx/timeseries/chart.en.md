@@ -108,6 +108,8 @@ than 25 wells selected, the chart draws straight lines whatever the PCHIP checkb
 
 ## Looking closer
 
+The chart has three ways to look at a record more closely.
+
 - **Zoom:** drag across the chart to zoom to those dates, and click **Reset Zoom** at the top right to go back. The y axis keeps its
   range. Choosing other wells resets the zoom.
 - **A larger window:** the arrows at the right of the chart's controls open the chart in a window that covers most of the screen. Drag
@@ -117,6 +119,8 @@ than 25 wells selected, the chart draws straight lines whatever the PCHIP checkb
   [Editing and Exporting](../data/editing.md#on-the-chart)).
 
 ## Other marks on the chart
+
+Besides the measurements, the chart can show three other marks.
 
 - A gray band marks the years of the **Measured** well filter while it is on (see
   [Exploring a Region](../start/exploring.md#labels-and-filters)).

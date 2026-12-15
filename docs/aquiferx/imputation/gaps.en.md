@@ -94,6 +94,8 @@ the last, MC+LNN drops the trend and follows only the neighbors and the seasons.
 
 ### Limits of the method
 
+MC+LNN has four limits to keep in mind.
+
 - **A well needs readings in at least 12 months, and neighbors that track it.** In Escalante, 58 of the 213 wells had fewer than 12
   months of readings. They keep the PCHIP curve across every gap, and their first and last readings held.
 - **The series can jump where MC+LNN hands over to PCHIP.** MC+LNN fills a long gap right up to the readings on either side, without
