@@ -1,5 +1,8 @@
 # Exploring a Region
 
+You explore a region by opening it, finding its wells on the map, and plotting their measurements on the chart. A Sample Data region is
+a good place to start.
+
 ## Opening a region and an aquifer
 
 Click a region in the tree, or its outline on the map, to open it. The map zooms to the region and shows its aquifers, and their names

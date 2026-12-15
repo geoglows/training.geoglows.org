@@ -1,7 +1,5 @@
 # Aquifer Analyst Overview
 
-## What the app does
-
 Aquifer Analyst works with groundwater monitoring data: the water levels and water quality measured in wells. It organizes these
 records by region and aquifer, plots them, fills their gaps, and turns them into maps of the water table and estimates of how much water
 an aquifer has gained or lost.

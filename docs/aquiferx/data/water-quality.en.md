@@ -1,5 +1,9 @@
 # Water Quality
 
+Besides water levels, a region can hold water quality measurements at the same wells, such as nitrate or arsenic. You can import them
+from a file, or in the United States download them from the Water Quality Portal. The chart plots them and Spatial Analysis maps them,
+as for water levels. Analyze Trends and Impute Gaps work only on water levels.
+
 ## Data types
 
 Every region has one built-in type of measurement, **water table elevation**, in the region's length unit. Anything else measured in a

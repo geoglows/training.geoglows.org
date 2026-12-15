@@ -1,5 +1,8 @@
 # Reading the Results
 
+A gap-filling model is saved in its aquifer. When you open it, the chart shows each well's filled series beside its readings, and
+how closely MC+LNN matched readings it didn't see. You can also use the model's series to make water table maps.
+
 ## Opening a model
 
 A saved model appears in the tree under its aquifer, next to the aquifer's water table maps. Some Sample Data aquifers have one, named

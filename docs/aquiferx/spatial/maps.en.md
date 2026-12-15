@@ -1,5 +1,8 @@
 # Viewing the Maps
 
+A set of maps from Spatial Analysis has one map for each date. You open it from the tree, step through the dates with a slider, and
+read the charts made from the maps, such as the change in storage over time.
+
 ## Opening a set of maps
 
 Each run of Spatial Analysis is saved as one set of maps. It is listed in the tree under its aquifer, next to any gap-filling models, or

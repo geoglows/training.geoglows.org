@@ -1,5 +1,9 @@
 # Regions and Aquifers
 
+A region is the area you study, and its aquifers divide it into the parts you want to map and analyze separately. To add your own data,
+you make a region from the outline of your study area, then add the aquifer outlines, then the wells and measurements (see
+[Wells](wells.md) and [Measurements](measurements.md)). You do all of this in the **Add Data** window.
+
 ## The Add Data window
 
 Everything you add goes into My Data. To open the **Add Data** window, switch the panel to **My Data** and click **Add Data**, or

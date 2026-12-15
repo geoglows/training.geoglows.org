@@ -19,6 +19,9 @@ second step appears only when two or more of the wells that go on the maps are l
 
 ## Temporal
 
+The **Temporal** step, in the picture above, sets where the wells' values come from, the dates of the maps, which wells go on them, and
+how each well's value on a map date is found.
+
 ### Data source
 
 For water levels in an aquifer with a saved gap-filling model, the step starts with **Data Source**: **Measurements** or

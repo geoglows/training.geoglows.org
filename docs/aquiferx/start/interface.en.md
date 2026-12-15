@@ -1,5 +1,8 @@
 # The App Interface
 
+Aquifer Analyst runs in your web browser. Its window has four parts: the control panel on the left, the map, the analysis buttons at
+the top right of the map, and the chart panel under the map.
+
 ## Opening the app
 
 Open [apps.geoglows.org/previews/aquiferx](https://apps.geoglows.org/previews/aquiferx){:target="_blank"} in a current version of
