@@ -104,9 +104,18 @@ If your coordinates are in a projected system, such as UTM, the importer finds t
 
 ### Measurements
 
-Each row of a measurements file has a date, a value, and something that says which well the value belongs to. That can be a well ID
-that matches a well already in the region, or a well name or coordinates. The app matches a name or coordinates to the wells it has, or
-makes new wells from them.
+Each row of a measurements file has a date, a value, and something that says which well the value belongs to: a well ID, a well name,
+or coordinates. The app matches the row to a well in the region, or makes a new well from the name and coordinates.
+
+| Column | Needed | What the app uses it for |
+|--------|--------|--------------------------|
+| Date | yes | When the measurement was taken (see [Dates](#dates)) |
+| Value | yes, one or more | The measurements. Each value column is one data type, such as water level or nitrate |
+| Well ID | one of these three | Finds the well with that ID in the region |
+| Well name | | Finds a well by name, or names a new well |
+| Latitude and longitude | | Finds the well at that spot, or places a new well there |
+| Well depth | no | The depth of a new well the import makes |
+| Aquifer ID | no | Puts a new well in its aquifer |
 
 The values can be laid out in two ways. In **long form**, each row holds one measurement:
 
