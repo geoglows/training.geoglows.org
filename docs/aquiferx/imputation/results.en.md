@@ -1,8 +1,6 @@
 # Reading the Results
 
-Once a model is saved, open it to check its fills before you rely on them. The chart shows each well's filled series against its
-readings, with R² and RMSE from readings hidden while fitting, and Get Info gives the hidden-readings check for the aquifer as a whole.
-A model you trust can then stand in for the readings when you make water table maps.
+This page shows how to open a gap-filling model, read its chart, and check how well it filled each well before you use it.
 
 ## Opening a model
 

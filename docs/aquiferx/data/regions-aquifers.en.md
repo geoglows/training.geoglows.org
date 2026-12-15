@@ -1,10 +1,6 @@
 # Regions and Aquifers
 
-You import a region from its outline, a GeoJSON file or a zipped shapefile, and choose its name, its length unit and whether it is
-single-unit. Unless it is, you then import its aquifers from a second outline file, with an attribute for each aquifer's name and, if
-you have one, its ID. Where wells at different depths should be mapped apart, each depth can be its own aquifer. All of this happens in
-the **Add Data** window, where the wells and measurements are added afterwards (see [Wells](wells.md) and
-[Measurements](measurements.md)). You can change the region and its aquifers later from the menus in the region tree.
+This page shows how to import a region and its aquifers from outline files, in the **Add Data** window.
 
 ## The Add Data window
 

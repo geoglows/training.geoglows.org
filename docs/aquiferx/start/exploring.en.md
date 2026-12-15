@@ -1,9 +1,7 @@
 # Exploring a Region
 
-Before any analysis, it pays to look at the wells and their records: where the wells are, how many readings each has and over which
-years, and how the water level at each one has changed. The map colors each well by how many readings it has, and the chart plots any
-well you select, or several side by side. Filters hide the wells with short records or with no readings in a span of years. In a region
-with water quality data, the map and chart switch to any other data type.
+Before you analyze a region, look at its wells and their records. This page shows how to open a region, find its wells on the map,
+and plot their measurements.
 
 ## Opening a region and an aquifer
 
