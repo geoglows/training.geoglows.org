@@ -28,8 +28,9 @@ new well when none matches.
 
 ## Practice files
 
-[aquifer-analyst-practice.zip](../../static/files/aquiferx/aquifer-analyst-practice.zip) holds the files used for the pictures in Part 2,
-so you can follow along in My Data. They make two regions in California from public data. Neither region is in the Sample Data.
+[aquifer-analyst-practice.zip](../../static/files/aquiferx/aquifer-analyst-practice.zip) holds the files used for the pictures in Part 2.
+Download it, and as you read each page, import the same files to make the regions yourself. The files make two regions in California
+from public data. Neither region is in the Sample Data.
 
 - **Monterey County** has nine aquifers. Its files hold the county outline from the US Census Bureau, the outlines of the nine
   groundwater basins and subbasins in California DWR's Bulletin 118 that lie wholly inside the county, 363 DWR monitoring wells with
