@@ -99,7 +99,7 @@ Well ID,Well Name,Latitude,Longitude,GSE,Well Depth,Aquifer ID
 
 DWR has no depth for the third well, so its Well Depth is blank. Any column that isn't needed can be left blank like this.
 
-If your coordinates are in a projected system, such as UTM, choose that system when you import the file (see
+If your coordinates are in a projected system, such as UTM, the importer finds the system by itself (see
 [Wells](wells.md#coordinate-systems)).
 
 ### Measurements
