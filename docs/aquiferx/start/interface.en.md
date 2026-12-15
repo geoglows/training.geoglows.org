@@ -93,8 +93,8 @@ Three buttons at the top right start the analyses. Each appears once there is so
 
 ## Chart panel
 
-The chart panel opens under the map when you select a well, and plots the measurements of the selected wells. [Exploring a
-Region](exploring.md#the-chart-panel) shows how to read it and what its checkboxes and buttons do.
+The chart panel opens under the map when you select a well, and plots the measurements of the selected wells (see
+[Exploring a Region](exploring.md#the-chart-panel)).
 
 ![The chart panel](../../static/images/aquiferx/app-chart.webp)
 
@@ -105,4 +105,4 @@ The panel can hold more than one chart. When it does, tabs above the chart switc
 - **Raster Statistics** plots, for each date of an open map, the mean and spread of the well values the map was made from.
 - **Cross Section** plots a profile through the map once you draw one.
 
-[The Time Series Chart](../timeseries/chart.md) covers the well chart in detail, and [Viewing the Maps](../spatial/maps.md) the charts that come with a map.
+For more on these charts, see [The Time Series Chart](../timeseries/chart.md) and [Viewing the Maps](../spatial/maps.md).

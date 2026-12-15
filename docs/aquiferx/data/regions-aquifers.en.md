@@ -85,7 +85,7 @@ A single-unit region has only one aquifer, so turn single-unit off for a region 
 To edit a My Data region, click the three dots beside it in the tree and pick **Edit**. In the window you can change the region's name,
 length unit and single-unit setting. The unit and single-unit setting are fixed once the region has wells. Turning single-unit on
 removes the region's aquifers. Turning it off leaves the region with no aquifers until you add some.
-[Exploring a Region](../start/exploring.md#the-region-menu) covers the rest of the region's menu.
+For the rest of the region's menu, see [Exploring a Region](../start/exploring.md#the-region-menu).
 
 <div style="clear: both"></div>
 

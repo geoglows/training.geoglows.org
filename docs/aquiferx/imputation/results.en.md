@@ -105,8 +105,8 @@ In Spatial Analysis, an aquifer with a saved model offers a **Data Source** choi
 Data, each map takes its well values from the chosen model's saved series instead of from the readings. **Direct** takes the series'
 value in the map's month, and **Moving Average** takes a moving average of it over a window you set. The wells on the maps are the
 model's wells, and each one keeps a value as long as its series runs, so the same wells stay on the maps from one year to the next. The
-Sample Data maps named `wte_kriging_mc_lnn` were made this way, with Direct. [Running a Spatial Analysis](../spatial/running.md) covers
-the wizard in full.
+Sample Data maps named `wte_kriging_mc_lnn` were made this way, with Direct (see
+[Running a Spatial Analysis](../spatial/running.md)).
 
 ## Reading a model with care
 

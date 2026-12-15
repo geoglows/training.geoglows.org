@@ -43,8 +43,7 @@ Each run can also test the model on readings it never saw. It hides five years o
 fills the well again without them, and compares both MC+LNN and the PCHIP curve with the hidden readings. The chart shows the result for
 each well, and Get Info for the aquifer (see [Reading the Results](results.md#the-hidden-readings-check)).
 
-[Running an Imputation](running.md) walks through the wizard, [How MC+LNN Works](method.md) explains the method in full, and
-[Reading the Results](results.md) covers the chart and the saved model.
+The next three pages show [how to run it](running.md), [how the method works](method.md), and [how to read the results](results.md).
 
 ## How close the filled values come
 

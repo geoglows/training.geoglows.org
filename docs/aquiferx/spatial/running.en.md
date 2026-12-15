@@ -113,7 +113,7 @@ the hold starts unchecked for water quality.
 ## Wells at One Place
 
 When wells that go on the maps are less than 20 m apart, which is mostly nested wells at different depths, this step keeps one well at
-each such place. [Wells at One Place](places.md) covers it. Escalante has four such places among its 213 wells.
+each such place (see [Wells at One Place](places.md)). Escalante has four such places among its 213 wells.
 
 ## Spatial
 
@@ -126,8 +126,8 @@ each such place. [Wells at One Place](places.md) covers it. Escalante has four s
 - **IDW Options**: **Exponent** (2), **Nodal Function** (**Classic**, **Gradient Plane** or **Quadratic**), and **Neighbors**, which is
   **All Wells** or **Nearest N** (12).
 
-[Interpolation Methods](interpolation.md) explains both methods in full, what each option does, and why exponential kriging without a
-nugget is the default.
+For what each option does, and why exponential kriging without a nugget is the default, see
+[Interpolation Methods](interpolation.md).
 
 **General Options** apply to either method:
 

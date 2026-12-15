@@ -37,8 +37,8 @@ unit is at the right end. Point at the chart to see the date and value at that s
 Above the chart, **GSE** adds the well's ground surface elevation, **PCHIP** draws a smooth curve through the measurements, **Trend
 Line** adds a straight best-fit line, and **MAvg** adds a moving average. **View/Edit** opens the measurements in a table where you can
 change or delete them, and **Export CSV** saves them to a file. Drag across the chart to zoom in, or drag the bar between the map and the
-chart to make the chart taller. [The Time Series Chart](../timeseries/chart.md) and [Editing and Exporting](../data/editing.md) explain
-each of these.
+chart to make the chart taller. For more on each, see [The Time Series Chart](../timeseries/chart.md) and
+[Editing and Exporting](../data/editing.md).
 
 ## Comparing wells
 
@@ -82,8 +82,8 @@ region tree, with each type and its unit.
 <div style="clear: both"></div>
 
 Pick a type to see its measurements. The well colors then show how many measurements of that type each well has, the chart plots them,
-and **Spatial Analysis** maps them. **Analyze Trends** and **Impute Gaps** work only on water table elevation. [Water Quality](../data/water-quality.md)
-explains the data types.
+and **Spatial Analysis** maps them. **Analyze Trends** and **Impute Gaps** work only on water table elevation. For more on data types, see
+[Water Quality](../data/water-quality.md).
 
 ## The region menu
 
