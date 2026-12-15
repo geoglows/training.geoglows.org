@@ -39,7 +39,7 @@ They make two regions in California from public data. Neither region is in the S
   from 161 wells, 1971 to 2023, from the Water Quality Portal. Each row gives the well's ID, name, location and, for 103 of the wells,
   depth. The import makes the wells from these rows.
 
-Both regions have nested wells, several wells at one place at different depths (see [Wells at one place](#wells-at-one-place)). The
+Both regions have nested wells, several wells at one place at different depths (see [Nested wells](#nested-wells)). The
 README.txt in the zip says where each file comes from.
 
 To make the regions yourself, download the zip and unzip it. Then add the files in the order of Part 2: the outlines as shown in
@@ -172,7 +172,7 @@ The importer guesses the order from the dates in the file. A date such as `03/04
 Rows with a date the importer can't read, such as `15-Jan-2024`, are skipped, and the importer tells you how many. Change month names to
 numbers before importing.
 
-### Wells at one place
+### Nested wells
 
 Nested wells are wells at different depths in one borehole, or a few feet apart. Each one measures the water at its own depth. The app
 keeps every well, so you can plot nested wells side by side (see [Exploring a Region](../start/exploring.md#nested-wells)). A water
