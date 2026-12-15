@@ -135,6 +135,10 @@ USGS-365709121500401,011S001E23N001M,36.9525833,-121.8345,200,2018-04-04,7,17.5,
 USGS-365722121441601,011S002E22P001M,36.9562222,-121.7378056,300,2013-02-06,7.7,17,538,313,28.1,0.077
 ```
 
+These rows also give each well's name (Station), coordinates and depth. The app uses them to find each well in the region, or to make
+it when the region doesn't have it yet, so one file brings in both the wells and their measurements. A long-form file can carry these
+columns too.
+
 The importer offers each column it has not used for the well or the date as a data column, and suggests what it holds: water level, one
 of the standard water quality parameters, or a new type of your own (see [Measurements](measurements.md#data-columns)). A unit in
 parentheses after the column name, as in `TDS (mg/L)`, helps it check that the values are in the unit the app expects.
