@@ -22,8 +22,9 @@ Two columns link the tables to the outlines and to each other. A well's **Aquife
 
 ![The four files of a region, a few rows of each, and the columns that link them](../../static/images/aquiferx/files-links.png)
 
-You can leave either column out. The app can place each well in the aquifer whose outline it falls inside, and it can match each
-measurement to a well by name or coordinates, making a new well when none matches.
+The wells file can leave out the **Aquifer ID** column. The app then puts each well in the aquifer whose outline it falls inside. The
+measurements file can leave out the **Well ID** column. The app then matches each row to a well by its name or coordinates, and makes a
+new well when none matches.
 
 ## Practice files
 
