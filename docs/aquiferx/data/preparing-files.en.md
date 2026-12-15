@@ -139,8 +139,9 @@ These rows also give each well's name (Station), coordinates and depth. The app 
 it when the region doesn't have it yet, so one file brings in both the wells and their measurements. A long-form file can carry these
 columns too.
 
-Put the unit in parentheses after a value column's name, as in `TDS (mg/L)`. The importer uses it to check that the values are in the
-unit the app expects (see [Measurements](measurements.md#data-columns)).
+A unit in parentheses after a value column's name, as in `TDS (mg/L)`, is optional. If it differs from the unit the app uses for that
+parameter, the importer warns you. For a new type of your own, it fills in the type's unit (see
+[Measurements](measurements.md#data-columns)).
 
 **Water levels** are water table elevations, in the region's unit, measured from the same datum as the ground surface elevations. If
 your file has depth to water below the ground instead, the importer can convert it using each well's ground surface elevation.
