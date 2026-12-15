@@ -49,7 +49,7 @@ wells and measurements depend on them.
 
 ## Adding aquifers
 
-On the **Aquifers** card, click **Add Aquifers** and pick a GeoJSON file or a zipped shapefile with one feature per aquifer. The
+On the **Aquifers** card, click **Add Aquifers** and pick a GeoJSON file or a zipped shapefile with one shape per aquifer. The
 **Map Aquifer Columns** window then asks which attribute holds each aquifer's name (required) and which holds its ID (optional).
 **Edit Column Mapping** opens this window again. **Save Aquifers** adds the aquifers.
 
@@ -70,7 +70,7 @@ Some places have wells at different depths, such as in the shallow and deep zone
 aquifer, and a water table map then uses one of them at each place (see [Wells at One Place](../spatial/places.md)). To map each depth
 separately, make each depth its own aquifer, with its own wells and water table maps.
 
-To do that, put the outline in the aquifer file once for each depth, as separate features with their own names and IDs, such as
+To do that, put the outline in the aquifer file once for each depth, as separate shapes with their own names and IDs, such as
 `Salinas 180 ft` and `Salinas 400 ft`. Then add the wells from a file with an Aquifer ID column that gives each well the ID of its depth,
 and choose **Use aquifer_id column from CSV** (see [Wells](wells.md#uploading-a-wells-file)). A well inside both outlines can't be placed
 by its location. **Assign by location** refuses it, and a USGS or Water Quality Portal download leaves it out and lists it with its

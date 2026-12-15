@@ -54,7 +54,7 @@ elevation, it gives the water table elevation (see [Measurements](../data/measur
 **Gap.** A stretch of a well's record with no readings. Impute Gaps keeps the PCHIP curve across a gap under 6 months and fills a
 longer one with MC+LNN (see [Gaps in Well Records](../imputation/gaps.md)).
 
-**GeoJSON.** A text format for map features, in longitude and latitude, and one of the two formats for region and aquifer outlines
+**GeoJSON.** A text format for map shapes, in longitude and latitude, and one of the two formats for region and aquifer outlines
 (see [Preparing Your Files](../data/preparing-files.md#outlines)).
 
 **Ground surface elevation (GSE).** The elevation of the ground at a well, in the region's unit. **GSE** on the well chart and the cross
