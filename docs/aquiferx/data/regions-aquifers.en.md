@@ -1,8 +1,11 @@
 # Regions and Aquifers
 
-A region is the area you study, and its aquifers divide it into the parts you want to map and analyze separately. To add your own data,
-you make a region from the outline of your study area, then add the aquifer outlines, then the wells and measurements (see
-[Wells](wells.md) and [Measurements](measurements.md)). You do all of this in the **Add Data** window.
+Every analysis in Aquifer Analyst runs inside one aquifer of one region. The region's outline bounds the study area and fixes its length
+unit. Its aquifers, each with its own outline, are the units the analyses treat separately: Spatial Analysis interpolates within one
+aquifer's outline, Impute Gaps fills each well from the other wells of its aquifer, and Analyze Trends rates each aquifer by the median
+of its wells. A region with one groundwater system can skip the aquifers and act as one. You set this up in the **Add Data** window:
+create the region, add the aquifer outlines, and, where wells are screened at different depths, give each depth its own aquifer. Wells
+and measurements come next (see [Wells](wells.md) and [Measurements](measurements.md)).
 
 ## The Add Data window
 
