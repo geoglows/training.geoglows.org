@@ -57,11 +57,9 @@ Region and aquifer outlines are polygons, in one of two formats:
 A region file can hold several shapes, such as a mainland and its islands, and the region is all of them together. An aquifer file has
 one shape per aquifer, with an attribute for the aquifer's name and, if you have one, an attribute for its ID.
 
-The app stores every outline in longitude and latitude (WGS 84). A zipped shapefile is converted from the system its `.prj` file gives.
-GeoJSON is longitude and latitude by definition, but files from some older software name another system in a `crs` member. The app
-converts those, and looks the system up on [epsg.io](https://epsg.io){:target="_blank"} if it doesn't know it. If a file's coordinates
-are clearly not longitude and latitude and the file doesn't say what they are, the app refuses it with a message. Zip it as a shapefile
-with its `.prj`, or reproject it in QGIS, and import it again.
+A GeoJSON file is normally in latitude and longitude. A shapefile can be in any coordinate system, and the app converts it using the
+`.prj` file. If the app can't tell what system a file is in, it says so. Zip the outline as a shapefile with its `.prj`, or save it in
+latitude and longitude in your GIS software, and import it again.
 
 ## Units
 
@@ -72,13 +70,10 @@ downloads are converted to it.
 ## Tables
 
 Wells and measurements come as CSV files: plain text, one row per line, with a header row that names the columns. The columns can be
-separated by commas, tabs or semicolons, and the app tells which from the header row. Spaces at the start and end of a cell are
-ignored, and a cell in quotes can hold a comma.
+separated by commas, tabs or semicolons. To save a CSV file from Excel, use **Save As** and pick **CSV UTF-8**.
 
-In countries that write decimals with a comma, spreadsheets save CSV files with semicolons between the columns. In a file separated by
-semicolons, the app reads `12,5` as 12.5, and `1.234,5` (with points between the thousands) as 1234.5.
-
-To save a CSV file from Excel, use **Save As** and pick **CSV UTF-8**.
+If your spreadsheet writes decimals with a comma, as in `12,5`, it saves CSV files with semicolons between the columns. The app reads
+these files as they are.
 
 ### Wells
 
@@ -152,18 +147,14 @@ Every date needs a day, a month and a year, in the same order all through the fi
 | MM/DD/YYYY | `01/15/2024`, `1/15/2024` |
 | DD/MM/YYYY | `15/01/2024`, `15.01.2024`, `15-1-2024` |
 
-The parts can be separated by `/`, `.` or `-`, and the day and month can have one or two digits. A two-digit year at the end is read as
-1950 to 1999 for `50` to `99`, and as 2000 to 2049 for `00` to `49`. A time after the date, as in `2024-01-15 10:30`, is dropped, so two
-readings of one well on the same day are [duplicates](measurements.md#duplicates).
+A two-digit year from `50` to `99` is read as 1950 to 1999, and from `00` to `49` as 2000 to 2049. A time after the date is dropped, so
+two readings of one well on the same day are [duplicates](measurements.md#duplicates).
 
-The importer guesses the order from all the dates in the file. A date such as `03/04/2020` could be March 4 or April 3. If any date has
-a first number over 12, the file is read day first. If any date has a second number over 12, it is read month first. If neither
-happens, dates written with points are read day first and the others month first. Check the **Date Format** the importer picked before
-you save, and change it if it is wrong.
+The importer guesses the order from the dates in the file. A date such as `03/04/2020` could be March 4 or April 3, so check the
+**Date Format** the importer picked before you save, and change it if it is wrong.
 
-A date that can't be read in the chosen order is skipped along with its row. That includes dates with a month name, such as
-`15-Jan-2024`, and days the month doesn't have, such as `31.04.2024`. The Columns panel shows how many there are before you save, and
-the summary after saving counts them. Change month names to numbers before importing.
+Rows with a date the importer can't read, such as `15-Jan-2024`, are skipped, and the importer tells you how many. Change month names to
+numbers before importing.
 
 ### Wells at one place
 
