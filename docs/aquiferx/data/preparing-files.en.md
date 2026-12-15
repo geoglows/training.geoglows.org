@@ -8,18 +8,22 @@ Your files can use any column names. Each importer guesses which column holds ea
 
 ## How the files fit together
 
-![The Monterey County practice region: its outline, nine aquifers, their wells, and the water levels of one well](../../static/images/aquiferx/files-map.png)
-
 The region outline marks the study area. The aquifer outlines divide it into the aquifers you want to map and analyze separately. Each
 well belongs to one aquifer. Each measurement is a dated value at one well, of one data type, such as a water table elevation or a
-nitrate concentration. A single-unit region has no aquifer outlines, and its wells go straight into the region (see
+nitrate concentration. The picture shows all four for Monterey County, one of the [practice regions](#practice-files).
+
+![The Monterey County practice region: its outline, nine aquifers, their wells, and the water levels of one well](../../static/images/aquiferx/files-map.png)
+
+A single-unit region has no aquifer outlines, and its wells go straight into the region (see
 [Regions and Aquifers](regions-aquifers.md#single-unit-or-with-aquifers)).
+
+Two columns link the tables to the outlines and to each other. A well's **Aquifer ID** says which aquifer it is in, and a measurement's
+**Well ID** says which well it belongs to. The next picture shows a few rows of each file and draws these links between them.
 
 ![The four files of a region, a few rows of each, and the columns that link them](../../static/images/aquiferx/files-links.png)
 
-Two columns link the tables to the outlines and to each other. A well's **Aquifer ID** says which aquifer it is in, and a measurement's
-**Well ID** says which well it belongs to. You can leave either one out. The app can place each well in the aquifer whose outline it
-falls inside, and it can match each measurement to a well by name or coordinates, making a new well when none matches.
+You can leave either column out. The app can place each well in the aquifer whose outline it falls inside, and it can match each
+measurement to a well by name or coordinates, making a new well when none matches.
 
 ## Practice files
 
