@@ -658,14 +658,6 @@ if (want('datatype')) {
   });
   await shot('panel-datatype', box);
 }
-if (want('adddatabutton')) {
-  // The top of the panel in an empty My Data: the data set switch and the Add Data row, for Regions and Aquifers
-  await clearMyData();
-  await page.evaluate(() => [...document.querySelectorAll('button[role="tab"]')].find(b => b.textContent.trim() === 'My Data').click());
-  await sleep(1500);
-  await page.mouse.move(700, 450);
-  await shot('panel-add-data', await rect('.rfs-controls', 0));
-}
 if (want('mydata') || want('settings')) {
   await myDataWithOregon(); await clearFilters();   // the filter step leaves At least 20
   await page.mouse.move(5, 5);
