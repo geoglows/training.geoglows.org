@@ -77,18 +77,18 @@ these files as they are.
 
 ### Wells
 
-A wells file has one row per well. It needs columns for the well ID, latitude and longitude. The other columns in the table are
-optional.
+A wells file has one row per well. It needs columns for the well ID, latitude and longitude. Include the other columns if you have
+them. The last column of the table says what the app does with each one.
 
-| Field | Needed | What it holds |
-|-------|--------|---------------|
-| Well ID | yes | An identifier unique within the region |
-| Well name | no | A name for labels and charts. The ID is used if there is none |
-| Latitude | yes | Latitude, or the northing (Y) in a projected system |
-| Longitude | yes | Longitude, or the easting (X) in a projected system |
-| Ground surface elevation | no | In the region's unit, negative below sea level. A blank or 0 counts as none, and the app looks one up for any well without one |
-| Well depth | no | How deep the finished well goes below the ground, in the region's unit. A water table map can use it to choose among wells at one place |
-| Aquifer ID | no | Which aquifer the well is in. The app can work this out from the well's location instead |
+| Column | Needed | What the app uses it for |
+|--------|--------|--------------------------|
+| Well ID | yes | Tells the wells apart. Each ID must be unique within the region |
+| Well name | no | Map labels, the chart's title and legend, and the well search. The ID is used if there is none |
+| Latitude | yes | The well's place on the map. Or the northing (Y) in a projected system |
+| Longitude | yes | The well's place on the map. Or the easting (X) in a projected system |
+| Ground surface elevation | no | The GSE line on the chart, and turning depth to water into water table elevation when you import measurements. In the region's unit, negative below sea level. For a blank or 0, the app looks one up, which can be off by several meters |
+| Well depth | no | How deep the finished well goes, in the region's unit. Shown when you point at a well, and in the list of wells at one place. When a map keeps one well at a place, it can keep the shallowest or the deepest |
+| Aquifer ID | no | Puts the well in its aquifer. Without it, the app uses the aquifer outline the well falls inside |
 
 ```
 Well ID,Well Name,Latitude,Longitude,GSE,Well Depth,Aquifer ID
