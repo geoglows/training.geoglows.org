@@ -87,7 +87,7 @@ them. The last column of the table says what the app does with each one.
 | Latitude | yes | The well's place on the map. Or the northing (Y) in a projected system |
 | Longitude | yes | The well's place on the map. Or the easting (X) in a projected system |
 | Ground surface elevation | no | The GSE line on the chart, and turning depth to water into water table elevation when you import measurements. In the region's unit, negative below sea level. For a blank or 0, the app looks one up, which can be off by several meters |
-| Well depth | no | How deep the finished well goes, in the region's unit. Shown when you point at a well, and in the list of wells at one place. When a map keeps one well at a place, it can keep the shallowest or the deepest |
+| Well depth | no | How deep the finished well goes, in the region's unit. Shown when you point at a well, and in the list of nested wells. When a map keeps one well at a place, it can keep the shallowest or the deepest |
 | Aquifer ID | no | Puts the well in its aquifer. Without it, the app uses the aquifer outline the well falls inside |
 
 ```
@@ -177,5 +177,5 @@ numbers before importing.
 Nested wells are wells at different depths in one borehole, or a few feet apart. Each one measures the water at its own depth. The app
 keeps every well, so you can plot nested wells side by side (see [Exploring a Region](../start/exploring.md#nested-wells)). A water
 table map can use only one of them, so Spatial Analysis keeps one well at each place when it makes a map (see
-[Wells at One Place](../spatial/places.md)). To map wells at different depths separately, make each depth its own aquifer (see
+[Nested Wells](../spatial/places.md)). To map wells at different depths separately, make each depth its own aquifer (see
 [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)).

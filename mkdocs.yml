@@ -218,7 +218,7 @@ nav:
           - Reading the Results: aquiferx/imputation/results.md
       - Part 5 Water Table Maps:
           - Running a Spatial Analysis: aquiferx/spatial/running.md
-          - Wells at One Place: aquiferx/spatial/places.md
+          - Nested Wells: aquiferx/spatial/places.md
           - Interpolation Methods: aquiferx/spatial/interpolation.md
           - Viewing the Maps: aquiferx/spatial/maps.md
           - Storage Change: aquiferx/spatial/storage.md

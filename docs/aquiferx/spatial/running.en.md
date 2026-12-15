@@ -12,8 +12,8 @@ quality parameter. The maps are saved in the aquifer, so the region has to be in
 **Spatial Analysis** again. Some Sample Data aquifers come with a set of maps already made, which you can open without copying (see
 [Viewing the Maps](maps.md)).
 
-The wizard, **Build Spatial Raster**, has up to four steps: **Temporal**, **Wells at One Place**, **Spatial** and **Title & Run**. The
-second step appears only when two or more of the wells that go on the maps are less than 20 m apart (see [Wells at One Place](places.md)).
+The wizard, **Build Spatial Raster**, has up to four steps: **Temporal**, **Nested Wells**, **Spatial** and **Title & Run**. The
+second step appears only when two or more of the wells that go on the maps are less than 20 m apart (see [Nested Wells](places.md)).
 
 ![The Temporal step of Spatial Analysis on Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/map-wizard.webp)
 
@@ -114,10 +114,10 @@ the hold starts unchecked for water quality.
 - **Direct**, the default for Imputed Data, takes the model's value in the map's month.
 - **Moving Average**, for Imputed Data, takes a moving average of the model's monthly series, with the same weights and window.
 
-## Wells at One Place
+## Nested Wells
 
 When wells that go on the maps are less than 20 m apart, which is mostly nested wells at different depths, this step keeps one well at
-each such place (see [Wells at One Place](places.md)). Escalante has four such places among its 213 wells.
+each such place (see [Nested Wells](places.md)). Escalante has four such places among its 213 wells.
 
 ## Spatial
 
@@ -153,6 +153,6 @@ type with that title. **Options Summary** repeats the settings.
 page stays responsive. **Cancel** stops it without saving anything. Maps at the start or end of the range with no well values at all are
 dropped.
 
-When the run ends, the wizard gives the number of maps, the first and last dates and the aquifer. If the Wells at One Place step ran, it
+When the run ends, the wizard gives the number of maps, the first and last dates and the aquifer. If the Nested Wells step ran, it
 also says how many places had more than one well and how many wells it left out. **View Results** opens the maps (see
 [Viewing the Maps](maps.md)).

@@ -595,6 +595,20 @@ if (want('mapwizard')) {
   await clickButton('View Results'); await sleep(4000);
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
+if (want('wizardshot')) {
+  // Only the wizard's first step, in a fresh My Data copy of Utah, without running the model-based maps of the mapwizard step
+  await clearMyData();
+  await page.evaluate(n => [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === n).nextElementSibling.click(), REGION);
+  await sleep(600);
+  await clickButton('Copy to My Data'); await sleep(15000);   // the app switches to My Data and opens the copy
+  await treeItem(AQUIFER);
+  await page.setViewport({ width: 1440, height: 1300, deviceScaleFactor: 2 }); await sleep(1500);
+  await page.click('button[aria-label="Spatial Analysis"]');
+  await waitText('wells qualify'); await sleep(2500);
+  await shot('map-wizard', await rect('div.fixed.inset-0 > div', 16));
+  await clickButton('Cancel'); await sleep(800);
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+}
 if (want('mapwizard') || want('mapstorage')) {
   // The two Escalante sets the mapwizard step leaves in My Data, on one storage chart
   await page.setViewport({ width: 1440, height: 1200, deviceScaleFactor: 2 });
@@ -840,11 +854,17 @@ if (want('edit')) {
 }
 
 if (want('places')) {
-  // Spatial Analysis' Wells at One Place step, for the 180/400 Foot Aquifer of the Monterey County region the adddata step leaves in
+  // Spatial Analysis' Nested Wells step, for the 180/400 Foot Aquifer of the Monterey County region the adddata step leaves in
   // My Data. A tall window, so the list shows every place without scrolling
   await page.setViewport({ width: 1440, height: 1500, deviceScaleFactor: 2 });
-  await load();
-  await clickButton('My Data'); await sleep(1500);
+  // Restore the case study's zip, which is Monterey County as the adddata step leaves it, so this step runs on its own
+  await clearMyData();
+  await clickButton('My Data'); await sleep(1000);
+  await (await page.$('input[type=file][accept=".zip"]')).uploadFile(new URL('../../docs/static/files/aquiferx/monterey-county.zip', import.meta.url).pathname);
+  await waitText('Restore backup'); await sleep(800);
+  await clickButton('Restore');
+  await waitText('restored to My Data', 120000); await sleep(800);
+  await clickButton('Done'); await sleep(2000);
   await treeItem('Monterey County'); await treeItem('180/400 Foot Aquifer'); await clearFilters(); await sleep(2000);
   await page.click('button[aria-label="Spatial Analysis"]'); await sleep(2000);
   await clickButton('Next'); await sleep(3000);

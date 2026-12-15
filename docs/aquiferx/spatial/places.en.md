@@ -1,4 +1,4 @@
-# Wells at One Place
+# Nested Wells
 
 Nested wells are wells at different depths in one borehole, or a few feet apart. Each one measures the water at its own depth. The app
 keeps every well, so you can plot nested wells side by side (see [Exploring a Region](../start/exploring.md#nested-wells)). But a water
@@ -6,11 +6,11 @@ table map can use only one of them. Two water levels from different depths, aver
 neither. And two wells at one spot with different values leave the interpolation nothing sensible to draw between them.
 
 After the Temporal step, Spatial Analysis looks for places where two or more of the wells that go on the maps are less than 20 m apart.
-If it finds any, a **Wells at One Place** step follows, which keeps one well at each place. If it finds none, the wizard goes straight to
+If it finds any, a **Nested Wells** step follows, which keeps one well at each place. If it finds none, the wizard goes straight to
 the Spatial step. With Imputed Data, the wells that go on the maps are the model's wells, so the step looks among those. Escalante
 Valley-Beryl-Enterprise in the Utah sample has four places among its 213 wells, each with two wells.
 
-![The Wells at One Place step for the 180/400 Foot Aquifer of the Monterey County practice region](../../static/images/aquiferx/map-places.webp){ width="900" }
+![The Nested Wells step for the 180/400 Foot Aquifer of the Monterey County practice region](../../static/images/aquiferx/map-places.webp){ width="900" }
 
 ## Choosing the well
 

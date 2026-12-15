@@ -82,7 +82,7 @@ tile elevations are within 5.8 ft of DWR's surveyed elevations for 90% of the we
 
 A well's depth is measured from the ground down to the bottom of the finished well, in the region's unit. It is optional, so leave the
 cell empty if you don't know it. Pointing at the well on the map shows its depth, and a water table map can use it to choose among
-[wells at one place](../spatial/places.md).
+[nested wells](../spatial/places.md).
 
 Give the depth of the finished well, not the depth the hole was drilled to. Several wells at different depths are often built in one
 borehole, and with the drilled depth they would all get the same number.
@@ -117,7 +117,7 @@ gets the list again and keeps only the wells the region doesn't have yet.
 ![Downloading wells from the USGS](../../static/images/aquiferx/data-wells-usgs.webp){ width="544" }
 
 The USGS often lists nested wells, several wells at different depths at one place. The download keeps them all, and a water table map
-picks one at each place (see [Wells at One Place](../spatial/places.md)).
+picks one at each place (see [Nested Wells](../spatial/places.md)).
 
 The download brings the wells without their measurements. To add those, use **USGS Levels** in Add Measurements (see
 [Measurements](measurements.md#downloading-water-levels-from-the-usgs)).

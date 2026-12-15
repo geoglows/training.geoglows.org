@@ -67,7 +67,7 @@ When the region already has aquifers, the window asks what to do with them:
 ### Aquifers at different depths
 
 Some places have wells at different depths, such as in the shallow and deep zones of a layered aquifer. These wells can stay in one
-aquifer, and a water table map then uses one of them at each place (see [Wells at One Place](../spatial/places.md)). To map each depth
+aquifer, and a water table map then uses one of them at each place (see [Nested Wells](../spatial/places.md)). To map each depth
 separately, make each depth its own aquifer, with its own wells and water table maps.
 
 To do that, put the outline in the aquifer file once for each depth, as separate shapes with their own names and IDs, such as

@@ -115,7 +115,7 @@ over a window of months (see [The Time Series Chart](../timeseries/chart.md#movi
 (see [How MC+LNN Works](../imputation/method.md#neighbors)).
 
 **Nested wells.** Wells finished at different depths in one borehole or a few feet apart (see
-[Wells at One Place](../spatial/places.md)).
+[Nested Wells](../spatial/places.md)).
 
 **Nugget.** In kriging, how much readings at almost the same place can differ. Without a nugget, which is the default, a map passes
 through every well's value (see [Interpolation Methods](../spatial/interpolation.md#the-nugget)).
@@ -125,7 +125,7 @@ goes above the higher or below the lower of two neighboring readings. Maps made 
 from it (see [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)).
 
 **Place.** A spot where two or more wells of an aquifer stand closer together than a set distance, 20 m to start with. A set of maps
-keeps one well at each place (see [Wells at One Place](../spatial/places.md)).
+keeps one well at each place (see [Nested Wells](../spatial/places.md)).
 
 **Proximity threshold.** How close a row's coordinates must be to a well already in the region to match it when importing
 measurements, 100 m to start with (see [Measurements](../data/measurements.md#how-rows-find-their-wells)).

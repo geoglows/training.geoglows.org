@@ -66,7 +66,7 @@ Click the three dots next to a set of maps to open its menu:
 - **Edit** renames the set, and its file too.
 - **Get Info** shows its settings in four parts. **General**: the title, the code, the data type, the aquifer, and when it was made.
   **Temporal**: the first and last dates, the interval, the data source (Measurements, or Imputed Data with the model's code), the
-  method, and for Measurements the well settings and the hold. **Spatial**: the method, the resolution, the wells at one place (the
+  method, and for Measurements the well settings and the hold. **Spatial**: the method, the resolution, the nested wells (the
   places, the distance, the wells left out and the rule), and the kriging or IDW settings. **Post-Processing**: any truncation or log
   transform.
 - **Delete** deletes the set, after you confirm in the tree.
