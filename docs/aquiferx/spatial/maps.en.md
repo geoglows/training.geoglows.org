@@ -49,7 +49,7 @@ levels, **Raster Statistics**, and **Cross Section** once you draw a line.
 
 ### Raster statistics
 
-**Raster Statistics** charts the values of the wells on each map: their mean as a line, and, to start with, a band one standard deviation
+The **Raster Statistics** chart shows the values of the wells on each map: their mean as a line, and, to start with, a band one standard deviation
 on either side. The gear at the top right adds the median, the band from the 25th to the 75th percentile, and the band from the lowest to
 the highest value, or hides the standard deviation. Pointing at the chart shows the date, the number of wells on that map, and each value
 shown.

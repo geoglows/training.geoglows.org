@@ -113,7 +113,7 @@ $$
 $$
 
 Here *h*<sub>i</sub> is the distance from the cell to well *i*, *p* is the **Exponent** (2 to start with), and *R* is the distance to the
-farthest well used for that cell. That farthest well, at *h* = *R*, gets no weight. **Neighbors** sets which wells are used: **All
+farthest well used for that cell. That farthest well, at *h* = *R*, gets no weight. The **Neighbors** buttons set which wells are used: **All
 Wells**, or **Nearest N**, the N wells nearest each cell (12 to start with). Distances are in meters, from coordinates projected around
 the wells' center. A larger exponent gives the nearest wells more of the weight and makes flat patches around them. A smaller one blends
 the wells more evenly.

@@ -1,7 +1,7 @@
 # Storage Change
 
 A set of water level maps gives the water table across the aquifer on each date. The change from one map to the next, times the
-aquifer's storage coefficient, gives the volume of water the aquifer gained or lost. **Storage Change** charts that volume, added up from
+aquifer's storage coefficient, gives the volume of water the aquifer gained or lost. The **Storage Change** chart shows that volume, added up from
 the first map, so the curve starts at zero and each point is the change in storage since the first date. The figure in
 [Viewing the Maps](maps.md#opening-a-set-of-maps) shows it under the Escalante Valley-Beryl-Enterprise maps.
 

@@ -76,14 +76,16 @@ downloads results for wells inside the region.
 
 ![Water Quality Portal download, with two parameters picked and an estimate](../../static/images/aquiferx/data-wqp.webp){ width="704" }
 
-1. **Pick parameters** opens the list of catalog parameters the portal has. Tick the ones you want and click **Apply**.
+To download, work down the window:
+
+1. Click **Pick parameters** to open the list of catalog parameters the portal has. Tick the ones you want and click **Apply**.
 2. **Scope**, in a region with aquifers: all the aquifers, or one.
 3. **Start Date** and **End Date**: the last ten years, unless you change them.
 4. **Sources**: all agencies, or the USGS only.
-5. **Estimate** asks the portal how many results and sites match. It counts everything in the rectangle around the region, but the
+5. Click **Estimate** to ask the portal how many results and sites match. It counts everything in the rectangle around the region, but the
    download keeps only wells inside the aquifer outlines, so you end up with fewer. The portal refuses a query of more than 250,000
    results. If that happens, narrow the dates, the parameters or the scope.
-6. **Download** gets the results.
+6. Click **Download** to get the results.
 
 ![Choosing parameters to download](../../static/images/aquiferx/data-wqp-picker.webp){ width="704" }
 
@@ -109,11 +111,11 @@ portal's site ID, which starts with the code of the agency that runs the site, a
 download doesn't match by name or proximity, because that could join a nested well (at the same place as a well in the region, but at
 another depth) to that well's record.
 
-**Save Measurements** saves the results, as for an upload.
+The **Save Measurements** button saves the results, as for an upload.
 
 A site inside more than one aquifer outline, as where an aquifer is split by depth, can't be placed by its location. Unless the region
 already has it, the download leaves it out with its results, as a [USGS well download](wells.md#wells-in-two-aquifers-in-a-download)
-does. **Download the list of wells (CSV)** saves those sites with their depths and an empty `aquifer_id` column. Add them with
+does. The **Download the list of wells (CSV)** button saves those sites with their depths and an empty `aquifer_id` column. Add them with
 **Add Wells** and their aquifer IDs, then download again, and their results will match the wells by ID.
 
 ## Custom data types

@@ -13,7 +13,7 @@ data type, by date.
 - To delete a measurement, click the bin at the end of its row. The row is crossed out. Click the bin again to bring it back.
 - **Save Changes** saves your edits and deletions together. **Cancel** leaves the record as it was.
 
-**Outlier threshold** marks values that are far from the measurements around them in time. For each value, the app takes the
+The **Outlier threshold** box marks values that are far from the measurements around them in time. For each value, the app takes the
 measurements within two years on either side (or the six nearest, if there are fewer), leaving out the value itself. From their
 quartiles Q1 and Q3 and their interquartile range IQR = Q3 − Q1, the value is marked if it is below Q1 − k·IQR or above Q3 + k·IQR. The
 slider sets k from 1 to 5, starting at 3, and the number of marked values is shown at the right.

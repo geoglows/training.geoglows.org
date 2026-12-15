@@ -105,7 +105,7 @@ the hold starts unchecked for water quality.
 
 ### Value at each date
 
-**Temporal Method** sets how each well's value at a map date is read from its record:
+The **Temporal Method** list sets how each well's value at a map date is read from its record:
 
 - **PCHIP**, the default for Measurements, reads the PCHIP curve through the readings at the map's date (see
   [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)).
@@ -150,12 +150,12 @@ For what each option does, and why exponential kriging without a nugget is the d
 The last step asks for a **Title**, made of letters, numbers, spaces, hyphens and underscores. It starts as `kriging`, or as `idw`,
 `idw_gp` or `idw_quad` for IDW with each nodal function. Under it is the file the maps will be saved in, such as
 `escalante_valley_beryl_enterprise/raster_wte_kriging.json`, with *Name already exists* if the aquifer already has maps of that data
-type with that title. **Options Summary** repeats the settings.
+type with that title. The **Options Summary** box repeats the settings.
 
-**Run Analysis** starts the run, and a progress bar follows it through the wells and the maps. The run works in the background, so the
+The **Run Analysis** button starts the run, and a progress bar follows it through the wells and the maps. The run works in the background, so the
 page stays responsive. **Cancel** stops it without saving anything. Maps at the start or end of the range with no well values at all are
 dropped.
 
 When the run ends, the wizard gives the number of maps, the first and last dates and the aquifer. If the Nested Wells step ran, it
-also says how many places had more than one well and how many wells it left out. **View Results** opens the maps (see
+also says how many places had more than one well and how many wells it left out. The **View Results** button opens the maps (see
 [Viewing the Maps](maps.md)).

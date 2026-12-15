@@ -23,7 +23,7 @@ County practice wells loaded.
 
 2. **Choose File.** Pick the CSV file. The **Map Well Columns** window asks which column holds the well ID, name, latitude, longitude,
    ground surface elevation, well depth and, if you chose the aquifer_id column, the aquifer ID. The ID, latitude and longitude are
-   required. **Edit Column Mapping** opens the window again.
+   required. The **Edit Column Mapping** button opens the window again.
 
 3. **Coordinate system.** The panel converts the coordinates to latitude and longitude. A preview under the chosen system shows where
    the first well lands, with a check mark if it is inside the region and a warning if it is not. See
@@ -90,14 +90,14 @@ borehole, and with the drilled depth they would all get the same number.
 ### Wells inside two aquifer outlines
 
 With **Assign by location**, a well inside more than one aquifer outline can't be placed, because its location doesn't say which aquifer
-it is in. A red notice counts these wells, and **Save Wells** stays off. **Download the list of wells (CSV)** saves them, one line per
+it is in. A red notice counts these wells, and **Save Wells** stays off. The **Download the list of wells (CSV)** button saves them, one line per
 well, with the IDs of the aquifers around it and the well's ID, name, coordinates and row in the file. Outlines overlap when an aquifer
 is split by depth (see [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)). In that case, give the file an Aquifer
 ID column and use it.
 
 ## Downloading wells from the USGS
 
-**USGS Download** gets the groundwater sites that the USGS Water Data service lists inside the region's aquifers. Set **Download Scope**
+Choose **USGS Download** to get the groundwater sites that the USGS Water Data service lists inside the region's aquifers. Set **Download Scope**
 to **Selected Aquifer** to get only one aquifer's wells. Each well gets:
 
 - its USGS monitoring location ID, such as `USGS-373236113111401`, as the well ID
@@ -111,7 +111,7 @@ The USGS limits how often its service can be called. Without a key it allows 30 
 a free key from api.data.gov, which **Get a free key** links to, it allows 1,000. Paste the key in **API Key**, and the browser
 remembers it.
 
-**Download All** gets the wells and shows how many it found, and **Save Wells** adds them. Once the region has USGS wells, **Refresh**
+The **Download All** button gets the wells and shows how many it found, and the **Save Wells** button adds them. Once the region has USGS wells, **Refresh**
 gets the list again and keeps only the wells the region doesn't have yet.
 
 ![Downloading wells from the USGS](../../static/images/aquiferx/data-wells-usgs.webp){ width="544" }
@@ -126,7 +126,7 @@ The download brings the wells without their measurements. To add those, use **US
 
 The download places each well in the aquifer whose outline it falls inside. A well inside more than one outline, as where an aquifer is
 split by depth (see [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)), can't be placed that way, so the download
-leaves it out, unless the region already has it. An amber notice counts these wells. **Download the list of wells (CSV)** saves them as
+leaves it out, unless the region already has it. An amber notice counts these wells. The **Download the list of wells (CSV)** button saves them as
 a wells file: ID, name, latitude, longitude, ground surface elevation, depth, an empty `aquifer_id` column, and the aquifers whose
 outlines hold the well. Fill in each well's aquifer, by its depth if the aquifer is split by depth, and add the file with
 **Upload CSV** and **Use aquifer_id column from CSV**.

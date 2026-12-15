@@ -61,8 +61,8 @@ again.
 
 ![Matching the wells in a file to the region's wells](../../static/images/aquiferx/meas-matching.webp){ width="644" }
 
-Check the proximity matches, since two wells can stand close together. **Review proximity matches** lists each one with its distance,
-and **Reject** turns a match into a new well.
+Check the proximity matches, since two wells can stand close together. Click **Review proximity matches** to list each one with its distance.
+The **Reject** button turns a match into a new well.
 
 A new well keeps the well ID from the file. If the file has no ID, the app makes one that starts with `aqx-`, from the well's name and
 location. For example, a well named 011S001E23N001M at 36.9526° N, 121.8345° W becomes `aqx-011s001e23n001m-36.95N121.83W`. The new
@@ -85,8 +85,8 @@ column, the type of data to save it as, and that type's unit. The importer sugge
 - **a custom type** already used in this region or in another of your regions
 
 A column it can't place is left unchecked. To import it, choose **+ New custom type** and give it a code, name and unit (see
-[Water Quality](water-quality.md#custom-data-types)). **Include all**, **Only catalog matches** and **None** set every box at once.
-**View Catalog** lists the parameters and their units.
+[Water Quality](water-quality.md#custom-data-types)). The **Include all**, **Only catalog matches** and **None** buttons set every box at once.
+The **View Catalog** button lists the parameters and their units.
 
 If a column name ends in a unit, such as `Nitrate (mg/L)`, and that unit differs from the catalog's, a warning appears under the row.
 The app doesn't convert units, so convert the values before importing.
@@ -121,12 +121,12 @@ one if it is for the same well on the same date.
 
 ![The summary after saving](../../static/images/aquiferx/data-levels-done.webp){ align=right width="480" }
 
-**Save Measurements** saves the measurements, any new wells and any new custom types. Then it shows a summary: wells created and
+The **Save Measurements** button saves the measurements, any new wells and any new custom types. Then it shows a summary: wells created and
 matched, measurements saved for each type, and duplicates combined. Below that it counts what was left out, and why: new wells outside
 every aquifer, rows whose well couldn't be found, dates that couldn't be read, values that aren't numbers, depths at wells without an
 elevation, and measurements the region already had (which **Add new only** skips and **Add and update** overwrites).
 
-**Download the details** saves those rows to a CSV file, one line each. Each line has the row's number as a spreadsheet shows it, the
+The **Download the details, row by row (CSV)** button saves those rows to a CSV file, one line each. Each line has the row's number as a spreadsheet shows it, the
 well, date, data type and value, and what happened to it, such as `averaged to 24.5`, `skipped` or `replaced 23.9`. The importer skips
 blank lines, so in a file with blank lines the row numbers fall behind the spreadsheet's by one for each blank line above.
 
@@ -134,7 +134,7 @@ blank lines, so in a file with blank lines the row numbers fall behind the sprea
 
 ## Downloading water levels from the USGS
 
-**USGS Levels** downloads the water levels the USGS has measured in the region's wells. Use **Download Scope** to get only one aquifer's
+Choose **USGS Levels** to download the water levels the USGS has measured in the region's wells. Use **Download Scope** to get only one aquifer's
 wells. It works for wells whose IDs are USGS monitoring location IDs, such as `USGS-373236113111401` from a
 [USGS well download](wells.md#downloading-wells-from-the-usgs), or the same number without the prefix. IDs of other agencies in the same
 form, such as `AZ014-…`, work too. It needs the same API key as the well download.
@@ -144,7 +144,7 @@ surface elevation, so measurements at wells without one are dropped.
 
 After the download, a **Data Quality Report** counts the records received, kept and dropped. It lists what it fixed, such as dates with
 no day, which it sets to the first of the month. It also lists what it dropped: dates it couldn't read, impossible values, repeated
-measurements on the same date, and wells without an elevation. **Data Range** shows the first and last dates, and **Trim** keeps only
+measurements on the same date, and wells without an elevation. The **Data Range** box shows the first and last dates, and its **Trim** button keeps only
 the measurements between the dates you set.
 
 To update a region's USGS water levels later, download again with **Add new only**. Use **Add and update** to also pick up values the

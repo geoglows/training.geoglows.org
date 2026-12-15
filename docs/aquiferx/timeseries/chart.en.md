@@ -72,7 +72,7 @@ A well with no ground surface elevation gets no line.
 
 ## Moving average
 
-**MAvg** draws a smoothed copy of each well's record as a dashed orange line, labeled with its window, such as *12-mo MAvg*. The well's
+Checking **MAvg** draws a smoothed copy of each well's record as a dashed orange line, labeled with its window, such as *12-mo MAvg*. The well's
 own line gets thinner so the average stands out. The **months** box next to it sets the window *W*, in steps of 3 months, starting at 3.
 
 ![A 12-month moving average through the readings of (C-36-16)29daa- 1, 1985 to 2005](../../static/images/aquiferx/chart-mavg.webp)
@@ -92,7 +92,7 @@ and leaves the change from year to year. From 1989 to 2002, (C-36-16)29daa- 1 wa
 
 ## Trend line
 
-**Trend Line** draws a dashed straight line through each well's measurements, fitted by least squares. Its slope is the well's average
+Checking **Trend Line** draws a dashed straight line through each well's measurements, fitted by least squares. Its slope is the well's average
 rate of rise or fall. For water table elevation, the line takes the color of its trend class (see [Trends](trends.md)). For other data
 types, it takes the well's color.
 

@@ -25,16 +25,16 @@ This window only adds data. To rename or delete, use the menus in the region tre
 
 ![Creating a region](../../static/images/aquiferx/data-new-region.webp){ align=right width="480" }
 
-**Add Region** opens **Create New Region**:
+The **Add Region** button opens the **Create New Region** window:
 
-- **Region Name.** Any name. Under it is the folder name the region will have in backups and downloads, made from the name. If that
-  folder name is taken, a number is added.
+- **Region Name.** The name the region has in the region list, such as Monterey County. Under it is the folder name the region will
+  have in backups.
 - **Length Unit.** Feet or meters. It applies to ground surface elevations, water table elevations, and the maps and storage figures
   made from them.
 - **Single-unit region.** On by default. See the next section.
 
 Click **Next** and pick the outline, a GeoJSON file or a zipped shapefile (see [Preparing Your Files](preparing-files.md#outlines)).
-**Create Region** saves the region and chooses it in the Add Data window.
+The **Create Region** button saves the region and selects it in the Add Data window.
 
 <div style="clear: both"></div>
 
@@ -54,7 +54,7 @@ wells and measurements depend on them.
 
 On the **Aquifers** card, click **Add Aquifers** and pick a GeoJSON file or a zipped shapefile with one shape per aquifer. The
 **Map Aquifer Columns** window then asks which attribute holds each aquifer's name (required) and which holds its ID (optional).
-**Edit Column Mapping** opens this window again. **Save Aquifers** adds the aquifers.
+The **Edit Column Mapping** button opens this window again, and the **Save Aquifers** button adds the aquifers.
 
 ![Choosing the attribute that names each aquifer](../../static/images/aquiferx/data-aquifer-columns.webp){ width="544" }
 
@@ -76,7 +76,7 @@ separately, make each depth its own aquifer, with its own wells and water table 
 To do that, put the outline in the aquifer file once for each depth, as separate shapes with their own names and IDs, such as
 `Salinas 180 ft` and `Salinas 400 ft`. Then add the wells from a file with an Aquifer ID column that gives each well the ID of its depth,
 and choose **Use aquifer_id column from CSV** (see [Wells](wells.md#uploading-a-wells-file)). A well inside both outlines can't be placed
-by its location. **Assign by location** refuses it, and a USGS or Water Quality Portal download leaves it out and lists it with its
+by its location. The **Assign by location** option refuses it, and a USGS or Water Quality Portal download leaves it out and lists it with its
 depth (see [Wells](wells.md#wells-in-two-aquifers-in-a-download)). Give such wells an Aquifer ID and add them from a file.
 
 A single-unit region has only one aquifer, so turn single-unit off for a region you will split by depth.

@@ -55,7 +55,7 @@ so on if the aquifer already has a model by that name. Under it is the file the 
 repeats the settings: the months, the wells, PCHIP for gaps under 6 months, MC+LNN for longer gaps, the limit beyond each record and the
 check.
 
-**Run Imputation** starts the run, and a progress bar and a log follow it. The log starts with the months and the number of wells to
+The **Run Imputation** button starts the run, and a progress bar and a log follow it. The log starts with the months and the number of wells to
 fill and to use as neighbors. Then it gives a line for each well: how it was filled, its number of neighbors, its R² and RMSE (see
 [How MC+LNN Works](method.md#the-fit-statistics)), how many of its months came from PCHIP, MC+LNN and held readings, and the result of
 its check. The fills run in the background, several at once on a computer with several cores, so the page stays responsive. For

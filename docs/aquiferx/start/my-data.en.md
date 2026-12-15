@@ -29,17 +29,17 @@ Back up whenever you have added or changed something you wouldn't want to lose (
 
 ![My Data holding a copy of the Oregon sample region](../../static/images/aquiferx/app-mydata.webp)
 
-When My Data is empty, the panel offers three ways to start: **Add a region** opens the Add Data window (see
+When My Data is empty, the panel offers three buttons to start with: **Add a region** opens the Add Data window (see
 [Regions and Aquifers](../data/regions-aquifers.md#the-add-data-window)), **Copy a sample
 region** switches to Sample Data so you can copy one, and **Restore** loads a backup.
 
 ## Backing up and restoring
 
-**Back up** saves all of My Data to one zip file, named with the date, such as `aquifer-analyst-my-data-2026-11-06.zip`. The line
+The **Back up** button saves all of My Data to one zip file, named with the date, such as `aquifer-analyst-my-data-2026-11-06.zip`. The line
 under the buttons says when you last backed up and how many changes you have made since. It turns into a warning when you have changes
 that aren't in a backup.
 
-**Restore** loads a backup zip into My Data. Before anything changes, a window lists the regions in the file and what will happen to
+The **Restore** button loads a backup zip into My Data. Before anything changes, a window lists the regions in the file and what will happen to
 each one:
 
 - **new**: the region is added.

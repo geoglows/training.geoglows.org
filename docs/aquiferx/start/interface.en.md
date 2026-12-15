@@ -6,7 +6,7 @@ the top right of the map, and the chart panel under the map.
 ## Opening the app
 
 Open [apps.geoglows.org/previews/aquiferx](https://apps.geoglows.org/previews/aquiferx){:target="_blank"} in a current version of
-Chrome, Edge, Firefox or Safari. Nothing needs to be installed. **Sign in** connects your GEOGLOWS account, which all the apps on
+Chrome, Edge, Firefox or Safari. Nothing needs to be installed. The **Sign in** button at the top of the panel connects your GEOGLOWS account, which all the apps on
 apps.geoglows.org share. You don't need it for anything in Aquifer Analyst.
 
 ![Aquifer Analyst on opening](../../static/images/aquiferx/app-home.webp)

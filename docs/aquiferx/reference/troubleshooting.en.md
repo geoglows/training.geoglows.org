@@ -31,7 +31,7 @@ Data (see [Sample Data and My Data](../start/my-data.md#sample-data)). Copy the 
 ### A save fails with "Failed to save"
 
 The rest of the message gives the browser's reason. If it mentions the quota, the browser has no more room for the site. Free up some
-disk space, or back up and delete regions, maps and models you no longer need. **Settings** shows how much space the site is using.
+disk space, or back up and delete regions, maps and models you no longer need. The **Settings** window (the gear at the top of the panel) shows how much space the site is using.
 
 ## Outlines and coordinates
 
@@ -99,7 +99,7 @@ the right format and **Replace all**, as long as the file holds all of the regio
 Before saving, a notice in the Columns panel counts the dates the chosen **Date Format** can't read, and their rows are skipped. The
 summary after saving counts them again. A date in another order, such as `2024-01-15` under DD/MM/YYYY, needs the right format chosen. A
 date with a month name, such as `15-Jan-2024`, needs the month written as a number. A date with a day the month doesn't have, such as
-`31.04.2024`, needs fixing. **Download the details** lists each skipped row with its row number in the file (see
+`31.04.2024`, needs fixing. The **Download the details, row by row (CSV)** button lists each skipped row with its row number in the file (see
 [Measurements](../data/measurements.md#saving) and [Preparing Your Files](../data/preparing-files.md#dates)).
 
 ### "No measurements match existing wells. Import cannot proceed."
@@ -144,7 +144,7 @@ Set **Download Scope** to **Selected Aquifer** and download each aquifer in turn
 
 ### "No USGS site IDs found"
 
-**USGS Levels** downloads water levels for wells whose IDs are USGS site numbers, with or without the `USGS-` prefix, or IDs of another
+The **USGS Levels** source in Add Measurements downloads water levels only for wells whose IDs are USGS site numbers, with or without the `USGS-` prefix, or IDs of another
 agency in the same form. Add the wells with a [USGS well download](../data/wells.md#downloading-wells-from-the-usgs) first.
 
 ### USGS water levels are dropped for wells without an elevation
@@ -163,7 +163,7 @@ The portal didn't answer. Check your connection, try again later, or narrow the 
 
 ### Fewer Water Quality Portal results than the estimate
 
-**Estimate** counts the whole rectangle around the region, but the download keeps only sites inside the aquifer outlines. The cleanup
+The **Estimate** button counts the whole rectangle around the region, but the download keeps only sites inside the aquifer outlines. The cleanup
 then drops results that aren't numbers (such as those below a detection limit), results for the wrong sample fraction, and results in
 units it can't convert with certainty. The **WQP cleanup** note counts each kind (see
 [Water Quality](../data/water-quality.md#downloading-from-the-water-quality-portal)).

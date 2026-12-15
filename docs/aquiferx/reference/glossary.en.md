@@ -16,7 +16,7 @@ table maps and storage change work one aquifer at a time (see [Regions and Aquif
 **Aquifer ID.** An aquifer's identifier, from the aquifer file or numbered by the app. Also the column in a wells or measurements file
 that says which aquifer each row belongs to (see [Preparing Your Files](../data/preparing-files.md#how-the-files-fit-together)).
 
-**Back up.** Download all of My Data as one zip file, with a folder of plain files for each region. **Restore** loads such a file into
+**Back up.** Download all of My Data as one zip file, with a folder of plain files for each region. The **Restore** button loads such a file into
 My Data (see [Sample Data and My Data](../start/my-data.md#backing-up-and-restoring)).
 
 **Catalog.** The app's list of 38 standard water quality parameters, each with a fixed code and unit (see

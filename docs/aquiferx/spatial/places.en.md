@@ -14,7 +14,7 @@ Valley-Beryl-Enterprise in the Utah sample has four places among its 213 wells, 
 
 ## Choosing the well
 
-**Keep at each place** sets the rule:
+The **Keep at each place** buttons set the rule:
 
 - **Agrees best with nearby wells**, the default. Each of a well's readings in the maps' period is compared with an estimate from nearby
   wells: up to six wells within 8 km, not at a place themselves, that were read within 45 days of it, with the nearer ones weighted
@@ -34,10 +34,10 @@ in the period, the record, and the median difference from nearby wells. Pointing
 Click another well to keep it instead, or click the rule's own choice to go back to it. Changing the rule clears the wells you picked by
 hand. The line under the list counts the wells left out of the maps. They stay in the region and on the map of wells.
 
-**Wells closer than** sets the distance, 20 m to start with. The step stays in the wizard when you change it, so if a distance finds no
+The **Wells closer than** box sets the distance, 20 m to start with. The step stays in the wizard when you change it, so if a distance finds no
 places, you can change it back.
 
-**Download the list (CSV)** saves every well at those places, with the reason it was kept or left out. After the run, the wizard reports
+The **Download the list (CSV)** button saves every well at those places, with the reason it was kept or left out. After the run, the wizard reports
 the places and the wells left out, and the maps' Get Info records the rule, the places and how many wells were picked by hand (see
 [Viewing the Maps](maps.md#managing-maps)).
 

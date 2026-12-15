@@ -37,9 +37,9 @@ unit is at the right end. Point at the chart to see the date and value at that s
 
 ![(C-36-16)29daa- 1 selected in Escalante Valley-Beryl-Enterprise, with its chart under the map and the pointer at February 1992](../../static/images/aquiferx/app-one-well.webp)
 
-Above the chart, **GSE** adds the well's ground surface elevation, **PCHIP** draws a smooth curve through the measurements, **Trend
-Line** adds a straight best-fit line, and **MAvg** adds a moving average. **View/Edit** opens the measurements in a table where you can
-change or delete them, and **Export CSV** saves them to a file. Drag across the chart to zoom in, or drag the bar between the map and the
+Above the chart, the **GSE** checkbox adds the well's ground surface elevation, **PCHIP** draws a smooth curve through the measurements, **Trend
+Line** adds a straight best-fit line, and **MAvg** adds a moving average. The **View/Edit** button opens the measurements in a table where you can
+change or delete them, and the **Export CSV** button saves them to a file. Drag across the chart to zoom in, or drag the bar between the map and the
 chart to make the chart taller. For more on each, see [The Time Series Chart](../timeseries/chart.md) and
 [Editing and Exporting](../data/editing.md).
 
@@ -63,7 +63,7 @@ depth and number of measurements. Pick one, or click **Select all** to plot them
 
 ![The Show on map and Filter wells settings, with At least set to 20](../../static/images/aquiferx/panel-map-options.webp){ align=right width="300" }
 
-Under **Show on map** in the panel, **Wells** shows or hides the well dots. **Aquifer names** labels the aquifers of the open region,
+Under **Show on map** in the panel, the **Wells** checkbox shows or hides the well dots. **Aquifer names** labels the aquifers of the open region,
 except the one you have open. **Well names** labels the wells of the open aquifer. **Aquifer IDs** and **Well IDs** label them by ID,
 and with both a name box and an ID box checked, the label shows both. You can change the label size in
 [Settings](my-data.md#settings).
