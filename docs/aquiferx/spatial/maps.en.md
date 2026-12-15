@@ -47,12 +47,12 @@ levels, **Raster Statistics**, and **Cross Section** once you draw a line.
 
 ### Raster statistics
 
-![The Raster Statistics of the Escalante maps: the mean of the wells' values and a band one standard deviation either side](../../static/images/aquiferx/map-stats.webp)
-
 **Raster Statistics** charts the values of the wells on each map: their mean as a line, and, to start with, a band one standard deviation
 on either side. The gear at the top right adds the median, the band from the 25th to the 75th percentile, and the band from the lowest to
 the highest value, or hides the standard deviation. Pointing at the chart shows the date, the number of wells on that map, and each value
 shown.
+
+![The Raster Statistics of the Escalante maps: the mean of the wells' values and a band one standard deviation either side](../../static/images/aquiferx/map-stats.webp)
 
 The statistics come from the wells' values on each date, the same values the map was interpolated from, and the number of wells changes
 as wells join and leave the maps. On the Escalante maps, the mean falls from 5,140.8 ft in March 1941, over 173 wells, to 5,089.5 ft in

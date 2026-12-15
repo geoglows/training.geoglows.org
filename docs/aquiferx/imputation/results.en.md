@@ -21,12 +21,12 @@ selected, the chart goes back to the readings.
 
 ## MC+LNN's estimate
 
-![The same well with Combined and Test values unchecked: MC+LNN's estimate for every month beside the readings and their PCHIP curve](../../static/images/aquiferx/impute-separate.webp)
-
 When a model opens, **Combined** is unchecked. The chart shows MC+LNN's estimate for every month in blue, the PCHIP curve through the
 readings in red, and the readings as green dots. The estimate comes from the regression fitted to all the well's readings, and in a gap
 of 6 months or more it is what the model saved. Over the months with readings, the blue line shows how closely that regression follows
 the record.
+
+![The same well with Combined and Test values unchecked: MC+LNN's estimate for every month beside the readings and their PCHIP curve](../../static/images/aquiferx/impute-separate.webp)
 
 **Test values**, next to **Combined** and unchecked to start with, adds MC+LNN's test values as hollow blue dots, one for each month with
 readings. Each one is the value predicted with that sixth of the record hidden (see [How MC+LNN Works](method.md#the-readout)). The R²
@@ -39,11 +39,11 @@ stretches out to it.
 
 ## The filled series
 
-![The Escalante model on (C-36-16) 3ddc- 1 with Combined checked: PCHIP in red, MC+LNN in blue](../../static/images/aquiferx/impute-combined.webp)
-
 With **Combined** checked, the chart shows the series the model saved, colored by how each month was filled: red for PCHIP, blue for
 MC+LNN, and dashed gray for a held reading, with the readings as green dots (see
 [How MC+LNN Works](method.md#the-saved-series)).
+
+![The Escalante model on (C-36-16) 3ddc- 1 with Combined checked: PCHIP in red, MC+LNN in blue](../../static/images/aquiferx/impute-combined.webp)
 
 (C-36-16) 3ddc- 1 in Escalante was read 82 times from December 1953 to March 2026, and from 1979 on once a year, in March. Each gap
 between those readings is a year long, so from 1979 on MC+LNN fills eleven months of every year and PCHIP keeps the months with

@@ -10,12 +10,12 @@ turns them off. Trends work on water table elevation only, and with another data
 
 ## Wells and aquifers on the map
 
-![The aquifers of the Utah sample colored by their median trend over 30 years, with the legend at the left](../../static/images/aquiferx/trends-aquifers.webp)
-
 With an aquifer open, its wells take the colors of their classes (see [The classes](#the-classes)). With the region open and no aquifer
 chosen, the aquifers take the colors instead. An aquifer's rate is the median of the rates of its wells that have one, so a few wells in
 a deep pumping cone don't decide it. An aquifer whose wells have no rate in the window is **Insufficient data**. An aquifer with only
 one rated well takes that well's class.
+
+![The aquifers of the Utah sample colored by their median trend over 30 years, with the legend at the left](../../static/images/aquiferx/trends-aquifers.webp)
 
 A legend at the left of the map says what is colored, **Well Trend** or **Aquifer Trend (median)**. It gives the unit, the limits of the
 classes, and how many of the open aquifer's wells, or of the region's aquifers, fall in each class.

@@ -21,10 +21,10 @@ Open Monterey County, then East Side Aquifer. It has 41 wells, with 3,100 readin
 
 ## Two wells
 
-![The East Side Aquifer with wells 901 and 10410 selected and their records on the chart](../../static/images/aquiferx/case-wells.webp)
-
 Click well 901, near Salinas at the aquifer's northwest end. Then Shift-click 10410, near Gonzales at the southeast end, to chart both
 (see [Exploring a Region](../start/exploring.md)).
+
+![The East Side Aquifer with wells 901 and 10410 selected and their records on the chart](../../static/images/aquiferx/case-wells.webp)
 
 10410, 299 ft deep, was first read in January 1916, at 126.5 ft. Its level stood between 115 and 120 ft in the 1940s, fell to about 78 ft
 by 1960, and has stayed between 61 and 84 ft since.
@@ -36,18 +36,18 @@ its curve the zigzag in the figure. Its late-year level stayed near sea level th
 
 ## Trends
 
-![The wells colored by their trends over 30 years](../../static/images/aquiferx/case-trends-30.webp)
-
 In November 2026, **Analyze Trends** with its 30-year window puts 19 of the 41 wells in Decline, 9 in Static, 7 in Increase and 6 in
 Extreme Increase (see [Trends](../timeseries/trends.md)). Their median rate is −0.35 ft a year, so the aquifer is classed as Decline.
 
-![The same wells over 10 years](../../static/images/aquiferx/case-trends-10.webp)
+![The wells colored by their trends over 30 years](../../static/images/aquiferx/case-trends-30.webp)
 
 With the window cut to 10 years, it starts in November 2016, near the lows of the storage curve below, and 34 wells are rising: 16 in
 Extreme Increase and 18 in Increase, against 4 Static, 1 Decline and 1 Extreme Decline. One well has no readings two years apart in the
 window, so it shows as Insufficient data. The median rate is +1.58 ft a year, Extreme Increase. The 30-year window takes in the fall from
 1998 to those lows and the rise since. The 10-year window takes in only the rise. The window always ends on the day you open it, so your
 counts may differ a little.
+
+![The same wells over 10 years](../../static/images/aquiferx/case-trends-10.webp)
 
 ## Maps from the measurements
 

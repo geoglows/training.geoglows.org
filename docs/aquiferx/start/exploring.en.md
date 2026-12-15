@@ -29,10 +29,10 @@ selection, click an empty spot in the aquifer.
 
 ## The chart panel
 
-![(C-36-16)29daa- 1 selected in Escalante Valley-Beryl-Enterprise, with its chart under the map and the pointer at February 1992](../../static/images/aquiferx/app-one-well.webp)
-
 The chart shows the well's measurements over time as dots joined by a line. The title gives the data type and the well's name, and the
 unit is at the right end. Point at the chart to see the date and value at that spot, as for February 1992 in the picture.
+
+![(C-36-16)29daa- 1 selected in Escalante Valley-Beryl-Enterprise, with its chart under the map and the pointer at February 1992](../../static/images/aquiferx/app-one-well.webp)
 
 Above the chart, **GSE** adds the well's ground surface elevation, **PCHIP** draws a smooth curve through the measurements, **Trend
 Line** adds a straight best-fit line, and **MAvg** adds a moving average. **View/Edit** opens the measurements in a table where you can

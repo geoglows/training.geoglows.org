@@ -93,10 +93,10 @@ Three buttons at the top right start the analyses. Each appears once there is so
 
 ## Chart panel
 
-![The chart panel](../../static/images/aquiferx/app-chart.webp)
-
 The chart panel opens under the map when you select a well, and plots the measurements of the selected wells. [Exploring a
 Region](exploring.md#the-chart-panel) shows how to read it and what its checkboxes and buttons do.
+
+![The chart panel](../../static/images/aquiferx/app-chart.webp)
 
 The panel can hold more than one chart. When it does, tabs above the chart switch between them:
 

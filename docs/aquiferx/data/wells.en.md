@@ -9,6 +9,9 @@ IDs and any surveyed ground elevations.
 
 ## Uploading a wells file
 
+With **Upload CSV** chosen, the **Add Wells** window asks for the following, from top to bottom. The picture shows it with the Monterey
+County practice wells loaded.
+
 ![Adding wells from a file](../../static/images/aquiferx/data-wells.webp){ width="544" }
 
 1. **Aquifer Assignment.** In a region with more than one aquifer, choose how each well finds its aquifer:

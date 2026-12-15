@@ -71,6 +71,9 @@ months before the well's first reading and after its last (see [Beyond the recor
 
 ## The reservoirs
 
+Each month's inputs go to 18 reservoirs. Their states and the inputs then feed a ridge regression, which gives the well's level for the
+month (see [The readout](#the-readout)).
+
 ![The reservoirs: a month's inputs drive 18 fixed reservoirs, whose states and the inputs feed a fitted ridge regression](../../static/images/aquiferx/impute-network.png)
 
 A reservoir is a network of 64 units whose weights are drawn at random once and never trained. Each month it takes the inputs and its
