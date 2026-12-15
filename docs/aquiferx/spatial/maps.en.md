@@ -1,7 +1,8 @@
 # Viewing the Maps
 
-A set of maps from Spatial Analysis has one map for each date. You open it from the tree, step through the dates with a slider, and
-read the charts made from the maps, such as the change in storage over time.
+Opening a set of maps colors the aquifer by the surface on the date shown, with contours on one color scale for every date, and a
+slider steps through the dates. Charts made from the maps open under them: the change in storage over time, statistics of the wells'
+values on each date, and a cross section along a line you draw.
 
 ## Opening a set of maps
 

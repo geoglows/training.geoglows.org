@@ -1,11 +1,10 @@
 # Regions and Aquifers
 
-Every analysis in Aquifer Analyst runs inside one aquifer of one region. The region's outline bounds the study area and fixes its length
-unit. Its aquifers, each with its own outline, are the units the analyses treat separately: Spatial Analysis interpolates within one
-aquifer's outline, Impute Gaps fills each well from the other wells of its aquifer, and Analyze Trends rates each aquifer by the median
-of its wells. A region with one groundwater system can skip the aquifers and act as one. You set this up in the **Add Data** window:
-create the region, add the aquifer outlines, and, where wells are screened at different depths, give each depth its own aquifer. Wells
-and measurements come next (see [Wells](wells.md) and [Measurements](measurements.md)).
+You import a region from its outline, a GeoJSON file or a zipped shapefile, and choose its name, its length unit and whether it is
+single-unit. Unless it is, you then import its aquifers from a second outline file, with an attribute for each aquifer's name and, if
+you have one, its ID. Where wells at different depths should be mapped apart, each depth can be its own aquifer. All of this happens in
+the **Add Data** window, where the wells and measurements are added afterwards (see [Wells](wells.md) and
+[Measurements](measurements.md)). You can change the region and its aquifers later from the menus in the region tree.
 
 ## The Add Data window
 

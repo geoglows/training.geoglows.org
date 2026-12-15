@@ -1,7 +1,9 @@
 # Exploring a Region
 
-You explore a region by opening it, finding its wells on the map, and plotting their measurements on the chart. A Sample Data region is
-a good place to start.
+Before any analysis, it pays to look at the wells and their records: where the wells are, how many readings each has and over which
+years, and how the water level at each one has changed. The map colors each well by how many readings it has, and the chart plots any
+well you select, or several side by side. Filters hide the wells with short records or with no readings in a span of years. In a region
+with water quality data, the map and chart switch to any other data type.
 
 ## Opening a region and an aquifer
 

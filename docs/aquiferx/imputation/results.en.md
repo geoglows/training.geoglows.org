@@ -1,7 +1,8 @@
 # Reading the Results
 
-A gap-filling model is saved in its aquifer. When you open it, the chart shows each well's filled series beside its readings, and
-how closely MC+LNN matched readings it didn't see. You can also use the model's series to make water table maps.
+Once a model is saved, open it to check its fills before you rely on them. The chart shows each well's filled series against its
+readings, with R² and RMSE from readings hidden while fitting, and Get Info gives the hidden-readings check for the aquifer as a whole.
+A model you trust can then stand in for the readings when you make water table maps.
 
 ## Opening a model
 

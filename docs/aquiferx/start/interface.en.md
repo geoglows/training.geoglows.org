@@ -1,7 +1,8 @@
 # The App Interface
 
-Aquifer Analyst runs in your web browser. Its window has four parts: the control panel on the left, the map, the analysis buttons at
-the top right of the map, and the chart panel under the map.
+Aquifer Analyst runs in your web browser and keeps your data there, with nothing to install and no server that receives your files.
+The window has four parts: the control panel on the left, the map, the three analysis buttons at the top right of the map, and the
+chart panel under the map.
 
 ## Opening the app
 
