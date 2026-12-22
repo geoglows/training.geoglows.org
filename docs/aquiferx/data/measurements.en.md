@@ -35,24 +35,22 @@ in that format, a notice says how many and shows a few. Their rows will be skipp
 
 ![The Columns panel for a file with well IDs only](../../static/images/aquiferx/meas-columns-ids.webp){ width="644" }
 
-The box at the top, **The file has well names or coordinates**, decides how rows find their wells:
+The checkbox at the top, **The file has well names or coordinates**, tells the app how to find the well each row belongs to. The app
+checks it for you if it sees a name or coordinate column in the file, or if the region has no wells yet.
 
-- **Off:** the file has only well IDs, and each one must match a well already in the region. Rows whose well isn't found are listed in a
-  warning and skipped.
-- **On:** the **Columns** panel adds the well name, latitude, longitude and well depth. Rows are matched to the region's wells by ID, name or
-  location (see the next section), and wells that match nothing are created.
+- **Unchecked**, as in the picture above, the app goes by the well ID alone. Each ID must match a well already in the region. Rows that
+  don't match are listed in a warning and skipped.
+- **Checked**, the app can also use the well's name or coordinates, and you choose the columns that hold them. If a row's coordinates
+  don't match any well in the region, the app adds a new well there.
 
-The importer turns the box on if the region has no wells yet, or if the file has a name or coordinate column.
-
-With the box on, the well ID is optional, because a name or a pair of coordinates can identify a well. The file of water quality
-samples below gives each well's ID in the Water Quality Portal, its name in a **Station** column, its latitude and longitude, and its
-depth where the portal has one.
+The picture below shows the box checked, for the practice file of water quality samples. That file gives each well's ID, name (in the
+**Station** column), latitude, longitude and depth.
 
 ![The Columns panel for a file with station names and coordinates](../../static/images/aquiferx/meas-columns-wells.webp){ width="644" }
 
 ### How rows find their wells
 
-With the box on, the **Well matching** panel works out which well each row belongs to. It does this once for each well in the file, and
+With the box checked, the **Well matching** panel works out which well each row belongs to. It does this once for each well in the file, and
 tries these in order:
 
 1. **By ID.** The well ID is the same as the ID of a well in the region. A USGS site number matches with or without its `USGS-` prefix.

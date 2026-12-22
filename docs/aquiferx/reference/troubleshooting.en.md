@@ -104,10 +104,10 @@ date with a month name, such as `15-Jan-2024`, needs the month written as a numb
 
 ### "No measurements match existing wells. Import cannot proceed."
 
-With **The file has well names or coordinates** off, each row's well ID must be the same as the ID of a well already in the region.
+With **The file has well names or coordinates** unchecked, each row's well ID must be the same as the ID of a well already in the region.
 Compare a few IDs in the file with the region's. To see a well's ID, point at it on the map. A spreadsheet that opened the file may have
 changed the IDs, dropping the leading zeros of `0123` or turning a long number such as `373236113111401` into `3.73236E+14`. Keep the
-IDs as text in the spreadsheet. If the file also has well names or coordinates, turn the box on, and rows will find their wells by those
+IDs as text in the spreadsheet. If the file also has well names or coordinates, check the box, and rows will find their wells by those
 or make new ones (see [Measurements](../data/measurements.md#how-rows-find-their-wells)).
 
 ### Depths to water are skipped: the well has no ground surface elevation

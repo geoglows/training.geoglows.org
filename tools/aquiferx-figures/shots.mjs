@@ -881,6 +881,35 @@ if (want('wellcolumns')) {
   await shot('data-well-columns', await topCard());
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
+if (want('meascolumns')) {
+  // Only the Columns panels of Add Measurements, without the imports that adddata and wq run
+  await page.setViewport({ width: 1440, height: 2000, deviceScaleFactor: 2 });
+  await clearMyData();
+  await clickButton('My Data'); await sleep(1000);
+  await (await page.$('input[type=file][accept=".zip"]')).uploadFile(new URL('../../docs/static/files/aquiferx/monterey-county.zip', import.meta.url).pathname);
+  await waitText('Restore backup'); await sleep(800);
+  await clickButton('Restore');
+  await waitText('restored to My Data', 120000); await sleep(800);
+  await clickButton('Done'); await sleep(2000);
+  await clickButton('Add Data'); await sleep(2500);
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll('div.fixed.inset-0 button')].find(x => x.textContent.trim() === 'Monterey County');
+    if (!b.className.includes('bg-blue-600')) b.click();
+  });
+  await sleep(800);
+  await cardButton('Measurements', 'Add Measurements');
+  await upload('monterey-water-levels.csv');
+  await shot('meas-columns-ids', await panelOf('Columns'));
+  await load();
+  await clickButton('My Data'); await sleep(800);
+  await clickButton('Add Data');
+  await (await newRegion('Pajaro Valley', 'pajaro-region.geojson', true))();
+  await cardButton('Measurements', 'Add Measurements');
+  await upload('pajaro-water-quality.csv');
+  await waitText2('Well matching', 60000); await sleep(800);
+  await shot('meas-columns-wells', await panelOf('Columns'));
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+}
 if (want('hub')) {
   // The Add Data window with three regions in My Data, and Oregon chosen: it has wells and several data types, so the cards show counts
   await clearMyData();
