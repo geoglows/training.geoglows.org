@@ -38,7 +38,7 @@ County practice wells loaded.
    most files use. The line under the menu shows where the first well lands, with a check mark if it is inside the region and a warning
    if it is not (see [Coordinate systems](#coordinate-systems)).
 
-4. **Ground surface elevation.** For each well the file gives no elevation, the app looks one up (see
+4. **Ground surface elevation.** If a well has no elevation in the file, the app looks it up from the well's location (see
    [Ground surface elevation](#ground-surface-elevation)).
 
 5. **Save Wells.** Rows without a well ID or usable coordinates are skipped. In a region with aquifers, so are wells that end up in no
@@ -68,8 +68,8 @@ and check the wells on the map after saving.
 Each well's ground surface elevation (GSE) is used in three places: to turn depths to water into water table elevations, in the USGS
 water level download (for the same reason), and for the **GSE** line on the chart.
 
-The app looks up an elevation for every well the file doesn't give one: all the wells if the file has no elevation column, and otherwise
-the wells whose cell is blank or 0. The lookup starts once the well ID and coordinates are mapped and the wells land inside the region.
+The app looks up the elevation of any well that has none in the file. If the file has no elevation column, that is all of the wells.
+Otherwise, it is the wells whose elevation is blank or 0. The lookup starts once the well ID and coordinates are mapped and the wells land inside the region.
 
 When all the wells are in the United States, the lookup reads USGS 3DEP elevations from the
 [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/){:target="_blank"}. These are map tiles at about 15 m resolution, and
