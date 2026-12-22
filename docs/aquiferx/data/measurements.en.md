@@ -161,21 +161,37 @@ will be slightly low, because blank lines aren't counted.
 
 ## Downloading water levels from the USGS
 
-If your region is in the United States, you can also download water levels from the USGS. The region needs to have its wells first,
-and the **USGS Levels** button doesn't appear until it does.
+If your region is in the United States, you can download water levels from the US Geological Survey (USGS) instead of uploading a file.
+The wells need to be in the region first, and they need USGS IDs, such as `USGS-373236113111401`. Wells you added with
+**USGS Download** already have them (see [Wells](wells.md#downloading-wells-from-the-usgs)). For wells from another source, the site number
+alone also works, without `USGS-` in front. So do IDs in the same form from agencies that share their data with the USGS, such as
+`AZ014-` and a site number. Wells with any other kind of ID are left out of the download.
 
-Choose **USGS Levels** to download the water levels the USGS has for the region's wells. Use **Download Scope** to get only one aquifer's
-wells. It works for wells whose IDs are USGS monitoring location IDs, such as `USGS-373236113111401` from a
-[USGS well download](wells.md#downloading-wells-from-the-usgs), or the same number without the prefix. IDs of other agencies in the same
-form, such as `AZ014-…`, work too. It needs the same API key as the well download.
+In the **Add Measurements** window, choose **USGS Levels**. This button appears only when the region is in the United States and has wells.
 
-The USGS reports depth to water below the land surface. The app converts each depth to a water table elevation using the well's ground
-surface elevation, so measurements at wells without one are dropped.
+![The Add Measurements window with USGS Levels chosen](../../static/images/aquiferx/meas-usgs.webp){ width="544" }
 
-After the download, a **Data Quality Report** counts the records received, kept and dropped. It lists what it fixed, such as dates with
-no day, which it sets to the first of the month. It also lists what it dropped: dates it couldn't read, impossible values, repeated
-measurements on the same date, and wells without an elevation. The **Data Range** box shows the first and last dates, and its **Trim** button keeps only
-the measurements between the dates you set.
+If the region has more than one aquifer, **Download Scope** lets you get the water levels for all its wells or for the wells in one aquifer.
+**API Key** is the same key as for downloading wells. You can leave it blank for a small region. Then click
+**Download USGS Measurements**.
 
-To update a region's USGS water levels later, download again with **Add new only**. Use **Add and update** to also pick up values the
-USGS has revised.
+When the download finishes, the window shows what it found. The picture shows a download for a region with 120
+USGS wells in Oregon, 110 of which had water levels.
+
+![The window after a download, with the Data Range box and the Data Quality Report](../../static/images/aquiferx/meas-usgs-done.webp){ width="544" }
+
+**Data Range** gives the first and last dates, the number of measurements and the number of wells. If you want only some of the years,
+change **Start Date** and **End Date** and click **Trim**.
+
+The **Data Quality Report** shows how many measurements were received, kept and dropped, and gives the reason for each kind of problem.
+In the picture, three were dropped because the well already had a measurement on the same date. Measurements are also dropped if the date
+can't be read or the value is impossible. If a date has no day, the app sets it to the first of the month and lists it as fixed.
+
+The USGS gives water levels as depths below the ground. The app converts them to water table elevations with each well's ground surface
+elevation, so measurements at a well without one are dropped too.
+
+Once you are satisfied with the data, click **Save Measurements**.
+
+To bring the water levels up to date later, download them again. The window then asks what to do with measurements the region already has
+(see [Measurements already in the region](#measurements-already-in-the-region)). **Add new only** adds just the new ones. **Add and update**
+also picks up any values the USGS has corrected.

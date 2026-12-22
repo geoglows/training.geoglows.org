@@ -881,6 +881,42 @@ if (want('wellcolumns')) {
   await shot('data-well-columns', await topCard());
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
+if (want('usgslevels')) {
+  // Add Measurements with USGS Levels, before and after a real download (one request to the USGS, no key). The wells are
+  // the Oregon sample's, in a My Data region made from the app repo's copy, without its measurements.
+  const fs = await import('fs'), os = await import('os'), path = await import('path');
+  const { execFileSync } = await import('child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aqx-usgs-')), id = 'oregon-usgs';
+  const from = new URL('../../../aquiferx/public/data/oregon/', import.meta.url).pathname;
+  fs.mkdirSync(path.join(tmp, id));
+  for (const f of ['region.geojson', 'aquifers.geojson', 'wells.csv']) fs.copyFileSync(from + f, path.join(tmp, id, f));
+  fs.writeFileSync(path.join(tmp, id, 'region.json'), JSON.stringify({ ...JSON.parse(fs.readFileSync(from + 'region.json', 'utf8')), id }));
+  execFileSync('zip', ['-qr', 'oregon.zip', id], { cwd: tmp });
+  await page.setViewport({ width: 1440, height: 2000, deviceScaleFactor: 2 });
+  await clearMyData();
+  await clickButton('My Data'); await sleep(1000);
+  await (await page.$('input[type=file][accept=".zip"]')).uploadFile(path.join(tmp, 'oregon.zip'));
+  await waitText('Restore backup'); await sleep(800);
+  await clickButton('Restore');
+  await waitText('restored to My Data', 60000); await sleep(800);
+  await clickButton('Done'); await sleep(2000);
+  await clickButton('Add Data'); await sleep(1500);
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll('div.fixed.inset-0 button')].find(x => x.textContent.trim() === 'Oregon');
+    if (!b.className.includes('bg-blue-600')) b.click();
+  });
+  await sleep(800);
+  await cardButton('Measurements', 'Add Measurements');
+  await clickButton('USGS Levels');
+  await shot('meas-usgs', await topCard());
+  await clickButton('Download USGS Measurements');
+  await page.waitForFunction(() => /Data Quality Report|USGS download failed/.test(document.body.innerText), { timeout: 60000 });
+  await sleep(800);
+  console.log(await page.evaluate(() => [...document.querySelectorAll('div.fixed.inset-0 > div.bg-white')].pop().innerText.replace(/\n+/g, ' | ')));
+  await shot('meas-usgs-done', await topCard());
+  fs.rmSync(tmp, { recursive: true });
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+}
 if (want('meascolumns')) {
   // Only the Columns panels of Add Measurements, without the imports that adddata and wq run
   await page.setViewport({ width: 1440, height: 2000, deviceScaleFactor: 2 });
