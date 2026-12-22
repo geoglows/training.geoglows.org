@@ -23,8 +23,9 @@ In a region with more than one aquifer, choose the **Aquifer Assignment** first.
 measurement the aquifer of its well, and you almost always want it. The other two choices put every measurement in one aquifer, or take
 the aquifer from a column in the file.
 
-Then click **Choose File** and pick the CSV file. The window fills in with the panels below. Each one shows what the importer guessed,
-and you can change any of it before you click **Save Measurements**.
+Then click **Choose File** and pick the CSV file. The app reads the file and works out which columns hold the wells, the dates and the
+measurements. More settings then appear under the file name, showing what it found. Check them, and change anything the app got wrong,
+before you click **Save Measurements**. The sections below cover the settings one at a time.
 
 ### Columns
 
