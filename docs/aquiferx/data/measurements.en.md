@@ -117,13 +117,14 @@ skipped, and the summary after saving says how many.
 ### Duplicates
 
 If the file has more than one row for a well on the same date, a notice says how many. Choose what to keep: **Average duplicates** (the
-default), **Keep maximum** or **Keep all**. The report after saving lists each one with the value it became (see [Saving](#saving)).
+default), **Keep maximum** or **Keep all**. After saving, you can download a list of these rows (see
+[Saving](#saving)).
 
 ![More than one water level on the same date at some wells](../../static/images/aquiferx/meas-duplicates.webp){ width="644" }
 
 In the Monterey County water levels, 69 well-dates have two or three readings, taken at different times of day. At 54 of them the
 readings are equal, and at 14 of the other 15 they differ by 0.05 ft or less. The last pair is 2.29 ft apart and worth a look. The
-report gives its row in the file.
+downloaded list gives its rows in the file.
 
 ### Measurements already in the region
 
@@ -138,15 +139,23 @@ one if it is for the same well on the same date.
 
 ![The summary after saving](../../static/images/aquiferx/data-levels-done.webp){ align=right width="480" }
 
-Once your choices are complete, click **Save Measurements**. This saves the measurements, any new wells and any new custom types. The
-window then shows a summary: wells created and
-matched, measurements saved for each type, and duplicates combined. Below that it counts what was left out, and why: new wells outside
-every aquifer, rows whose well couldn't be found, dates that couldn't be read, values that aren't numbers, depths at wells without an
-elevation, and measurements the region already had (which **Add new only** skips and **Add and update** overwrites).
+Once your choices are complete, click **Save Measurements**. The app saves the measurements, along with any new wells and custom types. It
+then shows a summary of what was imported: how many wells were added or matched, and how many measurements were saved for each data type.
 
-The **Download the details, row by row (CSV)** button saves those rows to a CSV file, one line each. Each line has the row's number as a spreadsheet shows it, the
-well, date, data type and value, and what happened to it, such as `averaged to 24.5`, `skipped` or `replaced 23.9`. The importer skips
-blank lines, so in a file with blank lines the row numbers fall behind the spreadsheet's by one for each blank line above.
+Some rows of your file may not have been imported as they were. For example, a row is skipped if its date can't be read, its value isn't
+a number, or its well isn't in the region. Two rows for the same well and date may have been averaged. The summary counts these rows and
+gives the reason.
+
+To see exactly which rows they were, click **Download the details, row by row (CSV)**. The button appears only if there are such rows. It
+downloads a file you can open in a spreadsheet, with a line for each row that was skipped or changed. Each line gives:
+
+- the reason, such as `Date not read` or `Well not found`
+- the row's number in your file
+- the well, date, data type and value
+- what the app did with it, such as `skipped` or `averaged to 24.5`
+
+Use the row numbers to find and fix the problems in your file, and then import it again. If your file has blank lines, the row numbers
+will be slightly low, because blank lines aren't counted.
 
 <div style="clear: both"></div>
 
