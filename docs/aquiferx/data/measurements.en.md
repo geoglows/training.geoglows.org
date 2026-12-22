@@ -46,8 +46,8 @@ Some files hold both the wells and their measurements, as water quality files of
 ID or name, along with the date and the measured values. For a file like this, check **File includes both well locations and
 measurements**. The app then adds any wells that aren't in the region yet, and imports the measurements for all of them.
 
-Choose the latitude and longitude columns, and the well ID, name and depth columns if the file has them. The picture shows the practice
-file of water quality samples, which has all five.
+For this case, choose the latitude and longitude columns, and the well ID, name and depth columns if the file has them. The picture shows
+the practice file of water quality samples, which has all five.
 
 ![The Columns panel for a file with well locations and measurements](../../static/images/aquiferx/meas-columns-wells.webp){ width="644" }
 
