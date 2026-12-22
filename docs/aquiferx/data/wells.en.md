@@ -7,9 +7,9 @@ To start, open the Add Data window, choose the region, and click **Add Wells** o
 the **Add Wells** window lets you choose between **Upload CSV** and **USGS Download**. For a region anywhere else, it goes straight to
 uploading a file.
 
-If you don't have a wells file, the app can make the wells from your measurements file instead, as long as that file has well names or
-coordinates (see [Measurements](measurements.md#how-rows-find-their-wells)). When you do have a wells file, import it first, because it
-carries your own well IDs and any surveyed ground elevations.
+Sometimes the wells and their measurements come together in one file, which is typical of water quality data. Each row then gives a
+well's location along with what was measured there. You don't need to add the wells first in that case. Import the file as measurements,
+and the app adds the wells from it (see [Measurements](measurements.md#how-rows-find-their-wells)).
 
 ## Uploading a wells file
 

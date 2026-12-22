@@ -1,7 +1,7 @@
 # Measurements
 
-With the wells in place, you can add what was measured in them. This page shows how to import measurements from a file, and how to
-download water levels from the USGS.
+Measurements are the dated values recorded at each well, such as water levels or nitrate concentrations. This page shows how to import
+them from a file, and how to download water levels from the USGS.
 
 To start, open the Add Data window, choose the region, and click **Add Measurements** on the **Measurements** card. The window offers up
 to three sources:
@@ -11,7 +11,8 @@ to three sources:
 - **Water Quality (WQP)**, water quality results from the Water Quality Portal, in a region in the United States. The
   [Water Quality](water-quality.md#downloading-from-the-water-quality-portal) page covers it.
 
-A region with no wells can still take a measurements file, if the file has well names or coordinates. The import then makes the wells.
+The region doesn't need to have wells yet if your file combines wells and measurements, as water quality files typically do. When the
+rows include each well's coordinates, the import adds any wells the region doesn't have.
 
 ![The top of the Add Measurements window, with a file of water levels chosen](../../static/images/aquiferx/meas-top.webp){ width="704" }
 
