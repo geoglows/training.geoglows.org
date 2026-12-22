@@ -30,7 +30,7 @@ regions you add are stored by your browser on your computer, and you keep a copy
 - explore the ready-made Sample Data regions without loading anything
 - bring in your own regions, aquifer outlines, wells and measurements from CSV, GeoJSON and shapefiles, in the coordinate system they
   came in
-- download wells and water levels from the USGS, and water quality samples from the Water Quality Portal
+- in the United States, download wells and water levels from the USGS, and water quality samples from the Water Quality Portal
 - plot the record of one well or several, with a smooth curve through the measurements, the ground surface, a trend line and a moving
   average
 - classify wells and aquifers by how fast their water levels are rising or falling

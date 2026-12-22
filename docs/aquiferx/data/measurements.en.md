@@ -1,7 +1,7 @@
 # Measurements
 
 Measurements are the dated values recorded at each well, such as water levels or nitrate concentrations. This page shows how to import
-them from a file, and how to download water levels from the USGS.
+them from a file, and how to download water levels from the USGS if the region is in the United States.
 
 To start, open the Add Data window, choose the region, and click **Add Measurements** on the **Measurements** card. The window offers up
 to three sources:
@@ -141,7 +141,10 @@ blank lines, so in a file with blank lines the row numbers fall behind the sprea
 
 ## Downloading water levels from the USGS
 
-Choose **USGS Levels** to download the water levels the USGS has measured in the region's wells. Use **Download Scope** to get only one aquifer's
+If your region is in the United States, you can also download water levels from the USGS. The region needs to have its wells first,
+and the **USGS Levels** button doesn't appear until it does.
+
+Choose **USGS Levels** to download the water levels the USGS has for the region's wells. Use **Download Scope** to get only one aquifer's
 wells. It works for wells whose IDs are USGS monitoring location IDs, such as `USGS-373236113111401` from a
 [USGS well download](wells.md#downloading-wells-from-the-usgs), or the same number without the prefix. IDs of other agencies in the same
 form, such as `AZ014-…`, work too. It needs the same API key as the well download.

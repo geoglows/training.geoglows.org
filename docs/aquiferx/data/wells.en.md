@@ -115,8 +115,11 @@ To fix it, tell the app which aquifer each well is in:
 
 ## Downloading wells from the USGS
 
-Choose **USGS Download** to get the groundwater sites that the USGS Water Data service lists inside the region's aquifers. Set **Download Scope**
-to **Selected Aquifer** to get only one aquifer's wells. Each well gets:
+If your region is in the United States, you can download its wells from the US Geological Survey (USGS) instead of uploading a file. The
+**USGS Download** button doesn't appear for regions in other countries.
+
+In the **Add Wells** window, choose **USGS Download**. It gets the wells the USGS lists inside the region's aquifers. To get only one
+aquifer's wells, set **Download Scope** to **Selected Aquifer**. Each well comes with:
 
 - its USGS monitoring location ID, such as `USGS-373236113111401`, as the well ID
 - the USGS site name
