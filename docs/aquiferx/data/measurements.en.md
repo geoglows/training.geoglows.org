@@ -38,8 +38,9 @@ say whether your file identifies the wells by ID or by name. (This choice doesn'
 
 ![The Columns panel for a file with measurements only](../../static/images/aquiferx/meas-columns-ids.webp){ width="644" }
 
-Rows for wells that aren't in the region are skipped. A notice under the file name lists those wells, so you can add them first if you
-need to.
+If your file has measurements for a well that isn't in the region, the app can't import them, because it has no well to attach them to. A
+yellow warning says how many measurements this affects and names some of the wells. You can go ahead and save the rest. To import them
+all, close the window, add the missing wells (see [Wells](wells.md)), and choose the measurements file again.
 
 If your file also gives the location of each well, check **File includes both well locations and measurements**. The app can then add the
 wells the region doesn't have. Choose the latitude and longitude columns, and the well ID, name and depth columns if the file has them.
