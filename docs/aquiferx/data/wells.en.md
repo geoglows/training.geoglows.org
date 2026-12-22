@@ -102,11 +102,16 @@ depths tell them apart, but their hole depth is the same.
 
 ### Wells inside two aquifer outlines
 
-With **Assign by location**, a well inside more than one aquifer outline can't be placed, because its location doesn't say which aquifer
-it is in. A red notice counts these wells, and **Save Wells** stays off. The **Download the list of wells (CSV)** button saves them, one line per
-well, with the IDs of the aquifers around it and the well's ID, name, coordinates and row in the file. Outlines overlap when an aquifer
-is split by depth (see [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)). In that case, give the file an Aquifer
-ID column and use it.
+Aquifer outlines can overlap, most often when you have made a separate aquifer for each depth (see
+[Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)). If you choose **Assign by location** and a well is inside two
+outlines, the app can't tell which of the two aquifers the well belongs to. A red notice then says how many wells have this problem, and
+you can't save until it is fixed.
+
+To fix it, tell the app which aquifer each well is in:
+
+1. In the red notice, click **Download the list of wells (CSV)** to see which wells they are and which aquifers each one is inside.
+2. In your own wells file, add a column with the aquifer ID of every well.
+3. Choose the file again, this time with **Use aquifer_id column from CSV**.
 
 ## Downloading wells from the USGS
 
@@ -137,9 +142,14 @@ The download brings the wells without their measurements. To add those, use **US
 
 ### Wells in two aquifers in a download
 
-The download places each well in the aquifer whose outline it falls inside. A well inside more than one outline, as where an aquifer is
-split by depth (see [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)), can't be placed that way, so the download
-leaves it out, unless the region already has it. An amber notice counts these wells. The **Download the list of wells (CSV)** button saves them as
-a wells file: ID, name, latitude, longitude, ground surface elevation, depth, an empty `aquifer_id` column, and the aquifers whose
-outlines hold the well. Fill in each well's aquifer, by its depth if the aquifer is split by depth, and add the file with
-**Upload CSV** and **Use aquifer_id column from CSV**.
+The download puts each well in the aquifer whose outline it is inside. If a well is inside two outlines, the app can't tell which aquifer
+it belongs to, as when you have made a separate aquifer for each depth (see
+[Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)). The download leaves these wells out, and an amber notice says
+how many there are. Wells the region already has are not affected.
+
+To add the wells that were left out:
+
+1. In the amber notice, click **Download the list of wells (CSV)**. The list is a wells file with everything filled in except the aquifer.
+2. Open it in a spreadsheet and fill in the `aquifer_id` column. The list shows which aquifers each well is inside, and its depth if the
+   USGS has it, to help you choose.
+3. Back in the **Add Wells** window, choose **Upload CSV** and **Use aquifer_id column from CSV**, and pick the file.

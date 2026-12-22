@@ -68,8 +68,8 @@ and choose **Use aquifer_id column from CSV**, which places each well by its ID 
 
 ### Save Wells or Save Measurements stays off: wells inside more than one aquifer outline
 
-Where outlines overlap, as where an aquifer is split by depth, a well can't be placed by its location. Download the list the notice
-offers, give each well its aquifer, and add the wells from a file with an Aquifer ID column (see
+Some of the wells are inside two aquifer outlines, so the app can't tell which aquifer they belong to. Click **Download the list of
+wells (CSV)** in the notice to see which wells they are, and add them from a wells file with an Aquifer ID column (see
 [Wells](../data/wells.md#wells-inside-two-aquifer-outlines)).
 
 ## Tables

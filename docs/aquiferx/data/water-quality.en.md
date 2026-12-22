@@ -113,10 +113,10 @@ another depth) to that well's record.
 
 When you are happy with the results, click **Save Measurements** to add them to the region.
 
-A site inside more than one aquifer outline, as where an aquifer is split by depth, can't be placed by its location. Unless the region
-already has it, the download leaves it out with its results, as a [USGS well download](wells.md#wells-in-two-aquifers-in-a-download)
-does. The **Download the list of wells (CSV)** button saves those sites with their depths and an empty `aquifer_id` column. Add them with
-**Add Wells** and their aquifer IDs, then download again, and their results will match the wells by ID.
+If a new site is inside two aquifer outlines, the app can't tell which aquifer it belongs to, so the download leaves out the site and its
+results. A notice says how many sites were left out. To add them, click **Download the list of wells (CSV)** in the notice, fill in the
+`aquifer_id` column, and add the file with **Add Wells** (see [Wells](wells.md#wells-in-two-aquifers-in-a-download)). Then run the
+download again, and it finds the wells by their IDs.
 
 ## Custom data types
 

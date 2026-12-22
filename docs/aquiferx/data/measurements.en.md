@@ -75,9 +75,10 @@ well's depth comes from the **Well depth** column if the file has one (see [Well
 elevation is looked up as for [uploaded wells](wells.md#ground-surface-elevation). In a region with aquifers, it goes in the aquifer it
 falls inside. If it falls inside no aquifer, the well isn't made and its rows are skipped.
 
-A new well inside more than one aquifer outline can't be placed, because its location doesn't say which aquifer it is in. A red notice
-in the matching panel counts these wells, **Save Measurements** stays off, and **Download the list of wells (CSV)** saves them. Add them
-first with [Add Wells](wells.md#wells-inside-two-aquifer-outlines) and an Aquifer ID column, then choose the file again.
+If a new well is inside two aquifer outlines, the app can't tell which aquifer it belongs to. A red notice in the **Well matching** panel
+says how many wells have this problem, and you can't save until it is fixed. Click **Download the list of wells (CSV)** in the notice to
+see which wells they are. Add those wells first, from a wells file with an Aquifer ID column (see
+[Wells](wells.md#wells-inside-two-aquifer-outlines)), and then choose the measurements file again.
 
 ### Data columns
 

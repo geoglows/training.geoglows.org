@@ -80,9 +80,9 @@ separately, make each depth its own aquifer, with its own wells and water table 
 
 To do that, put the outline in the aquifer file once for each depth, as separate shapes with their own names and IDs, such as
 `Salinas 180 ft` and `Salinas 400 ft`. Then add the wells from a file with an Aquifer ID column that gives each well the ID of its depth,
-and choose **Use aquifer_id column from CSV** (see [Wells](wells.md#uploading-a-wells-file)). A well inside both outlines can't be placed
-by its location. The **Assign by location** option refuses it, and a USGS or Water Quality Portal download leaves it out and lists it with its
-depth (see [Wells](wells.md#wells-in-two-aquifers-in-a-download)). Give such wells an Aquifer ID and add them from a file.
+and choose **Use aquifer_id column from CSV** (see [Wells](wells.md#uploading-a-wells-file)). The other ways
+of adding wells go by location, and a well inside both outlines could belong to either aquifer (see
+[Wells](wells.md#wells-inside-two-aquifer-outlines)).
 
 A single-unit region has only one aquifer, so leave single-unit off for a region you will split by depth.
 
