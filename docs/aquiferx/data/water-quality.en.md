@@ -111,7 +111,7 @@ portal's site ID, which starts with the code of the agency that runs the site, a
 download doesn't match by name or proximity, because that could join a nested well (at the same place as a well in the region, but at
 another depth) to that well's record.
 
-The **Save Measurements** button saves the results, as for an upload.
+When you are happy with the results, click **Save Measurements** to add them to the region.
 
 A site inside more than one aquifer outline, as where an aquifer is split by depth, can't be placed by its location. Unless the region
 already has it, the download leaves it out with its results, as a [USGS well download](wells.md#wells-in-two-aquifers-in-a-download)

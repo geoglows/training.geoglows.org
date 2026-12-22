@@ -13,12 +13,12 @@ and the app adds the wells from it (see [Measurements](measurements.md#how-rows-
 
 ## Uploading a wells file
 
-With **Upload CSV** chosen, the **Add Wells** window asks for the following, from top to bottom. The picture shows it with the Monterey
-County practice wells loaded.
+With **Upload CSV** chosen, work through the **Add Wells** window from top to bottom. The picture shows it with the Monterey County
+practice wells loaded.
 
 ![Adding wells from a file](../../static/images/aquiferx/data-wells.webp){ width="544" }
 
-1. **Aquifer Assignment.** Choose how each well finds its aquifer:
+1. Under **Aquifer Assignment**, choose how each well finds its aquifer:
     - **Use aquifer_id column from CSV**, if the file has a column of aquifer IDs that match the region's
     - **Assign all to one aquifer**, which you pick from a list
     - **Assign by location**, which puts each well in the aquifer whose outline it falls inside
@@ -26,7 +26,7 @@ County practice wells loaded.
     These choices appear only when the region has more than one aquifer. Otherwise, all the wells go to the region's one aquifer, or to
     the region itself if it is single-unit.
 
-2. **Choose File.** Pick the CSV file. The **Map Well Columns** window asks which column holds the well ID, name, latitude, longitude,
+2. Click **Choose File** and pick the CSV file. The **Map Well Columns** window opens and asks which column holds the well ID, name, latitude, longitude,
    ground surface elevation, well depth and, if you chose the aquifer_id column, the aquifer ID. The ID, latitude and longitude are
    required.
 
@@ -34,15 +34,16 @@ County practice wells loaded.
 
     Click **Done** to go back to the **Add Wells** window. If you picked the wrong column, click **Edit Column Mapping** there.
 
-3. **Coordinate system.** Check that the system in the menu is the one your file uses. It starts at latitude and longitude, which
+3. Under **Coordinate system**, check that the system in the menu is the one your file uses. It starts at latitude and longitude, which
    most files use. The line under the menu shows where the first well lands, with a check mark if it is inside the region and a warning
    if it is not (see [Coordinate systems](#coordinate-systems)).
 
-4. **Ground surface elevation.** If a well has no elevation in the file, the app looks it up from the well's location (see
-   [Ground surface elevation](#ground-surface-elevation)).
+4. If any wells have no ground surface elevation in the file, the app now looks it up from their locations. You can follow its progress
+   in the window (see [Ground surface elevation](#ground-surface-elevation)).
 
-5. **Save Wells.** Rows without a well ID or usable coordinates are skipped. In a region with aquifers, so are wells that end up in no
-   aquifer, such as wells outside every outline when you assign by location. A notice in the window counts them before you save.
+5. Once your choices are complete, click **Save Wells** to add the wells to the region. Any row without a well ID or usable coordinates
+   is skipped. So is any well that doesn't belong to one of the region's aquifers, and a notice above the button tells you beforehand how
+   many of those there are.
 
 When the region already has wells, an **Import Mode** choice appears above the file:
 
@@ -119,7 +120,7 @@ The USGS limits how often its service can be called. Without a key it allows 30 
 a free key from api.data.gov, which **Get a free key** links to, it allows 1,000. Paste the key in **API Key**, and the browser
 remembers it.
 
-The **Download All** button gets the wells and shows how many it found, and the **Save Wells** button adds them. Once the region has USGS wells, **Refresh**
+Click **Download All** to get the wells. The window shows how many it found. Then click **Save Wells** to add them to the region. Once the region has USGS wells, **Refresh**
 gets the list again and keeps only the wells the region doesn't have yet.
 
 ![Downloading wells from the USGS](../../static/images/aquiferx/data-wells-usgs.webp){ width="544" }

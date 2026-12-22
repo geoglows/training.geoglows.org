@@ -23,7 +23,7 @@ This window only adds data. To rename or delete, use the menus in the region tre
 
 ![Creating a region](../../static/images/aquiferx/data-new-region.webp){ align=right width="480" }
 
-The **Add Region** button opens the **Create New Region** window:
+Click **Add Region** to open the **Create New Region** window, and fill in the following:
 
 - **Region Name.** The name the region has in the region list, such as "Monterey County". Under it is the folder name the region will
   have in backups.
@@ -32,7 +32,7 @@ The **Add Region** button opens the **Create New Region** window:
 - **Single-unit region.** Off by default. See the next section.
 
 Click **Next** and pick the outline, a GeoJSON file or a zipped shapefile (see [Preparing Your Files](preparing-files.md#outlines)).
-The **Create Region** button saves the region and selects it in the Add Data window.
+Then click **Create Region**. The app saves the region and selects it in the Add Data window, ready for the next step.
 
 <div style="clear: both"></div>
 

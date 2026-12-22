@@ -152,10 +152,10 @@ The last step asks for a **Title**, made of letters, numbers, spaces, hyphens an
 `escalante_valley_beryl_enterprise/raster_wte_kriging.json`, with *Name already exists* if the aquifer already has maps of that data
 type with that title. The **Options Summary** box repeats the settings.
 
-The **Run Analysis** button starts the run, and a progress bar follows it through the wells and the maps. The run works in the background, so the
+Once your choices are complete, click **Run Analysis**. A progress bar follows the run through the wells and the maps. The run works in the background, so the
 page stays responsive. **Cancel** stops it without saving anything. Maps at the start or end of the range with no well values at all are
 dropped.
 
 When the run ends, the wizard gives the number of maps, the first and last dates and the aquifer. If the Nested Wells step ran, it
-also says how many places had more than one well and how many wells it left out. The **View Results** button opens the maps (see
+also says how many places had more than one well and how many wells it left out. Click **View Results** to open the maps (see
 [Viewing the Maps](maps.md)).

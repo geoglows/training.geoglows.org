@@ -126,7 +126,8 @@ one if it is for the same well on the same date.
 
 ![The summary after saving](../../static/images/aquiferx/data-levels-done.webp){ align=right width="480" }
 
-The **Save Measurements** button saves the measurements, any new wells and any new custom types. Then it shows a summary: wells created and
+Once your choices are complete, click **Save Measurements**. This saves the measurements, any new wells and any new custom types. The
+window then shows a summary: wells created and
 matched, measurements saved for each type, and duplicates combined. Below that it counts what was left out, and why: new wells outside
 every aquifer, rows whose well couldn't be found, dates that couldn't be read, values that aren't numbers, depths at wells without an
 elevation, and measurements the region already had (which **Add new only** skips and **Add and update** overwrites).
