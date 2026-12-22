@@ -29,36 +29,38 @@ before you click **Save Measurements**. The sections below cover the settings on
 
 ### Columns
 
-The **Columns** panel shows which column holds the well, the date and, if there is one, the aquifer ID. It also shows the
-**Date Format** the importer guessed from the dates (see [Preparing Your Files](preparing-files.md#dates)). If some dates can't be read
-in that format, a notice says how many and shows a few. Their rows will be skipped.
+In the **Columns** panel, choose which column of your file holds each item. The app fills in its best guess from the column names, and you
+can change any of them. The items with a red star are required.
 
-![The Columns panel for a file with well IDs only](../../static/images/aquiferx/meas-columns-ids.webp){ width="644" }
+Most measurements files are for wells that are already in the region. For these, leave **File includes both well locations and
+measurements** unchecked. You then choose only two columns here: one that says which well each row is for, and the date. Use **Match wells by** to
+say whether your file identifies the wells by ID or by name. (This choice doesn't appear if the region's wells have no names.)
 
-The checkbox at the top, **The file has well names or coordinates**, tells the app how to find the well each row belongs to. The app
-checks it for you if it sees a name or coordinate column in the file, or if the region has no wells yet.
+![The Columns panel for a file with measurements only](../../static/images/aquiferx/meas-columns-ids.webp){ width="644" }
 
-- **Unchecked**, as in the picture above, the app goes by the well ID alone. Each ID must match a well already in the region. Rows that
-  don't match are listed in a warning and skipped.
-- **Checked**, the app can also use the well's name or coordinates, and you choose the columns that hold them. If a row's coordinates
-  don't match any well in the region, the app adds a new well there.
+Rows for wells that aren't in the region are skipped. A notice under the file name lists those wells, so you can add them first if you
+need to.
 
-The picture below shows the box checked, for the practice file of water quality samples. That file gives each well's ID, name (in the
-**Station** column), latitude, longitude and depth.
+If your file also gives the location of each well, check **File includes both well locations and measurements**. The app can then add the
+wells the region doesn't have. Choose the latitude and longitude columns, and the well ID, name and depth columns if the file has them.
+The picture shows the practice file of water quality samples, which has all five.
 
-![The Columns panel for a file with station names and coordinates](../../static/images/aquiferx/meas-columns-wells.webp){ width="644" }
+![The Columns panel for a file with well locations and measurements](../../static/images/aquiferx/meas-columns-wells.webp){ width="644" }
+
+In both cases, check that **Date Format** matches the dates in your file (see [Preparing Your Files](preparing-files.md#dates)). If some
+dates can't be read in that format, a notice says how many and shows a few, and their rows are skipped.
 
 ### How rows find their wells
 
-With the box checked, the **Well matching** panel works out which well each row belongs to. It does this once for each well in the file, and
-tries these in order:
+When the file includes well locations, some of its wells may already be in the region. The **Well matching** panel works out which ones are,
+and which are new. For each well in the file, it tries these in order:
 
 1. **By ID.** The well ID is the same as the ID of a well in the region. A USGS site number matches with or without its `USGS-` prefix.
 2. **By name.** The name is the same as a well's name, ignoring capitals, spaces and punctuation.
 3. **By proximity.** The coordinates are within the **Proximity threshold** of a well, 100 m unless you change it. The nearest well
    wins.
 4. **New.** The coordinates match no well, so a new well is made at that spot.
-5. **Unmatched.** No ID or name matches, and there are no coordinates. These rows are skipped.
+5. **Unmatched.** No ID or name matches, and the row has no coordinates. These rows are skipped.
 
 The coordinates go through the same **Coordinate system** picker as in [Add Wells](wells.md#coordinate-systems). The counts along the
 bottom show how the wells were matched. After you change the threshold or the coordinate system, click **Re-match** to run the matching

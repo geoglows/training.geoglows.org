@@ -105,7 +105,7 @@ If your coordinates are in a projected system, such as UTM, the importer finds t
 ### Measurements
 
 Each row of a measurements file has a date, a value, and something that says which well the value belongs to: a well ID, a well name,
-or coordinates. The app matches the row to a well in the region, or makes a new well from the name and coordinates.
+or coordinates. The app matches the row to a well in the region, or adds a new well if the row has coordinates.
 
 | Column | Needed | What the app uses it for |
 |--------|--------|--------------------------|
