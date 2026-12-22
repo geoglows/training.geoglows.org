@@ -1,11 +1,15 @@
 # Wells
 
-On the **Wells** card of the Add Data window, click **Add Wells**. For a region in the United States there are two ways to add wells:
-**Upload CSV** and **USGS Download**. Elsewhere you upload a file.
+Once a region is set up, the next step is to add its wells. This page shows how to import them from a file of your own, or download
+them from the USGS if the region is in the United States.
 
-Wells can also come in with their measurements, if the measurements file has well names or coordinates (see
-[Measurements](measurements.md#how-rows-find-their-wells)). If you have a separate wells file, use it, because it carries your own well
-IDs and any surveyed ground elevations.
+To start, open the Add Data window, choose the region, and click **Add Wells** on the **Wells** card. For a region in the United States,
+the **Add Wells** window lets you choose between **Upload CSV** and **USGS Download**. For a region anywhere else, it goes straight to
+uploading a file.
+
+If you don't have a wells file, the app can make the wells from your measurements file instead, as long as that file has well names or
+coordinates (see [Measurements](measurements.md#how-rows-find-their-wells)). When you do have a wells file, import it first, because it
+carries your own well IDs and any surveyed ground elevations.
 
 ## Uploading a wells file
 

@@ -1,6 +1,10 @@
 # Measurements
 
-On the **Measurements** card of the Add Data window, click **Add Measurements**. The window offers up to three sources:
+With the wells in place, you can add what was measured in them. This page shows how to import measurements from a file, and how to
+download water levels from the USGS.
+
+To start, open the Add Data window, choose the region, and click **Add Measurements** on the **Measurements** card. The window offers up
+to three sources:
 
 - **Upload CSV**, for your own files
 - **USGS Levels**, water levels for wells with USGS IDs, in a region in the United States that has wells

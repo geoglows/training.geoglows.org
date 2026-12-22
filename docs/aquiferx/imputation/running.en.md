@@ -1,7 +1,9 @@
 # Running an Imputation
 
-**Impute Gaps** is at the top right once an aquifer is open and water table elevation is the data type. It fills the wells of that one
-aquifer and saves the result in the aquifer, so the region has to be in My Data. In a Sample Data region, the button says that Sample
+This page shows how to fill the gaps in the water level records of an aquifer's wells, and what each setting does.
+
+To start, open the aquifer with water table elevation as the data type, and click **Impute Gaps** at the top right of the
+map. It fills the wells of that one aquifer and saves the result in the aquifer, so the region has to be in My Data. In a Sample Data region, the button says that Sample
 Data can't be changed and offers **Copy to My Data**, which copies the region and opens the copy (see
 [Sample Data and My Data](../start/my-data.md#sample-data)). Then open the aquifer in the copy and click **Impute Gaps**
 again.
