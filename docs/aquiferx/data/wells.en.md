@@ -55,14 +55,18 @@ When the region already has wells, an **Import Mode** choice appears above the f
 
 ### Coordinate systems
 
-The menu starts at **WGS84 — latitude / longitude**, the usual choice. It also lists Web Mercator and the UTM zone the region is in. To
-use another system, choose **Enter an EPSG code**, type its number, such as `26912` for NAD83 / UTM zone 12N, and click **Look up** to
-get its definition from [epsg.io](https://epsg.io){:target="_blank"}.
+If your file gives latitude and longitude, you can skip this section. It is for files whose coordinates are in another system, such as
+UTM.
 
-If the first wells land outside the region, the app runs **Auto-detect** by itself. It tries latitude and longitude, then the systems in
-the menu, then the UTM zone of the region's center, then the systems epsg.io lists for that spot. It keeps the first one that puts most
-of the first five wells in or near the region. More than one system can pass this test, so if you know your system, pick it yourself,
-and check the wells on the map after saving.
+The app usually finds the right system for you. If the first well lands outside the region, the app looks for a system that puts the
+wells inside it, and selects that one in the **Coordinate system** menu. The **Auto-detect** button beside the menu runs the same search.
+
+More than one system can put the wells inside the region, so if you know which one your file uses, select it yourself. The menu lists Web
+Mercator and the UTM zone the region is in. For any other system, choose **Enter an EPSG code** in the menu, type the code, and click
+**Look up**. An EPSG code is the standard number for a coordinate system, such as `26912` for NAD83 / UTM zone 12N. You can search for
+yours at [epsg.io](https://epsg.io){:target="_blank"}.
+
+After you save, check on the map that the wells are where they should be.
 
 ### Ground surface elevation
 
