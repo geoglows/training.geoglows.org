@@ -100,8 +100,14 @@ If the app doesn't recognize a column, it leaves the column unchecked, and the c
 that isn't a measurement, such as notes. If it is a measurement, check its box and choose its type from the list. If the type isn't in the
 list, choose **+ New custom type** and give it a code, name and unit (see [Water Quality](water-quality.md#custom-data-types)).
 
-Each type has a unit, shown at the right, and your values need to be in that unit. The app doesn't convert them. If the column's name
-includes a different unit, as in `Nitrate (ug/L)`, a warning appears under it. Convert the values in your file before you import them.
+The unit for each type is shown at the right. Where it comes from depends on the type:
+
+- **Water table elevation** uses the region's length unit, feet or meters, which you chose when you created the region.
+- **Water quality parameters** such as nitrate use the unit set in the app's catalog. To see the catalog, click **View Catalog**.
+- **Custom types** use the unit you gave when you created the type.
+
+The app doesn't convert units, so the values in your file need to be in the unit shown. If the column's name includes a different unit, as
+in `Nitrate (ug/L)`, a warning appears under it. Convert the values in your file before you import them.
 
 **Depth to water.** Water levels are often recorded as the depth from the ground down to the water, but the app stores them as elevations.
 If your file has depths, choose **Water Table Elevation** for that column and check the box under the list that says the values are depths.
