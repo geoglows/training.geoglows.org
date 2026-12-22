@@ -52,14 +52,16 @@ wells and measurements depend on them.
 
 On the **Aquifers** card, click **Add Aquifers** and pick a GeoJSON file or a zipped shapefile with one shape per aquifer. The
 **Map Aquifer Columns** window then asks which attribute holds each aquifer's name (required) and which holds its ID (optional).
-The **Edit Column Mapping** button opens this window again, and the **Save Aquifers** button adds the aquifers.
 
 ![Choosing the attribute that names each aquifer](../../static/images/aquiferx/data-aquifer-columns.webp){ width="544" }
+
+Click **Done** to go back to the **Add Aquifers** window, then click **Save Aquifers** to add the aquifers to the region. If you picked
+the wrong attribute, click **Edit Column Mapping** before you save.
 
 Aquifers without an ID are numbered 1, 2, 3 and so on, after the highest number already in use. If your wells or measurements files say
 which aquifer each row belongs to, give the aquifers those same IDs so they match.
 
-When the region already has aquifers, the window asks what to do with them:
+When the region already has aquifers, the **Add Aquifers** window asks what to do with them:
 
 - **Append** adds the new aquifers and skips any whose ID the region already has.
 - **Replace All** deletes every aquifer in the region, with all their wells and measurements, and saves the new ones instead. The app

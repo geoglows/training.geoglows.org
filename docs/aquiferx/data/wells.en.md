@@ -23,7 +23,7 @@ County practice wells loaded.
 
 2. **Choose File.** Pick the CSV file. The **Map Well Columns** window asks which column holds the well ID, name, latitude, longitude,
    ground surface elevation, well depth and, if you chose the aquifer_id column, the aquifer ID. The ID, latitude and longitude are
-   required. The **Edit Column Mapping** button opens the window again.
+   required. Click **Done** to go back to the **Add Wells** window. If you picked the wrong column, click **Edit Column Mapping** there.
 
 3. **Coordinate system.** The panel converts the coordinates to latitude and longitude. A preview under the chosen system shows where
    the first well lands, with a check mark if it is inside the region and a warning if it is not. See
