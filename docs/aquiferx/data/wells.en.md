@@ -18,12 +18,13 @@ County practice wells loaded.
 
 ![Adding wells from a file](../../static/images/aquiferx/data-wells.webp){ width="544" }
 
-1. **Aquifer Assignment.** In a region with more than one aquifer, choose how each well finds its aquifer:
+1. **Aquifer Assignment.** Choose how each well finds its aquifer:
     - **Use aquifer_id column from CSV**, if the file has a column of aquifer IDs that match the region's
     - **Assign all to one aquifer**, which you pick from a list
     - **Assign by location**, which puts each well in the aquifer whose outline it falls inside
 
-    In a region with one aquifer, every well goes in it. A single-unit region needs no choice.
+    These choices appear only when the region has more than one aquifer. Otherwise, all the wells go to the region's one aquifer, or to
+    the region itself if it is single-unit.
 
 2. **Choose File.** Pick the CSV file. The **Map Well Columns** window asks which column holds the well ID, name, latitude, longitude,
    ground surface elevation, well depth and, if you chose the aquifer_id column, the aquifer ID. The ID, latitude and longitude are
