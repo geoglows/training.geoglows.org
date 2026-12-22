@@ -864,6 +864,23 @@ if (want('aquiferwindow')) {
   await page.mouse.move(5, 5);
   await shot('data-aquifers', await topCard());
 }
+if (want('wellcolumns')) {
+  // The Map Well Columns window for the Monterey County wells file, with the aquifer_id column in use
+  await page.setViewport({ width: 1440, height: 1300, deviceScaleFactor: 2 });
+  await clearMyData();
+  await clickButton('My Data'); await sleep(800);
+  await clickButton('Add Data');
+  await (await newRegion('Monterey County', 'monterey-region.geojson', false))();
+  await cardButton('Aquifers', 'Add Aquifers');
+  await upload('monterey-aquifers.geojson');
+  await clickButton('Done'); await clickButton('Save Aquifers'); await sleep(2500);
+  await cardButton('Wells', 'Add Wells');
+  await clickLabel('Use aquifer_id column');
+  await upload('monterey-wells.csv');                // opens the column mapper
+  await page.mouse.move(5, 5);
+  await shot('data-well-columns', await topCard());
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+}
 if (want('hub')) {
   // The Add Data window with three regions in My Data, and Oregon chosen: it has wells and several data types, so the cards show counts
   await clearMyData();

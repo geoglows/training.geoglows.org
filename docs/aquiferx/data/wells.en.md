@@ -28,18 +28,21 @@ County practice wells loaded.
 
 2. **Choose File.** Pick the CSV file. The **Map Well Columns** window asks which column holds the well ID, name, latitude, longitude,
    ground surface elevation, well depth and, if you chose the aquifer_id column, the aquifer ID. The ID, latitude and longitude are
-   required. Click **Done** to go back to the **Add Wells** window. If you picked the wrong column, click **Edit Column Mapping** there.
+   required.
 
-3. **Coordinate system.** The panel converts the coordinates to latitude and longitude. A preview under the chosen system shows where
-   the first well lands, with a check mark if it is inside the region and a warning if it is not. See
-   [Coordinate systems](#coordinate-systems).
+    ![Choosing the column that holds each field of the wells file](../../static/images/aquiferx/data-well-columns.webp){ width="480" }
+
+    Click **Done** to go back to the **Add Wells** window. If you picked the wrong column, click **Edit Column Mapping** there.
+
+3. **Coordinate system.** Check that the system in the menu is the one your file uses. It starts at latitude and longitude, which
+   most files use. The line under the menu shows where the first well lands, with a check mark if it is inside the region and a warning
+   if it is not (see [Coordinate systems](#coordinate-systems)).
 
 4. **Ground surface elevation.** For each well the file gives no elevation, the app looks one up (see
    [Ground surface elevation](#ground-surface-elevation)).
 
 5. **Save Wells.** Rows without a well ID or usable coordinates are skipped. In a region with aquifers, so are wells that end up in no
-   aquifer, such as wells outside every outline when you assign by location. A notice above the elevation panel counts them before you
-   save.
+   aquifer, such as wells outside every outline when you assign by location. A notice in the window counts them before you save.
 
 When the region already has wells, an **Import Mode** choice appears above the file:
 
@@ -71,8 +74,8 @@ the wells whose cell is blank or 0. The lookup starts once the well ID and coord
 When all the wells are in the United States, the lookup reads USGS 3DEP elevations from the
 [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/){:target="_blank"}. These are map tiles at about 15 m resolution, and
 each one covers many wells, so a few hundred wells take seconds. For wells spread over a large area it reads coarser tiles, down to about
-70 m, and the panel shows the resolution it used. If the tiles have no value for a well, the well gets the Copernicus DEM value from
-Open-Meteo, at about 90 m, and the panel says how many wells that happened to. Outside the United States, every well gets the
+70 m, and the window shows the resolution it used. If the tiles have no value for a well, the well gets the Copernicus DEM value from
+Open-Meteo, at about 90 m, and the window says how many wells that happened to. Outside the United States, every well gets the
 Open-Meteo value. All values are converted to the region's unit.
 
 **Save Wells** doesn't wait for the lookup. Wells it hasn't reached yet are saved without an elevation. If the lookup fails, **Try

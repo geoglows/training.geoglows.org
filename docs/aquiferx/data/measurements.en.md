@@ -37,7 +37,7 @@ The box at the top, **The file has well names or coordinates**, decides how rows
 
 - **Off:** the file has only well IDs, and each one must match a well already in the region. Rows whose well isn't found are listed in a
   warning and skipped.
-- **On:** the panel adds the well name, latitude, longitude and well depth. Rows are matched to the region's wells by ID, name or
+- **On:** the **Columns** panel adds the well name, latitude, longitude and well depth. Rows are matched to the region's wells by ID, name or
   location (see the next section), and wells that match nothing are created.
 
 The importer turns the box on if the region has no wells yet, or if the file has a name or coordinate column.
