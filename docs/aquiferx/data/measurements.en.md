@@ -88,26 +88,25 @@ see which wells they are. Add those wells first, from a wells file with an Aquif
 
 ### Data columns
 
-Every column not used for the well, the date or the aquifer is listed under **Map data columns**. Each row has a box to include the
-column, the type of data to save it as, and that type's unit. The importer suggests a type from the column name:
+The **Map data columns** panel is for the measurements themselves. It lists the columns of your file that hold the measured values, such as
+water levels or nitrate. For each one, choose the type of data it holds.
 
-- **Water Table Elevation** for names such as `value`, `wte`, `water level`, `elevation` or `head`
-- **a catalog parameter** for its name, code or abbreviation, a chemical symbol such as `NO3` or `As`, or a close misspelling such as
-  `Sulphate`
-- **a custom type** already used in this region or in another of your regions
+![The data columns of a water quality file, each matched to a data type](../../static/images/aquiferx/meas-datacolumns.webp){ width="644" }
 
-A column it can't place is left unchecked. To import it, choose **+ New custom type** and give it a code, name and unit (see
-[Water Quality](water-quality.md#custom-data-types)). The **Include all**, **Only catalog matches** and **None** buttons set every box at once.
-The **View Catalog** button lists the parameters and their units.
+The app picks a type for each column it recognizes, from the column's name. For example, it picks **Water Table Elevation** for a column
+named `Water Level`, and **Nitrate** for one named `NO3`. Check each choice, and change any that are wrong.
 
-If a column name ends in a unit, such as `Nitrate (mg/L)`, and that unit differs from the catalog's, a warning appears under the row.
-The app doesn't convert units, so convert the values before importing.
+If the app doesn't recognize a column, it leaves the column unchecked, and the column isn't imported. This is what you want for a column
+that isn't a measurement, such as notes. If it is a measurement, check its box and choose its type from the list. If the type isn't in the
+list, choose **+ New custom type** and give it a code, name and unit (see [Water Quality](water-quality.md#custom-data-types)).
 
-![The data columns of a water quality file, each matched to a catalog parameter](../../static/images/aquiferx/meas-datacolumns.webp){ width="644" }
+Each type has a unit, shown at the right, and your values need to be in that unit. The app doesn't convert them. If the column's name
+includes a different unit, as in `Nitrate (ug/L)`, a warning appears under it. Convert the values in your file before you import them.
 
-**Depth to water.** If a column is going in as water table elevation, a box under the list converts depth to water into elevation, by
-subtracting each value from the well's ground surface elevation. Depths at wells without an elevation are skipped and counted in the
-summary.
+**Depth to water.** Water levels are often recorded as the depth from the ground down to the water, but the app stores them as elevations.
+If your file has depths, choose **Water Table Elevation** for that column and check the box under the list that says the values are depths.
+The app then subtracts each depth from the well's ground surface elevation. If a well has no ground surface elevation, its depths are
+skipped, and the summary after saving says how many.
 
 ### Duplicates
 
