@@ -852,6 +852,18 @@ if (want('edit')) {
   await page.keyboard.press('Escape');
 }
 
+if (want('aquiferwindow')) {
+  // The Add Aquifers window once the columns are chosen, with Edit Column Mapping and Save Aquifers
+  await clearMyData();
+  await clickButton('My Data'); await sleep(800);
+  await clickButton('Add Data');
+  await (await newRegion('Monterey County', 'monterey-region.geojson', false))();
+  await cardButton('Aquifers', 'Add Aquifers');
+  await upload('monterey-aquifers.geojson');         // opens the column mapper
+  await clickButton('Done'); await sleep(800);
+  await page.mouse.move(5, 5);
+  await shot('data-aquifers', await topCard());
+}
 if (want('hub')) {
   // The Add Data window with three regions in My Data, and Oregon chosen: it has wells and several data types, so the cards show counts
   await clearMyData();
