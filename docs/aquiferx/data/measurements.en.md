@@ -42,9 +42,12 @@ If your file has measurements for a well that isn't in the region, the app can't
 yellow warning says how many measurements this affects and names some of the wells. You can go ahead and save the rest. To import them
 all, close the window, add the missing wells (see [Wells](wells.md)), and choose the measurements file again.
 
-If your file also gives the location of each well, check **File includes both well locations and measurements**. The app can then add the
-wells the region doesn't have. Choose the latitude and longitude columns, and the well ID, name and depth columns if the file has them.
-The picture shows the practice file of water quality samples, which has all five.
+Some files hold both the wells and their measurements, as water quality files often do. Each row has the well's location and usually its
+ID or name, along with the date and the measured values. For a file like this, check **File includes both well locations and
+measurements**. The app then adds any wells that aren't in the region yet, and imports the measurements for all of them.
+
+Choose the latitude and longitude columns, and the well ID, name and depth columns if the file has them. The picture shows the practice
+file of water quality samples, which has all five.
 
 ![The Columns panel for a file with well locations and measurements](../../static/images/aquiferx/meas-columns-wells.webp){ width="644" }
 

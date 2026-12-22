@@ -106,7 +106,7 @@ date with a month name, such as `15-Jan-2024`, needs the month written as a numb
 
 Each row's well ID, or its name if you chose to match by name, must be the same as that of a well already in the region. Compare a few IDs in the file with the region's. To see a well's ID, point at it on the map. A spreadsheet that opened the file may have
 changed the IDs, dropping the leading zeros of `0123` or turning a long number such as `373236113111401` into `3.73236E+14`. Keep the
-IDs as text in the spreadsheet. If the wells aren't in the region yet, add them first. If the file gives their locations, you can check
+IDs as text in the spreadsheet. If the wells aren't in the region yet, add them first. If the file holds both the wells and their measurements, you can check
 **File includes both well locations and measurements** instead, and the app adds them (see
 [Measurements](../data/measurements.md#columns)).
 
