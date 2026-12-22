@@ -89,12 +89,16 @@ elevations**. This changes only the wells that have no elevation. If every well 
 
 ### Well depth
 
-A well's depth is measured from the ground down to the bottom of the finished well, in the region's unit. It is optional, so leave the
-cell empty if you don't know it. Pointing at the well on the map shows its depth, and a water table map can use it to choose among
-[nested wells](../spatial/places.md).
+A well's depth is the distance from the ground surface down to the bottom of the well's casing or screen, in the region's length unit.
+It is optional, so leave the cell empty if you don't know it. Pointing at the well on the map shows its depth, and a water table map can
+use it to choose among [nested wells](../spatial/places.md).
 
-Give the depth of the finished well, not the depth the hole was drilled to. Several wells at different depths are often built in one
-borehole, and with the drilled depth they would all get the same number.
+Well records often list two depths. The hole is usually drilled deeper than the well that is built in it, and the extra length is filled
+in. For example, a driller may drill to 500 ft and then install a well that ends at 420 ft. Use the 420 ft, which may be called the
+completed, finished or constructed depth. Don't use the 500 ft, which may be called the hole depth or the total depth drilled.
+
+The difference matters most for nested wells. Three wells built in that one 500 ft hole might end at 120, 260 and 420 ft. Their well
+depths tell them apart, but their hole depth is the same.
 
 ### Wells inside two aquifer outlines
 
