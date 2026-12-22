@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>Vue Globale - GEOGLOWS Training</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../stylesheets/geoglows.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Vue Globale";
+        var mkdocs_page_input_path = "grace/app/global-view.fr.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+  
+          <a href="../../../">
+          <img src="../../../../static/images/geoglows-logo.png" class="logo" alt="Logo"/>
+        </a>
+  <button type="button" class="geo-nav-close" aria-label="Close menu" title="Close menu">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </svg>
+  </button><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Rechercher des documents" aria-label="Rechercher des documents" title="Tapez vos mots clés ici" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navigation">
+              <ul>
+                <li class="toctree-l1">
+<a class="reference internal" href="../../../">Accueil</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Système de Prévision Fluviale</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 1 : Formulation du Modèle</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/model-formulation/model-formulation/">Formulation du Modèle</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 2 : Données Disponibles</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/catalog/">Catalogue de Données</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/hydrography/">Hydrographie</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/retrospective/">Données Rétrospectives</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/forecast/">Données Prévisionnelles</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 3 : Accès aux Données</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/web-app/">Application Web</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/exercises/">Notebooks de Code</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/bulk-download/">Téléchargements en Masse</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/code-snippets/">Recueil de Recettes</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 4 : Tutoriels</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/find-river-numbers/">Trouver les Numéros de Rivière</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/query-data/">Interrogation des Données</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/data-service/">API (Service de Données)</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/web-map/">Cartes Web (Couche SIG)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 5 : Correction du Biais</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/bias-correction/">Méthode SABER</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/forecasted-bias-correction/">Correction des Prévisions</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">GRACE Regional Analyst</span></p>
+              <ul class="current">
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../overview/">Vue d'Ensemble</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 1 : La Mission GRACE</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/measuring-water-storage/">Comment GRACE Mesure le Stockage de l'Eau</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/resolution-and-leakage/">Résolution, Fuite du Signal et Petites Régions</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/gap-filling/">Lacunes et Comblement des Lacunes</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 2 : GLDAS</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/land-surface-models/">Les Modèles de Surface Terrestre GLDAS</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/deriving-groundwater/">Calcul du Stockage des Eaux Souterraines</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 3 : Comparaison des Deux Jeux de Données</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/why-they-differ/">Pourquoi les Deux Jeux de Données Diffèrent</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/examples/">À Quoi Ressemblent les Écarts</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/exploring/">Explorer les Écarts dans l'Application</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/which-one-to-use/">Lequel Utiliser</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/validation/">Jusqu'où Cela Est Validé</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current">
+<a class="reference internal current" >Partie 4 : Utilisation de l'Application</a>
+    <ul class="current">
+                <li class="toctree-l2">
+<a class="reference internal" href="../interface/">Interface</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../regional-view/">Vue Régionale</a>
+                </li>
+                <li class="toctree-l2 current">
+<a class="reference internal current" href="#">Vue Globale</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#the-global-view">La vue globale</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#time-series-for-a-single-cell">Série temporelle d’une maille</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#trend-and-difference-maps">Cartes de tendance et d’écarts</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../trends/">Analyse des Tendances et des Écarts</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../downloading-data/">Téléchargement des Données</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 5 : Analyse de la Recharge</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/wtf-method/">La Méthode WTF</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/opening/">Ouverture de l'Analyse</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/picks/">Années Hydrologiques et Choix des Points</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/results/">Résultats</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 6 : Études de Cas</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/niger/">Niger</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/volta/">Bassin de la Volta</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/central-valley/">Vallée Centrale de Californie</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Webinaires</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-1/">1. Historique de GEOGLOWS et Présentation de RFS Version 2</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-2/">2. Formulation du Modèle GEOGLOWS</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-3/">3. Données Disponibles de GEOGLOWS</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-4/">4. Introduction à l'Hydroviewer GEOGLOWS</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu de navigation sur mobile">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../">GEOGLOWS Training</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li class="geo-lang-item"><details class="geo-lang-menu">
+  <summary aria-label="Language / Idioma / Langue" title="Language / Idioma / Langue">
+    <svg class="geo-lang-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+      <span lang="fr">Français</span>
+    <svg class="geo-lang-caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </summary>
+  <ul>
+      <li>
+          <a href="../../../../grace/app/global-view/" lang="en" hreflang="en">English</a>
+      </li>
+      <li>
+          <a href="../../../../es/grace/app/global-view/" lang="es" hreflang="es">Español</a>
+      </li>
+      <li>
+          <span class="current" lang="fr" aria-current="true">Français</span>
+      </li>
+  </ul>
+</details>
+<script>
+  (function () {
+    var menu = document.currentScript.previousElementSibling;
+    document.addEventListener("click", function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  })();
+</script></li>
+    <li><a href="../../../" class="icon icon-home" aria-label="Documents"></a></li>
+          <li class="breadcrumb-item">GRACE Regional Analyst</li>
+          <li class="breadcrumb-item">Partie 4 : Utilisation de l'Application</li>
+      <li class="breadcrumb-item active">Vue Globale</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="vue-globale">Vue Globale</h1>
+<h2 id="the-global-view">La vue globale</h2>
+<p>Cliquez sur <strong>Global</strong> pour afficher la couche sélectionnée sur toutes les mailles continentales du monde. À la première ouverture,
+l’application télécharge la série complète de cette couche, ce qui peut prendre un peu de temps ; elle est ensuite mise en cache dans votre
+navigateur.</p>
+<p>La carte globale est sur une grille à 1° pour les deux jeux de données, même si GLDAS 2.2 est nativement à 0.25°. Une couche mondiale à 0.25°
+représente un tableau de 971 Mo dans le navigateur pour une seule variable, qu’aucune patience ne rend exploitable. La grille plus fine n’est lue
+qu’à l’intérieur d’une région, où une limite permet de la découper ; voir <a href="../regional-view/#which-cells-are-averaged">Vue Régionale</a>.</p>
+<p><img alt="Vue globale de l’anomalie de stockage des eaux souterraines en avril 2002, le premier mois de la série" src="../../../../static/images/grace/app-global.webp" /></p>
+<p>Appuyez sur lecture dans le contrôle temporel pour animer la série mois par mois. La vue globale défile plus vite que la vue régionale, environ
+quatre mois par seconde, et reprend au début en boucle. L’animation fait ressortir les grandes structures : la baisse continue dans le nord de
+l’Inde, au Moyen-Orient et dans la plaine de Chine du Nord, la hausse du stockage dans le Sahel depuis 2010 environ, et les années humides et
+sèches qui balaient l’Amazonie et l’Afrique australe.</p>
+<p>Changez la couche affichée (<strong>Displayed layer</strong>) pour comparer les composantes. Sur le jeu de données GRACE, la TWSa porte encore l’empreinte
+des mascons de 3° même avec les facteurs de gain appliqués (voir
+<a href="../../mission/measuring-water-storage/#the-mascon-solution-used-by-the-app">Comment GRACE Mesure le Stockage de l'Eau</a>) ; la SWEa est proche de zéro partout sauf aux hautes
+latitudes et en montagne ; la SMa montre l’humidification et l’assèchement saisonniers des sols.</p>
+<p>Changez le jeu de données (<strong>Dataset</strong>) pour comparer les deux voies vers les eaux souterraines sur le monde entier. Les structures concordent
+là où le signal est important — le nord de l’Inde, la plaine de Chine du Nord, le Moyen-Orient — et cette concordance veut dire quelque chose,
+puisque les deux ont été obtenues indépendamment. La carte 2.2 commence en février 2003 et non en avril 2002 et a une valeur à chaque mois : son
+animation se déroule donc sans les pauses que les mois manquants de GRACE laissent dans l’autre.</p>
+<h2 id="time-series-for-a-single-cell">Série temporelle d’une maille</h2>
+<p>Cliquez sur n’importe quelle maille continentale pour tracer sa série temporelle. Le fil d’Ariane affiche alors les coordonnées de la maille, et
+le graphique présente ses valeurs, avec la bande d’incertitude ±1σ sur le jeu de données GRACE ; GLDAS 2.2 n’a pas de bande (voir
+<a href="../regional-view/#uncertainty">Vue Régionale</a>). Le graphique fonctionne comme pour une région (voir
+<a href="../regional-view/#the-time-series-chart">Vue Régionale</a>), et le fichier CSV téléchargé pour une maille porte le nom de ses coordonnées.</p>
+<p><img alt="Série temporelle d’une maille de 1° dans le nord-ouest de l’Iran" src="../../../../static/images/grace/app-global-cell.webp" /></p>
+<p>Une maille isolée se consulte rapidement, mais n’oubliez pas que GRACE résout environ 3° : la TWSa de la maille repose donc sur la même mesure
+que celle de ses voisines du même mascon. Les facteurs de gain donnent à ces voisines des nombres différents, et cette différence vient d’un
+modèle de surface terrestre et non de GRACE (voir
+<a href="../../mission/resolution-and-leakage/">Résolution, Fuite du Signal et Petites Régions</a>). La même mise en garde vaut pour une maille 2.2 : sa
+grille est plus fine, mais la correction GRACE derrière ses eaux souterraines ne l’est pas. Pour un bassin ou un aquifère, utilisez la
+<a href="../regional-view/">vue régionale</a>, qui fait la moyenne de toutes les mailles de la région.</p>
+<h2 id="trend-and-difference-maps">Cartes de tendance et d’écarts</h2>
+<p>Lorsque l’analyse est activée, la vue globale colore chaque maille par un seul nombre pour l’enregistrement entier au lieu de l’anomalie
+mensuelle, et l’animation est masquée. La légende compte les mailles de chaque classe. Une tendance fonctionne sur l’un comme sur l’autre jeu de
+données ; les nombres de mailles diffèrent, parce que les deux ont des masques terrestres différents et commencent à des années différentes.</p>
+<p><img alt="Tendance du stockage des eaux souterraines sur les cinq dernières années, par maille" src="../../../../static/images/grace/app-global-trends.webp" /></p>
+<p>Avec l’eau souterraine affichée, <strong>Color by</strong> propose aussi les trois comparaisons entre les deux jeux de données, et chacune colore les mêmes
+mailles selon l’ampleur du désaccord entre GRACE et GLDAS 2.2 à cet endroit. En calculer une lit l’enregistrement entier des deux jeux : cela
+prend donc quelques secondes de plus qu’une tendance.</p>
+<p><img alt="Chaque maille terrestre colorée par l’écart entre les tendances d’eau souterraine des deux jeux de données sur l’enregistrement entier" src="../../../../static/images/grace/app-diff-global.webp" /></p>
+<p>Une comparaison s’ouvre sur l’enregistrement entier et non sur les cinq ans par lesquels s’ouvre une tendance, car maille par maille un écart sur
+cinq ans n’est guère que du bruit (voir <a href="../../compare/exploring/#a-cell-is-not-a-region">Une maille n’est pas une région</a>). Lisez ces cartes pour
+voir où sont les grands motifs, et la vue régionale pour tout ce qui concerne un aquifère donné.</p>
+<p>Voir <a href="../trends/">Analyse des Tendances et des Écarts</a> pour le calcul de chaque nombre et le choix de la fenêtre, et
+<a href="../../compare/exploring/">Explorer les écarts dans l’application</a> pour la lecture des cartes de comparaison.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigation de pied de page">
+        <a href="../regional-view/" class="btn btn-neutral float-left" title="Vue Régionale"><span class="icon icon-circle-arrow-left"></span> Précédent</a>
+        <a href="../trends/" class="btn btn-neutral float-right" title="Analyse des Tendances et des Écarts">Suivant <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Générée avec <a href="https://www.mkdocs.org/">MkDocs</a> avec un <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a> fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../regional-view/" style="color: #fcfcfc">&laquo; Précédent</a></span>
+    
+    
+      <span><a href="../trends/" style="color: #fcfcfc">Suivant &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="../../../../javascripts/mathjax.js"></script>
+      <script src="../../../../javascripts/mobile-nav.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

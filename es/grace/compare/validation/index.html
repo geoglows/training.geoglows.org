@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>Hasta Dónde Está Validado - GEOGLOWS Training</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../stylesheets/geoglows.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Hasta D\u00f3nde Est\u00e1 Validado";
+        var mkdocs_page_input_path = "grace/compare/validation.es.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+  
+          <a href="../../../">
+          <img src="../../../../static/images/geoglows-logo.png" class="logo" alt="Logo"/>
+        </a>
+  <button type="button" class="geo-nav-close" aria-label="Close menu" title="Close menu">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </svg>
+  </button><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1">
+<a class="reference internal" href="../../../">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">River Forecast System</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 1: Formulación del Modelo</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/model-formulation/model-formulation/">Formulación del Modelo</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 2: Datos Disponibles</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/catalog/">Catálogo de Datos</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/hydrography/">Hidrografía</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/retrospective/">Datos Retrospectivos</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/forecast/">Datos Pronosticados</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 3: Acceso a los Datos</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/web-app/">Aplicación Web</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/exercises/">Notebooks de Código</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/bulk-download/">Descargas Masivas</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/code-snippets/">Recetario</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 4: Tutoriales</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/find-river-numbers/">Encontrar Números de Río</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/query-data/">Consultando Datos</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/data-service/">API (Servicio de Datos)</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/web-map/">Mapas Web (Capa SIG)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 5: Corrección de Sesgo</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/bias-correction/">Método SABER</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/forecasted-bias-correction/">Corregir Pronósticos</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../publications/">Publicaciones</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">GRACE Regional Analyst</span></p>
+              <ul class="current">
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../overview/">Descripción General</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 1: La Misión GRACE</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/measuring-water-storage/">Cómo GRACE Mide el Almacenamiento de Agua</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/resolution-and-leakage/">Resolución, Fuga de Señal y Regiones Pequeñas</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/gap-filling/">Vacíos y Relleno de Vacíos</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 2: GLDAS</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/land-surface-models/">Los Modelos de Superficie Terrestre GLDAS</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/deriving-groundwater/">Cálculo del Almacenamiento de Agua Subterránea</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current">
+<a class="reference internal current" >Parte 3: Comparación de los Dos Conjuntos</a>
+    <ul class="current">
+                <li class="toctree-l2">
+<a class="reference internal" href="../why-they-differ/">Por qué Difieren los Dos Conjuntos</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../examples/">Cómo Se Ven las Diferencias</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../exploring/">Explorar las Diferencias en la Aplicación</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../which-one-to-use/">Cuál Usar</a>
+                </li>
+                <li class="toctree-l2 current">
+<a class="reference internal current" href="#">Hasta Dónde Está Validado</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#what-the-comparison-on-these-pages-establishes">Qué establece la comparación de estas páginas</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-wells-have-actually-been-consulted">Dónde se ha consultado realmente a los pozos</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#the-evidence-behind-each-recommendation">La evidencia tras cada recomendación</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#how-much-weight-each-recommendation-carries">Cuánto peso soporta cada recomendación</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#what-is-still-unvalidated">Qué sigue sin validar</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#references">Referencias</a>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 4: Uso de la Aplicación</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/interface/">Interfaz</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/regional-view/">Vista Regional</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/global-view/">Vista Global</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/trends/">Análisis de Tendencias y Diferencias</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/downloading-data/">Descarga de Datos</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 5: Análisis de Recarga</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/wtf-method/">El Método WTF</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/opening/">Apertura del Análisis</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/picks/">Años Hidrológicos y Selección de Puntos</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/results/">Resultados</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Parte 6: Casos de Estudio</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/niger/">Níger</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/volta/">Cuenca del Volta</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/central-valley/">Valle Central de California</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../publications/">Publicaciones</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Seminarios Web</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-1/">1. Historia de GEOGLOWS y Presentación de RFS Versión 2</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-2/">2. Formulación del Modelo GEOGLOWS</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-3/">3. Datos Disponibles de GEOGLOWS</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-4/">4. Introducción al Hydroviewer de GEOGLOWS</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../">GEOGLOWS Training</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li class="geo-lang-item"><details class="geo-lang-menu">
+  <summary aria-label="Language / Idioma / Langue" title="Language / Idioma / Langue">
+    <svg class="geo-lang-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+      <span lang="es">Español</span>
+    <svg class="geo-lang-caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </summary>
+  <ul>
+      <li>
+          <a href="../../../../grace/compare/validation/" lang="en" hreflang="en">English</a>
+      </li>
+      <li>
+          <span class="current" lang="es" aria-current="true">Español</span>
+      </li>
+      <li>
+          <a href="../../../../fr/grace/compare/validation/" lang="fr" hreflang="fr">Français</a>
+      </li>
+  </ul>
+</details>
+<script>
+  (function () {
+    var menu = document.currentScript.previousElementSibling;
+    document.addEventListener("click", function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  })();
+</script></li>
+    <li><a href="../../../" class="icon icon-home" aria-label="Documentos"></a></li>
+          <li class="breadcrumb-item">GRACE Regional Analyst</li>
+          <li class="breadcrumb-item">Parte 3: Comparación de los Dos Conjuntos</li>
+      <li class="breadcrumb-item active">Hasta Dónde Está Validado</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="hasta-donde-esta-validado">Hasta dónde está validado</h1>
+<p><a href="../which-one-to-use/">Cuál usar</a> hace recomendaciones. Esta página dice sobre qué se apoyan, para que pueda juzgar cuánto peso dar a cada una.</p>
+<h2 id="what-the-comparison-on-these-pages-establishes">Qué establece la comparación de estas páginas</h2>
+<p>Las cifras de <a href="../why-they-differ/">Por qué difieren los dos conjuntos</a> y <a href="../examples/">Cómo se ven las diferencias</a> salen de comparar los dos
+conjuntos publicados entre sí. Eso establece cómo difieren, en cuánto y a través de qué término. No resuelve nada sobre cuál está más cerca del
+nivel freático, porque en esa comparación ninguno se contrasta con niveles de agua en ninguna parte.</p>
+<p>Que dos conjuntos discrepen dice que al menos uno está equivocado. No dice cuál.</p>
+<h2 id="where-wells-have-actually-been-consulted">Dónde se ha consultado realmente a los pozos</h2>
+<p>Dos estudios han comparado estos conjuntos con niveles de agua subterránea observados. Ambos son trabajo de nuestro grupo con colaboradores,
+ambos están publicados y ambos son de una sola región.</p>
+<h3 id="californias-central-valley">El Valle Central de California</h3>
+<p>Stevens et al. (2025) construyeron un registro de almacenamiento a partir de pozos de las bases de datos del USGS y del Departamento de Recursos
+Hídricos de California, rellenado con un esquema de aprendizaje automático y convertido a almacenamiento con el mapa de rendimiento específico
+del Central Valley Hydrologic Model del USGS. Con un umbral de 75 meses de registro (572 pozos) la curva basada en pozos se ajustó estrechamente
+a ese modelo calibrado, con r² = 0,87 y RMSE 9,04 km³.</p>
+<p>Frente a ese registro, el agua subterránea de GRACE en la aplicación seguía bien el calendario — r² = 0,725 en 2002–2021 — y resultaba varias
+veces demasiado pequeña. El estudio calibró un factor de escala de unos 5 (± 1,0) para alinearla. GLDAS 2.2, que pierde 6 cm a lo largo del
+registro donde la ruta de GRACE pierde 32, es el más alejado de los tres de lo que muestran los pozos.</p>
+<p>Véase <a href="../../case-studies/central-valley/">Valle Central</a> para el método y las figuras.</p>
+<h3 id="the-volta-basin">La cuenca del Volta</h3>
+<p>Barbosa et al. (2025) estimaron la recarga con el método de fluctuación del nivel freático a partir de ambos conjuntos y compararon el resultado
+con pozos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fuente</th>
+<th style="text-align: center;">Recarga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ruta de GRACE, método WTF 1</td>
+<td style="text-align: center;">5,8 cm/año</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ruta de GRACE, método WTF 2</td>
+<td style="text-align: center;">10,7 cm/año</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pozos de la subcuenca de Nasia, rendimiento específico 0,05</td>
+<td style="text-align: center;">10,4 cm/año</td>
+</tr>
+<tr>
+<td style="text-align: left;">Obuobie et al. (2012), una estimación independiente anterior</td>
+<td style="text-align: center;">8,6 cm/año</td>
+</tr>
+<tr>
+<td style="text-align: left;">GLDAS 2.2, método WTF 1</td>
+<td style="text-align: center;">17,4 cm/año</td>
+</tr>
+<tr>
+<td style="text-align: left;">GLDAS 2.2, método WTF 2</td>
+<td style="text-align: center;">36,1 cm/año</td>
+</tr>
+</tbody>
+</table>
+<p>La ruta de GRACE deja la cifra basada en pozos entre sus dos métodos. GLDAS 2.2 queda muy por encima de todas las demás estimaciones. Ese estudio
+es la base para recomendar GRACE para recarga.</p>
+<p>Véase <a href="../../case-studies/volta/">Cuenca del Volta</a>, que además muestra que el lago Volta explica cerca de la mitad de la señal de almacenamiento
+de la cuenca.</p>
+<h2 id="the-evidence-behind-each-recommendation">La evidencia tras cada recomendación</h2>
+<h3 id="22-flattens-trends">2.2 aplana las tendencias</h3>
+<p>El apoyo más fuerte viene del equipo que construyó GLDAS 2.2. Li et al. (2019) validaron la asimilación con datos in situ de unos 4000 pozos y
+encontraron que mejoraba sobre el modelo solo: errores un 36 % menores y correlación un 16 % mayor a escala regional, y un 10 % y un 22 % en
+puntos individuales. También enuncian su límite con claridad — la asimilación <strong>no puede compensar la ausencia de un esquema de extracción de
+agua subterránea en el modelo Catchment en zonas de bombeo intenso.</strong> Ese es el mecanismo detrás de cada fila de la tabla de tendencias, dicho
+por los propios autores del producto.</p>
+<p>Scanlon et al. (2018) encontraron el mismo déficit en los modelos en general: siete modelos globales de superficie terrestre y de recursos
+hídricos frente a GRACE en 186 cuencas fluviales, 2002–2014, con las medianas de los modelos subestimando con mucho tanto las grandes tendencias
+descendentes que ve GRACE (≤ −0,5 km³/año) como las ascendentes (≥ 0,5 km³/año). Sumados sobre las cuencas, los modelos daban una tendencia
+negativa del almacenamiento terrestre donde GRACE daba una positiva.</p>
+<p>Lo que esto no establece es el tamaño de la tendencia correcta. Apoya preferir GRACE sobre 2.2 para un ritmo de cambio; no dice que la cifra de
+GRACE sea la buena. El Valle Central es el único lugar donde se ha consultado a los pozos, y allí GRACE mismo resultó varias veces demasiado
+pequeño.</p>
+<h3 id="the-residual-method-is-structurally-shaky">El método residual es estructuralmente frágil</h3>
+<p>Getirana, Kumar y Rodell (2025) examinan el supuesto que hay tras la ruta de GRACE: que los almacenes de humedad del suelo, nieve y dosel de un
+modelo de superficie terrestre son compartimentos distintos y físicamente significativos que contienen exactamente el agua que sus etiquetas
+implican. Sostienen que las simplificaciones y las convenciones de nomenclatura de los modelos rompen ese supuesto, y recomiendan modelos que
+representen el subsuelo de forma más completa con asimilación de datos — lo que describe a GLDAS 2.2.</p>
+<p>Es un argumento sobre cómo se construyen los modelos, no una medición contra pozos. El patrón de la proporción de humedad del suelo en 299
+acuíferos de <a href="../examples/">Cómo se ven las diferencias</a> es coherente con él, pero coherencia no es confirmación: ningún registro de pozos
+establece que el calendario estacional de 2.2 sea el correcto en ninguno de esos acuíferos.</p>
+<h3 id="the-two-grace-solutions-agree-at-basin-scale-and-diverge-on-trends">Las dos soluciones GRACE coinciden a escala de cuenca y divergen en tendencias</h3>
+<p>Scanlon et al. (2016) compararon los productos mascon de CSR y JPL en 176 cuencas fluviales y encontraron que sus registros de agua total se
+seguían de cerca, con las tendencias a largo plazo como la parte que aún diverge. Por eso la diferencia de construcción importa más para
+tendencias y menos para el calendario, y los dos conjuntos de esta aplicación se comportan igual.</p>
+<h3 id="comparing-any-of-this-against-wells-is-harder-than-it-sounds">Comparar cualquiera de estas cosas con pozos es más difícil de lo que parece</h3>
+<p>Chen, Famiglietti, Scanlon y Rodell (2016) señalan que convertir niveles de pozo en almacenamiento exige un rendimiento específico para cada
+pozo, que es a su vez incierto incluso donde la red de monitoreo es densa. Bhanja et al. (2016) llevaron a cabo una comparación así en la India.
+Tanto el estudio del Valle Central como el del Volta dependen de un rendimiento específico, así que su coincidencia arrastra esa incertidumbre.</p>
+<h2 id="how-much-weight-each-recommendation-carries">Cuánto peso soporta cada recomendación</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Recomendación</th>
+<th style="text-align: left;">Se apoya en</th>
+<th style="text-align: left;">Fuerza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Usar GRACE para el tamaño de una tendencia</td>
+<td style="text-align: left;">Li et al. (2019) sobre el esquema de extracción ausente, Scanlon et al. (2018) en 186 cuencas, y las proporciones medidas aquí</td>
+<td style="text-align: left;">fuerte en dirección, débil en magnitud</td>
+</tr>
+<tr>
+<td style="text-align: left;">Usar GRACE para recarga</td>
+<td style="text-align: left;">Barbosa et al. (2025) frente a pozos en una cuenca</td>
+<td style="text-align: left;">una región, un método</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preferir 2.2 para la forma estacional donde la humedad del suelo oscila tanto como el agua total</td>
+<td style="text-align: left;">Getirana et al. (2025) sobre la construcción, y el patrón en 299 acuíferos</td>
+<td style="text-align: left;">el mecanismo está bien argumentado, ningún registro de pozos confirma qué calendario es el correcto</td>
+</tr>
+<tr>
+<td style="text-align: left;">Usar 2.2 para regiones pequeñas y series sin interrupciones</td>
+<td style="text-align: left;">las mallas publicadas y los periodos de registro</td>
+<td style="text-align: left;">un hecho de los productos, no un hallazgo</td>
+</tr>
+<tr>
+<td style="text-align: left;">Informar ambos cuando importe</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">una práctica, no un resultado</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-still-unvalidated">Qué sigue sin validar</h2>
+<p>Ninguno de los estudios anteriores evaluó estos dos conjuntos de la aplicación entre sí, y ninguno usó esta aplicación. La validación directa con
+pozos llega al Valle Central y a la cuenca del Volta y ahí se detiene — dos regiones de los cientos que cubre la aplicación, ambas en el trabajo
+de un solo grupo.</p>
+<p>En particular, nada de lo aquí expuesto establece:</p>
+<ul>
+<li>cuál conjunto acierta el calendario estacional en un acuífero con nivel freático somero</li>
+<li>si el problema de escala de la ruta de GRACE en el Valle Central se generaliza a otros acuíferos estrechos</li>
+<li>cómo se comporta cualquiera de los dos en el trópico húmedo, en permafrost o allí donde el agua superficial es gran parte de la señal</li>
+<li>una incertidumbre para GLDAS 2.2, ya que la NASA no publica ninguna y es una única corrida de modelo, no un conjunto</li>
+</ul>
+<p>Trate las recomendaciones como razonamiento a partir de cómo se construye cada conjunto y del comportamiento medido, respaldado por la literatura
+sobre cada mecanismo, y no como una clasificación validada. Donde tenga pozos, úselos: esa comparación supera a todo lo de esta página.</p>
+<h2 id="references">Referencias</h2>
+<ul>
+<li>Barbosa, S. A., Jones, N. L., Williams, G. P., Teklu, H., Yidana, S. M., Pulla, S. T., et al. (2025). A Multi-Source Approach to Groundwater
+  Storage and Recharge Assessment in the Volta Basin. <em>Science of the Total Environment</em>.
+  <a href="https://doi.org/10.1016/j.scitotenv.2025.180421" target="_blank">doi:10.1016/j.scitotenv.2025.180421</a></li>
+<li>Bhanja, S. N., Mukherjee, A., Saha, D., Velicogna, I., y Famiglietti, J. S. (2016). Validation of GRACE based groundwater storage anomaly
+  using in-situ groundwater level measurements in India. <em>Journal of Hydrology</em>, 543, 729–738.
+  <a href="https://doi.org/10.1016/j.jhydrol.2016.10.042" target="_blank">doi:10.1016/j.jhydrol.2016.10.042</a></li>
+<li>Chen, J., Famiglietti, J. S., Scanlon, B. R., y Rodell, M. (2016). Groundwater Storage Changes: Present Status from GRACE Observations.
+  <em>Surveys in Geophysics</em>, 37, 397–417. <a href="https://doi.org/10.1007/s10712-015-9332-4" target="_blank">doi:10.1007/s10712-015-9332-4</a></li>
+<li>Getirana, A., Kumar, S., y Rodell, M. (2025). Inconsistencies in GRACE-Based Groundwater Storage Estimation — A Call for a Proper Use of
+  Land Surface Models. <em>Geophysical Research Letters</em>, 52, e2025GL119197.
+  <a href="https://doi.org/10.1029/2025GL119197" target="_blank">doi:10.1029/2025GL119197</a></li>
+<li>Li, B., Rodell, M., Kumar, S., Beaudoing, H. K., Getirana, A., Zaitchik, B. F., et al. (2019). Global GRACE Data Assimilation for Groundwater
+  and Drought Monitoring: Advances and Challenges. <em>Water Resources Research</em>, 55, 7564–7586.
+  <a href="https://doi.org/10.1029/2018WR024618" target="_blank">doi:10.1029/2018WR024618</a></li>
+<li>Scanlon, B. R., Zhang, Z., Save, H., Wiese, D. N., Landerer, F. W., Long, D., Longuevergne, L., y Chen, J. (2016). Global evaluation of new
+  GRACE mascon products for hydrologic applications. <em>Water Resources Research</em>, 52, 9412–9429.
+  <a href="https://doi.org/10.1002/2016WR019494" target="_blank">doi:10.1002/2016WR019494</a></li>
+<li>Scanlon, B. R., Zhang, Z., Save, H., Sun, A. Y., Müller Schmied, H., van Beek, L. P. H., et al. (2018). Global models underestimate large
+  decadal declining and rising water storage trends relative to GRACE satellite data. <em>Proceedings of the National Academy of Sciences</em>, 115(6),
+  E1080–E1089. <a href="https://doi.org/10.1073/pnas.1704665115" target="_blank">doi:10.1073/pnas.1704665115</a></li>
+<li>Stevens, M. D., Ramirez, S. G., Martin, E.-M. H., Jones, N. L., Williams, G. P., Adams, K. H., Ames, D. P., y Pulla, S. T. (2025).
+  Groundwater storage loss in the Central Valley analysis using a novel method based on in situ data compared to GRACE-derived data.
+  <em>Environmental Modelling &amp; Software</em>, 186, 106368.
+  <a href="https://doi.org/10.1016/j.envsoft.2025.106368" target="_blank">doi:10.1016/j.envsoft.2025.106368</a></li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
+        <a href="../which-one-to-use/" class="btn btn-neutral float-left" title="Cuál Usar"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+        <a href="../../app/interface/" class="btn btn-neutral float-right" title="Interfaz">Siguiente <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://www.mkdocs.org/">MkDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../which-one-to-use/" style="color: #fcfcfc">&laquo; Anterior</a></span>
+    
+    
+      <span><a href="../../app/interface/" style="color: #fcfcfc">Siguiente &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="../../../../javascripts/mathjax.js"></script>
+      <script src="../../../../javascripts/mobile-nav.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

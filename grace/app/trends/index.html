@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Trend and Difference Analysis - GEOGLOWS Training</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/geoglows.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Trend and Difference Analysis";
+        var mkdocs_page_input_path = "grace/app/trends.en.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+  
+          <a href="../../..">
+          <img src="../../../static/images/geoglows-logo.png" class="logo" alt="Logo"/>
+        </a>
+  <button type="button" class="geo-nav-close" aria-label="Close menu" title="Close menu">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </svg>
+  </button><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1">
+<a class="reference internal" href="../../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">River Forecast System</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 1 Model Formulation</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/model-formulation/model-formulation/">Model Formulation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 2 Available Data</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/catalog/">Data Catalog</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/hydrography/">Hydrography</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/retrospective/">Retrospective Data</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/forecast/">Forecast Data</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 3 Accessing Data</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/web-app/">Web App</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/exercises/">Code Notebooks</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/bulk-download/">Bulk Downloads</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/code-snippets/">Cookbook</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 4 Tutorials</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/find-river-numbers/">Finding River Numbers</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/query-data/">Querying Data</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/data-service/">API (Data Service)</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/web-map/">Web Maps (GIS Layer)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 5 Bias Correction</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/bias-correction/">SABER Method</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/forecasted-bias-correction/">Correcting Forecasts</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">GRACE Regional Analyst</span></p>
+              <ul class="current">
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 1 The GRACE Mission</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/measuring-water-storage/">How GRACE Measures Water Storage</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/resolution-and-leakage/">Resolution, Leakage and Small Regions</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/gap-filling/">Gaps and Gap Filling</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 2 GLDAS</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/land-surface-models/">The GLDAS Land Surface Models</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/deriving-groundwater/">Deriving Groundwater Storage</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 3 Comparing the Two Datasets</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/why-they-differ/">Why the Two Datasets Differ</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/examples/">What the Differences Look Like</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/exploring/">Exploring the Differences in the App</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/which-one-to-use/">Which One to Use</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/validation/">How Far This Is Validated</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current">
+<a class="reference internal current" >Part 4 Using the App</a>
+    <ul class="current">
+                <li class="toctree-l2">
+<a class="reference internal" href="../interface/">Interface</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../regional-view/">Regional View</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../global-view/">Global View</a>
+                </li>
+                <li class="toctree-l2 current">
+<a class="reference internal current" href="#">Trend and Difference Analysis</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#what-the-analysis-does">What the analysis does</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#trend-classification">Trend classification</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#the-analysis-window">The analysis window</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fitted-lines-on-the-chart">Fitted lines on the chart</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#how-the-region-classification-is-computed">How the region classification is computed</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../downloading-data/">Downloading Data</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 5 Recharge Analysis</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/wtf-method/">The WTF Method</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/opening/">Opening the Analysis</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/picks/">Water Years and Picks</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/results/">Results</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 6 Case Studies</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/niger/">Niger</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/volta/">Volta Basin</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/central-valley/">California's Central Valley</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Webinars</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-1/">1. GEOGLOWS History and Introducing RFS Version 2</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-2/">2. GEOGLOWS Model Formulation</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-3/">3. GEOGLOWS Available Data</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-4/">4. GEOGLOWS Hydroviewer 101</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">GEOGLOWS Training</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li class="geo-lang-item"><details class="geo-lang-menu">
+  <summary aria-label="Language / Idioma / Langue" title="Language / Idioma / Langue">
+    <svg class="geo-lang-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+      <span lang="en">English</span>
+    <svg class="geo-lang-caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </summary>
+  <ul>
+      <li>
+          <span class="current" lang="en" aria-current="true">English</span>
+      </li>
+      <li>
+          <a href="../../../es/grace/app/trends/" lang="es" hreflang="es">Español</a>
+      </li>
+      <li>
+          <a href="../../../fr/grace/app/trends/" lang="fr" hreflang="fr">Français</a>
+      </li>
+  </ul>
+</details>
+<script>
+  (function () {
+    var menu = document.currentScript.previousElementSibling;
+    document.addEventListener("click", function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  })();
+</script></li>
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">GRACE Regional Analyst</li>
+          <li class="breadcrumb-item">Part 4 Using the App</li>
+      <li class="breadcrumb-item active">Trend and Difference Analysis</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="trend-and-difference-analysis">Trend and Difference Analysis</h1>
+<h2 id="what-the-analysis-does">What the analysis does</h2>
+<p><strong>Analyze</strong> in the header colors each region outline, in the regional view, or each grid cell, in the global view, by one number summarizing the
+whole record in place of the value for the month on the time control. The analysis is on when the app opens; <strong>Hide</strong> turns it off and returns
+the map to the monthly anomaly.</p>
+<p><strong>Color by</strong>, beside the button, chooses the number. One measure works on whichever dataset is selected, and three compare the two datasets
+against each other:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Color by</th>
+<th style="text-align: left;">What it computes</th>
+<th style="text-align: center;">Both datasets</th>
+<th style="text-align: center;">Opens on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Trend in GWSa</td>
+<td style="text-align: left;">least-squares slope of the monthly values, in cm/yr</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">last 5 years</td>
+</tr>
+<tr>
+<td style="text-align: left;">GRACE vs GLDAS 2.2: trend difference</td>
+<td style="text-align: left;">the GRACE slope minus the 2.2 slope</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">the whole record</td>
+</tr>
+<tr>
+<td style="text-align: left;">GRACE vs GLDAS 2.2: agreement</td>
+<td style="text-align: left;">Pearson correlation of the two monthly series</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">the whole record</td>
+</tr>
+<tr>
+<td style="text-align: left;">GRACE vs GLDAS 2.2: seasonal swing</td>
+<td style="text-align: left;">the GRACE seasonal swing divided by 2.2's</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">the whole record</td>
+</tr>
+</tbody>
+</table>
+<p>The trend entry names whatever is displayed, so it reads <strong>Trend in GWSa</strong> on the default layer and <strong>Trend in SMa</strong> on soil moisture. The three
+comparisons appear only while groundwater (GWSa) is displayed, because that is the only quantity both datasets derive in their own right: the
+2.1 route's soil moisture, snow and canopy water come from the three land surface models with no GRACE in them, so calling a comparison against
+them "GRACE vs GLDAS 2.2" would name a dataset that is not in it.</p>
+<p>Every measure needs at least 24 months of data in the window, and the three comparisons need 24 months both datasets report; a region or cell
+with fewer is shown as <strong>Insufficient data</strong>. <a href="../../compare/exploring/">Exploring the Differences in the App</a> covers what the three comparisons
+mean, their class boundaries and how to read them. The rest of this page is about the trend.</p>
+<h2 id="trend-classification">Trend classification</h2>
+<p>Under <strong>Trend in GWSa</strong>, or the trend in whatever else is displayed, each region or cell is colored by the rate at which that layer has been
+rising or falling.</p>
+<p><img alt="Aquifers in the Global Aquifers set classified by their groundwater storage trend over the last five years" src="../../../static/images/grace/app-home.webp" /></p>
+<p>In the regional view, above, each aquifer or basin gets one trend from the average of its cells (see
+<a href="../regional-view/#the-landing-page">Regional View</a>). That is the better guide for a particular aquifer.</p>
+<p><img alt="Groundwater storage trend over the last five years for every 1° cell, in the global view" src="../../../static/images/grace/app-global-trends.webp" /></p>
+<p>The global view, above, classifies every land cell — 15,159 of them on the GRACE dataset's 1° grid and 17,346 on GLDAS 2.2's, which carries a
+slightly larger land mask — so it shows where storage is changing regardless of aquifer boundaries: rising across the Sahel and East Africa,
+falling across much of the Middle East, northern India and Brazil.</p>
+<p>The trend is the slope of a straight line fitted by least squares to the monthly values in the window, in cm per year. Months with no GRACE
+data are skipped rather than filled, which affects the GRACE dataset only; GLDAS 2.2 has a value in every month.</p>
+<p>Trends are computed on whichever dataset is selected, so the classification changes when you switch. Two differences matter when comparing the
+two maps. GLDAS 2.2 starts in February 2003 against GRACE's April 2002, so the <strong>All</strong> window covers ten fewer months. And a 2.2 trend is a
+trend in a model state that GRACE corrects monthly, which inherits GRACE's resolution however fine the model grid looks.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Class</th>
+<th style="text-align: center;">Trend (cm/yr)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Extreme decline</td>
+<td style="text-align: center;">less than −2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Decline</td>
+<td style="text-align: center;">−2 to −0.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Static</td>
+<td style="text-align: center;">−0.5 to +0.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Increase</td>
+<td style="text-align: center;">+0.5 to +2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Extreme increase</td>
+<td style="text-align: center;">more than +2</td>
+</tr>
+</tbody>
+</table>
+<p>The legend counts the regions or cells in each class. For reference, a trend of −2 cm/yr sustained over 100,000 km² is a loss of 2 km³ of water
+a year.</p>
+<h3 id="gain-factors-and-trend-magnitudes">Gain factors and trend magnitudes</h3>
+<p>This section is about the GRACE dataset. GLDAS 2.2 is unaffected: no gain factor is applied to it, and the GRACE solution assimilated into it is
+CSR's rather than JPL's.</p>
+<p>The TWSa the app serves has JPL's gain factors applied (see
+<a href="../../gldas/deriving-groundwater/#gain-factors">Deriving Groundwater Storage</a>), and those factors flow straight into the trends, because a
+constant multiplier on a time series multiplies its slope. JPL attaches a caution to this use: the factors are dominated by the annual cycle,
+and the GRACE-FO Level-3 Handbook says they "can potentially introduce biases in frequency bands outside the annual component, in particular for
+longer term trends," for which factors derived per averaging kernel would be needed. No such factors are published for this product, so the app
+applies the standard ones throughout and reports one value of GWSa everywhere rather than one number for the map and a different one for the
+trend.</p>
+<p>In practice this moves most trends very little. Over the app's default five-year window the median cell's groundwater trend shifts by
+0.12 cm/yr and the median trend magnitude goes from 0.95 to 0.93 cm/yr; over the whole record the median shift is 0.05 cm/yr. About 15% of cells
+cross a class boundary over five years and 10% over the whole record — nearly all of them cells already sitting close to the ±0.5 or ±2 cm/yr
+lines, where a small change in slope moves the label. The exceptions are glaciated cells, in Svalbard, Novaya Zemlya and the Patagonian
+icefields, where a large factor is applied to an enormous ice signal and the trend can move by tens of cm per year. Those cells were never
+groundwater. Treat a class as a summary rather than a measurement, and read the trend magnitude and the time series together.</p>
+<h2 id="the-analysis-window">The analysis window</h2>
+<p>The <strong>Window</strong> stepper in the header sets how far back the fit reaches from the most recent month: 5, 10, 15 or 20 years, or <strong>All</strong> for the
+whole record since 2002. The classification and the legend update when you change it.</p>
+<p>Agreement and the seasonal swing always use the whole record, so the stepper dims under those two. A correlation over five years asks a
+different question from one over twenty, and a seasonal cycle estimated from five years rests on five values per calendar month. The setting is
+kept while the stepper is dimmed and comes back when you return to a trend.</p>
+<p>The trend difference does use the stepper, but it opens on the whole record rather than on the five years a trend opens on, because its class
+boundaries were drawn from the whole-record spread: ±0.25 and ±1 cm/yr call about a tenth of regions extreme over the full record and about a
+third of them over five years. Stepping the window is still the right move if you want to know whether the two datasets have begun to diverge
+lately, and once you move the stepper nothing moves it back.</p>
+<p>The trend keeps the shorter default, and its own boundaries are why. Over the whole record ±0.5 and ±2 cm/yr put 59 of the 99 Global Aquifers
+outlines in <strong>Static</strong> and leave <strong>Extreme increase</strong> empty, because a slope fitted across 24 years averages away the reversals a manager is
+usually asking about. Over five years the same 99 split 11/22/34/28/4.</p>
+<p>Storage in most regions swings between wet and dry years, so a short window can capture one swing rather than the long-term direction. In
+California's Central Valley, groundwater storage declined from 2002 through the drought of 2021–2022, then recovered partly after the very wet
+winter of 2022–2023. The 5-year trend is an increase; the 20-year trend is a decline. Both are correct for their windows. Look at the time
+series before drawing conclusions from a trend class, and compare more than one window.</p>
+<h2 id="fitted-lines-on-the-chart">Fitted lines on the chart</h2>
+<p>When a region or cell is selected and a trend is showing, the chart adds the fitted line as a dashed line over the window, and the legend reports
+the slope, for example "GWSa trend +2.25 cm/yr (last 5 yr)". Each plotted component gets its own trend line.</p>
+<p>The trend difference draws both fits, one per dataset, and reports under the chart title the number the map was colored with. Agreement and the
+seasonal swing have no line to draw, so the chart shows none and reports the measure under its title alone.</p>
+<h2 id="how-the-region-classification-is-computed">How the region classification is computed</h2>
+<p>To classify every region in a set at once, under any of the four measures, the app averages the cells whose centers fall inside each region,
+weighted by the cosine of latitude. This is faster than the overlap-weighted average used for the chart of a selected region (see
+<a href="../regional-view/#which-cells-are-averaged">Regional View</a>), and the two can differ slightly for small or narrow regions. The trend in the chart
+legend, and the measure under the chart title, are computed from the chart's own series. A region too small to contain any cell center is
+classified using the cell at its center.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../global-view/" class="btn btn-neutral float-left" title="Global View"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../downloading-data/" class="btn btn-neutral float-right" title="Downloading Data">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../global-view/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../downloading-data/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../javascripts/mathjax.js"></script>
+      <script src="../../../javascripts/mobile-nav.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

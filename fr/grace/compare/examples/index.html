@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>À Quoi Ressemblent les Écarts - GEOGLOWS Training</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../stylesheets/geoglows.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u00c0 Quoi Ressemblent les \u00c9carts";
+        var mkdocs_page_input_path = "grace/compare/examples.fr.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+  
+          <a href="../../../">
+          <img src="../../../../static/images/geoglows-logo.png" class="logo" alt="Logo"/>
+        </a>
+  <button type="button" class="geo-nav-close" aria-label="Close menu" title="Close menu">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </svg>
+  </button><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Rechercher des documents" aria-label="Rechercher des documents" title="Tapez vos mots clés ici" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navigation">
+              <ul>
+                <li class="toctree-l1">
+<a class="reference internal" href="../../../">Accueil</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Système de Prévision Fluviale</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 1 : Formulation du Modèle</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/model-formulation/model-formulation/">Formulation du Modèle</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 2 : Données Disponibles</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/catalog/">Catalogue de Données</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/hydrography/">Hydrographie</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/retrospective/">Données Rétrospectives</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/forecast/">Données Prévisionnelles</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 3 : Accès aux Données</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/web-app/">Application Web</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/exercises/">Notebooks de Code</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/bulk-download/">Téléchargements en Masse</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/code-snippets/">Recueil de Recettes</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 4 : Tutoriels</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/find-river-numbers/">Trouver les Numéros de Rivière</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/query-data/">Interrogation des Données</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/data-service/">API (Service de Données)</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/web-map/">Cartes Web (Couche SIG)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 5 : Correction du Biais</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/bias-correction/">Méthode SABER</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/forecasted-bias-correction/">Correction des Prévisions</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">GRACE Regional Analyst</span></p>
+              <ul class="current">
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../overview/">Vue d'Ensemble</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 1 : La Mission GRACE</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/measuring-water-storage/">Comment GRACE Mesure le Stockage de l'Eau</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/resolution-and-leakage/">Résolution, Fuite du Signal et Petites Régions</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/gap-filling/">Lacunes et Comblement des Lacunes</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 2 : GLDAS</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/land-surface-models/">Les Modèles de Surface Terrestre GLDAS</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/deriving-groundwater/">Calcul du Stockage des Eaux Souterraines</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current">
+<a class="reference internal current" >Partie 3 : Comparaison des Deux Jeux de Données</a>
+    <ul class="current">
+                <li class="toctree-l2">
+<a class="reference internal" href="../why-they-differ/">Pourquoi les Deux Jeux de Données Diffèrent</a>
+                </li>
+                <li class="toctree-l2 current">
+<a class="reference internal current" href="#">À Quoi Ressemblent les Écarts</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-two-agree">Là où les deux concordent</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-trend-differs">Là où la tendance diffère</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-swing-differs">Là où l’amplitude diffère</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-cycles-run-opposite">Là où les cycles sont opposés</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-a-low-agreement-score-means-nothing">Là où une concordance faible ne signifie rien</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#differences-that-are-not-groundwater">Des écarts qui ne sont pas de l’eau souterraine</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../exploring/">Explorer les Écarts dans l'Application</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../which-one-to-use/">Lequel Utiliser</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../validation/">Jusqu'où Cela Est Validé</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 4 : Utilisation de l'Application</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/interface/">Interface</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/regional-view/">Vue Régionale</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/global-view/">Vue Globale</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/trends/">Analyse des Tendances et des Écarts</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/downloading-data/">Téléchargement des Données</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 5 : Analyse de la Recharge</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/wtf-method/">La Méthode WTF</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/opening/">Ouverture de l'Analyse</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/picks/">Années Hydrologiques et Choix des Points</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/results/">Résultats</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 6 : Études de Cas</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/niger/">Niger</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/volta/">Bassin de la Volta</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/central-valley/">Vallée Centrale de Californie</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Webinaires</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-1/">1. Historique de GEOGLOWS et Présentation de RFS Version 2</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-2/">2. Formulation du Modèle GEOGLOWS</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-3/">3. Données Disponibles de GEOGLOWS</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-4/">4. Introduction à l'Hydroviewer GEOGLOWS</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu de navigation sur mobile">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../">GEOGLOWS Training</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li class="geo-lang-item"><details class="geo-lang-menu">
+  <summary aria-label="Language / Idioma / Langue" title="Language / Idioma / Langue">
+    <svg class="geo-lang-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+      <span lang="fr">Français</span>
+    <svg class="geo-lang-caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </summary>
+  <ul>
+      <li>
+          <a href="../../../../grace/compare/examples/" lang="en" hreflang="en">English</a>
+      </li>
+      <li>
+          <a href="../../../../es/grace/compare/examples/" lang="es" hreflang="es">Español</a>
+      </li>
+      <li>
+          <span class="current" lang="fr" aria-current="true">Français</span>
+      </li>
+  </ul>
+</details>
+<script>
+  (function () {
+    var menu = document.currentScript.previousElementSibling;
+    document.addEventListener("click", function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  })();
+</script></li>
+    <li><a href="../../../" class="icon icon-home" aria-label="Documents"></a></li>
+          <li class="breadcrumb-item">GRACE Regional Analyst</li>
+          <li class="breadcrumb-item">Partie 3 : Comparaison des Deux Jeux de Données</li>
+      <li class="breadcrumb-item active">À Quoi Ressemblent les Écarts</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="a-quoi-ressemblent-les-ecarts">À quoi ressemblent les écarts</h1>
+<p><a href="../why-they-differ/">Pourquoi les deux jeux de données diffèrent</a> expose les deux causes. Cette page montre ce qu’elles produisent, dans des
+aquifères nommés sur cinq continents, les deux jeux de données étant tracés sur les mêmes axes à chaque fois.</p>
+<p>Chaque série ici est la moyenne pondérée par la surface sur la région, ce que trace la vue régionale de l’application, sur les 281 mois que les
+deux jeux de données fournissent. Un <strong>cycle saisonnier</strong> est la forme moyenne d’une année une fois la tendance à long terme retirée, et une
+<strong>amplitude</strong> est la hauteur entre son mois le plus bas et le plus haut. La première moitié de la page traite de désaccords réels sur l’eau
+souterraine. La seconde, de lieux où l’un des deux ne rapporte pas du tout de l’eau souterraine.</p>
+<h2 id="where-the-two-agree">Là où les deux concordent</h2>
+<p>Quatre aquifères, quatre continents, rien en litige :</p>
+<p><img alt="Enregistrements mensuels d’eau souterraine des deux jeux de données sur le bassin de Parecis, le Taurus-Zagros, le plateau du Deccan et le plateau de Khorat, se suivant de près" src="../../../../static/images/grace/compare-agreement.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aquifère</th>
+<th style="text-align: center;">r mensuel</th>
+<th style="text-align: center;">r saisonnier</th>
+<th style="text-align: center;">Amplitude, GRACE</th>
+<th style="text-align: center;">Amplitude, 2.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Bassin de Parecis, Brésil</td>
+<td style="text-align: center;">0,94</td>
+<td style="text-align: center;">0,97</td>
+<td style="text-align: center;">35,3 cm</td>
+<td style="text-align: center;">37,7 cm</td>
+</tr>
+<tr>
+<td style="text-align: left;">Taurus-Zagros, Irak et Iran</td>
+<td style="text-align: center;">0,92</td>
+<td style="text-align: center;">0,96</td>
+<td style="text-align: center;">13,7 cm</td>
+<td style="text-align: center;">10,7 cm</td>
+</tr>
+<tr>
+<td style="text-align: left;">Plateau du Deccan, Inde</td>
+<td style="text-align: center;">0,91</td>
+<td style="text-align: center;">0,94</td>
+<td style="text-align: center;">26,5 cm</td>
+<td style="text-align: center;">22,5 cm</td>
+</tr>
+<tr>
+<td style="text-align: left;">Plateau de Khorat, Thaïlande et Laos</td>
+<td style="text-align: center;">0,89</td>
+<td style="text-align: center;">0,95</td>
+<td style="text-align: center;">27,7 cm</td>
+<td style="text-align: center;">31,1 cm</td>
+</tr>
+</tbody>
+</table>
+<p>Rien de ce qu’un gestionnaire de l’eau conclurait dans ces quatre cas ne change avec le choix du jeu de données. Ils couvrent un bassin tropical
+humide, un front montagneux semi-aride, un plateau de mousson et une plaine de mousson, et tous quatre baissent ou montent dans les deux
+enregistrements à la fois — le Deccan gagne dans les deux (+0,64 et +0,37 cm/an), le Taurus-Zagros perd dans les deux (−0,73 et −0,43).</p>
+<p>Ce qu’ils ont en commun est le rapport qui traverse le reste de cette page : dans chacun, le cycle d’humidité du sol des modèles vaut environ 0,4
+du cycle d’eau totale. La soustraction retire moins de la moitié de ce que GRACE a mesuré et laisse un signal souterrain doté d’une forme propre.</p>
+<h2 id="where-the-trend-differs">Là où la tendance diffère</h2>
+<p>Les deux jeux de données peuvent voir les mêmes années humides et sèches et se placer malgré tout sur des droites qui s’écartent régulièrement :</p>
+<p><img alt="Les deux jeux de données sur la Central Valley, l’aquifère de Disi, la plaine côtière de Veracruz et le bassin du Tarim, avec des droites de tendance divergentes dans chaque cas" src="../../../../static/images/grace/compare-trend.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aquifère</th>
+<th style="text-align: center;">GRACE</th>
+<th style="text-align: center;">GLDAS 2.2</th>
+<th style="text-align: center;">2.2 / GRACE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Central Valley, Californie</td>
+<td style="text-align: center;">−1,37</td>
+<td style="text-align: center;">−0,24</td>
+<td style="text-align: center;">0,18</td>
+</tr>
+<tr>
+<td style="text-align: left;">Saq-Ram (Disi), Jordanie et Arabie saoudite</td>
+<td style="text-align: center;">−1,08</td>
+<td style="text-align: center;">−0,11</td>
+<td style="text-align: center;">0,10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Plaine côtière de Veracruz, Mexique</td>
+<td style="text-align: center;">−1,21</td>
+<td style="text-align: center;">−0,06</td>
+<td style="text-align: center;">0,05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bassin du Tarim, Chine</td>
+<td style="text-align: center;">−0,55</td>
+<td style="text-align: center;">−0,06</td>
+<td style="text-align: center;">0,11</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gange-Brahmapoutre</td>
+<td style="text-align: center;">−1,53</td>
+<td style="text-align: center;">−0,44</td>
+<td style="text-align: center;">0,29</td>
+</tr>
+<tr>
+<td style="text-align: left;">Indus</td>
+<td style="text-align: center;">−1,45</td>
+<td style="text-align: center;">−0,21</td>
+<td style="text-align: center;">0,14</td>
+</tr>
+<tr>
+<td style="text-align: left;">Plaine de Chine du Nord</td>
+<td style="text-align: center;">−0,67</td>
+<td style="text-align: center;">−0,25</td>
+<td style="text-align: center;">0,38</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ogallala (Hautes Plaines)</td>
+<td style="text-align: center;">−0,45</td>
+<td style="text-align: center;">−0,22</td>
+<td style="text-align: center;">0,49</td>
+</tr>
+</tbody>
+</table>
+<p>Tendances en cm/an, pondérées par la surface, de février 2003 à juin 2026. Sur les 37 bassins WHYMAP, la tendance de 2.2 vaut une médiane de 0,26
+de celle de GRACE là où le stockage baisse et 0,33 là où il monte, l’aplatissement jouant donc dans les deux sens.</p>
+<p>La Central Valley est le cas le plus net parce que des puits peuvent trancher. Sur l’enregistrement, la voie GRACE perd 32 cm et 2.2 en perd 6 :
+un bassin en épuisement sérieux face à un autre qui baisse doucement. L’étude de la Central Valley a trouvé que l’enregistrement GRACE suivait
+dans le temps une histoire de stockage fondée sur des puits tout en étant plusieurs fois trop faible, et a calibré un facteur d’échelle d’environ
+5 pour l’ajuster (voir <a href="../../case-studies/central-valley/">Central Valley</a>). Face aux puits, 2.2 est le plus éloigné des trois.</p>
+<p>La cause tient à la construction de 2.2. Le modèle Catchment ne comporte aucun pompage : personne n’irrigue dans le monde du modèle, de sorte que
+le modèle seul n’épuisera jamais un aquifère. L’épuisement n’atteint l’eau souterraine de 2.2 que par la correction mensuelle que GRACE applique
+au modèle, et cette correction se répartit entre les réservoirs de surface, de zone racinaire et profond plutôt que de tomber sur la seule eau
+souterraine. Entre deux corrections, le modèle dérive vers son propre bilan hydrique.</p>
+<p>Disi fait la même démonstration sans districts d’irrigation. C’est un aquifère fossile sous le désert jordanien et saoudien, pompé pour des villes
+et pour des exploitations qui ne rechargent presque rien. GRACE le fait baisser de 25 cm sur l’enregistrement et 2.2 de 3 cm.</p>
+<h2 id="where-the-swing-differs">Là où l’amplitude diffère</h2>
+<p>Le calendrier peut concorder presque parfaitement alors que la taille du cycle saisonnier, elle, ne concorde pas :</p>
+<p><img alt="Le bassin sénégalo-mauritanien et la vallée du Nu, chacun montrant les deux cycles d’eau souterraine à côté des cycles d’eau totale et d’humidité du sol que la voie GRACE soustrait" src="../../../../static/images/grace/compare-amplitude.png" /></p>
+<p>Dans le bassin sénégalo-mauritanien, les deux jeux de données montent avec les pluies d’été, culminent à un mois d’écart au plus, et leurs cycles
+corrèlent à 0,94 — mais 2.2 oscille 3,2 fois plus. Le panneau de droite montre d’où vient la plus faible amplitude de la voie GRACE. L’eau totale
+monte et descend de 15,8 cm sur l’année et l’humidité du sol des modèles de 11,7 cm, de sorte que soustraire l’une de l’autre laisse un reste de
+5,8 cm. La vallée du Nu, à la frontière Chine-Myanmar, fait de même : des cycles corrélés à 0,94 et des amplitudes de 11,8 cm contre 31,5 cm.</p>
+<p>Le modèle Catchment au sein de 2.2 découpe la même colonne autrement et conserve une part bien plus grande du cycle dans son réservoir souterrain.
+Sur les 37 bassins WHYMAP, l’amplitude de 2.2 vaut une médiane de 1,23 fois celle de GRACE ; sur les 31 aquifères principaux de l’USGS, 1,52.</p>
+<p>Aucune des deux amplitudes ne peut être confrontée à un puits dans ces bassins, de sorte que la lecture honnête est que les deux jeux de données
+sont en désaccord sur le partage d’une saison humide entre le sol et l’aquifère qui le sous-tend.</p>
+<h2 id="where-the-cycles-run-opposite">Là où les cycles sont opposés</h2>
+<p>Dans certaines régions, les deux ne diffèrent pas seulement par la taille. Ils culminent à des saisons différentes :</p>
+<p><img alt="Cycles saisonniers des deux jeux de données dans six aquifères sur cinq continents, chaque paire tournant presque en opposition" src="../../../../static/images/grace/compare-phase.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aquifère</th>
+<th style="text-align: left;">GRACE culmine</th>
+<th style="text-align: left;">2.2 culmine</th>
+<th style="text-align: center;">r saisonnier</th>
+<th style="text-align: center;">Humidité du sol ÷ eau totale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Dévonien balte, Lettonie et Estonie</td>
+<td style="text-align: left;">août</td>
+<td style="text-align: left;">mars</td>
+<td style="text-align: center;">−0,99</td>
+<td style="text-align: center;">2,24</td>
+</tr>
+<tr>
+<td style="text-align: left;">Montagne occidentale, Israël et Palestine</td>
+<td style="text-align: left;">août</td>
+<td style="text-align: left;">mars</td>
+<td style="text-align: center;">−0,93</td>
+<td style="text-align: center;">3,22</td>
+</tr>
+<tr>
+<td style="text-align: left;">Massif armoricain, France</td>
+<td style="text-align: left;">août</td>
+<td style="text-align: left;">février</td>
+<td style="text-align: center;">−0,90</td>
+<td style="text-align: center;">1,56</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shabelle, Éthiopie et Somalie</td>
+<td style="text-align: left;">septembre</td>
+<td style="text-align: left;">décembre</td>
+<td style="text-align: center;">−0,84</td>
+<td style="text-align: center;">2,83</td>
+</tr>
+<tr>
+<td style="text-align: left;">Craton de Pilbara, Australie</td>
+<td style="text-align: left;">septembre</td>
+<td style="text-align: left;">avril</td>
+<td style="text-align: center;">−0,65</td>
+<td style="text-align: center;">1,40</td>
+</tr>
+<tr>
+<td style="text-align: left;">Plaine côtière atlantique nord, États-Unis</td>
+<td style="text-align: left;">juin</td>
+<td style="text-align: left;">février</td>
+<td style="text-align: center;">−0,54</td>
+<td style="text-align: center;">1,06</td>
+</tr>
+</tbody>
+</table>
+<p>La dernière colonne est le diagnostic, et c’est la même quantité qui faisait concorder les aquifères concordants. Là où le cycle d’humidité du sol
+des modèles est petit à côté du cycle mesuré d’eau totale, la soustraction laisse un signal souterrain doté d’une forme propre. Là où l’humidité
+du sol oscille autant que l’eau totale ou davantage, les deux s’annulent presque :</p>
+<p><img alt="Les cycles d’eau totale et d’humidité du sol de la plaine côtière atlantique presque superposés, et un nuage de points du rapport d’humidité du sol contre la concordance saisonnière sur 299 aquifères" src="../../../../static/images/grace/compare-phase-mechanism.png" /></p>
+<p>Le panneau de gauche est le mécanisme en une seule image. Dans la plaine côtière atlantique nord, l’eau totale oscille de 7,9 cm sur l’année,
+l’humidité du sol des modèles de 8,4 cm, et les deux courbes se superposent presque. Soustraire l’une de l’autre laisse le reste en pointillés :
+petit, et décalé pour culminer quand le sol est le plus sec, c’est-à-dire au cœur de l’été. Le cycle souterrain que rapporte la voie GRACE est la
+petite différence entre deux grands nombres voisins, de sorte que toute erreur sur l’un ou l’autre retombe entièrement dessus.</p>
+<p>Le panneau de droite est le motif sur 299 aquifères des jeux de régions de l’application. L’humidité du sol divisée par l’eau totale prédit la
+concordance des deux cycles saisonniers, à une corrélation de −0,75. En dessous d’un rapport de 0,7 la concordance saisonnière médiane vaut 0,93 ;
+au-dessus de 1,0 elle vaut −0,39. Sur les 59 aquifères dont les cycles sont opposés, 42 ont une humidité du sol qui oscille plus fort que l’eau
+totale.</p>
+<p>Les nappes peu profondes sont la raison probable de rapports aussi élevés. Une partie de ce que les modèles GLDAS 2.1 comptent comme humidité du
+sol est de l’eau qu’un hydrologue appellerait souterraine, de sorte que la soustraction retire deux fois le signal souterrain. Getirana, Kumar et
+Rodell (2025) formulent la version générale de cet argument : les compartiments d’un modèle ne sont pas les réservoirs physiquement distincts que
+la soustraction suppose.</p>
+<h2 id="where-a-low-agreement-score-means-nothing">Là où une concordance faible ne signifie rien</h2>
+<p>La carte <strong>agreement</strong> (concordance) demande si les deux enregistrements montent et descendent ensemble. Dans une maille où le stockage bouge à
+peine — quelques centimètres de part et d’autre de la normale, année après année — les deux enregistrements n’ont presque rien avec quoi monter
+et descendre. Chacun suit ses propres petites oscillations, ces oscillations ne s’alignent pas, et le score sort faible qu’il y ait ou non
+quelque chose qui cloche dans l’un des deux jeux de données :</p>
+<p><img alt="Toutes les mailles terrestres rangées dans les classes de concordance de l’application selon l’ampleur des mouvements de l’eau souterraine : là où elle bouge à peine, 60 % des mailles sortent Weak ou Opposite ; là où elle bouge beaucoup, 75 % sortent Close ou Very close" src="../../../../static/images/grace/compare-signal-size.png" /></p>
+<p>Près de 40 % des mailles terrestres bougent à peine, et 60 % d’entre elles tombent dans les classes <strong>Weak</strong> (faible) ou <strong>Opposite</strong> (opposée)
+de l’application. Au-dessus de 15 cm, les classes s’inversent : trois quarts des mailles sortent <strong>Close</strong> (étroite) ou <strong>Very close</strong> (très
+étroite), et 4 % sont en opposition.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Écart de l’eau souterraine GRACE à la normale</th>
+<th style="text-align: center;">Mailles</th>
+<th style="text-align: center;">Opposite ou Weak</th>
+<th style="text-align: center;">Close ou Very close</th>
+<th style="text-align: center;">Score médian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">moins de 5 cm</td>
+<td style="text-align: center;">5854</td>
+<td style="text-align: center;">60 %</td>
+<td style="text-align: center;">11 %</td>
+<td style="text-align: center;">0,19</td>
+</tr>
+<tr>
+<td style="text-align: left;">5 à 15 cm</td>
+<td style="text-align: center;">7110</td>
+<td style="text-align: center;">32 %</td>
+<td style="text-align: center;">40 %</td>
+<td style="text-align: center;">0,51</td>
+</tr>
+<tr>
+<td style="text-align: left;">plus de 15 cm</td>
+<td style="text-align: center;">2171</td>
+<td style="text-align: center;">11 %</td>
+<td style="text-align: center;">75 %</td>
+<td style="text-align: center;">0,77</td>
+</tr>
+</tbody>
+</table>
+<p><em>L’écart à la normale est l’écart type des valeurs mensuelles de la maille sur tout l’enregistrement.</em></p>
+<p>Les aquifères que l’on gère se trouvent dans la dernière ligne, où un score faible signifie quelque chose. Avant de le lire comme un désaccord,
+ouvrez la région et regardez le graphique. Deux lignes plates avec un peu de bruit dessus ne sont pas deux jeux de données qui se contredisent ;
+il n’y a rien là sur quoi concorder.</p>
+<h2 id="differences-that-are-not-groundwater">Des écarts qui ne sont pas de l’eau souterraine</h2>
+<p>Dans les cas ci-dessous, l’un des deux enregistrements rapporte quelque chose de réel qui n’est pas de l’eau souterraine. L’application dessine
+ces cellules comme toutes les autres.</p>
+<h3 id="ice-sheets-and-glaciers">Calottes glaciaires et glaciers</h3>
+<p><img alt="Une seule cellule dans l’est du Groenland où la voie GRACE chute de 22 mètres, et le bassin du Pascua en Patagonie où elle chute de 3 mètres" src="../../../../static/images/grace/compare-artifact-ice.png" /></p>
+<p>GRACE mesure les calottes glaciaires et les glaciers qui perdent de la masse, année après année. Aucun modèle GLDAS ne porte les uns ni les
+autres, aucun ne rapporte donc cette perte comme de la neige, et la soustraction n’a nulle part où la mettre sinon dans l’eau souterraine.</p>
+<p>Une cellule de 1° dans l’est du Groenland, à 66,5°N 36,5°O, rapporte une eau souterraine en baisse de <strong>22 mètres</strong> sur l’enregistrement — une
+droite interrompue seulement par la lacune de la mission, dans un lieu sans aquifère et sans eau souterraine à perdre. Cette droite est la calotte
+groenlandaise. La neige de cette même cellule se tient 303 cm au-dessus de sa ligne de base, car la neige du modèle s’accumule sans limite là où
+il devrait y avoir de la glace. Le bassin du Pascua, qui draine le champ de glace Sud de Patagonie, fait de même à 3 mètres.</p>
+<p>2.2 contourne l’arithmétique sans échapper au problème : son modèle Catchment n’a pas de glace non plus, et la correction GRACE qu’il reçoit se
+répartit entre tous les réservoirs du modèle, de sorte qu’il rapporte un chiffre bien plus petit pour la même raison qui l’amène à aplatir les
+tendances ailleurs. Aucune des deux séries ne signifie quoi que ce soit comme eau souterraine ici. Deux bassins fluviaux des jeux de
+l’application, Alsek et Santa Cruz, portent une GWSa très grande pour ce motif.</p>
+<p><strong>Comment le reconnaître.</strong> Basculez la couche affichée sur la neige (SWEa). Là où elle atteint des centaines de centimètres, ou si la région
+repose sur une calotte glaciaire à n’importe quelle latitude, la couche d’eau souterraine rapporte de la glace.</p>
+<h3 id="surface-water-the-models-do-not-carry">L’eau de surface que les modèles ne portent pas</h3>
+<p><img alt="Les cycles saisonniers de l’Amazone, celui de GRACE plus de deux fois plus grand, et l’Amou-Daria où GRACE baisse quatre fois plus vite que 2.2" src="../../../../static/images/grace/compare-artifact-water.png" /></p>
+<p>Aucun modèle GLDAS ne représente les fleuves, les lacs, les plaines d’inondation ni les réservoirs. Sur la voie GRACE, cette eau n’a nulle part où
+aller dans la soustraction et atterrit donc dans l’eau souterraine.</p>
+<p>En Amazonie le calendrier n’est pas en litige — les deux cycles corrèlent à 0,99, culminant tous deux en mai avec la crue. La taille, si : la voie
+GRACE oscille de 40,8 cm contre 18,1 cm, et l’eau en trop est le fleuve lui-même, montant et descendant sur la plaine d’inondation. Les tendances
+pointent alors en sens opposés, +0,31 contre −0,40 cm/an, de sorte qu’un lecteur demandant si l’eau souterraine amazonienne augmente ou diminue
+obtient une réponse différente de chaque jeu de données. Le Congo se comporte de même.</p>
+<p>L’Amou-Daria montre le même mécanisme sous forme de tendance plutôt que de cycle. La voie GRACE fait baisser le stockage de 58 cm sur
+l’enregistrement contre 14 cm pour 2.2, et l’essentiel tient à la mer d’Aral et aux canaux d’irrigation qui en détournent l’eau — de l’eau de
+surface qui quitte le bassin, comptée comme souterraine.</p>
+<p><strong>Comment le reconnaître.</strong> Un cycle souterrain GRACE bien plus grand que celui de 2.2, dans un bassin doté d’un grand fleuve, d’un grand lac ou
+d’un grand réservoir, est généralement de l’eau de surface.</p>
+<h3 id="snow-and-frozen-ground-at-high-latitude">Neige et sol gelé aux hautes latitudes</h3>
+<p><img alt="Les bassins de l’Indigirka et de la George, où le cycle souterrain GRACE est l’image inversée du cycle de neige" src="../../../../static/images/grace/compare-artifact-frozen.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Bande</th>
+<th style="text-align: center;">Écart typique</th>
+<th style="text-align: center;">Neige moyenne</th>
+<th style="text-align: center;">Cellules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">60°S–30°S</td>
+<td style="text-align: center;">5,92 cm</td>
+<td style="text-align: center;">0,33 cm</td>
+<td style="text-align: center;">540</td>
+</tr>
+<tr>
+<td style="text-align: left;">30°S–0°</td>
+<td style="text-align: center;">8,48 cm</td>
+<td style="text-align: center;">0,01 cm</td>
+<td style="text-align: center;">2428</td>
+</tr>
+<tr>
+<td style="text-align: left;">0°–30°N</td>
+<td style="text-align: center;">7,41 cm</td>
+<td style="text-align: center;">0,02 cm</td>
+<td style="text-align: center;">3094</td>
+</tr>
+<tr>
+<td style="text-align: left;">30°N–60°N</td>
+<td style="text-align: center;">6,49 cm</td>
+<td style="text-align: center;">2,12 cm</td>
+<td style="text-align: center;">5397</td>
+</tr>
+<tr>
+<td style="text-align: left;">60°N–90°N</td>
+<td style="text-align: center;">7,75 cm</td>
+<td style="text-align: center;">18,91 cm</td>
+<td style="text-align: center;">3700</td>
+</tr>
+</tbody>
+</table>
+<p>La bande la plus septentrionale est celle qui porte la neige. Dans le bassin de l’Indigirka en Sibérie, l’eau souterraine GRACE oscille de 7,0 cm
+sur l’année contre 1,6 pour 2.2, et dans le bassin de la rivière George au nord du Québec, 6,9 contre 1,9. La courbe en pointillés de chaque
+panneau est le cycle de neige, et l’eau souterraine GRACE en est presque l’image miroir : là où le modèle retient trop ou trop peu de neige,
+l’erreur passe directement dans la soustraction. L’eau bloquée dans un sol gelé saisonnier s’y ajoute, puisqu’aucun modèle GLDAS ne la conserve
+comme réservoir propre.</p>
+<p><strong>Comment le reconnaître.</strong> Tracez la neige (SWEa) à côté de l’eau souterraine. Un cycle souterrain qui est le cycle de neige à l’envers est le
+terme de neige, pas un aquifère.</p>
+<h3 id="shallow-water-tables">Nappes peu profondes</h3>
+<p>Là où la nappe est proche de la surface, une partie de ce que les modèles comptent comme humidité du sol est de l’eau souterraine, et la
+soustraire retire deux fois le signal souterrain. C’est le mécanisme derrière les cycles opposés ci-dessus, et le rapport présenté dans cette
+section est la façon de le repérer.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigation de pied de page">
+        <a href="../why-they-differ/" class="btn btn-neutral float-left" title="Pourquoi les Deux Jeux de Données Diffèrent"><span class="icon icon-circle-arrow-left"></span> Précédent</a>
+        <a href="../exploring/" class="btn btn-neutral float-right" title="Explorer les Écarts dans l'Application">Suivant <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Générée avec <a href="https://www.mkdocs.org/">MkDocs</a> avec un <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a> fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../why-they-differ/" style="color: #fcfcfc">&laquo; Précédent</a></span>
+    
+    
+      <span><a href="../exploring/" style="color: #fcfcfc">Suivant &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="../../../../javascripts/mathjax.js"></script>
+      <script src="../../../../javascripts/mobile-nav.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

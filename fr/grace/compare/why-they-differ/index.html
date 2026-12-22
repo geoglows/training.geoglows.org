@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>Pourquoi les Deux Jeux de Données Diffèrent - GEOGLOWS Training</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../stylesheets/geoglows.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Pourquoi les Deux Jeux de Donn\u00e9es Diff\u00e8rent";
+        var mkdocs_page_input_path = "grace/compare/why-they-differ.fr.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+  
+          <a href="../../../">
+          <img src="../../../../static/images/geoglows-logo.png" class="logo" alt="Logo"/>
+        </a>
+  <button type="button" class="geo-nav-close" aria-label="Close menu" title="Close menu">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </svg>
+  </button><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Rechercher des documents" aria-label="Rechercher des documents" title="Tapez vos mots clés ici" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navigation">
+              <ul>
+                <li class="toctree-l1">
+<a class="reference internal" href="../../../">Accueil</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Système de Prévision Fluviale</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 1 : Formulation du Modèle</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/model-formulation/model-formulation/">Formulation du Modèle</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 2 : Données Disponibles</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/catalog/">Catalogue de Données</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/hydrography/">Hydrographie</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/retrospective/">Données Rétrospectives</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/forecast/">Données Prévisionnelles</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 3 : Accès aux Données</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/web-app/">Application Web</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/exercises/">Notebooks de Code</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/bulk-download/">Téléchargements en Masse</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/code-snippets/">Recueil de Recettes</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 4 : Tutoriels</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/find-river-numbers/">Trouver les Numéros de Rivière</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/query-data/">Interrogation des Données</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/data-service/">API (Service de Données)</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/web-map/">Cartes Web (Couche SIG)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 5 : Correction du Biais</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/bias-correction/">Méthode SABER</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/forecasted-bias-correction/">Correction des Prévisions</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">GRACE Regional Analyst</span></p>
+              <ul class="current">
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../overview/">Vue d'Ensemble</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 1 : La Mission GRACE</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/measuring-water-storage/">Comment GRACE Mesure le Stockage de l'Eau</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/resolution-and-leakage/">Résolution, Fuite du Signal et Petites Régions</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/gap-filling/">Lacunes et Comblement des Lacunes</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 2 : GLDAS</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/land-surface-models/">Les Modèles de Surface Terrestre GLDAS</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/deriving-groundwater/">Calcul du Stockage des Eaux Souterraines</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current">
+<a class="reference internal current" >Partie 3 : Comparaison des Deux Jeux de Données</a>
+    <ul class="current">
+                <li class="toctree-l2 current">
+<a class="reference internal current" href="#">Pourquoi les Deux Jeux de Données Diffèrent</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#what-already-differs-before-any-water-is-counted">Ce qui diffère déjà avant de compter la moindre goutte</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#two-groups-one-pair-of-satellites">Deux groupes, une paire de satellites</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#how-agreement-is-measured-on-these-pages">Comment la concordance est mesurée dans ces pages</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-difference-comes-from">D’où vient l’écart</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#what-that-looks-like-on-the-ground">À quoi cela ressemble sur le terrain</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#references">Références</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../examples/">À Quoi Ressemblent les Écarts</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../exploring/">Explorer les Écarts dans l'Application</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../which-one-to-use/">Lequel Utiliser</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../validation/">Jusqu'où Cela Est Validé</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 4 : Utilisation de l'Application</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/interface/">Interface</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/regional-view/">Vue Régionale</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/global-view/">Vue Globale</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/trends/">Analyse des Tendances et des Écarts</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/downloading-data/">Téléchargement des Données</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 5 : Analyse de la Recharge</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/wtf-method/">La Méthode WTF</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/opening/">Ouverture de l'Analyse</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/picks/">Années Hydrologiques et Choix des Points</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/results/">Résultats</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Partie 6 : Études de Cas</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/niger/">Niger</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/volta/">Bassin de la Volta</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/central-valley/">Vallée Centrale de Californie</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Webinaires</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-1/">1. Historique de GEOGLOWS et Présentation de RFS Version 2</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-2/">2. Formulation du Modèle GEOGLOWS</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-3/">3. Données Disponibles de GEOGLOWS</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-4/">4. Introduction à l'Hydroviewer GEOGLOWS</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu de navigation sur mobile">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../">GEOGLOWS Training</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li class="geo-lang-item"><details class="geo-lang-menu">
+  <summary aria-label="Language / Idioma / Langue" title="Language / Idioma / Langue">
+    <svg class="geo-lang-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+      <span lang="fr">Français</span>
+    <svg class="geo-lang-caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </summary>
+  <ul>
+      <li>
+          <a href="../../../../grace/compare/why-they-differ/" lang="en" hreflang="en">English</a>
+      </li>
+      <li>
+          <a href="../../../../es/grace/compare/why-they-differ/" lang="es" hreflang="es">Español</a>
+      </li>
+      <li>
+          <span class="current" lang="fr" aria-current="true">Français</span>
+      </li>
+  </ul>
+</details>
+<script>
+  (function () {
+    var menu = document.currentScript.previousElementSibling;
+    document.addEventListener("click", function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  })();
+</script></li>
+    <li><a href="../../../" class="icon icon-home" aria-label="Documents"></a></li>
+          <li class="breadcrumb-item">GRACE Regional Analyst</li>
+          <li class="breadcrumb-item">Partie 3 : Comparaison des Deux Jeux de Données</li>
+      <li class="breadcrumb-item active">Pourquoi les Deux Jeux de Données Diffèrent</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="pourquoi-les-deux-jeux-de-donnees-different">Pourquoi les deux jeux de données diffèrent</h1>
+<p>L’application propose deux enregistrements d’eau souterraine pour le même mois et la même cellule, et ils ne concordent pas. Cette page traite de
+l’origine du désaccord. <a href="../examples/">À quoi ressemblent les écarts</a> en montre les cas, <a href="../which-one-to-use/">Lequel utiliser</a> indique quelle
+série citer pour quelle question, et <a href="../validation/">Jusqu’où cela est validé</a> dit quel poids ce conseil peut porter.</p>
+<p><a href="../../gldas/deriving-groundwater/">Calcul du stockage d’eau souterraine</a> donne les deux constructions en entier. En bref :</p>
+<ul>
+<li><strong>La voie GRACE.</strong> Le JPL mesure le stockage total d’eau. L’application soustrait l’humidité du sol, la neige et l’eau de la canopée de
+  GLDAS 2.1, et lit le reste comme de l’eau souterraine.</li>
+<li><strong>La voie GLDAS 2.2.</strong> La NASA fait tourner le modèle de surface Catchment avec GRACE assimilé, et le modèle rapporte directement un état d’eau
+  souterraine. Rien n’est soustrait.</li>
+</ul>
+<p>Ces pages emploient les noms de couches de l’application. <strong>TWSa</strong> est le stockage total d’eau : toute forme d’eau retenue dans la colonne à cet
+endroit — humidité du sol, neige, eau sur les feuilles, eau de surface et eau souterraine réunies. <strong>GWSa</strong> en est la part souterraine, <strong>SMa</strong>
+l’humidité du sol, <strong>SWEa</strong> la neige et <strong>CANa</strong> l’eau retenue par la végétation. Le <em>a</em> de chacune signifie anomalie : chaque valeur est un écart
+à la moyenne 2004–2009 de la cellule elle-même, en centimètres d’eau répartis uniformément sur elle. Zéro signifie des conditions moyennes pour ce
+lieu, jamais un aquifère vide.</p>
+<h2 id="what-already-differs-before-any-water-is-counted">Ce qui diffère déjà avant de compter la moindre goutte</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Voie GRACE</th>
+<th style="text-align: left;">GLDAS 2.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Solution GRACE</td>
+<td style="text-align: left;">mascons du JPL, RL06.3 v04 CRI</td>
+<td style="text-align: left;">mascons du CSR, RL06</td>
+</tr>
+<tr>
+<td style="text-align: left;">Empreinte GRACE native</td>
+<td style="text-align: left;">calottes équisurfaciques de 3°</td>
+<td style="text-align: left;">1° équisurfacique à l’équateur</td>
+</tr>
+<tr>
+<td style="text-align: left;">Grille servie</td>
+<td style="text-align: left;">1°</td>
+<td style="text-align: left;">0,25°, moyennée à 1° pour la grille mondiale</td>
+</tr>
+<tr>
+<td style="text-align: left;">Début de l’enregistrement</td>
+<td style="text-align: left;">avril 2002</td>
+<td style="text-align: left;">février 2003</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mois manquants</td>
+<td style="text-align: left;">les lacunes de GRACE, comblées ou signalées</td>
+<td style="text-align: left;">aucun ; le modèle tourne sans correction</td>
+</tr>
+<tr>
+<td style="text-align: left;">Facteurs de gain</td>
+<td style="text-align: left;">ceux du JPL, appliqués</td>
+<td style="text-align: left;">aucun</td>
+</tr>
+<tr>
+<td style="text-align: left;">Couches d’incertitude</td>
+<td style="text-align: left;">publiées par cellule</td>
+<td style="text-align: left;">aucune</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cellules terrestres sur la grille 1°</td>
+<td style="text-align: left;">15 159</td>
+<td style="text-align: left;">17 346</td>
+</tr>
+</tbody>
+</table>
+<p>Le début de l’enregistrement et le masque terrestre relèvent de la comptabilité, et apparaissent comme des données manquantes plutôt que comme un
+désaccord. Toutes les autres lignes changent les chiffres.</p>
+<h2 id="two-groups-one-pair-of-satellites">Deux groupes, une paire de satellites</h2>
+<p>GRACE n’a jamais mesuré d’eau. Deux satellites volaient en formation, l’un devant l’autre, et l’instrument entre eux mesurait leur séparation à
+quelques microns près. La masse supplémentaire au sol en dessous — de l’eau, surtout — tire d’abord sur le satellite de tête puis, un instant plus
+tard, sur celui de queue, modifiant cette séparation d’une quantité infime. Des mois de ces mesures peuvent être retraduits en une carte des
+gains et des pertes de masse.</p>
+<p>Cette conversion n’a pas de réponse unique. De nombreuses répartitions différentes de l’eau au sol s’accordent aussi bien avec le même
+enregistrement orbital, si bien que chaque centre de traitement ajoute ses propres hypothèses pour en retenir une. Le JPL et le CSR ajoutent des
+hypothèses différentes. Tous deux publient le résultat sous forme de <strong>mascons</strong> : des blocs de la surface terrestre, chacun doté d’une valeur
+d’eau par mois.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">JPL</th>
+<th style="text-align: left;">CSR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Blocs sur lesquels la réponse est résolue</td>
+<td style="text-align: left;">calottes équisurfaciques de 3°, environ 300 km</td>
+<td style="text-align: left;">tuiles équisurfaciques de 1° à l’équateur, environ 110 km</td>
+</tr>
+<tr>
+<td style="text-align: left;">Grille de diffusion des fichiers</td>
+<td style="text-align: left;">0,5°</td>
+<td style="text-align: left;">0,25°</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ce qui oriente la réponse là où GRACE seul est ambigu</td>
+<td style="text-align: left;">un modèle de surface terrestre</td>
+<td style="text-align: left;">les seules données GRACE</td>
+</tr>
+<tr>
+<td style="text-align: left;">Blocs à cheval sur une côte</td>
+<td style="text-align: left;">un filtre sépare la part terrestre de la part océanique</td>
+<td style="text-align: left;">le bloc est coupé en deux le long du littoral</td>
+</tr>
+<tr>
+<td style="text-align: left;">Facteurs de correction</td>
+<td style="text-align: left;">le JPL publie des facteurs de gain et recommande de les appliquer</td>
+<td style="text-align: left;">le CSR affirme que ses mascons n’en ont pas besoin</td>
+</tr>
+</tbody>
+</table>
+<p>Les deux grilles sont plus fines que ce que GRACE peut réellement voir. Les satellites résolvent des structures de quelques centaines de
+kilomètres, quel que soit le centre qui les traite, de sorte que la grille est une façon d’emballer une réponse plutôt qu’une mesure du détail
+qu’elle contient.</p>
+<p>Scanlon et al. (2016) ont comparé les produits des deux centres sur 176 bassins fluviaux et ont trouvé que leurs enregistrements d’eau totale se
+suivaient de près, les tendances à long terme restant la part qui diverge. Les deux jeux de données de cette application se comportent de même.</p>
+<h2 id="how-agreement-is-measured-on-these-pages">Comment la concordance est mesurée dans ces pages</h2>
+<p>La concordance se mesure par une <strong>corrélation</strong> : un nombre entre −1 et 1 indiquant à quel point deux enregistrements mensuels montent et
+descendent ensemble. À 1 ils bougent à l’unisson, à 0 il n’y a aucune relation, à −1 l’un monte chaque fois que l’autre descend. Une corrélation
+ne dit rien sur l’accord entre les deux quant à la quantité d’eau — seulement sur le moment et la forme des hausses et des baisses.</p>
+<p>Chaque corrélation ici porte sur les 281 mois que fournissent les deux jeux de données, de février 2003 à juin 2026. Pour un bassin, chaque jeu
+est d’abord moyenné sur le bassin, ce qui est la série que trace la vue régionale de l’application, et ces deux moyennes sont comparées. Les
+tendances sont conservées, de sorte qu’une baisse que les deux perçoivent compte en faveur de leur concordance.</p>
+<p>Sur les 37 bassins WHYMAP, les deux enregistrements d’eau totale corrèlent à une médiane de 0,87, et 15 des 37 dépassent 0,9. La concordance
+faiblit quand la surface diminue : cellule de 1° par cellule, la médiane tombe à 0,75, car moyenner sur un bassin annule le bruit mensuel qu’une
+cellule isolée porte seule.</p>
+<h2 id="where-the-difference-comes-from">D’où vient l’écart</h2>
+<p>Aucun des deux jeux de données ne mesure l’eau souterraine. Tous deux y parviennent par soustraction : on part de l’eau totale stockée dans la
+colonne, puis on retire l’eau retenue sous forme d’humidité du sol, de neige et de canopée. Ce qui reste est appelé eau souterraine.</p>
+<p>Les deux séries peuvent donc diverger de deux façons, et d’aucune autre.</p>
+<ol>
+<li><strong>Elles partent d’un total différent.</strong> Les couches GRACE de l’application portent la solution du JPL et GLDAS 2.2 intègre celle du CSR. Partout
+   où ces deux-là divergent sur l’eau totale, l’eau souterraine qu’elles impliquent hérite intégralement de ce désaccord.</li>
+<li><strong>Elles retirent une quantité différente.</strong> Les trois modèles GLDAS 2.1 que la voie GRACE moyenne, et le modèle Catchment au sein de 2.2,
+   retiennent des quantités différentes d’humidité du sol et de neige pour le même lieu au même mois. Retirer davantage laisse moins d’eau
+   souterraine.</li>
+</ol>
+<p>Rien d’autre n’intervient, de sorte que les trois écarts sont liés exactement : l’écart sur l’eau souterraine vaut l’écart sur l’eau totale moins
+l’écart sur la soustraction. En écrivant d pour « l’écart entre les deux jeux de données », TWS pour l’eau totale et REST pour tout ce qui, dans
+la colonne, n’est pas de l’eau souterraine,</p>
+<div class="arithmatex">\[ d_{GW} = d_{TWS} - d_{REST} \]</div>
+<p>Les trois sont mesurables, ce qui tranche la question de la cause dominante selon les lieux.</p>
+<p><strong>RMS</strong> est la taille typique d’un écart, en centimètres d’eau : on prend l’écart entre les deux jeux de données chaque mois, on l’élève au carré,
+on moyenne sur l’enregistrement et on prend la racine carrée. Le décalage fixe de chaque cellule est retiré au préalable, si bien que le RMS
+mesure un désaccord qui évolue dans le temps plutôt qu’une distance constante entre les deux.</p>
+<p><strong>Part</strong> indique quelle fraction de l’écart souterrain une cause pourrait expliquer à elle seule. Chaque écart oscille autour de sa propre moyenne
+d’une certaine amplitude, et la part compare l’amplitude d’un écart à celle de l’écart souterrain.</p>
+<p>Les deux sont des médianes sur les cellules terrestres communes aux deux jeux de données, de février 2003 à juin 2026, chaque cellule comptant à
+proportion de sa surface, de sorte qu’une cellule large à l’équateur pèse plus qu’une étroite près d’un pôle.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">L’écart entre les deux jeux de données sur</th>
+<th style="text-align: center;">RMS</th>
+<th style="text-align: center;">Part de l’écart souterrain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">l’eau souterraine, ce qui s’affiche à l’écran</td>
+<td style="text-align: center;">6,42 cm</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">l’eau totale, JPL contre CSR</td>
+<td style="text-align: center;">5,73 cm</td>
+<td style="text-align: center;">0,85</td>
+</tr>
+<tr>
+<td style="text-align: left;">la soustraction : sol, neige et canopée</td>
+<td style="text-align: center;">3,38 cm</td>
+<td style="text-align: center;">0,32</td>
+</tr>
+</tbody>
+</table>
+<p>Les deux parts totalisent plus de 1 parce que les écarts évoluent en partie ensemble, et ne répartissent donc pas la responsabilité en
+pourcentages nets. Il faut les lire comme un ordre : dans une cellule de 1° typique, le désaccord entre le JPL et le CSR explique l’essentiel de
+l’écart souterrain, et la soustraction environ un tiers.</p>
+<p>Moyenner sur un bassin change cet équilibre. La moyenne annule une bonne part du bruit à l’échelle de la cellule dans les solutions GRACE tout en
+laissant intacte la différence systématique de découpage de la colonne, de sorte que plus la région est grande, plus le désaccord provient de la
+soustraction. Les parts par bassin atteignent une médiane de 0,72 pour l’eau totale et 0,32 pour la soustraction, et dans 11 des 37 bassins la
+soustraction est la cause principale.</p>
+<p>L’eau souterraine diverge partout plus que l’eau totale. Cellule par cellule, les séries souterraines des deux jeux de données corrèlent à une
+médiane de 0,42, contre 0,75 pour l’eau totale ; par bassin, 0,61 contre 0,87. Chaque pas qui éloigne de la mesure brute ajoute un choix de
+modélisation que les deux jeux de données font différemment.</p>
+<h2 id="what-that-looks-like-on-the-ground">À quoi cela ressemble sur le terrain</h2>
+<p>Les deux causes ci-dessus produisent quatre motifs reconnaissables, et un cinquième qui n’est pas du tout un désaccord :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Motif</th>
+<th style="text-align: left;">Ce que l’on voit</th>
+<th style="text-align: left;">Quelle cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Les deux concordent</td>
+<td style="text-align: left;">les deux enregistrements montent et descendent ensemble, à un ou deux centimètres près</td>
+<td style="text-align: left;">aucune ne domine</td>
+</tr>
+<tr>
+<td style="text-align: left;">La tendance diffère</td>
+<td style="text-align: left;">les mêmes années humides et sèches, sur des droites qui s’écartent</td>
+<td style="text-align: left;">surtout la soustraction, par ce que 2.2 fait d’une correction</td>
+</tr>
+<tr>
+<td style="text-align: left;">L’amplitude diffère</td>
+<td style="text-align: left;">le même calendrier, un cycle plusieurs fois plus haut</td>
+<td style="text-align: left;">la soustraction</td>
+</tr>
+<tr>
+<td style="text-align: left;">Les cycles sont opposés</td>
+<td style="text-align: left;">des maxima à des mois d’écart, une corrélation négative</td>
+<td style="text-align: left;">la soustraction, là où l’humidité du sol égale presque l’eau totale</td>
+</tr>
+<tr>
+<td style="text-align: left;">Un enregistrement n’est pas de l’eau souterraine</td>
+<td style="text-align: left;">des mètres de variation, ou un cycle qui appartient à un fleuve</td>
+<td style="text-align: left;">glace, eau de surface ou sol gelé, qu’aucun modèle ne porte</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../examples/">À quoi ressemblent les écarts</a> parcourt chacun d’eux avec des aquifères nommés sur cinq continents.</p>
+<h2 id="references">Références</h2>
+<ul>
+<li>Save, H., Bettadpur, S., et Tapley, B. D. (2016). High-resolution CSR GRACE RL05 mascons. <em>Journal of Geophysical Research: Solid Earth</em>,
+  121, 7547–7569. <a href="https://doi.org/10.1002/2016JB013007" target="_blank">doi:10.1002/2016JB013007</a></li>
+<li>Scanlon, B. R., Zhang, Z., Save, H., Wiese, D. N., Landerer, F. W., Long, D., Longuevergne, L., et Chen, J. (2016). Global evaluation of new
+  GRACE mascon products for hydrologic applications. <em>Water Resources Research</em>, 52, 9412–9429.
+  <a href="https://doi.org/10.1002/2016WR019494" target="_blank">doi:10.1002/2016WR019494</a></li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigation de pied de page">
+        <a href="../../gldas/deriving-groundwater/" class="btn btn-neutral float-left" title="Calcul du Stockage des Eaux Souterraines"><span class="icon icon-circle-arrow-left"></span> Précédent</a>
+        <a href="../examples/" class="btn btn-neutral float-right" title="À Quoi Ressemblent les Écarts">Suivant <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Générée avec <a href="https://www.mkdocs.org/">MkDocs</a> avec un <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a> fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../gldas/deriving-groundwater/" style="color: #fcfcfc">&laquo; Précédent</a></span>
+    
+    
+      <span><a href="../examples/" style="color: #fcfcfc">Suivant &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="../../../../javascripts/mathjax.js"></script>
+      <script src="../../../../javascripts/mobile-nav.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

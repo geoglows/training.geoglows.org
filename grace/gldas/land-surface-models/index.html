@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>The GLDAS Land Surface Models - GEOGLOWS Training</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/geoglows.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "The GLDAS Land Surface Models";
+        var mkdocs_page_input_path = "grace/gldas/land-surface-models.en.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+  
+          <a href="../../..">
+          <img src="../../../static/images/geoglows-logo.png" class="logo" alt="Logo"/>
+        </a>
+  <button type="button" class="geo-nav-close" aria-label="Close menu" title="Close menu">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </svg>
+  </button><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1">
+<a class="reference internal" href="../../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">River Forecast System</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 1 Model Formulation</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/model-formulation/model-formulation/">Model Formulation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 2 Available Data</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/catalog/">Data Catalog</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/hydrography/">Hydrography</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/retrospective/">Retrospective Data</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/forecast/">Forecast Data</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 3 Accessing Data</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/web-app/">Web App</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/exercises/">Code Notebooks</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/bulk-download/">Bulk Downloads</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/code-snippets/">Cookbook</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 4 Tutorials</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/find-river-numbers/">Finding River Numbers</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/query-data/">Querying Data</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/data-service/">API (Data Service)</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/web-map/">Web Maps (GIS Layer)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 5 Bias Correction</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/bias-correction/">SABER Method</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/forecasted-bias-correction/">Correcting Forecasts</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">GRACE Regional Analyst</span></p>
+              <ul class="current">
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 1 The GRACE Mission</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/measuring-water-storage/">How GRACE Measures Water Storage</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/resolution-and-leakage/">Resolution, Leakage and Small Regions</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/gap-filling/">Gaps and Gap Filling</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current">
+<a class="reference internal current" >Part 2 GLDAS</a>
+    <ul class="current">
+                <li class="toctree-l2 current">
+<a class="reference internal current" href="#">The GLDAS Land Surface Models</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#what-gldas-is">What GLDAS is</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#what-a-land-surface-model-computes">What a land surface model computes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#the-three-models-of-gldas-21">The three models of GLDAS 2.1</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gldas-22-and-the-grace-correction">GLDAS 2.2 and the GRACE correction</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#output-and-where-the-app-gets-it">Output, and where the app gets it</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#accuracy-and-mixing-versions">Accuracy, and mixing versions</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#references">References</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../deriving-groundwater/">Deriving Groundwater Storage</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 3 Comparing the Two Datasets</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/why-they-differ/">Why the Two Datasets Differ</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/examples/">What the Differences Look Like</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/exploring/">Exploring the Differences in the App</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/which-one-to-use/">Which One to Use</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../compare/validation/">How Far This Is Validated</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 4 Using the App</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/interface/">Interface</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/regional-view/">Regional View</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/global-view/">Global View</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/trends/">Trend and Difference Analysis</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/downloading-data/">Downloading Data</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 5 Recharge Analysis</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/wtf-method/">The WTF Method</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/opening/">Opening the Analysis</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/picks/">Water Years and Picks</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/results/">Results</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 6 Case Studies</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/niger/">Niger</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/volta/">Volta Basin</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/central-valley/">California's Central Valley</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Webinars</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-1/">1. GEOGLOWS History and Introducing RFS Version 2</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-2/">2. GEOGLOWS Model Formulation</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-3/">3. GEOGLOWS Available Data</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-4/">4. GEOGLOWS Hydroviewer 101</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">GEOGLOWS Training</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li class="geo-lang-item"><details class="geo-lang-menu">
+  <summary aria-label="Language / Idioma / Langue" title="Language / Idioma / Langue">
+    <svg class="geo-lang-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+      <span lang="en">English</span>
+    <svg class="geo-lang-caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </summary>
+  <ul>
+      <li>
+          <span class="current" lang="en" aria-current="true">English</span>
+      </li>
+      <li>
+          <a href="../../../es/grace/gldas/land-surface-models/" lang="es" hreflang="es">Español</a>
+      </li>
+      <li>
+          <a href="../../../fr/grace/gldas/land-surface-models/" lang="fr" hreflang="fr">Français</a>
+      </li>
+  </ul>
+</details>
+<script>
+  (function () {
+    var menu = document.currentScript.previousElementSibling;
+    document.addEventListener("click", function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  })();
+</script></li>
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">GRACE Regional Analyst</li>
+          <li class="breadcrumb-item">Part 2 GLDAS</li>
+      <li class="breadcrumb-item active">The GLDAS Land Surface Models</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="the-gldas-land-surface-models">The GLDAS Land Surface Models</h1>
+<p>Everything the app shows that is not a gravity measurement comes from GLDAS. The GRACE + GLDAS 2.1 dataset uses three GLDAS models to remove
+snow, canopy water and soil moisture from what the satellites measure. The GLDAS 2.2 dataset reads groundwater out of a fourth GLDAS run
+directly. This page covers what those models are and what they can and cannot represent;
+<a href="../deriving-groundwater/">Deriving Groundwater Storage</a> gives both derivations in full.</p>
+<h2 id="what-gldas-is">What GLDAS is</h2>
+<p>NASA's Global Land Data Assimilation System produces global fields of land surface states and fluxes by driving land surface models with
+observed weather (Rodell et al., 2004). The models run <strong>offline</strong>, meaning they are not coupled to an atmosphere: the weather is an input, and
+the model's job is to track where water and energy go once they reach the ground. GLDAS runs them through the Land Information System
+(Kumar et al., 2006).</p>
+<p>The products the app reads cover 60°S to 90°N and all longitudes, on 1° and 0.25° grids. Antarctica is outside the domain, which is why the
+global map ends at 60°S. GLDAS publishes 3-hourly and daily output and monthly means built from it; the app uses the monthly means.</p>
+<p>GLDAS Version 2 comes in three parts, and the differences between them matter for how the app treats each one:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Forcing</th>
+<th>Models</th>
+<th>Period</th>
+<th>Observations assimilated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GLDAS-2.0</strong></td>
+<td>Princeton meteorological dataset</td>
+<td>Noah, VIC, Catchment</td>
+<td>1948–2014</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>GLDAS-2.1</strong></td>
+<td>NOAA GDAS, GPCP, AGRMET</td>
+<td>Noah, VIC, Catchment</td>
+<td>2000–present</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>GLDAS-2.2</strong></td>
+<td>ECMWF IFS analysis</td>
+<td>Catchment only</td>
+<td>2003–present</td>
+<td>GRACE total water storage</td>
+</tr>
+</tbody>
+</table>
+<p>GLDAS-2.0 ends in 2014 and the app does not use it, except that both of the other versions were started from its state rather than from scratch.
+GLDAS-2.0 and 2.1 are <strong>open loop</strong>: the models run from their forcing alone and no observation is used to correct them along the way. GLDAS-2.2
+is the one product in the family that assimilates data.</p>
+<h2 id="what-a-land-surface-model-computes">What a land surface model computes</h2>
+<p>The budget below is the same in every GLDAS version. What changes between them is which stores exist and which ones the app takes, and the
+foot of the figure gives that for each.</p>
+<p><img alt="The stores and fluxes a GLDAS land surface model carries for each grid cell, and what each GLDAS version contributes to the app" src="../../../static/images/grace/gldas-water-cycle.png" /></p>
+<p>For each cell and each time step, the model takes the weather above the surface and solves a water and energy budget below it. Rain and snow
+arrive. Some rain is caught on leaves and evaporates straight back; snow accumulates and later melts; what reaches the ground infiltrates, moves
+down through the soil, and leaves again as evaporation, transpiration, surface runoff or drainage. Whatever has not left by the end of the step
+is storage, and it is carried into the next step.</p>
+<p>The four stores are what the app is built on: canopy water, snow water equivalent, soil moisture, and groundwater. The first three exist in
+every GLDAS model and both of the app's datasets use them. Groundwater exists only in the Catchment model, which is why it reaches the app
+through GLDAS 2.2 alone. Each store is reported as a depth of liquid water in kg/m², which is the same as a millimetre, or a tenth of a
+centimetre; the app converts all of them to centimetres so they can be added to and subtracted from GRACE.</p>
+<p>What the models leave out ends up in groundwater in the app:</p>
+<p><strong>No pumping or irrigation.</strong> GLDAS simulates the natural water cycle. Nothing in the model abstracts water from an aquifer, so a GLDAS run on
+its own cannot produce the depletion that is the whole subject of this app. That is why the 2.1 route subtracts the models from a measurement
+and why the 2.2 route has to assimilate one.</p>
+<p><strong>No surface water.</strong> There are no rivers, lakes or reservoirs. A basin where a large reservoir fills and empties has that change counted
+somewhere else, which in practice is groundwater.</p>
+<p><strong>No glaciers or ice sheets.</strong> None of the GLDAS models has one, so in Greenland, parts of the Arctic and permanently frozen ground in the
+Himalayas, snow water equivalent accumulates without limit. NASA's documentation for GLDAS Version 2 says so plainly and advises masking those
+cells.</p>
+<p><a href="../../compare/examples/">What the Differences Look Like</a> shows what each of these three produces on the map.</p>
+<h3 id="the-forcing-data">The forcing data</h3>
+<p>A land surface model computes nothing about the weather; it is handed the weather and works out what the ground does with it. GLDAS supplies
+seven fields at every time step:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Variable</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total precipitation rate</td>
+<td><code>Rainf_f_tavg</code></td>
+<td>kg m⁻² s⁻¹</td>
+</tr>
+<tr>
+<td>Air temperature</td>
+<td><code>Tair_f_inst</code></td>
+<td>K</td>
+</tr>
+<tr>
+<td>Specific humidity</td>
+<td><code>Qair_f_inst</code></td>
+<td>kg kg⁻¹</td>
+</tr>
+<tr>
+<td>Surface pressure</td>
+<td><code>Psurf_f_inst</code></td>
+<td>Pa</td>
+</tr>
+<tr>
+<td>Wind speed</td>
+<td><code>Wind_f_inst</code></td>
+<td>m s⁻¹</td>
+</tr>
+<tr>
+<td>Downward shortwave radiation</td>
+<td><code>SWdown_f_tavg</code></td>
+<td>W m⁻²</td>
+</tr>
+<tr>
+<td>Downward longwave radiation</td>
+<td><code>LWdown_f_tavg</code></td>
+<td>W m⁻²</td>
+</tr>
+</tbody>
+</table>
+<p>Precipitation matters most for storage, and it is the field each GLDAS version treats differently:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Atmospheric fields</th>
+<th>Precipitation</th>
+<th>Radiation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GLDAS-2.0</strong></td>
+<td>Princeton global forcing dataset (Sheffield et al., 2006)</td>
+<td>Princeton</td>
+<td>Princeton</td>
+</tr>
+<tr>
+<td><strong>GLDAS-2.1</strong></td>
+<td>NOAA GDAS analysis (Derber et al., 1991)</td>
+<td>GPCP v1.3 daily, disaggregated to 3-hourly</td>
+<td>AGRMET, now GALWEM</td>
+</tr>
+<tr>
+<td><strong>GLDAS-2.2</strong></td>
+<td>ECMWF IFS operational analysis</td>
+<td>ECMWF IFS</td>
+<td>ECMWF IFS</td>
+</tr>
+</tbody>
+</table>
+<p>The 2.1 radiation source changed under the app's feet: AGRMET was built on the Air Force's World-Wide Merged Cloud Analysis, which stopped
+being produced on 8 June 2025, so from 9 June 2025 GLDAS 2.1 has been forced with the UK Met Office's GALWEM radiation instead. Months before
+and after that date were produced with different radiation inputs, which is one more reason the uncertainty band is the model spread rather
+than a published error.</p>
+<p>Two more consequences of the forcing worth carrying into a reading of the data. GLDAS 2.1 ran on GDAS and GPCP alone from January 2000 until
+AGRMET was added on 1 March 2001, so its earliest months are not forced the same way as the rest; the app's record starts in April 2002 and is
+clear of that. And because 2.2's forcing is ECMWF's, which ECMWF's licence does not allow NASA to redistribute, the 2.2 product publishes no
+meteorological fields at all — you can see what the model did but not what it was told.</p>
+<p>The models also carry no routing between grid cells. Noah and VIC treat each cell as an independent column. The Catchment model is the
+exception within a cell: it divides the land into hydrologic catchments delineated from elevation data and redistributes water across each one
+according to topography (Koster et al., 2000; Ducharne et al., 2000).</p>
+<h2 id="the-three-models-of-gldas-21">The three models of GLDAS 2.1</h2>
+<p>GLDAS 2.1 started on 1 January 2000 from the GLDAS-2.0 state, forced as the table above describes. It runs three models, which differ most in
+how they carry soil water:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Grid</th>
+<th>Soil moisture used by the app</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noah 3.6</td>
+<td>0.25°</td>
+<td>four layers, 0–200 cm</td>
+</tr>
+<tr>
+<td>VIC 4.1.2</td>
+<td>1°</td>
+<td>three layers, depths varying by location</td>
+</tr>
+<tr>
+<td>Catchment (CLSM-F2.5)</td>
+<td>1°</td>
+<td>root zone, 0–100 cm</td>
+</tr>
+</tbody>
+</table>
+<p>None of the three carries a groundwater store the app can use. Noah and VIC have none at all: water that drains past the bottom layer leaves the
+column as baseflow and the model stops tracking it. The Catchment model does carry groundwater, but run open loop it has no way to know about
+pumping, so its groundwater follows rainfall and little else.</p>
+<p>The three models often disagree, deep soil moisture most of all. The app averages them rather than picking one, which means working at the
+coarsest of the three grids, 1° (<a href="../deriving-groundwater/#the-gldas-terms">how</a>).</p>
+<h3 id="why-the-catchment-model-needs-separate-handling">Why the Catchment model needs separate handling</h3>
+<p>Noah and VIC report soil moisture by depth layer, so the app adds the layers up. The Catchment model has no layers. It reports three reservoirs,
+and NASA's documentation for GLDAS Version 2 is explicit that they are nested: profile includes root zone, and root zone includes surface.</p>
+<table>
+<thead>
+<tr>
+<th>Reservoir</th>
+<th>Depth</th>
+<th>Variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface</td>
+<td>0–2 cm</td>
+<td><code>SoilMoist_S_inst</code></td>
+</tr>
+<tr>
+<td>Root zone</td>
+<td>0–100 cm</td>
+<td><code>SoilMoist_RZ_inst</code></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>to bedrock, varying cell by cell</td>
+<td><code>SoilMoist_P_inst</code></td>
+</tr>
+</tbody>
+</table>
+<p>The profile reservoir runs down past the water table, so it holds the model's groundwater along with its soil moisture. NASA defines the
+Catchment model's groundwater from that fact:</p>
+<div class="arithmatex">\[
+\mathrm{GWS} = \mathrm{TWS} - \mathrm{RootZone} - \mathrm{SWE} - \mathrm{CanopInt}
+\]</div>
+<p>The model's total water storage is its profile water plus snow plus canopy, which closes to 5×10⁻⁴ mm on the published files. Substituting that
+leaves the groundwater as the gap between the two reservoirs:</p>
+<div class="arithmatex">\[
+\mathrm{GWS} = \mathrm{SoilMoist\_P} - \mathrm{RootZone}
+\]</div>
+<p>Across the land surface that gap holds a median of 746 mm of water — more than three times what the root zone itself holds.</p>
+<p>So the app takes the root zone for the Catchment model and leaves the profile alone. Feeding the profile into the soil moisture term would hand
+the model's groundwater to the wrong side of the water balance: it would be subtracted from what GRACE measured, when groundwater is the very
+quantity being solved for. One third of the ensemble carrying groundwater in its soil moisture term is enough to damp the result everywhere.</p>
+<p>This also lines the two datasets up with each other. The 2.2 route starts from the same model and subtracts its groundwater from the profile, and
+by the identity above <code>SoilMoist_P − GWS</code> <em>is</em> the root zone. Both datasets' soil moisture layers therefore describe the same reservoir of the
+same model.</p>
+<p>What the change does not fix is depth. Noah sums 0–200 cm, the Catchment root zone stops at 100 cm, and VIC's lower two layers vary by location,
+so the ensemble still averages three different soil columns. That is an ordinary disagreement between models, of the kind the spread between them
+is there to express, and it is a different thing from counting groundwater as soil moisture.</p>
+<h2 id="gldas-22-and-the-grace-correction">GLDAS 2.2 and the GRACE correction</h2>
+<p><img alt="How the 2.1 and 2.2 routes to groundwater differ" src="../../../static/images/grace/gldas-2.1-vs-2.2.png" /></p>
+<p>GLDAS 2.2 is one daily product: the Catchment model at 0.25°, started on 1 February 2003 from the GLDAS-2.0 Catchment state.</p>
+<p>What makes it different is that the total water storage anomaly measured by GRACE is assimilated into the run (Li et al., 2019), through the
+assimilation machinery in the Land Information System (Kumar et al., 2016). The Catchment model was chosen for this because of how it handles
+water below the surface: it tracks a catchment water deficit that stands in for the depth to the water table, so groundwater is a state the model
+carries forward rather than a quantity inferred afterwards. That is what gives the assimilation somewhere to put a correction.</p>
+<p>GRACE measures the whole column and cannot see which store a discrepancy belongs to, so the scheme distributes each month's correction across
+the model's stores, groundwater among them. Depletion from pumping reaches the 2.2 groundwater state only through this route. The model physics
+still has no wells in it.</p>
+<p>The GRACE solution assimilated into 2.2 is the <strong>CSR</strong> mascon product (Save et al., 2012, 2016), while the app's own GRACE layers use the
+<strong>JPL</strong> mascons. The two routes to groundwater therefore do not rest on the same GRACE solution, and they will not agree exactly even where both
+are working well.</p>
+<h2 id="output-and-where-the-app-gets-it">Output, and where the app gets it</h2>
+<p>GLDAS publishes at 3-hourly and daily steps, with monthly means built from the 3-hourly files. What exists differs by version, and the app
+takes the monthly value either way:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Published as</th>
+<th>Resolutions</th>
+<th>The app reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GLDAS-2.0</strong></td>
+<td>3-hourly, daily, monthly</td>
+<td>1°, 0.25°</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td><strong>GLDAS-2.1</strong></td>
+<td>3-hourly, monthly</td>
+<td>1°, 0.25°</td>
+<td>the monthly files</td>
+</tr>
+<tr>
+<td><strong>GLDAS-2.2</strong></td>
+<td>daily only</td>
+<td>0.25°</td>
+<td>the daily files, averaged to calendar months</td>
+</tr>
+</tbody>
+</table>
+<p>The 2.1 files come from the GES DISC archive as NetCDF-4, one file per model per month: <code>GLDAS_NOAH025_M.2.1</code>, <code>GLDAS_VIC10_M.2.1</code> and
+<code>GLDAS_CLSM10_M.2.1</code>. An Earthdata Login account is needed to download them, and they are also reachable through Earthdata Search, OPeNDAP,
+THREDDS and the GES DISC subsetter.</p>
+<p>GLDAS 2.2 has no monthly product, so the app builds one. It reads the daily <code>GLDAS_CLSM025_DA1_D.2.2</code> collection through Google Earth Engine,
+which carries the same fields, averages each calendar month, and stores the result. That is also why the 2.2 record in the app is monthly like
+everything else rather than daily.</p>
+<p>Both versions run behind the present: 2.1's main production stream by three to four months, 2.2's by two to six, since it waits for the GRACE
+field it assimilates. Each also has an early stream at about 1.5 months, which for 2.2 means no GRACE assimilation at all. The app reads the
+main streams, so the most recent month it shows is some months old and every 2.2 month in it has been corrected.</p>
+<h2 id="accuracy-and-mixing-versions">Accuracy, and mixing versions</h2>
+<p>NASA lists four sources of error in GLDAS estimates: uncertainty in the meteorological forcing, which is worst at high latitudes, at high
+altitudes and where weather stations are sparse; simplified representations of complex processes in the models; errors in the land surface
+parameters describing vegetation, soils and elevation; and inadequate calibration of model parameters. None of these is reported as a number
+alongside the data, which is why the app's uncertainty band for the 2.1 route is built from the spread between the three models rather than from
+anything NASA publishes.</p>
+<p>NASA also warns against joining the GLDAS versions into one time series: their forcing datasets are biased relative to one another, and
+assimilation changes both the states and the fluxes in 2.2. The app never splices them. Each dataset is its own record from end to end, and when
+both are shown on one chart they are drawn as separate series. They do share the 2004–2009 baseline, which is what puts them on a common zero
+and makes the comparison readable; it is the records that stay apart, not the reference period.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>
+<p>Rodell, M., Houser, P. R., Jambor, U., Gottschalck, J., Mitchell, K., Meng, C.-J., et al. (2004). The Global Land Data Assimilation System.
+  <em>Bulletin of the American Meteorological Society</em>, 85(3), 381–394.
+  <a href="https://doi.org/10.1175/BAMS-85-3-381" target="_blank">doi:10.1175/BAMS-85-3-381</a></p>
+</li>
+<li>
+<p>Li, B., Rodell, M., Kumar, S., Beaudoing, H. K., Getirana, A., Zaitchik, B. F., et al. (2019). Global GRACE data assimilation for groundwater
+  and drought monitoring: Advances and challenges. <em>Water Resources Research</em>, 55, 7564–7586.
+  <a href="https://doi.org/10.1029/2018WR024618" target="_blank">doi:10.1029/2018WR024618</a>
+  The study GLDAS 2.2 came out of, and the reference for what the assimilation does to groundwater.</p>
+</li>
+<li>
+<p>Kumar, S. V., Zaitchik, B. F., Peters-Lidard, C., Rodell, M., Reichle, R., Li, B., et al. (2016). Assimilation of gridded GRACE terrestrial
+  water storage estimates in the North American Land Data Assimilation System. <em>Journal of Hydrometeorology</em>, 17(7), 1951–1972.
+  <a href="https://doi.org/10.1175/JHM-D-15-0157.1" target="_blank">doi:10.1175/JHM-D-15-0157.1</a></p>
+</li>
+<li>
+<p>Koster, R. D., Suarez, M. J., Ducharne, A., Stieglitz, M., and Kumar, P. (2000). A catchment-based approach to modeling land surface processes
+  in a general circulation model: 1. Model structure. <em>Journal of Geophysical Research</em>, 105(D20), 24809–24822.
+  <a href="https://doi.org/10.1029/2000JD900327" target="_blank">doi:10.1029/2000JD900327</a></p>
+</li>
+<li>
+<p>Ducharne, A., Koster, R. D., Suarez, M. J., Stieglitz, M., and Kumar, P. (2000). A catchment-based approach to modeling land surface processes
+  in a general circulation model: 2. Parameter estimation and model demonstration. <em>Journal of Geophysical Research</em>, 105(D20), 24823–24838.
+  <a href="https://doi.org/10.1029/2000JD900328" target="_blank">doi:10.1029/2000JD900328</a></p>
+</li>
+<li>
+<p>Rui, H., and Beaudoing, H. (2025). <em>README Document for NASA GLDAS Version 2 Data Products</em>. NASA GES DISC.
+  <a href="https://hydro1.gesdisc.eosdis.nasa.gov/data/GLDAS/GLDAS_CLSM025_DA1_D.2.2/doc/README_GLDAS2.pdf" target="_blank">hydro1.gesdisc.eosdis.nasa.gov</a>
+  NASA's own documentation for the GLDAS products, and the source for the forcing, record periods, model versions and cautions on this page. Its
+  "Data Interpretation" section is where the nesting of the Catchment model's three soil moisture reservoirs and the definition of its
+  groundwater storage come from.</p>
+</li>
+<li>
+<p>GLDAS data at the NASA GES DISC: <a href="https://disc.gsfc.nasa.gov/datasets/GLDAS_NOAH025_M_2.1/summary" target="_blank">Noah</a>,
+  <a href="https://disc.gsfc.nasa.gov/datasets/GLDAS_VIC10_M_2.1/summary" target="_blank">VIC</a>,
+  <a href="https://disc.gsfc.nasa.gov/datasets/GLDAS_CLSM10_M_2.1/summary" target="_blank">CLSM</a>,
+  <a href="https://disc.gsfc.nasa.gov/datasets/GLDAS_CLSM025_DA1_D_2.2/summary" target="_blank">Catchment GRACE-DA1 2.2</a></p>
+</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../mission/gap-filling/" class="btn btn-neutral float-left" title="Gaps and Gap Filling"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../deriving-groundwater/" class="btn btn-neutral float-right" title="Deriving Groundwater Storage">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../mission/gap-filling/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../deriving-groundwater/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../javascripts/mathjax.js"></script>
+      <script src="../../../javascripts/mobile-nav.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

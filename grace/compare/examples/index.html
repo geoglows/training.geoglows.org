@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>What the Differences Look Like - GEOGLOWS Training</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/geoglows.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "What the Differences Look Like";
+        var mkdocs_page_input_path = "grace/compare/examples.en.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+  
+          <a href="../../..">
+          <img src="../../../static/images/geoglows-logo.png" class="logo" alt="Logo"/>
+        </a>
+  <button type="button" class="geo-nav-close" aria-label="Close menu" title="Close menu">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </svg>
+  </button><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1">
+<a class="reference internal" href="../../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">River Forecast System</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 1 Model Formulation</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/model-formulation/model-formulation/">Model Formulation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 2 Available Data</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/catalog/">Data Catalog</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/hydrography/">Hydrography</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/retrospective/">Retrospective Data</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/datasets/forecast/">Forecast Data</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 3 Accessing Data</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/web-app/">Web App</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/exercises/">Code Notebooks</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/bulk-download/">Bulk Downloads</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/accessing-data/code-snippets/">Cookbook</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 4 Tutorials</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/find-river-numbers/">Finding River Numbers</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/query-data/">Querying Data</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/data-service/">API (Data Service)</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/tutorials/web-map/">Web Maps (GIS Layer)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 5 Bias Correction</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/bias-correction/">SABER Method</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../../rfs/bias-correction/forecasted-bias-correction/">Correcting Forecasts</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">GRACE Regional Analyst</span></p>
+              <ul class="current">
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 1 The GRACE Mission</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/measuring-water-storage/">How GRACE Measures Water Storage</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/resolution-and-leakage/">Resolution, Leakage and Small Regions</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../mission/gap-filling/">Gaps and Gap Filling</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 2 GLDAS</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/land-surface-models/">The GLDAS Land Surface Models</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../gldas/deriving-groundwater/">Deriving Groundwater Storage</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current">
+<a class="reference internal current" >Part 3 Comparing the Two Datasets</a>
+    <ul class="current">
+                <li class="toctree-l2">
+<a class="reference internal" href="../why-they-differ/">Why the Two Datasets Differ</a>
+                </li>
+                <li class="toctree-l2 current">
+<a class="reference internal current" href="#">What the Differences Look Like</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-two-agree">Where the two agree</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-trend-differs">Where the trend differs</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-swing-differs">Where the swing differs</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-cycles-run-opposite">Where the cycles run opposite</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-a-low-agreement-score-means-nothing">Where a low agreement score means nothing</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#differences-that-are-not-groundwater">Differences that are not groundwater</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../exploring/">Exploring the Differences in the App</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../which-one-to-use/">Which One to Use</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../validation/">How Far This Is Validated</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 4 Using the App</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/interface/">Interface</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/regional-view/">Regional View</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/global-view/">Global View</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/trends/">Trend and Difference Analysis</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../app/downloading-data/">Downloading Data</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 5 Recharge Analysis</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/wtf-method/">The WTF Method</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/opening/">Opening the Analysis</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/picks/">Water Years and Picks</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../recharge/results/">Results</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" >Part 6 Case Studies</a>
+    <ul>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/niger/">Niger</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/volta/">Volta Basin</a>
+                </li>
+                <li class="toctree-l2">
+<a class="reference internal" href="../../case-studies/central-valley/">California's Central Valley</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../publications/">Publications</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Webinars</span></p>
+              <ul>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-1/">1. GEOGLOWS History and Introducing RFS Version 2</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-2/">2. GEOGLOWS Model Formulation</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-3/">3. GEOGLOWS Available Data</a>
+                  </li>
+                  <li class="toctree-l1">
+<a class="reference internal" href="../../../webinars/rfs-v2-webinar-4/">4. GEOGLOWS Hydroviewer 101</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">GEOGLOWS Training</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li class="geo-lang-item"><details class="geo-lang-menu">
+  <summary aria-label="Language / Idioma / Langue" title="Language / Idioma / Langue">
+    <svg class="geo-lang-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+      <span lang="en">English</span>
+    <svg class="geo-lang-caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </summary>
+  <ul>
+      <li>
+          <span class="current" lang="en" aria-current="true">English</span>
+      </li>
+      <li>
+          <a href="../../../es/grace/compare/examples/" lang="es" hreflang="es">Español</a>
+      </li>
+      <li>
+          <a href="../../../fr/grace/compare/examples/" lang="fr" hreflang="fr">Français</a>
+      </li>
+  </ul>
+</details>
+<script>
+  (function () {
+    var menu = document.currentScript.previousElementSibling;
+    document.addEventListener("click", function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  })();
+</script></li>
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">GRACE Regional Analyst</li>
+          <li class="breadcrumb-item">Part 3 Comparing the Two Datasets</li>
+      <li class="breadcrumb-item active">What the Differences Look Like</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="what-the-differences-look-like">What the Differences Look Like</h1>
+<p><a href="../why-they-differ/">Why the Two Datasets Differ</a> sets out the two causes. This page shows what they produce, in named aquifers on five
+continents, with both datasets drawn on the same axes every time.</p>
+<p>Every series here is the area-weighted average over the region, which is what the app's regional view plots, over the 281 months both datasets
+provide. A <strong>seasonal cycle</strong> is the average shape of a year after the long-term trend is removed, and a <strong>swing</strong> is the height from its lowest
+month to its highest. The first half of the page covers real disagreements about groundwater. The second covers places where one of the two is
+not reporting groundwater at all.</p>
+<h2 id="where-the-two-agree">Where the two agree</h2>
+<p>Four aquifers, four continents, nothing in dispute:</p>
+<p><img alt="Monthly groundwater records from both datasets over the Parecis Basin, the Taurus-Zagros, the Deccan Plateau and the Khorat Plateau, tracking each other closely" src="../../../static/images/grace/compare-agreement.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aquifer</th>
+<th style="text-align: center;">Monthly r</th>
+<th style="text-align: center;">Seasonal r</th>
+<th style="text-align: center;">Swing, GRACE</th>
+<th style="text-align: center;">Swing, 2.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Parecis Basin, Brazil</td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">35.3 cm</td>
+<td style="text-align: center;">37.7 cm</td>
+</tr>
+<tr>
+<td style="text-align: left;">Taurus–Zagros, Iraq and Iran</td>
+<td style="text-align: center;">0.92</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">13.7 cm</td>
+<td style="text-align: center;">10.7 cm</td>
+</tr>
+<tr>
+<td style="text-align: left;">Deccan Plateau, India</td>
+<td style="text-align: center;">0.91</td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;">26.5 cm</td>
+<td style="text-align: center;">22.5 cm</td>
+</tr>
+<tr>
+<td style="text-align: left;">Khorat Plateau, Thailand and Laos</td>
+<td style="text-align: center;">0.89</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;">27.7 cm</td>
+<td style="text-align: center;">31.1 cm</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing a water manager would conclude in these four changes with the choice of dataset. They cover a wet tropical basin, a semi-arid mountain
+front, a monsoon plateau and a monsoon lowland, and all four are falling or rising in both records at once — the Deccan gains in both
+(+0.64 and +0.37 cm/yr), the Taurus–Zagros loses in both (−0.73 and −0.43).</p>
+<p>What they have in common is the ratio that runs through the rest of this page: in each, the models' soil moisture cycle is about 0.4 of the
+total water cycle. The subtraction removes less than half of what GRACE measured and leaves a groundwater signal with a clear shape of its own.</p>
+<h2 id="where-the-trend-differs">Where the trend differs</h2>
+<p>The two datasets can see the same wet and dry years and still sit on lines that drift steadily apart:</p>
+<p><img alt="Both datasets over the Central Valley, the Disi aquifer, the Coastal Plain of Veracruz and the Tarim Basin, with fitted trend lines diverging in each" src="../../../static/images/grace/compare-trend.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aquifer</th>
+<th style="text-align: center;">GRACE</th>
+<th style="text-align: center;">GLDAS 2.2</th>
+<th style="text-align: center;">2.2 / GRACE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Central Valley, California</td>
+<td style="text-align: center;">−1.37</td>
+<td style="text-align: center;">−0.24</td>
+<td style="text-align: center;">0.18</td>
+</tr>
+<tr>
+<td style="text-align: left;">Saq–Ram (Disi), Jordan and Saudi Arabia</td>
+<td style="text-align: center;">−1.08</td>
+<td style="text-align: center;">−0.11</td>
+<td style="text-align: center;">0.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coastal Plain of Veracruz, Mexico</td>
+<td style="text-align: center;">−1.21</td>
+<td style="text-align: center;">−0.06</td>
+<td style="text-align: center;">0.05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tarim Basin, China</td>
+<td style="text-align: center;">−0.55</td>
+<td style="text-align: center;">−0.06</td>
+<td style="text-align: center;">0.11</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ganges-Brahmaputra</td>
+<td style="text-align: center;">−1.53</td>
+<td style="text-align: center;">−0.44</td>
+<td style="text-align: center;">0.29</td>
+</tr>
+<tr>
+<td style="text-align: left;">Indus</td>
+<td style="text-align: center;">−1.45</td>
+<td style="text-align: center;">−0.21</td>
+<td style="text-align: center;">0.14</td>
+</tr>
+<tr>
+<td style="text-align: left;">North China Plain</td>
+<td style="text-align: center;">−0.67</td>
+<td style="text-align: center;">−0.25</td>
+<td style="text-align: center;">0.38</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ogallala (High Plains)</td>
+<td style="text-align: center;">−0.45</td>
+<td style="text-align: center;">−0.22</td>
+<td style="text-align: center;">0.49</td>
+</tr>
+</tbody>
+</table>
+<p>Trends in cm/yr, area-weighted, February 2003 to June 2026. Across the 37 WHYMAP basins the 2.2 trend runs a median 0.26 of the GRACE one where
+storage is falling and 0.33 where it is rising, so the flattening goes both ways.</p>
+<p>The Central Valley is the clearest case because wells can settle it. Over the record the GRACE route loses 32 cm and 2.2 loses 6 cm: a basin in
+serious depletion against one drifting gently down. The Central Valley study found the GRACE record tracking a well-based storage history in
+timing while running several times too small, and calibrated a scale factor of about 5 to match it (see
+<a href="../../case-studies/central-valley/">Central Valley</a>). Against the wells, 2.2 is the furthest of the three.</p>
+<p>The cause sits in how 2.2 is built. The Catchment model has no pumping in it: nobody irrigates in the model world, so the model by itself will
+never deplete an aquifer. Depletion reaches 2.2's groundwater only through the monthly correction GRACE applies to the model, and that correction
+gets spread across the model's surface, root-zone and deep stores rather than landing on groundwater alone. Between corrections the model drifts
+back toward its own water balance.</p>
+<p>Disi makes the same point without irrigation districts in the picture. It is a fossil aquifer under the Jordanian and Saudi desert, pumped for
+cities and for farms that recharge almost nothing. GRACE has it falling 25 cm over the record and 2.2 has it falling 3 cm.</p>
+<h2 id="where-the-swing-differs">Where the swing differs</h2>
+<p>The timing can agree almost perfectly while the size of the seasonal cycle does not:</p>
+<p><img alt="The Senegalo-Mauritanian Basin and the Nu River Valley, each showing the two groundwater cycles beside the total water and soil moisture cycles the GRACE route subtracts" src="../../../static/images/grace/compare-amplitude.png" /></p>
+<p>In the Senegalo-Mauritanian Basin both datasets rise with the summer rains, both peak within a month of each other, and their cycles correlate at
+0.94 — but 2.2 swings 3.2 times as far. The right-hand panel shows where the GRACE route's smaller swing comes from. Total water rises and falls
+by 15.8 cm over the year and the models' soil moisture by 11.7 cm, so subtracting one from the other leaves a 5.8 cm remainder. The Nu River
+Valley, on the China–Myanmar border, does the same thing: cycles correlating at 0.94, and swings of 11.8 cm against 31.5 cm.</p>
+<p>The Catchment model inside 2.2 divides the same column differently and keeps a much larger share of the cycle in its groundwater store. Across
+the 37 WHYMAP basins the 2.2 swing runs a median 1.23 times the GRACE one; across the 31 USGS principal aquifers, 1.52.</p>
+<p>Neither swing can be checked against a well in these basins, so the honest reading is that the two datasets disagree about how a wet season is
+shared between the soil and the aquifer beneath it.</p>
+<h2 id="where-the-cycles-run-opposite">Where the cycles run opposite</h2>
+<p>In some regions the two do not merely differ in size. They peak in different seasons:</p>
+<p><img alt="Seasonal cycles from both datasets in six aquifers on five continents, each pair running close to opposite" src="../../../static/images/grace/compare-phase.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aquifer</th>
+<th style="text-align: left;">GRACE peaks</th>
+<th style="text-align: left;">2.2 peaks</th>
+<th style="text-align: center;">Seasonal r</th>
+<th style="text-align: center;">Soil moisture ÷ total water</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Baltic Devonian, Latvia and Estonia</td>
+<td style="text-align: left;">August</td>
+<td style="text-align: left;">March</td>
+<td style="text-align: center;">−0.99</td>
+<td style="text-align: center;">2.24</td>
+</tr>
+<tr>
+<td style="text-align: left;">Western Mountain, Israel and Palestine</td>
+<td style="text-align: left;">August</td>
+<td style="text-align: left;">March</td>
+<td style="text-align: center;">−0.93</td>
+<td style="text-align: center;">3.22</td>
+</tr>
+<tr>
+<td style="text-align: left;">Armorican Massif, France</td>
+<td style="text-align: left;">August</td>
+<td style="text-align: left;">February</td>
+<td style="text-align: center;">−0.90</td>
+<td style="text-align: center;">1.56</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shabelle, Ethiopia and Somalia</td>
+<td style="text-align: left;">September</td>
+<td style="text-align: left;">December</td>
+<td style="text-align: center;">−0.84</td>
+<td style="text-align: center;">2.83</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pilbara Craton, Australia</td>
+<td style="text-align: left;">September</td>
+<td style="text-align: left;">April</td>
+<td style="text-align: center;">−0.65</td>
+<td style="text-align: center;">1.40</td>
+</tr>
+<tr>
+<td style="text-align: left;">N. Atlantic Coastal Plain, USA</td>
+<td style="text-align: left;">June</td>
+<td style="text-align: left;">February</td>
+<td style="text-align: center;">−0.54</td>
+<td style="text-align: center;">1.06</td>
+</tr>
+</tbody>
+</table>
+<p>The last column is the diagnostic, and it is the same quantity that made the agreeing aquifers agree. Where the models' soil moisture cycle is
+small beside the measured total water cycle, the subtraction leaves a groundwater signal with its own shape. Where soil moisture swings as hard
+as total water or harder, the two nearly cancel:</p>
+<p><img alt="The Atlantic Coastal Plain total water and soil moisture cycles almost on top of each other, and a scatter of the soil moisture ratio against seasonal agreement across 299 aquifers" src="../../../static/images/grace/compare-phase-mechanism.png" /></p>
+<p>The left panel is the mechanism in one frame. In the Northern Atlantic Coastal Plain total water swings 7.9 cm over the year, the models' soil
+moisture swings 8.4 cm, and the two curves sit almost on top of each other. Subtracting one from the other leaves the dashed remainder: small,
+and shifted to peak when the soil is at its driest, which is midsummer. The groundwater cycle the GRACE route reports is the small difference
+between two large similar numbers, so any error in either lands on it whole.</p>
+<p>The right panel is the pattern across 299 aquifers in the app's region sets. Soil moisture divided by total water predicts how well the two
+seasonal cycles agree, at a correlation of −0.75. Below a ratio of 0.7 the median seasonal agreement is 0.93; above 1.0 it is −0.39. Of the 59
+aquifers whose cycles run opposite, 42 have soil moisture swinging harder than total water.</p>
+<p>Shallow water tables are the likely reason the ratio climbs that high. Part of what the GLDAS 2.1 models count as soil moisture is water a
+hydrologist would call groundwater, so the subtraction removes the groundwater signal twice. Getirana, Kumar and Rodell (2025) make the general
+form of this argument — that a model's compartments are not the physically separate stores the subtraction assumes.</p>
+<h2 id="where-a-low-agreement-score-means-nothing">Where a low agreement score means nothing</h2>
+<p>The <strong>agreement</strong> map asks whether the two records rise and fall together. In a cell where storage barely moves — a few centimetres either side
+of normal, year after year — the two records have almost nothing to rise and fall with. Each one tracks its own small wobbles, the wobbles do not
+line up, and the score comes out low whether or not anything is wrong with either dataset:</p>
+<p><img alt="Every land cell sorted into the app's agreement classes by how much groundwater moves: where it barely moves 60% of cells come out Weak or Opposite, where it moves a lot 75% come out Close or Very close" src="../../../static/images/grace/compare-signal-size.png" /></p>
+<p>Nearly 40% of land cells barely move, and 60% of those land in the app's <strong>Weak</strong> or <strong>Opposite</strong> classes. Above 15 cm the classes invert: three
+quarters of cells come out <strong>Close</strong> or <strong>Very close</strong>, and 4% run opposite.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">How far GRACE groundwater ranges from normal</th>
+<th style="text-align: center;">Cells</th>
+<th style="text-align: center;">Opposite or Weak</th>
+<th style="text-align: center;">Close or Very close</th>
+<th style="text-align: center;">Median score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">under 5 cm</td>
+<td style="text-align: center;">5,854</td>
+<td style="text-align: center;">60%</td>
+<td style="text-align: center;">11%</td>
+<td style="text-align: center;">0.19</td>
+</tr>
+<tr>
+<td style="text-align: left;">5 to 15 cm</td>
+<td style="text-align: center;">7,110</td>
+<td style="text-align: center;">32%</td>
+<td style="text-align: center;">40%</td>
+<td style="text-align: center;">0.51</td>
+</tr>
+<tr>
+<td style="text-align: left;">over 15 cm</td>
+<td style="text-align: center;">2,171</td>
+<td style="text-align: center;">11%</td>
+<td style="text-align: center;">75%</td>
+<td style="text-align: center;">0.77</td>
+</tr>
+</tbody>
+</table>
+<p><em>Range from normal is the standard deviation of the cell's monthly values over the whole record.</em></p>
+<p>The aquifers anyone manages sit in the bottom row, where a low score does mean something. Before reading one as a disagreement, open the region
+and look at the chart. Two flat lines with a little noise on them are not two datasets contradicting each other; there is nothing there to agree
+about.</p>
+<h2 id="differences-that-are-not-groundwater">Differences that are not groundwater</h2>
+<p>In the cases below one of the two records is reporting something real that is not groundwater. The app draws those cells like any other.</p>
+<h3 id="ice-sheets-and-glaciers">Ice sheets and glaciers</h3>
+<p><img alt="A single cell in east Greenland where the GRACE route falls 22 metres, and the Pascua Basin in Patagonia where it falls 3 metres" src="../../../static/images/grace/compare-artifact-ice.png" /></p>
+<p>GRACE measures ice sheets and glaciers losing mass, year after year. No GLDAS model carries either, so none reports that loss as snow, and the
+subtraction has nowhere to put it except groundwater.</p>
+<p>One 1° cell in east Greenland, at 66.5°N 36.5°W, reports groundwater falling <strong>22 metres</strong> over the record — a straight line interrupted only by
+the mission gap, in a place with no aquifer and no groundwater to lose. That line is the Greenland ice sheet. The same cell's snow water runs
+303 cm above its baseline, because the model's snow accumulates without limit where it should be ice. The Pascua Basin, draining the Southern
+Patagonian Icefield, does the same at 3 metres.</p>
+<p>2.2 sidesteps the arithmetic without escaping the problem: its Catchment model has no ice either, and the GRACE correction it receives is spread
+across all the model's stores, so it reports a much smaller number for the same reason it flattens trends elsewhere. Neither series means
+anything as groundwater here. Two river basins in the app's own basin sets, Alsek and Santa Cruz, carry very large GWSa for this reason.</p>
+<p><strong>How to recognise it.</strong> Switch the displayed layer to snow water (SWEa). Where it runs to hundreds of centimetres, or the region sits on an ice
+cap at any latitude, the groundwater layer is reporting ice.</p>
+<h3 id="surface-water-the-models-do-not-carry">Surface water the models do not carry</h3>
+<p><img alt="The Amazon seasonal cycles, the GRACE one more than twice as large, and the Amu Darya where GRACE falls four times as fast as 2.2" src="../../../static/images/grace/compare-artifact-water.png" /></p>
+<p>No GLDAS model represents rivers, lakes, floodplains or reservoirs. On the GRACE route that water has nowhere to go in the subtraction, so it
+lands in groundwater.</p>
+<p>In the Amazon the timing is not in dispute — the two cycles correlate at 0.99, both peaking in May with the flood. The size is: the GRACE route
+swings 40.8 cm against 18.1 cm, and the extra water is the river itself, rising and falling across the floodplain. The trends then point in
+opposite directions, +0.31 against −0.40 cm/yr, so a reader asking whether Amazon groundwater is gaining or losing gets a different answer from
+each dataset. The Congo behaves the same way.</p>
+<p>The Amu Darya shows the same mechanism as a trend rather than a cycle. The GRACE route has storage falling 58 cm over the record against 2.2's
+14 cm, and much of that is the Aral Sea and the irrigation canals feeding away from it — surface water leaving the basin, counted as groundwater.</p>
+<p><strong>How to recognise it.</strong> A GRACE groundwater cycle far larger than 2.2's, in a basin with a major river, a large lake or a large reservoir, is
+usually surface water.</p>
+<h3 id="snow-and-frozen-ground-at-high-latitude">Snow and frozen ground at high latitude</h3>
+<p><img alt="The Indigirka and George river basins, where the GRACE groundwater cycle mirrors the snow water cycle inverted" src="../../../static/images/grace/compare-artifact-frozen.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Band</th>
+<th style="text-align: center;">Typical gap</th>
+<th style="text-align: center;">Average snow water</th>
+<th style="text-align: center;">Cells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">60°S–30°S</td>
+<td style="text-align: center;">5.92 cm</td>
+<td style="text-align: center;">0.33 cm</td>
+<td style="text-align: center;">540</td>
+</tr>
+<tr>
+<td style="text-align: left;">30°S–0°</td>
+<td style="text-align: center;">8.48 cm</td>
+<td style="text-align: center;">0.01 cm</td>
+<td style="text-align: center;">2,428</td>
+</tr>
+<tr>
+<td style="text-align: left;">0°–30°N</td>
+<td style="text-align: center;">7.41 cm</td>
+<td style="text-align: center;">0.02 cm</td>
+<td style="text-align: center;">3,094</td>
+</tr>
+<tr>
+<td style="text-align: left;">30°N–60°N</td>
+<td style="text-align: center;">6.49 cm</td>
+<td style="text-align: center;">2.12 cm</td>
+<td style="text-align: center;">5,397</td>
+</tr>
+<tr>
+<td style="text-align: left;">60°N–90°N</td>
+<td style="text-align: center;">7.75 cm</td>
+<td style="text-align: center;">18.91 cm</td>
+<td style="text-align: center;">3,700</td>
+</tr>
+</tbody>
+</table>
+<p>The northernmost band carries the snow. In the Indigirka Basin in Siberia the GRACE groundwater swings 7.0 cm through the year against 2.2's 1.6,
+and in the George River basin in northern Quebec 6.9 against 1.9. The dotted curve in each panel is the snow water cycle, and the GRACE
+groundwater is close to its mirror image: where the model holds too much or too little snow, the error passes straight into the subtraction. Water
+locked in seasonally frozen ground adds to it, since no GLDAS model keeps that as a store of its own.</p>
+<p><strong>How to recognise it.</strong> Plot snow water (SWEa) beside the groundwater. A groundwater cycle that is the snow cycle upside down is the snow term,
+not an aquifer.</p>
+<h3 id="shallow-water-tables">Shallow water tables</h3>
+<p>Where the water table sits close to the surface, part of what the models count as soil moisture is groundwater, and subtracting it removes the
+groundwater signal twice. This is the mechanism behind the opposed cycles above, and the ratio in that section is how to spot it.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../why-they-differ/" class="btn btn-neutral float-left" title="Why the Two Datasets Differ"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../exploring/" class="btn btn-neutral float-right" title="Exploring the Differences in the App">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../why-they-differ/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../exploring/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../javascripts/mathjax.js"></script>
+      <script src="../../../javascripts/mobile-nav.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
