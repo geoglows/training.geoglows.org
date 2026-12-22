@@ -7,14 +7,14 @@ This page shows how to import a region and its aquifers from outline files, in t
 Any region or aquifer you add goes into My Data. To open the **Add Data** window, switch the panel to **My Data** and click **Add Data**.
 To add to a Sample Data region, copy it to My Data first (see [Sample Data and My Data](../start/my-data.md#sample-data)).
 
-![The Add Data window for a new region with aquifers, before any are added](../../static/images/aquiferx/data-hub-new.webp){ width="800" }
+![The Add Data window with three regions in My Data and Oregon chosen](../../static/images/aquiferx/data-hub.webp){ width="800" }
 
 The buttons along the top are your My Data regions. Click one to choose it, or click **Add Region** to make a new one. The three cards
 below add aquifers, wells and measurements to the chosen region. Each card shows how many the region has, and the Measurements card
 breaks them down by data type.
 
 A card you can't use yet is dimmed, with the reason under it. All three are dimmed until you choose a region. **Aquifers** stays dimmed
-in a single-unit region, which has no aquifers. In a region with aquifers, **Wells** and **Measurements** stay dimmed until you add
+in a single-unit region, marked *(single)*, which has no aquifers. In a region with aquifers, **Wells** and **Measurements** stay dimmed until you add
 aquifers, because each well has to belong to one.
 
 This window only adds data. To rename or delete, use the menus in the region tree (see [Editing a region](#editing-a-region)).

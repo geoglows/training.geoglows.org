@@ -736,7 +736,6 @@ if (want('adddata')) {
   const finish = await newRegion('Monterey County', 'monterey-region.geojson', false);
   await shot('data-new-region', await topCard());
   await finish();
-  await shot('data-hub-new', await topCard());
 
   await cardButton('Aquifers', 'Add Aquifers');
   await upload('monterey-aquifers.geojson');         // opens the column mapper
@@ -853,6 +852,34 @@ if (want('edit')) {
   await page.keyboard.press('Escape');
 }
 
+if (want('hub')) {
+  // The Add Data window with three regions in My Data, and Oregon chosen: it has wells and several data types, so the cards show counts
+  await clearMyData();
+  await clickButton('My Data'); await sleep(1000);
+  await (await page.$('input[type=file][accept=".zip"]')).uploadFile(new URL('../../docs/static/files/aquiferx/monterey-county.zip', import.meta.url).pathname);
+  await waitText('Restore backup'); await sleep(800);
+  await clickButton('Restore');
+  await waitText('restored to My Data', 120000); await sleep(800);
+  await clickButton('Done'); await sleep(2000);
+  await clickButton('Add Data');
+  await (await newRegion('Pajaro Valley', 'pajaro-region.geojson', true))();
+  await clickButton('Done'); await sleep(1500);
+  await clickButton('Sample Data'); await sleep(1500);
+  await page.evaluate(() => {
+    const row = [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === 'Oregon');
+    row.nextElementSibling.click();
+  });
+  await sleep(600);
+  await clickButton('Copy to My Data'); await sleep(6000);   // the app switches to My Data and opens the copy
+  await clickButton('Add Data'); await sleep(2500);
+  // Choose Oregon if the window did not open with it chosen
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll('div.fixed.inset-0 button')].find(x => x.textContent.trim() === 'Oregon');
+    if (!b.className.includes('bg-blue-600')) b.click();
+  });
+  await page.mouse.move(5, 5); await sleep(800);
+  await shot('data-hub', await topCard());
+}
 if (want('places')) {
   // Spatial Analysis' Nested Wells step, for the 180/400 Foot Aquifer of the Monterey County region the adddata step leaves in
   // My Data. A tall window, so the list shows every place without scrolling
