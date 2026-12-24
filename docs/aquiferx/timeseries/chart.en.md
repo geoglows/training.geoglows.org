@@ -5,7 +5,7 @@ them (see [Exploring a Region](../start/exploring.md#the-chart-panel)). This pag
 add, the ways to look closer, and how to export the measurements. To change or delete measurements, see
 [Editing Measurements](../data/editing.md).
 
-![The chart of (C-36-16)29daa- 1 in the Utah sample, 1945 to 2026, with its ground surface elevation](../../static/images/aquiferx/chart-gse.webp)
+![The chart of (C-36-16)29daa- 1 in the Utah sample, 1945 to 2026](../../static/images/aquiferx/chart-plain.webp)
 
 ## The curve between measurements
 
@@ -65,10 +65,15 @@ replaces long gaps with a model of the well (see [Gaps in Well Records](../imput
 
 ## Ground surface elevation
 
-For water table elevation, **GSE** draws each well's ground surface elevation as a dashed brown line labeled GSE. With several wells
-selected, each label also gives the well's name. The distance from that line down to the curve is the depth to water. At
-(C-36-16)29daa- 1, where the ground is at 5,233 ft, it grew from 87 ft in 1945 to 268 ft in 2026. The y axis stretches to fit the line.
-A well with no ground surface elevation gets no line.
+When the chart shows water table elevations, check **GSE** to add the well's ground surface elevation. It appears as a dashed brown line. The
+distance from this line down to the water level is the depth to water.
+
+![The chart of (C-36-16)29daa- 1 with GSE checked](../../static/images/aquiferx/chart-gse.webp)
+
+In this example, the ground is at 5,233 ft. The depth to water grew from 87 ft in 1945 to 268 ft in 2026.
+
+If you select several wells, each one gets its own line, labeled with the well's name. A well with no ground surface elevation doesn't get
+a line.
 
 ## Moving average
 
@@ -95,6 +100,11 @@ and leaves the change from year to year. From 1989 to 2002, (C-36-16)29daa- 1 wa
 Checking **Trend Line** draws a dashed straight line through each well's measurements, fitted by least squares. Its slope is the well's average
 rate of rise or fall. For water table elevation, the line takes the color of its trend class (see [Trends](trends.md)). For other data
 types, it takes the well's color.
+
+![The chart of (C-36-16)29daa- 1 with Trend Line checked](../../static/images/aquiferx/chart-trend.webp)
+
+In this example, the water level has fallen by an average of about 2.1 ft a year since 1945. The line is red because that is an
+Extreme Decline, a fall of more than 2 ft a year.
 
 Before you run Analyze Trends, the line is fitted to all of the well's measurements and runs from the first to the last. With Analyze
 Trends on, it is fitted only to the measurements inside the trend window, and runs from the start of the window to today. A well whose

@@ -447,7 +447,7 @@ if (want('nested')) {
   await shot('app-nested', box);
 }
 if (want('chart')) {
-  // Part 3: the example well's chart with its ground surface elevation, then with a 12-month moving average
+  // Part 3: the example well's chart on its own, then with its ground surface elevation, its trend line and a 12-month moving average
   await load();
   await treeItem(REGION); await treeItem(AQUIFER); await clearFilters();
   await searchWell(WELL); await zoomOut(4); await taller(450);
@@ -456,9 +456,13 @@ if (want('chart')) {
     await page.evaluate(l => [...document.querySelectorAll('label')].find(x => x.textContent.trim() === l).querySelector('input').click(), label);
     await sleep(1500);
   };
+  await page.mouse.move(5, 5); await sleep(1500);
+  await shot('chart-plain', await chartBox());
   await check('GSE'); await page.mouse.move(5, 5); await sleep(2000);
   await shot('chart-gse', await chartBox());
-  await check('GSE'); await check('MAvg');
+  await check('GSE'); await check('Trend Line'); await page.mouse.move(5, 5); await sleep(2000);
+  await shot('chart-trend', await chartBox());
+  await check('Trend Line'); await check('MAvg');
   await page.evaluate(() => {
     const el = [...document.querySelectorAll('label')].find(x => x.textContent.trim().startsWith('months:')).querySelector('input');
     const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
