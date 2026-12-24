@@ -37,9 +37,9 @@ for every sample from that well:
 
 | Well ID | Station | Latitude | Longitude | Well Depth | Date | pH | TDS (mg/L) |
 |---------|---------|----------|-----------|------------|------|----|------------|
-| USGS-365709121500401 | 011S001E23N001M | 36.953 | -121.835 | 200 | 2013-02-05 | 7.2 | 147 |
-| USGS-365709121500401 | 011S001E23N001M | 36.953 | -121.835 | 200 | 2018-04-04 | 7 | 177 |
-| USGS-370055121485701 | 010S001E36N001M | 37.015 | -121.816 | 240 | 2013-01-08 | 7.7 | 232 |
+| USGS-365709121500401 | 011S001E23N001M | 36.9526 | -121.8345 | 200 | <span style="white-space: nowrap">2013-02-05</span> | 7.2 | 147 |
+| USGS-365709121500401 | 011S001E23N001M | 36.9526 | -121.8345 | 200 | <span style="white-space: nowrap">2018-04-04</span> | 7 | 177 |
+| USGS-370055121485701 | 010S001E36N001M | 37.0155 | -121.8160 | 240 | <span style="white-space: nowrap">2013-01-08</span> | 7.7 | 232 |
 
 With a file like this, you don't have to add the wells first. Check **File includes both well locations and measurements** when you import
 it, and the app adds any wells that aren't in the region yet.
