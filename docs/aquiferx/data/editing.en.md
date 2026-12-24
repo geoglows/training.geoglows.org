@@ -48,24 +48,10 @@ Each change is saved right away. This is the quickest way to deal with one bad r
 
 <div style="clear: both"></div>
 
-## Removing data in bulk
+## Deleting an aquifer or a region
 
-You can also delete a whole set of data at once, instead of one measurement at a time. How you do it depends on what you want to delete:
-
-- **A region or an aquifer.** Point at its name in the region tree. Three dots appear beside it. Click them to open a menu, and choose **Delete**.
-  This also deletes the wells and measurements in it (see
-  [Regions and Aquifers](regions-aquifers.md#editing-a-region)).
-- **A custom data type and all its measurements.** In the Add Data window, click the gear on the **Measurements** card, and delete the type
-  there (see [Water Quality](water-quality.md#custom-data-types)).
-
-If you want to replace old data with a new file, you don't need to delete the old data first. Import the new file and choose
-**Replace all**:
-
-- **For measurements**, this deletes the region's measurements of the types in the new file (see
-  [Measurements](measurements.md#measurements-already-in-the-region)).
-- **For wells**, it deletes all the region's wells and their measurements (see [Wells](wells.md#uploading-a-wells-file)).
-- **For aquifers**, it deletes all the region's aquifers, wells and measurements (see
-  [Regions and Aquifers](regions-aquifers.md#adding-aquifers)).
+To delete an aquifer or a whole region, point at its name in the region tree. Three dots appear beside it. Click them to open a menu, and
+choose **Delete**. This also deletes all the wells and measurements in it, and it can't be undone.
 
 ## Exporting
 
