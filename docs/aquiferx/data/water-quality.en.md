@@ -77,10 +77,12 @@ An EPA value with no letter is the legal limit for public drinking water. The le
 - **S** is a secondary standard. It is set for taste, odor or staining.
 - **AL** is an action level, used for lead and copper. Water systems have to act when it is exceeded.
 
-Nitrogen and phosphorus are measured in two ways, so check which one your file uses. The catalog counts only the nitrogen or phosphorus
-in each compound, written as `mg/L as N` or `mg/L as P`. Some laboratories report the weight of the whole compound instead. For example,
-10 mg/L of nitrate as N is the same as about 44 mg/L of nitrate. The WHO limits for nitrate and nitrite are published for the whole
-compound, as 50 mg/L and 3 mg/L, and the table gives them as N.
+Be careful with nitrate, because laboratories report it in two ways. Some give the weight of the nitrogen only, called **nitrate as N**.
+Others give the weight of the whole nitrate molecule, called **nitrate as NO3**. The same water sample could be reported as 10 mg/L as N or
+as 44 mg/L as NO3.
+
+The app uses nitrate as N. If your file has nitrate as NO3, divide the values by 4.43 before you import it. Nitrite, ammonia and
+phosphorus can also be reported in two ways, so check that yours are as N or as P, as shown in the table.
 
 ## Downloading from the Water Quality Portal
 
