@@ -188,6 +188,10 @@ can't be read or the value is impossible. If a date has no day, the app sets it 
 The USGS gives water levels as depths below the ground. The app converts them to water table elevations with each well's ground surface
 elevation, so measurements at a well without one are dropped too.
 
+To see every measurement that was dropped or fixed, click **Download the details, row by row (CSV)** at the bottom of the report. The link
+appears only if there are any. Each line of the file gives the reason, the well, the date, the depth to water in feet, and what the app did
+with the measurement.
+
 Once you are satisfied with the data, click **Save Measurements**.
 
 To bring the water levels up to date later, download them again. The window then asks what to do with measurements the region already has
