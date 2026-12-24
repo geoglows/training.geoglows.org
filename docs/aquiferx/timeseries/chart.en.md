@@ -119,11 +119,14 @@ line.
 Turning on **Analyze Trends** also checks **Trend Line**, and turning it off clears it. While it is on, the line uses only the measurements in
 the trend window, and runs from the start of the window to today.
 
-## Several wells
+## Comparing wells
 
-Each selected well gets its own color, from eight colors in turn, and a legend under the chart names them. Pointing at the chart shows
-the date and each well's value there, to two decimals. The title above the chart names up to three wells and counts the rest. With more
-than 25 wells selected, the chart draws straight lines whatever the PCHIP checkbox says, so it stays quick.
+You can show more than one well on the chart to compare them. Hold **Shift** and click each well on the map (see
+[Exploring a Region](../start/exploring.md#comparing-wells)). Each well gets its own color, and a legend under the chart shows which is which.
+Point at the chart to see the date and the value of each well on that date.
+
+The app uses eight colors, so with more than eight wells the colors repeat. With more than 25 wells, the chart always draws straight lines
+between the measurements, even if **PCHIP** is checked, so that it stays fast.
 
 ## Looking closer
 
