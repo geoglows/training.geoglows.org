@@ -1,27 +1,35 @@
 # Water Quality
 
-Besides water levels, a region can hold water quality measurements at the same wells, such as nitrate or arsenic. You can import them
-from a file, or in the United States download them from the Water Quality Portal. The chart plots them and Spatial Analysis maps them,
-as for water levels. Analyze Trends and Impute Gaps work only on water levels.
+A region can hold water quality measurements, such as nitrate or arsenic, along with its water levels. This page explains how the app
+organizes them, and how to download them from the Water Quality Portal if the region is in the United States. To import them from your
+own file, see [Measurements](measurements.md#uploading-a-measurements-file).
+
+Once the data are in the region, you can plot them on the chart and map them with Spatial Analysis, just like water levels. Analyze
+Trends and Impute Gaps work only on water levels.
 
 ## Data types
 
-Every region has one built-in type of measurement, **water table elevation**, in the region's length unit. Anything else measured in a
-well is another **data type**. It is either one of the standard parameters in the app's **catalog**, or a **custom type** you define for
-a region. A region has a type once it has measurements of it, and from then on the type appears in the panel's **Data type** list (see
-[Exploring a Region](../start/exploring.md#data-types)). Each type's measurements are kept in their own file in the region, such as
-`data_nitrate.csv` for nitrate.
+Each kind of measurement in a region is called a **data type**. There are three kinds:
+
+- **Water table elevation**, which every region has
+- **Catalog parameters**, the common water quality parameters that are built into the app, such as nitrate
+- **Custom types**, which you create for anything that isn't in the catalog
+
+When you import measurements of a new type, the app adds it to the region's **Data type** list. Pick a type there to see its measurements
+on the map and the chart (see [Exploring a Region](../start/exploring.md#data-types)).
 
 ## The catalog
 
-The catalog holds 38 standard parameters, each with a fixed code and unit. Values in files you import must already be in that unit.
-The app converts units in [Water Quality Portal](#downloading-from-the-water-quality-portal) downloads, but not in your own files.
-**View Catalog** in Add Measurements, and **Browse Catalog** in the [Custom Data Types](#custom-data-types) window, list the parameters
-with a search box.
+The catalog is the app's built-in list of 38 common water quality parameters. It gives each one a standard name and unit, so that nitrate,
+for example, means the same thing in every region. When you import a file, you match each of its columns to a parameter in this list (see
+[Data columns](measurements.md#data-columns)).
 
-For reference, the catalog also gives the US EPA drinking water standard and the WHO guideline value where there is one, in the
-parameter's unit. The EPA value is the enforceable maximum contaminant level, unless it is marked **S** or **AL**. **S** is a secondary
-standard, set for taste, odor or staining. **AL** is the action level that calls for treatment, for lead and copper.
+Check the units before you import a file. The app doesn't convert the values in your files, so they need to be in the unit the catalog
+gives. If yours are in a different unit, convert them first. Water Quality Portal downloads are converted for you.
+
+The table below lists all the parameters. To see the same list in the app, click **View Catalog** in the **Map data columns** panel when
+you import a file. The last two columns are drinking water limits from the US Environmental Protection Agency (EPA) and the World Health
+Organization (WHO). They are there for reference, and the app doesn't compare your data with them.
 
 | Group | Parameter | Code | Unit | EPA | WHO |
 |-------|-----------|------|------|-----|-----|
@@ -64,9 +72,15 @@ standard, set for taste, odor or staining. **AL** is the action level that calls
 |  | Biochemical Oxygen Demand | `bod` | mg/L |  |  |
 |  | Chemical Oxygen Demand | `cod` | mg/L |  |  |
 
-Nitrogen and phosphorus compounds are given as the nitrogen or phosphorus they contain, as is usual in the United States. For example,
-10 mg/L of nitrate as N is about 44 mg/L of the nitrate ion. The WHO gives its nitrate and nitrite values for the whole ion, 50 mg/L and
-3 mg/L, and the table converts them to N.
+An EPA value with no letter is the legal limit for public drinking water. The letters mark two other kinds:
+
+- **S** is a secondary standard. It is set for taste, odor or staining.
+- **AL** is an action level, used for lead and copper. Water systems have to act when it is exceeded.
+
+Nitrogen and phosphorus are measured in two ways, so check which one your file uses. The catalog counts only the nitrogen or phosphorus
+in each compound, written as `mg/L as N` or `mg/L as P`. Some laboratories report the weight of the whole compound instead. For example,
+10 mg/L of nitrate as N is the same as about 44 mg/L of nitrate. The WHO limits for nitrate and nitrite are published for the whole
+compound, as 50 mg/L and 3 mg/L, and the table gives them as N.
 
 ## Downloading from the Water Quality Portal
 
