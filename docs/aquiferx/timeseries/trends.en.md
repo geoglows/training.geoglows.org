@@ -6,8 +6,9 @@ well in a region and for every aquifer, and colors the map by those rates, from 
 To run it, open a region and click **Analyze Trends** at the top right. The map first shows the aquifers in their trend colors. Click an
 aquifer to see the trends of its wells. Click the button again to turn the colors off.
 
-A well's rate is the slope of a straight line fitted to its measurements in the trend window, the last 30 years unless you change it, in
-feet or meters per year (see [The trend of a well](#the-trend-of-a-well)). An aquifer's rate is the median of the rates of its wells.
+To find a well's rate, the app fits a straight line to its measurements from the last 30 years. The slope of the line is the rate, in feet
+or meters per year (see [The trend of a well](#the-trend-of-a-well)). You can choose a shorter or longer period (see
+[The trend window](#the-trend-window)). An aquifer's rate is the median of the rates of its wells.
 
 The analysis works on water table elevation only, and with another data type chosen the button is off. The colors stay on when you open
 another region, which gets its own, and going Home turns them off.
