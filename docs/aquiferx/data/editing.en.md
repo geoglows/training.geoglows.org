@@ -25,8 +25,12 @@ in red if it is very different from them. The number of outliers is at the top r
 In the picture, the value for January 1986 is 0, while the values around it are about 8 to 11 ft. It is probably a missing reading that
 was entered as zero, so it should be deleted.
 
-Use the **Outlier threshold** slider to change how strict the check is. Move it left to mark more values, or right to mark only the most
-extreme ones.
+The check is based on the **interquartile range (IQR)**, a common measure of how spread out a set of values is. If you sort the nearby values
+from lowest to highest, the IQR is the range covered by the middle half of them. A value is marked as an outlier if it is above or below
+that middle half by more than a set number of IQRs.
+
+The **Outlier threshold** slider sets that number, from 1 to 5. It starts at 3. Move it left to mark more values, or right to mark only the
+most extreme ones.
 
 An outlier isn't always a mistake. The water level may really have changed, for example because of pumping, or because the well is measured in
 both wet and dry seasons. Look at the value on the chart before you delete it.
