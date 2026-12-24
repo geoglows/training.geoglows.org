@@ -11,7 +11,7 @@ To start, open the Add Data window, choose the region, and click **Add Measureme
 to three sources:
 
 - **Upload CSV**, for your own files
-- **USGS Levels**, water levels for wells with USGS IDs, in a region in the United States that has wells
+- **USGS Levels**, water levels for the USGS wells in a region in the United States
 - **Water Quality (WQP)**, water quality results from the Water Quality Portal, in a region in the United States. The
   [Water Quality](water-quality.md#downloading-from-the-water-quality-portal) page covers it.
 
@@ -161,11 +161,9 @@ will be slightly low, because blank lines aren't counted.
 
 ## Downloading water levels from the USGS
 
-If your region is in the United States, you can download water levels from the US Geological Survey (USGS) instead of uploading a file.
-The wells need to be in the region first, and they need USGS IDs, such as `USGS-373236113111401`. Wells you added with
-**USGS Download** already have them (see [Wells](wells.md#downloading-wells-from-the-usgs)). For wells from another source, the site number
-alone also works, without `USGS-` in front. So do IDs in the same form from agencies that share their data with the USGS, such as
-`AZ014-` and a site number. Wells with any other kind of ID are left out of the download.
+If your region is in the United States, the app can download water levels from the US Geological Survey (USGS), so you don't need a file.
+It gets them for the USGS wells that are already in your region. If you haven't added those wells yet, download them first (see
+[Wells](wells.md#downloading-wells-from-the-usgs)).
 
 In the **Add Measurements** window, choose **USGS Levels**. This button appears only when the region is in the United States and has wells.
 
