@@ -1,13 +1,16 @@
 # Trend Analysis
 
-**Analyze Trends**, at the top right once a region is open, colors the aquifers and wells on the map by how fast their water levels have
-been rising or falling. With the region open and no aquifer chosen, it colors the aquifers. Open an aquifer and it colors the wells in it.
+A trend analysis shows where groundwater levels are falling, where they are rising, and how fast. It works out a rate of change for every
+well in a region and for every aquifer, and colors the map by those rates, from red for the fastest declines to blue for the fastest rises.
+
+To run it, open a region and click **Analyze Trends** at the top right. The map first shows the aquifers in their trend colors. Click an
+aquifer to see the trends of its wells. Click the button again to turn the colors off.
 
 A well's rate is the slope of a straight line fitted to its measurements in the trend window, the last 30 years unless you change it, in
 feet or meters per year (see [The trend of a well](#the-trend-of-a-well)). An aquifer's rate is the median of the rates of its wells.
 
-Click the button again to turn the colors off. They stay on when you open another region, which gets its own colors, and going Home
-turns them off. Trends work on water table elevation only, and with another data type chosen the button is off.
+The analysis works on water table elevation only, and with another data type chosen the button is off. The colors stay on when you open
+another region, which gets its own, and going Home turns them off.
 
 ## Aquifers and wells on the map
 
