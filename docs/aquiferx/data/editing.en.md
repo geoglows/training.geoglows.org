@@ -1,8 +1,10 @@
 # Editing and Exporting
 
-You can change or delete measurements in a table of a well's record, or right on the chart. Saved changes can't be undone, so back up
-first if you might want the original values again. In a Sample Data region, editing first offers to copy the region to My Data, where
-you can make the change.
+This page shows how to correct or delete measurements, and how to export your data. You can edit a well's measurements in a table, or right
+on the chart.
+
+Saved changes can't be undone, so back up first if you might want the original values again. You can't edit Sample Data. If you try, the app
+offers to copy the region to My Data, where you can make the change.
 
 ## The measurement table
 
@@ -13,25 +15,21 @@ data type, by date.
 - To delete a measurement, click the bin at the end of its row. The row is crossed out. Click the bin again to bring it back.
 - **Save Changes** saves your edits and deletions together. **Cancel** leaves the record as it was.
 
-The **Outlier threshold** box marks values that are far from the measurements around them in time. For each value, the app takes the
-measurements within two years on either side (or the six nearest, if there are fewer), leaving out the value itself. From their
-quartiles Q1 and Q3 and their interquartile range IQR = Q3 − Q1, the value is marked if it is below Q1 − k·IQR or above Q3 + k·IQR. The
-slider sets k from 1 to 5, starting at 3, and the number of marked values is shown at the right.
+### Finding outliers
+
+The table also helps you find values that may be wrong. It compares each value with the others within about two years of it, and shows a value
+in red if it is very different from them. The number of outliers is at the top right.
 
 ![The measurement table of a well, with the outlier check](../../static/images/aquiferx/edit-table.webp){ width="704" }
 
-Because each value is compared with its neighbors in time, a long rise or fall is not marked. At the well in the picture, the water
-table fell from an elevation of 23 ft in 1960 to about 0 by 2000 and has stayed there, and the check marks 2 of its 61 values. The
-value of 0 in January 1986, more than 9 ft below the values around it, is most likely a missing reading stored as zero: DWR's record
-gives the depth to water that day as 140.1 ft, the same as the ground surface elevation. The other, 2.0 ft in November 2021, is only
-2.2 ft above the median of its neighbors, but five of the six lie within 0.7 ft of each other, so even a small step stands out. With the
-slider at 4, only the 1986 value is marked. A marked value may be a real event, such as a pumping test, so look at it on the chart
-before you delete it.
+In the picture, the value for January 1986 is 0, while the values around it are about 8 to 11 ft. It is probably a missing reading that
+was entered as zero, so it should be deleted.
 
-In a well read in two seasons, the check can mark ordinary readings. Well 901, in the East Side Aquifer, is read each August, often
-twice, and again in November or December, when the water level is about 38 ft higher. Most of the neighbors of a December reading are
-then August readings, so the check marks some December readings, such as −19.9 ft on December 2, 1998. Yet the December readings a
-year before and a year after are −28.5 and −28.3 ft.
+Use the **Outlier threshold** slider to change how strict the check is. Move it left to mark more values, or right to mark only the most
+extreme ones.
+
+An outlier isn't always a mistake. The water level may really have changed, for example because of pumping, or because the well is measured in
+both wet and dry seasons. Look at the value on the chart before you delete it.
 
 ## On the chart
 
