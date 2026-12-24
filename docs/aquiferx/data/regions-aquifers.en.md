@@ -90,11 +90,11 @@ A single-unit region has only one aquifer, so leave single-unit off for a region
 
 ![The Edit Region window of a region that has wells](../../static/images/aquiferx/data-edit-region.webp){ align=right width="416" }
 
-To edit a My Data region, click the three dots beside it in the tree and pick **Edit**. In the window you can change the region's name,
+To edit a My Data region, point at its name in the tree, click the three dots that appear beside it, and pick **Edit**. In the window you can change the region's name,
 length unit and single-unit setting. The unit and single-unit setting are fixed once the region has wells. Turning single-unit on
 removes the region's aquifers. Turning it off leaves the region with no aquifers until you add some.
 For the rest of the region's menu, see [Exploring a Region](../start/exploring.md#the-region-menu).
 
 <div style="clear: both"></div>
 
-An aquifer's menu has **Rename** and **Delete**. Deleting an aquifer also deletes its wells and their measurements.
+To rename or delete an aquifer, point at its name in the tree, click the three dots, and choose **Rename** or **Delete**. Deleting an aquifer also deletes its wells and their measurements.

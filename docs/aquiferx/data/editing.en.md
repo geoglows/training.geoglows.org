@@ -52,7 +52,8 @@ Each change is saved right away. This is the quickest way to deal with one bad r
 
 You can also delete a whole set of data at once, instead of one measurement at a time. How you do it depends on what you want to delete:
 
-- **A region or an aquifer.** Open its menu in the region tree and click **Delete**. This also deletes the wells and measurements in it (see
+- **A region or an aquifer.** Point at its name in the region tree. Three dots appear beside it. Click them to open a menu, and choose **Delete**.
+  This also deletes the wells and measurements in it (see
   [Regions and Aquifers](regions-aquifers.md#editing-a-region)).
 - **A custom data type and all its measurements.** In the Add Data window, click the gear on the **Measurements** card, and delete the type
   there (see [Water Quality](water-quality.md#custom-data-types)).
@@ -73,6 +74,7 @@ YYYY-MM-DD, its value, and the well ID, well name and aquifer ID, so the file ca
 well and the data type. If a gap-filling model is open for one well, it saves the model's monthly series instead (see
 [Reading the Results](../imputation/results.md#mclnns-estimate)).
 
-To take a whole region somewhere else, use **Download** in the region's menu, or **Back up** for all of My Data. Both make a zip file of
+To take a whole region somewhere else, click the three dots beside it in the region tree and choose **Download**. To take all of My Data,
+click **Back up**. Both make a zip file of
 the region's own files. Other software can read it, and Aquifer Analyst can restore it (see
 [Sample Data and My Data](../start/my-data.md#backing-up-and-restoring)).

@@ -114,7 +114,7 @@ IDs as text in the spreadsheet. If the wells aren't in the region yet, add them 
 
 To turn a depth into an elevation, the app needs the well's ground surface elevation. Add the wells with their elevations, or let the
 elevation lookup fill them in, before importing the depths (see [Wells](../data/wells.md#ground-surface-elevation)). For wells already in
-the region without one, choose **Look up missing elevations** in the region's menu, or add a wells file that has their elevations with
+the region without one, click the three dots beside the region in the tree and choose **Look up missing elevations**, or add a wells file that has their elevations with
 **Append**. Then add the file of depths again with **Add new only**, which adds the depths skipped before and leaves the rest as they are.
 
 ### A unit warning appears under a data column
@@ -171,8 +171,8 @@ units it can't convert with certainty. The **WQP cleanup** note counts each kind
 ### The elevation lookup failed
 
 The panel reads *The lookup failed*, with the reason, and wells saved now get no elevation. The lookup needs an internet connection.
-Click **Try again** and wait until it finishes before you click **Save Wells**. If you already saved, use **Look up missing elevations**
-in the region's menu.
+Click **Try again** and wait until it finishes before you click **Save Wells**. If you already saved, click the three dots
+beside the region in the tree and choose **Look up missing elevations**.
 
 ## Trends and the chart
 
