@@ -1,8 +1,8 @@
 # Water Quality
 
 A region can hold water quality measurements, such as nitrate or arsenic, along with its water levels. This page explains how the app
-organizes them, and how to download them from the Water Quality Portal if the region is in the United States. To import them from your
-own file, see [Measurements](measurements.md#uploading-a-measurements-file).
+organizes them and what a water quality file looks like. It also shows how to download water quality data from the Water Quality Portal, if
+the region is in the United States.
 
 Once the data are in the region, you can plot them on the chart and map them with Spatial Analysis, just like water levels. Analyze
 Trends and Impute Gaps work only on water levels.
@@ -17,6 +17,34 @@ Each kind of measurement in a region is called a **data type**. There are three 
 
 When you import measurements of a new type, the app adds it to the region's **Data type** list. Pick a type there to see its measurements
 on the map and the chart (see [Exploring a Region](../start/exploring.md#data-types)).
+
+## Importing from a file
+
+A water sample is usually tested for several things at once, so a water quality file often has many measurements for the same well and date.
+Each row is one sample. It has a column for the date and a column for each thing that was measured:
+
+| Well ID | Date | pH | TDS (mg/L) | Chloride (mg/L) | Nitrate (mg/L as N) |
+|---------|------|----|------------|-----------------|---------------------|
+| USGS-365709121500401 | 2013-02-05 | 7.2 | 147 | 10.7 | 0.458 |
+| USGS-365709121500401 | 2018-04-04 | 7 | 177 | 12.1 | 0.497 |
+| USGS-370055121485701 | 2013-01-08 | 7.7 | 232 | 8.38 |  |
+
+The app imports all the columns together, and each one becomes its own data type in the region. If something wasn't measured in a sample,
+leave the cell blank, like the nitrate in the last row.
+
+Many files also give the full details of the well at the start of each row, such as its name, location and depth. The details are repeated
+for every sample from that well:
+
+| Well ID | Station | Latitude | Longitude | Well Depth | Date | pH | TDS (mg/L) |
+|---------|---------|----------|-----------|------------|------|----|------------|
+| USGS-365709121500401 | 011S001E23N001M | 36.953 | -121.835 | 200 | 2013-02-05 | 7.2 | 147 |
+| USGS-365709121500401 | 011S001E23N001M | 36.953 | -121.835 | 200 | 2018-04-04 | 7 | 177 |
+| USGS-370055121485701 | 010S001E36N001M | 37.015 | -121.816 | 240 | 2013-01-08 | 7.7 | 232 |
+
+With a file like this, you don't have to add the wells first. Check **File includes both well locations and measurements** when you import
+it, and the app adds any wells that aren't in the region yet.
+
+To import either kind of file, follow the steps in [Measurements](measurements.md#uploading-a-measurements-file).
 
 ## The catalog
 

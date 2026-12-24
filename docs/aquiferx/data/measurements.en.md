@@ -43,7 +43,7 @@ yellow warning says how many measurements this affects and names some of the wel
 all, close the window, add the missing wells (see [Wells](wells.md)), and choose the measurements file again.
 
 Some files hold both the wells and their measurements, as water quality files often do. Each row has the well's location and usually its
-ID or name, along with the date and the measured values. For a file like this, check **File includes both well locations and
+ID or name, along with the date and the measured values (see the [example](water-quality.md#importing-from-a-file)). For a file like this, check **File includes both well locations and
 measurements**. The app then adds any wells that aren't in the region yet, and imports the measurements for all of them.
 
 For this case, choose the latitude and longitude columns, and the well ID, name and depth columns if the file has them. The picture shows
