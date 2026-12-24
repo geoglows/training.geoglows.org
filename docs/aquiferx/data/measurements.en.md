@@ -170,7 +170,7 @@ In the **Add Measurements** window, choose **USGS Levels**. This button appears 
 ![The Add Measurements window with USGS Levels chosen](../../static/images/aquiferx/meas-usgs.webp){ width="544" }
 
 If the region has more than one aquifer, **Download Scope** lets you get the water levels for all its wells or for the wells in one aquifer.
-**API Key** is the same key as for downloading wells. You can leave it blank for a small region. Then click
+**API Key** is the same key as for [downloading wells](wells.md#usgs-api-key). You can leave it blank for a small region. Then click
 **Download USGS Measurements**.
 
 When the download finishes, the window shows what it found. The picture shows a download for a region with 120

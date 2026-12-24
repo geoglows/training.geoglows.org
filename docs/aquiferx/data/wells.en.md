@@ -131,6 +131,7 @@ aquifer's wells, set **Download Scope** to **Selected Aquifer**. Each well comes
 The USGS limits how often its service can be called. Without a key it allows 30 requests an hour, which is enough for a small area. With
 a free key from api.data.gov, which **Get a free key** links to, it allows 1,000. Paste the key in **API Key**, and the browser
 remembers it.
+{: #usgs-api-key }
 
 Click **Download All** to get the wells. The window shows how many it found. Then click **Save Wells** to add them to the region. Once the region has USGS wells, **Refresh**
 gets the list again and keeps only the wells the region doesn't have yet.
