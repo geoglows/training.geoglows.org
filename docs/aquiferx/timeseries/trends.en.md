@@ -1,24 +1,24 @@
 # Trend Analysis
 
-**Analyze Trends**, at the top right once a region is open, colors each well by how fast its water level has been rising or falling. A
-well's rate is the slope of a straight line fitted to its measurements in the trend window, the last 30 years unless you change it, in
-feet or meters per year (see [The trend of a well](#the-trend-of-a-well)). With no aquifer open, each aquifer is colored by the median
-rate of its wells.
+**Analyze Trends**, at the top right once a region is open, colors the aquifers and wells on the map by how fast their water levels have
+been rising or falling. With the region open and no aquifer chosen, it colors the aquifers. Open an aquifer and it colors the wells in it.
+
+A well's rate is the slope of a straight line fitted to its measurements in the trend window, the last 30 years unless you change it, in
+feet or meters per year (see [The trend of a well](#the-trend-of-a-well)). An aquifer's rate is the median of the rates of its wells.
 
 Click the button again to turn the colors off. They stay on when you open another region, which gets its own colors, and going Home
 turns them off. Trends work on water table elevation only, and with another data type chosen the button is off.
 
-## Wells and aquifers on the map
+## Aquifers and wells on the map
 
-With an aquifer open, its wells take the colors of their classes (see [The classes](#the-classes)). With the region open and no aquifer
-chosen, the aquifers take the colors instead. An aquifer's rate is the median of the rates of its wells that have one, so a few wells in
-a deep pumping cone don't decide it. An aquifer whose wells have no rate in the window is **Insufficient data**. An aquifer with only
-one rated well takes that well's class.
+Each aquifer or well takes the color of its class (see [The classes](#the-classes)). An aquifer's rate is the median of the rates of its
+wells that have one, so a few wells in a deep pumping cone don't decide it. An aquifer whose wells have no rate in the window is
+**Insufficient data**. An aquifer with only one rated well takes its rate from that well.
 
 ![The aquifers of the Utah sample colored by their median trend over 30 years, with the legend at the left](../../static/images/aquiferx/trends-aquifers.webp)
 
-A legend at the left of the map says what is colored, **Well Trend** or **Aquifer Trend (median)**. It gives the unit, the limits of the
-classes, and how many of the open aquifer's wells, or of the region's aquifers, fall in each class.
+A legend at the left of the map says what is colored, **Aquifer Trend (median)** or **Well Trend**. It gives the unit, the limits of the
+classes, and how many of the region's aquifers, or of the open aquifer's wells, fall in each class.
 
 ## The classes
 
