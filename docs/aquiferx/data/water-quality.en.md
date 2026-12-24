@@ -137,7 +137,7 @@ To download, work down the window:
 The portal's results come from many laboratories. They use different units, and often report several results for one sample. The
 download cleans them in four steps:
 
-- **Results that aren't numbers** are dropped. The portal reports a result below the detection limit as text, so those are lost.
+- **Results without a number** are dropped. This includes results below the detection limit, which the portal marks as `Not Detected`.
 - **Sample fraction.** For some parameters the catalog prefers one fraction, and results for the other fraction, or with no fraction
   given, are dropped. It keeps filtered results (**Dissolved** in the portal) for nitrate, nitrite, ammonia, phosphorus, the major
   ions, the metals, fluoride, boron and silica. It keeps unfiltered results (**Total**) for total nitrogen and total phosphorus.
@@ -147,7 +147,13 @@ download cleans them in four steps:
   saturation.
 - **Duplicates.** If more than one result is left for a well, date and parameter, the first one is kept.
 
-A **WQP cleanup** note counts what was dropped at each step. Under **Details** it lists the units that were converted and dropped.
+When the download finishes, the **WQP cleanup** note shows how many results were kept, and how many were dropped at each step. Click **Details**
+to see which units were converted.
+
+![The WQP cleanup note after a download](../../static/images/aquiferx/wqp-cleanup.webp){ width="644" }
+
+To see every result that was dropped, click **Download the details, row by row (CSV)**. Each line of the file gives the reason, the well, the
+date and the parameter, along with the value, unit and sample fraction from the portal. The link appears only if something was dropped.
 
 The results then go through the same [well matching](measurements.md#how-rows-find-their-wells) as an uploaded file, but by ID only. A
 portal site that is already a well in the region, such as one from a [USGS well download](wells.md#downloading-wells-from-the-usgs),

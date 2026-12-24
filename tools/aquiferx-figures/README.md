@@ -22,7 +22,7 @@ node shots.mjs raw region,multiwell     # just these steps
 ```
 
 `AQX_URL` points the script at another address, such as the deployed preview. The steps are `home`, `overview`, `panel`, `region`,
-`mapparts`, `menu`, `multiwell`, `nested`, `filter`, `datatype`, `mydata` and `settings` for Part 1, `adddata`, `usgslevels` (a real download from the USGS), `wq`, `edit` and
+`mapparts`, `menu`, `multiwell`, `nested`, `filter`, `datatype`, `mydata` and `settings` for Part 1, `adddata`, `usgslevels` (a real download from the USGS), `wqpcleanup` (a real download from the Water Quality Portal), `wq`, `edit` and
 `places` for Part 2, `chart` and `trends` for Part 3, `impute` for Part 4, `maps`, `mapwizard` and `mapstorage` for Part 5, and
 `casedata` and `casestudy` for Part 6; each names the shots it saves in the script. The browser profile in `.chrome-profile/` keeps the app's My Data and its remembered settings
 between runs, so every page load clears the remembered map display (wells, labels, filters) and every step picks its data set.

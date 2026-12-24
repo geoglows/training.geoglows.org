@@ -709,7 +709,8 @@ const newRegion = async (name, file, singleUnit) => {
 const waitText2 = (text, ms) => page.waitForFunction(t => document.body.innerText.includes(t), { timeout: ms }, text);
 // One panel of the topmost dialog: the bordered box around a heading, or (up = n) the heading's nth parent
 const panelOf = (text, up = 0, pad = 10) => page.evaluate((t, u, p) => {
-  const el = [...document.querySelectorAll('p, span, label, h4, option')].reverse().find(x => x.textContent.trim() === t);
+  const find = tags => [...document.querySelectorAll(tags)].reverse().find(x => x.textContent.trim() === t);
+  const el = find('p, span, label, h4, option') || find('div');
   if (!el) throw new Error(`no ${t}`);
   let box = el.closest(u ? 'body' : '.rounded-lg');
   if (u) { box = el; for (let i = 0; i < u; i++) box = box.parentElement; }
@@ -806,6 +807,28 @@ if (want('wq')) {
   await waitText2('Estimated:', 60000).catch(() => {});
   await sleep(800);
   await shot('data-wqp', await topCard());
+}
+if (want('wqpcleanup')) {
+  // The WQP cleanup note after a real download from the Water Quality Portal, into a Pajaro Valley region of its own
+  await page.setViewport({ width: 1440, height: 2000, deviceScaleFactor: 2 });
+  await clearMyData();
+  await clickButton('My Data'); await sleep(800);
+  await clickButton('Add Data');
+  await (await newRegion('Pajaro Valley', 'pajaro-region.geojson', true))();
+  await cardButton('Measurements', 'Add Measurements');
+  await clickButton('Water Quality (WQP)');
+  await clickButton('Pick parameters');
+  for (const name of ['Nitrate', 'Arsenic']) {
+    await page.evaluate(n => {
+      const row = [...document.querySelectorAll('tr')].find(r => r.textContent.includes(n) && r.querySelector('input[type=checkbox]'));
+      row.querySelector('input[type=checkbox]').click();
+    }, name);
+    await sleep(300);
+  }
+  await clickButton('Apply');
+  await clickButton('Download');
+  await waitText2('WQP cleanup', 90000); await sleep(800);
+  await shot('wqp-cleanup', await panelOf('WQP cleanup'));
 }
 if (want('edit')) {
   // Monterey County, as the adddata step leaves it in My Data
