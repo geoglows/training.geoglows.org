@@ -20,8 +20,9 @@ on the map and the chart (see [Exploring a Region](../start/exploring.md#data-ty
 
 ## Importing from a file
 
-A water sample is usually tested for several things at once, so a water quality file often has many measurements for the same well and date.
-Each row is one sample. It has a column for the date and a column for each thing that was measured:
+You import water quality data from a measurements file, the same kind of CSV file you use for water levels. The difference is that a water
+quality file usually has more than one measurement in each row, because a water sample is tested for several things at once. Each row is
+one sample, with a column for the date and a column for each thing that was measured:
 
 | Well ID | Date | pH | TDS (mg/L) | Chloride (mg/L) | Nitrate (mg/L as N) |
 |---------|------|----|------------|-----------------|---------------------|
@@ -32,7 +33,7 @@ Each row is one sample. It has a column for the date and a column for each thing
 The app imports all the columns together, and each one becomes its own data type in the region. If something wasn't measured in a sample,
 leave the cell blank, like the nitrate in the last row.
 
-Many files also give the full details of the well at the start of each row, such as its name, location and depth. The details are repeated
+Many measurements files also give the full details of the well at the start of each row, such as its name, location and depth. The details are repeated
 for every sample from that well:
 
 | Well ID | Station | Latitude | Longitude | Well Depth | Date | pH | TDS (mg/L) |
@@ -44,7 +45,7 @@ for every sample from that well:
 With a file like this, you don't have to add the wells first. Check **File includes both well locations and measurements** when you import
 it, and the app adds any wells that aren't in the region yet.
 
-To import either kind of file, follow the steps in [Measurements](measurements.md#uploading-a-measurements-file).
+To import either kind of measurements file, follow the steps in [Measurements](measurements.md#uploading-a-measurements-file).
 
 ## The catalog
 
