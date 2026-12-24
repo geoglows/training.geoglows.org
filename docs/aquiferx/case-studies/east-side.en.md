@@ -37,7 +37,7 @@ its curve the zigzag in the figure. Its late-year level stayed near sea level th
 ## Trends
 
 In November 2026, **Analyze Trends** with its 30-year window puts 19 of the 41 wells in Decline, 9 in Static, 7 in Increase and 6 in
-Extreme Increase (see [Trends](../timeseries/trends.md)). Their median rate is −0.35 ft a year, so the aquifer is classed as Decline.
+Extreme Increase (see [Trend Analysis](../timeseries/trends.md)). Their median rate is −0.35 ft a year, so the aquifer is classed as Decline.
 
 ![The wells colored by their trends over 30 years](../../static/images/aquiferx/case-trends-30.webp)
 

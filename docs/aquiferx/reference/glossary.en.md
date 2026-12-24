@@ -79,7 +79,7 @@ nearer ones weighted more (see [Interpolation Methods](../spatial/interpolation.
 readings (see [Running a Spatial Analysis](../spatial/running.md#data-source)).
 
 **Insufficient data.** The trend class of a well without readings at least two years apart in the trend window, and of an aquifer
-with no well that has a rate (see [Trends](../timeseries/trends.md#the-classes)).
+with no well that has a rate (see [Trend Analysis](../timeseries/trends.md#the-classes)).
 
 **Interval.** The time between one map of a set and the next: 1 year, 6 months or 3 months (see
 [Running a Spatial Analysis](../spatial/running.md#dates)).
@@ -183,13 +183,13 @@ a moving average from a model (see [Running a Spatial Analysis](../spatial/runni
 compare them with the readings (see [Reading the Results](../imputation/results.md#mclnns-estimate)).
 
 **Trend.** The rate at which a well's water level changes: the slope of a straight line fitted by least squares to its readings in the
-trend window, in the region's unit per year (see [Trends](../timeseries/trends.md#the-trend-of-a-well)).
+trend window, in the region's unit per year (see [Trend Analysis](../timeseries/trends.md#the-trend-of-a-well)).
 
 **Trend class.** Extreme Decline, Decline, Static, Increase, Extreme Increase or Insufficient data, by a well's or an aquifer's rate
-(see [Trends](../timeseries/trends.md#the-classes)).
+(see [Trend Analysis](../timeseries/trends.md#the-classes)).
 
 **Trend window.** How many years back from today Analyze Trends fits each well, 30 to start with (see
-[Trends](../timeseries/trends.md#the-trend-window)).
+[Trend Analysis](../timeseries/trends.md#the-trend-window)).
 
 **Truncate Low and Truncate High.** Options of Spatial Analysis that clip every map to a lowest and a highest value (see
 [Running a Spatial Analysis](../spatial/running.md#spatial)).

@@ -110,7 +110,7 @@ measurements by least squares.
 ![The chart of (C-36-16)29daa- 1 with Trend Line checked](../../static/images/aquiferx/chart-trend.webp)
 
 In this example, the water level has fallen by an average of about 2.1 ft a year since 1945. For water levels, the color of the line shows
-how fast the change is. Red is an Extreme Decline, a fall of more than 2 ft a year (see [Trends](trends.md#the-classes)). For other data
+how fast the change is. Red is an Extreme Decline, a fall of more than 2 ft a year (see [Trend Analysis](trends.md#the-classes)). For other data
 types, the line has the same color as the well.
 
 The line uses all of the well's measurements, and runs from the first to the last. A well needs at least two years of measurements to get a

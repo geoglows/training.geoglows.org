@@ -67,7 +67,7 @@ the arrow keys and **Enter**, or click a match, to select the well and zoom to i
 <div style="clear: both"></div>
 
 ![The wells legend](../../static/images/aquiferx/map-legend.webp){ align=left width="192" style="margin: 0 18px 12px 0" }
-**The legend** explains the colors of the well markers. The colors change when trends are on (see [Trends](../timeseries/trends.md)).
+**The legend** explains the colors of the well markers. The colors change when trends are on (see [Trend Analysis](../timeseries/trends.md)).
 
 <div style="clear: both"></div>
 
@@ -80,7 +80,7 @@ goes back to the region. A click inside the open region keeps you in it, even wh
 Three buttons at the top right start the analyses. Each appears once there is something for it to work on.
 
 ![Analyze Trends](../../static/images/aquiferx/button-trends.webp){ align=left width="44" style="margin: 0 18px 12px 0" }
-**Analyze Trends**, once a region is open, colors wells and aquifers by how fast their water levels are changing. See [Trends](../timeseries/trends.md).
+**Analyze Trends**, once a region is open, colors wells and aquifers by how fast their water levels are changing. See [Trend Analysis](../timeseries/trends.md).
 
 <div style="clear: both"></div>
 

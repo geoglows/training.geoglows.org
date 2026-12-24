@@ -22,7 +22,7 @@ elevation unless you pick another type (see [Data types](#data-types)), so a red
 
 Point at a well to see its name, ID, ground surface elevation, depth (if known) and number of measurements.
 
-After you run **Analyze Trends**, the colors show each well's water level trend instead (see [Trends](../timeseries/trends.md)).
+After you run **Analyze Trends**, the colors show each well's water level trend instead (see [Trend Analysis](../timeseries/trends.md)).
 
 ## Selecting a well
 

@@ -1,4 +1,4 @@
-# Trends
+# Trend Analysis
 
 **Analyze Trends**, at the top right once a region is open, colors each well by how fast its water level has been rising or falling. A
 well's rate is the slope of a straight line fitted to its measurements in the trend window, the last 30 years unless you change it, in

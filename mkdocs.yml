@@ -210,7 +210,7 @@ nav:
           - Editing Measurements: aquiferx/data/editing.md
       - Part 3 Time Series and Trends:
           - The Time Series Chart: aquiferx/timeseries/chart.md
-          - Trends: aquiferx/timeseries/trends.md
+          - Trend Analysis: aquiferx/timeseries/trends.md
       - Part 4 Filling Gaps:
           - Gaps in Well Records: aquiferx/imputation/gaps.md
           - Running an Imputation: aquiferx/imputation/running.md

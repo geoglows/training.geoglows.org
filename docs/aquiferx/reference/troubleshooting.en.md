@@ -183,7 +183,7 @@ Trends are rates of a water level. Choose **Water Table Elevation** in the panel
 ### Wells show Insufficient data
 
 A well needs readings in the trend window at least two years apart. The window always ends today, so make it longer with **+** (see
-[Trends](../timeseries/trends.md#the-trend-window)).
+[Trend Analysis](../timeseries/trends.md#the-trend-window)).
 
 ### The chart draws straight lines between readings
 
