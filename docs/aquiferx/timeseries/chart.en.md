@@ -77,23 +77,30 @@ a line.
 
 ## Moving average
 
-Checking **MAvg** draws a smoothed copy of each well's record as a dashed orange line, labeled with its window, such as *12-mo MAvg*. The well's
-own line gets thinner so the average stands out. The **months** box next to it sets the window *W*, in steps of 3 months, starting at 3.
+In many wells the water level rises and falls every year, and these swings can hide the slower change from year to year. A moving average
+smooths out the swings so you can see that change. Check **MAvg** to add it to the chart as a dashed orange line.
 
-![A 12-month moving average through the readings of (C-36-16)29daa- 1, 1985 to 2005](../../static/images/aquiferx/chart-mavg.webp)
+![A 24-month moving average of (B-14- 9) 9add- 1, 1981 to 2026](../../static/images/aquiferx/chart-mavg.webp)
 
-It is a weighted average. The smoothed value at each measurement averages the measurements around it, with weights that fall off with
-time in a bell curve (Gaussian weights, also called Nadaraya–Watson kernel regression):
+This well is in Curlew Valley in the Utah sample. Its water level swings by 10 to 20 ft in most years, so it is hard to see the long-term
+change in the measurements alone. The moving average shows it clearly: the water level rose until about 1987, fell until the early 2000s, and
+then stayed fairly steady until the last few years.
+
+Use the **months** box to set how much smoothing you want. With a small number, the line follows the measurements closely. With a larger one, it
+is smoother. If the line still goes up and down every year, try 24 months or more.
+
+### How the moving average is computed
+
+The smoothed value at each measurement is a weighted average of the measurements around it. The closest measurements count the most, and
+the weights fall off with time in a bell curve (Gaussian weights, also called Nadaraya–Watson kernel regression):
 
 $$
 \hat{y}_j = \frac{\sum_i w_{ij}\, y_i}{\sum_i w_{ij}}, \qquad w_{ij} = \exp\!\left(-\frac{(t_i - t_j)^2}{2\sigma^2}\right), \qquad
 \sigma = \frac{W}{4}
 $$
 
-About 95% of the weight falls inside a window *W* wide, centered on the measurement, and measurements more than *W* away are left out. A
-PCHIP curve through the smoothed values, drawn month by month, makes the line. A 12-month window averages out the swing within each year
-and leaves the change from year to year. From 1989 to 2002, (C-36-16)29daa- 1 was read about 70 times a year, and its water level swung
-10 to 19 ft within each year. The 12-month average runs through the middle of those swings.
+Here *W* is the number of months in the box. About 95% of the weight falls inside a window *W* wide, centered on the measurement, and
+measurements more than *W* away are left out. A PCHIP curve through the smoothed values makes the line.
 
 ## Trend line
 

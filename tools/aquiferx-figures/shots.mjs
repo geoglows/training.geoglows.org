@@ -447,7 +447,7 @@ if (want('nested')) {
   await shot('app-nested', box);
 }
 if (want('chart')) {
-  // Part 3: the example well's chart on its own, then with its ground surface elevation, its trend line and a 12-month moving average
+  // Part 3: the example well's chart on its own, then with its ground surface elevation and its trend line
   await load();
   await treeItem(REGION); await treeItem(AQUIFER); await clearFilters();
   await searchWell(WELL); await zoomOut(4); await taller(450);
@@ -462,19 +462,23 @@ if (want('chart')) {
   await shot('chart-gse', await chartBox());
   await check('GSE'); await check('Trend Line'); await page.mouse.move(5, 5); await sleep(2000);
   await shot('chart-trend', await chartBox());
-  await check('Trend Line'); await check('MAvg');
+  await check('Trend Line');
+}
+if (want('mavg')) {
+  // Part 3: a well whose yearly swing hides a slow fall, with a 24-month moving average over its whole record
+  const SWING_WELL = { name: '(B-14- 9) 9add- 1', lat: 41.95075288, lng: -112.8633169 };
+  await load();
+  await treeItem(REGION); await treeItem('Curlew Valley'); await clearFilters();
+  await searchWell(SWING_WELL); await zoomOut(4); await taller(450);
+  await page.evaluate(() => [...document.querySelectorAll('label')].find(x => x.textContent.trim() === 'MAvg').querySelector('input').click());
+  await sleep(1500);
   await page.evaluate(() => {
     const el = [...document.querySelectorAll('label')].find(x => x.textContent.trim().startsWith('months:')).querySelector('input');
     const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-    set.call(el, '12'); el.dispatchEvent(new Event('input', { bubbles: true }));
+    set.call(el, '24'); el.dispatchEvent(new Event('input', { bubbles: true }));
   });
-  await page.mouse.move(5, 5); await sleep(2500);
-  // Zoom to 1985 to 2005, where the readings are dense
-  await zoomChart(1985, 2005);
-  await page.mouse.move(5, 5); await page.evaluate(() => document.activeElement?.blur()); await sleep(1500);
-  await shot('chart-mavg', await chartBox());
-  await clickButton('Reset Zoom');
-  await check('MAvg');
+  await page.mouse.move(5, 5); await page.evaluate(() => document.activeElement?.blur()); await sleep(2500);
+  await shot('chart-mavg', await chartOnly());
 }
 if (want('trends')) {
   // Part 3: Analyze Trends with its 30-year window, first over the region's aquifers, then over the example aquifer's
