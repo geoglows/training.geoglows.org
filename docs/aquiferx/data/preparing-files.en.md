@@ -147,7 +147,7 @@ parameter, the importer warns you. For a new type of your own, it fills in the t
 your file has depth to water below the ground instead, the importer can convert it using each well's ground surface elevation.
 
 **Water quality values** must be in the unit the app uses for that parameter, which the [catalog](water-quality.md#the-catalog) lists.
-Convert them before importing if they are not: for example, arsenic from mg/L to µg/L, or nitrate as the ion to nitrate as N.
+Convert them before importing if they are not: for example, arsenic from mg/L to µg/L, or nitrate as NO3 to nitrate as N.
 
 **Values that are not numbers**, such as `<0.05`, `ND` or `dry`, are skipped. The summary after the import says how many were skipped
 and shows a few. If results below a detection limit matter to your work, decide how to record them and enter numbers before importing.

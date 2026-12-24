@@ -113,8 +113,8 @@ download cleans them in four steps:
   given, are dropped. It keeps filtered results (**Dissolved** in the portal) for nitrate, nitrite, ammonia, phosphorus, the major
   ions, the metals, fluoride, boron and silica. It keeps unfiltered results (**Total**) for total nitrogen and total phosphorus.
 - **Units.** Each result is converted to the catalog's unit: mg/L to µg/L, degrees Fahrenheit to Celsius, mS/cm to µS/cm, and
-  nitrogen and phosphorus compounds reported as the ion (`mg/l asNO3`) to N or P. If a conversion is uncertain, the result is dropped.
-  Examples are nitrate in plain `mg/l`, which some laboratories report as N and others as the ion, and dissolved oxygen in percent
+  nitrate as NO3 to nitrate as N, and other nitrogen and phosphorus compounds the same way. If a conversion is uncertain, the result is dropped.
+  Examples are nitrate in plain `mg/l`, which doesn't say whether it is as N or as NO3, and dissolved oxygen in percent
   saturation.
 - **Duplicates.** If more than one result is left for a well, date and parameter, the first one is kept.
 
