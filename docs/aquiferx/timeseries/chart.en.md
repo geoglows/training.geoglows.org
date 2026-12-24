@@ -140,16 +140,6 @@ The chart has three ways to look at a record more closely.
 - **One measurement:** click a dot to mark it with a gold ring. Right-click it for a menu that changes or deletes it (see
   [Editing Measurements](../data/editing.md#on-the-chart)).
 
-## Other marks on the chart
-
-Besides the measurements, the chart can show three other marks.
-
-- A gray band marks the years of the **Measured** well filter while it is on (see
-  [Exploring a Region](../start/exploring.md#labels-and-filters)).
-- With a water table map open, a red dashed line marks the date of the map on screen (see [Viewing the Maps](../spatial/maps.md)).
-- With a gap-filling model open and one well selected, the chart shows the model's series for that well instead (see
-  [Reading the Results](../imputation/results.md)).
-
 ## Exporting the measurements
 
 To save the measurements on the chart to a CSV file, click **Export CSV** in the chart panel. It saves the current data type for all the
