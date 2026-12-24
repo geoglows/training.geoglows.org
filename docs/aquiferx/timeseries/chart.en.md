@@ -104,18 +104,17 @@ measurements more than *W* away are left out. A PCHIP curve through the smoothed
 
 ## Trend line
 
-Checking **Trend Line** draws a dashed straight line through each well's measurements, fitted by least squares. Its slope is the well's average
-rate of rise or fall. For water table elevation, the line takes the color of its trend class (see [Trends](trends.md)). For other data
-types, it takes the well's color.
+Check **Trend Line** to see how fast a well is rising or falling overall. It adds a dashed straight line that is the best fit to the well's
+measurements.
 
 ![The chart of (C-36-16)29daa- 1 with Trend Line checked](../../static/images/aquiferx/chart-trend.webp)
 
-In this example, the water level has fallen by an average of about 2.1 ft a year since 1945. The line is red because that is an
-Extreme Decline, a fall of more than 2 ft a year.
+In this example, the water level has fallen by an average of about 2.1 ft a year since 1945. For water levels, the color of the line shows
+how fast the change is. Red is an Extreme Decline, a fall of more than 2 ft a year (see [Trends](trends.md#the-classes)). For other data
+types, the line has the same color as the well.
 
-Before you run Analyze Trends, the line is fitted to all of the well's measurements and runs from the first to the last. With Analyze
-Trends on, it is fitted only to the measurements inside the trend window, and runs from the start of the window to today. A well whose
-measurements span less than two years gets no line. Turning Analyze Trends on checks **Trend Line**, and turning it off clears it.
+The line uses all of the well's measurements. If **Analyze Trends** is on, it uses only the measurements in the trend window. A well needs at
+least two years of measurements to get a line.
 
 ## Several wells
 
