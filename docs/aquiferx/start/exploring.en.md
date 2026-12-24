@@ -41,7 +41,7 @@ Above the chart, the **GSE** checkbox adds the well's ground surface elevation, 
 Line** adds a straight best-fit line, and **MAvg** adds a moving average. The **View/Edit** button opens the measurements in a table where you can
 change or delete them, and the **Export CSV** button saves them to a file. Drag across the chart to zoom in, or drag the bar between the map and the
 chart to make the chart taller. For more on each, see [The Time Series Chart](../timeseries/chart.md) and
-[Editing and Exporting](../data/editing.md).
+[Editing Measurements](../data/editing.md).
 
 ## Comparing wells
 

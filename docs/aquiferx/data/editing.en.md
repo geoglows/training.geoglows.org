@@ -1,7 +1,6 @@
-# Editing and Exporting
+# Editing Measurements
 
-This page shows how to correct or delete measurements, and how to export your data. You can edit a well's measurements in a table, or right
-on the chart.
+This page shows how to correct or delete measurements. You can edit a well's measurements in a table, or right on the chart.
 
 Saved changes can't be undone, so back up first if you might want the original values again. You can't edit Sample Data. If you try, the app
 offers to copy the region to My Data, where you can make the change.
@@ -47,20 +46,3 @@ Right-click a measurement's dot on the chart to open its menu:
 Each change is saved right away. This is the quickest way to deal with one bad reading you can see on the chart.
 
 <div style="clear: both"></div>
-
-## Deleting an aquifer or a region
-
-To delete an aquifer or a whole region, point at its name in the region tree. Three dots appear beside it. Click them to open a menu, and
-choose **Delete**. This also deletes all the wells and measurements in it, and it can't be undone.
-
-## Exporting
-
-**Export CSV** in the chart panel saves the selected wells' measurements to a CSV file: one row per measurement, with its date as
-YYYY-MM-DD, its value, and the well ID, well name and aquifer ID, so the file can be imported again. The file is named after the first
-well and the data type. If a gap-filling model is open for one well, it saves the model's monthly series instead (see
-[Reading the Results](../imputation/results.md#mclnns-estimate)).
-
-To take a whole region somewhere else, click the three dots beside it in the region tree and choose **Download**. To take all of My Data,
-click **Back up**. Both make a zip file of
-the region's own files. Other software can read it, and Aquifer Analyst can restore it (see
-[Sample Data and My Data](../start/my-data.md#backing-up-and-restoring)).

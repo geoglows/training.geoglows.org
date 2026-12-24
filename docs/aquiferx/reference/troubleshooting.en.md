@@ -227,7 +227,7 @@ Some of the values are zero or below, and the logarithm of those doesn't exist.
 
 Without a nugget, kriging passes through every well's value. So one reading far from the readings of the wells around it shows up as a
 spot on that date's map. Select the well, look at its record on the chart, and check the reading with **View/Edit** (see
-[Editing and Exporting](../data/editing.md#the-measurement-table)).
+[Editing Measurements](../data/editing.md#the-measurement-table)).
 
 ### The storage curve jumps in one year
 

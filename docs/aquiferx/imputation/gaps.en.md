@@ -104,7 +104,7 @@ MC+LNN has four limits to keep in mind.
   MC+LNN look better than it does in a long gap, where the neighbors may be estimates themselves. The hidden-readings check tests a long
   gap directly.
 - **One neighbor's reading can move the estimate.** A single odd or doubtful reading at a neighbor shows up in the wells it helps fill.
-  Check your data for bad readings before you run Impute Gaps (see [Editing and Exporting](../data/editing.md)).
+  Check your data for bad readings before you run Impute Gaps (see [Editing Measurements](../data/editing.md)).
 
 Treat the filled values as estimates. Look at the hidden-readings check in Get Info, and look at the chart for the wells that matter
 most to you, comparing the filled stretches with the readings on either side.

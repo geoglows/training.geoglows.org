@@ -2,8 +2,8 @@
 
 Clicking a well plots its measurements of the current data type in the chart panel, with a dot at each measurement and a line through
 them (see [Exploring a Region](../start/exploring.md#the-chart-panel)). This page covers how that line is drawn, the lines the chart can
-add, and the ways to look closer. Changing measurements on the chart and exporting them are in
-[Editing and Exporting](../data/editing.md).
+add, the ways to look closer, and how to export the measurements. To change or delete measurements, see
+[Editing Measurements](../data/editing.md).
 
 ![The chart of (C-36-16)29daa- 1 in the Utah sample, 1945 to 2026, with its ground surface elevation](../../static/images/aquiferx/chart-gse.webp)
 
@@ -116,7 +116,7 @@ The chart has three ways to look at a record more closely.
   its title bar to move it and its edges to resize it. Press Escape or click X to close it. It shows the same wells with the same
   settings.
 - **One measurement:** click a dot to mark it with a gold ring. Right-click it for a menu that changes or deletes it (see
-  [Editing and Exporting](../data/editing.md#on-the-chart)).
+  [Editing Measurements](../data/editing.md#on-the-chart)).
 
 ## Other marks on the chart
 
@@ -127,6 +127,16 @@ Besides the measurements, the chart can show three other marks.
 - With a water table map open, a red dashed line marks the date of the map on screen (see [Viewing the Maps](../spatial/maps.md)).
 - With a gap-filling model open and one well selected, the chart shows the model's series for that well instead (see
   [Reading the Results](../imputation/results.md)).
+
+## Exporting the measurements
+
+To save the measurements on the chart to a CSV file, click **Export CSV** in the chart panel. It saves the current data type for all the
+selected wells. The file has a row for each
+measurement, with the well's ID and name, the date, the value and the aquifer ID. You can open it in a spreadsheet, or import it into another
+region.
+
+If a gap-filling model is open for the well, the button saves the model's monthly values instead (see
+[Reading the Results](../imputation/results.md#mclnns-estimate)).
 
 ## References
 
