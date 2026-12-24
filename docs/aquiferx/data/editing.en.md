@@ -50,16 +50,21 @@ Each change is saved right away. This is the quickest way to deal with one bad r
 
 ## Removing data in bulk
 
-To remove a lot of data at once, use these, where the data came in or in the region tree:
+You can also delete a whole set of data at once, instead of one measurement at a time. How you do it depends on what you want to delete:
 
-- **Replace all**, when importing measurements, deletes the region's measurements of the types you are importing (see
+- **A region or an aquifer.** Open its menu in the region tree and click **Delete**. This also deletes the wells and measurements in it (see
+  [Regions and Aquifers](regions-aquifers.md#editing-a-region)).
+- **A custom data type and all its measurements.** In the Add Data window, click the gear on the **Measurements** card, and delete the type
+  there (see [Water Quality](water-quality.md#custom-data-types)).
+
+If you want to replace old data with a new file, you don't need to delete the old data first. Import the new file and choose
+**Replace all**:
+
+- **For measurements**, this deletes the region's measurements of the types in the new file (see
   [Measurements](measurements.md#measurements-already-in-the-region)).
-- **Replace All**, when importing wells or aquifers, deletes the region's wells and measurements, and for aquifers the aquifers too (see
-  [Wells](wells.md#uploading-a-wells-file) and [Regions and Aquifers](regions-aquifers.md#adding-aquifers)).
-- **Custom Data Types** deletes a custom type with all its measurements (see
-  [Water Quality](water-quality.md#custom-data-types)).
-- **Delete** in the menu of an aquifer or a region in the tree (see
-  [Regions and Aquifers](regions-aquifers.md#editing-a-region) and [Exploring a Region](../start/exploring.md#the-region-menu)).
+- **For wells**, it deletes all the region's wells and their measurements (see [Wells](wells.md#uploading-a-wells-file)).
+- **For aquifers**, it deletes all the region's aquifers, wells and measurements (see
+  [Regions and Aquifers](regions-aquifers.md#adding-aquifers)).
 
 ## Exporting
 
