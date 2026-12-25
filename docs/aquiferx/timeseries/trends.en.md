@@ -6,17 +6,17 @@ well in a region and for every aquifer, and colors the map by those rates, from 
 To run it, open a region and click **Analyze Trends** at the top right. The map first shows the aquifers in their trend colors. Click an
 aquifer to see the trends of its wells. Click the button again to turn the colors off.
 
-To find a well's rate, the app fits a straight line to its measurements from the last 30 years. The slope of the line is the rate, in feet
-or meters per year (see [The trend of a well](#the-trend-of-a-well)). You can choose a shorter or longer period (see
-[The trend window](#the-trend-window)). An aquifer's rate is the median of the rates of its wells.
+The app fits a straight line to each well's measurements and takes the well's rate from the slope, in feet or meters per year (see
+[The trend of a well](#the-trend-of-a-well)). By default it uses the last 30 years of measurements, and you can choose a shorter or
+longer period (see [The trend window](#the-trend-window)). Each aquifer gets the median rate of its wells.
 
 The analysis works on water table elevation only, and with another data type chosen the button is off. The colors stay on when you open
 another region, which gets its own, and going Home turns them off.
 
 ## Aquifers and wells on the map
 
-Each aquifer or well takes the color of its class (see [The classes](#the-classes)). An aquifer's rate is the median of the rates of its
-wells that have one, so a few wells in a deep pumping cone don't decide it. An aquifer whose wells have no rate in the window is
+Each aquifer or well takes the color of its class (see [The classes](#the-classes)). Because an aquifer gets the median
+rate of its wells, a few wells in a deep pumping cone don't decide its color. An aquifer whose wells have no rate in the window is
 **Insufficient data**. An aquifer with only one rated well takes its rate from that well.
 
 ![The aquifers of the Utah sample colored by their median trend over 30 years, with the legend at the left](../../static/images/aquiferx/trends-aquifers.webp)
@@ -70,7 +70,7 @@ Insufficient data. With the window at 10 years, (C-36-16)29daa- 1 falls 2.48 ft 
 
 ## The trend of a well
 
-A well's trend is the slope *m* of a straight line fitted by least squares to its measurements inside the trend window:
+The app fits a straight line by least squares to a well's measurements inside the trend window, and calculates its slope *m*:
 
 $$
 m = \frac{n \sum t_i y_i - \sum t_i \sum y_i}{n \sum t_i^2 - \left(\sum t_i\right)^2}
