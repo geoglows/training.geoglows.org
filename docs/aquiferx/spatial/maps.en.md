@@ -61,6 +61,26 @@ as wells join and leave the maps. On the Escalante maps, the mean falls from 5,1
 March 1999, over 49. Part of that change comes from which wells were read, because the wells still read in the 1990s are not the wells
 read in the 1940s. The storage change curve compares each cell with itself, so it separates the two better.
 
+## Water quality maps
+
+You open maps of a water quality parameter, and move through their dates, in the same way. The colors and contours show a concentration
+in place of an elevation. There is no storage change to work out, so the panel opens on Raster Statistics.
+
+![Chloride in the Rio Cobre aquifer, Jamaica, in November 2023, with the wells that have 5 or more samples, and the Raster Statistics chart below](../../static/images/aquiferx/map-quality.webp)
+
+This map shows chloride in the Rio Cobre aquifer in Jamaica in November 2023. Inland, in the north, it is mostly below 30 mg/L. Toward the
+coast in the south it is higher, and in the dark red areas it is above 190 mg/L. The samples range from about 1 mg/L to more than
+1,000 mg/L, so these maps were made with **Log Interpolation** (see [Running a Spatial Analysis](running.md#spatial)).
+
+The chart here shows the mean as a solid line and the median as a dashed line, with a band from the 25th to the 75th percentile. The
+median and this band were turned on with the gear, and the standard deviation was hidden. A few wells with very high chloride make the
+standard deviation so large that its band goes below zero, which a concentration can't do. Water quality data are often like this, and
+the median and percentiles describe them better.
+
+As with water levels, check how many wells are behind each map before you read a change as a trend. The median falls from 86 mg/L in 2016
+to 50 mg/L in 2017, when the number of wells on the map goes from 26 to 59. Many of the added wells are in the north, where chloride is
+low.
+
 ## Managing maps
 
 Click the three dots next to a set of maps to open its menu:

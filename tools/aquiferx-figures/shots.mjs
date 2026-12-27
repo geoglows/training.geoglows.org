@@ -615,6 +615,73 @@ if (want('mapintro')) {
   await shot('map-intro', await rect('#map-container', 0));
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
+if (want('mapquality') && process.env.AQX_QUALITY_ZIP) {
+  // Part 4: chloride in the Rio Cobre aquifer, Jamaica. AQX_QUALITY_ZIP is a backup zip of the Jamaica region, which is not public
+  // data (aquiferx_private, handoff/figures/jamaica-chloride.zip); without it the step is skipped. The chloride readings of 0, which stand for missing results, were taken out of the copy
+  await page.setViewport({ width: 1440, height: 1050, deviceScaleFactor: 2 });
+  await clearMyData();
+  await clickButton('My Data'); await sleep(1000);
+  await (await page.$('input[type=file][accept=".zip"]')).uploadFile(process.env.AQX_QUALITY_ZIP);
+  await waitText('Restore backup'); await sleep(800);
+  await clickButton('Restore');
+  await waitText('restored to My Data', 120000); await sleep(800);
+  await clickButton('Done'); await sleep(2000);
+  await treeItem('Jamaica'); await treeItem('Rio Cobre'); await clearFilters();
+  const code = await page.evaluate(() => [...document.querySelectorAll('select')].flatMap(s => [...s.options].map(o => o.value)).find(v => v === 'chloride'));
+  const type = await page.evaluateHandle(() => [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.value === 'chloride')));
+  await type.select(code); await sleep(2500);
+  await page.click('button[aria-label="Spatial Analysis"]');
+  await waitText('wells qualify'); await sleep(2500);
+  await page.setViewport({ width: 1440, height: 1300, deviceScaleFactor: 2 }); await sleep(1200);
+  for (let k = 0; k < 4 && !(await page.$('input[placeholder="e.g. Annual Analysis 2024"]')); k++) {
+    if (await page.evaluate(() => document.body.innerText.includes('Log Interpolation'))) await page.evaluate(() => {
+      const l = [...document.querySelectorAll('label')].find(x => x.textContent.trim().startsWith('Log Interpolation')); (l.querySelector('input') || l).click();
+    });
+    await clickButton('Next'); await sleep(3000);
+  }
+  await clickButton('Run Analysis');
+  await waitText('Analysis Complete', 300000); await sleep(1000);
+  console.log((await page.evaluate(() => document.querySelector('div.fixed.inset-0').innerText)).replace(/\s+/g, ' ').slice(0, 600));
+  await clickButton('View Results'); await sleep(4000);
+}
+if ((want('mapquality') || want('mapqualityshot')) && process.env.AQX_QUALITY_ZIP) {
+  // The maps the mapquality step leaves in My Data, in November of a year when most of the wells were sampled, with the wells of 5
+  // readings or more, the ones on the maps
+  await page.setViewport({ width: 1440, height: 1120, deviceScaleFactor: 2 });
+  await load();
+  await clickButton('My Data'); await sleep(1500);
+  await treeItem('Jamaica'); await treeItem('Rio Cobre');
+  await page.select('#data-type-select', 'chloride'); await sleep(2500);
+  await setMinMeasurements(5);
+  if (!(await page.$('input[type=range].rfs-range'))) await treeItem('chloride_kriging');
+  await sleep(3000); await taller(330); await fitAquifer();
+  // The median and the middle half of the wells in place of the mean and standard deviation, whose band goes below 0 here
+  await page.click('button[title="Chart settings"]'); await sleep(500);
+  for (const t of ['Mean ± Std Dev', 'Median', 'P25–P75']) {
+    await page.evaluate(t => [...document.querySelectorAll('label')].find(l => l.textContent.trim().startsWith(t)).querySelector('input').click(), t);
+    await sleep(400);
+  }
+  await page.click('button[title="Chart settings"]'); await sleep(500);
+  await page.evaluate(() => {
+    const s = document.querySelector('input[type=range].rfs-range');
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    set.call(s, '17'); s.dispatchEvent(new Event('input', { bubbles: true }));   // November 2006 + 17 years
+  });
+  await page.mouse.move(5, 5); await sleep(1500); await resized();
+  await shot('map-quality', await lower());
+  if (process.env.AQX_DUMP) (await import('node:fs')).writeFileSync(process.env.AQX_DUMP, await page.evaluate(async () => {   // the maps' file, to check numbers against
+    for (const { name } of await indexedDB.databases()) {
+      const db = await new Promise(r => { const q = indexedDB.open(name); q.onsuccess = () => r(q.result); });
+      for (const st of db.objectStoreNames) {
+        const all = await new Promise(r => { const q = db.transaction(st).objectStore(st).getAll(); q.onsuccess = () => r(q.result); });
+        const f = all.find(x => /raster_chloride/.test(x.path || '') && Object.values(x).some(v => v instanceof Blob || v instanceof ArrayBuffer || ArrayBuffer.isView(v) || (typeof v === 'string' && v.length > 5000)));
+        if (f) { const v = Object.values(f).find(v => v instanceof Blob || v instanceof ArrayBuffer || ArrayBuffer.isView(v) || (typeof v === 'string' && v.length > 5000)); return typeof v === 'string' ? v : await new Response(v).text(); }
+      }
+    }
+    return 'none';
+  }));
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+}
 if (want('mapwizard')) {
   // Parts 4 and 5, in a My Data copy of Utah: the wizard's first step, then a second set of Escalante maps from the gap-filling model,
   // compared with the first on the storage chart (mapstorage). The second set's file is saved beside the pictures for the text.

@@ -23,7 +23,7 @@ node shots.mjs raw region,multiwell     # just these steps
 
 `AQX_URL` points the script at another address, such as the deployed preview. The steps are `home`, `overview`, `panel`, `region`,
 `mapparts`, `menu`, `multiwell`, `nested`, `filter`, `datatype`, `mydata` and `settings` for Part 1, `adddata`, `usgslevels` (a real download from the USGS), `wqpcleanup` (a real download from the Water Quality Portal), `wq`, `edit` and
-`places` for Part 2, `chart`, `mavg`, `trends`, `trendwells` and `trendwindow` for Part 3, `mapintro`, `maps`, `mapwizard` and `wizardshot` for Part 4, `impute`, `wizardshot` and `mapstorage` for Part 5, and
+`places` for Part 2, `chart`, `mavg`, `trends`, `trendwells` and `trendwindow` for Part 3, `mapintro`, `maps`, `mapquality`, `mapwizard` and `wizardshot` for Part 4, `impute`, `wizardshot` and `mapstorage` for Part 5, and
 `casedata` and `casestudy` for Part 6; each names the shots it saves in the script. The browser profile in `.chrome-profile/` keeps the app's My Data and its remembered settings
 between runs, so every page load clears the remembered map display (wells, labels, filters) and every step picks its data set.
 
@@ -43,6 +43,10 @@ Download to `docs/static/files/aquiferx/monterey-county.zip`, the file the case 
 maps or models; run it right after `adddata`. `casestudy` deletes everything in My Data, restores the zip as a reader would, and runs
 Spatial Analysis, Impute Gaps and Spatial Analysis again on the East Side Aquifer with the defaults, taking the shots as it goes. Its
 cross section needs a network connection for the ground surface.
+
+`mapquality` maps chloride in the Rio Cobre aquifer, Jamaica. That region isn't public, so the step needs `AQX_QUALITY_ZIP`, the path of
+its backup zip in the private companion repo (`handoff/figures/jamaica-chloride.zip`), and is skipped without it. It deletes everything
+in the browser profile's My Data first. `mapqualityshot` retakes the picture from the maps already made.
 
 `webp.sh` writes WebP copies at quality 86, reduced to 1800 px wide when the PNG is wider, which is what the pages use.
 
