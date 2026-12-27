@@ -56,20 +56,18 @@ readings stopped years ago has little or nothing in its short windows.
 
 ## On the chart
 
-Turning trends on also checks **Trend Line** in the chart panel. Each selected well then shows its fitted line, dashed and colored by
-its class, from the start of the window to today (see [The Time Series Chart](chart.md#trend-line)). If the line runs above a well's
-latest readings, the decline has sped up. If it runs below them, the decline has slowed. The line runs on to today even when the
-readings stop earlier, so it says nothing about the years after a well's last reading.
+Click a well to see its trend on its chart. **Analyze Trends** checks the chart's **Trend Line** box for you, and the dashed line it adds
+is the one the well's rate comes from. The line has the color of the well's class, as on the map, and runs from the start of the trend
+window to today.
 
-![The wells of Escalante Valley-Beryl-Enterprise colored by trend, and the trend lines of two of them on the chart, zoomed to the 30-year window](../../static/images/aquiferx/trends-wells.webp)
+![The wells of the Williamson aquifer colored by trend, with KLAM-562 selected and its trend line on the chart](../../static/images/aquiferx/trends-wells.webp)
 
-## An example
+This is the Williamson aquifer in the Oregon sample, with a 30-year window. KLAM-562 has fallen by about 1.1 ft a year, so the well and its
+line are orange, for Decline. Its latest readings are below the line, a sign that the decline has sped up. With a 10-year window, its rate
+is about 2.1 ft a year, an Extreme Decline. The well was last read in 2023, so the end of the line only continues the trend up to today.
 
-In Escalante Valley-Beryl-Enterprise in the Utah sample, with the window at 30 years in November 2026, the aquifer's median rate is
-−1.65 ft/yr, an Extreme Decline. Of the two wells used as examples in these pages, (C-36-16)29daa- 1 falls 2.88 ft a year over 618
-readings (Extreme Decline), and (C-35-16)33bcc- 1 falls 1.47 ft a year over 390 readings (Decline), though its readings stop in 2002.
-Only 45 of the aquifer's 713 wells have a trend. The rest have no readings two years apart in the last 30 years, so they show as
-Insufficient data. With the window at 10 years, (C-36-16)29daa- 1 falls 2.48 ft a year, and (C-35-16)33bcc- 1 has no trend.
+You can also check **Trend Line** without turning on **Analyze Trends**. The line is then fitted to all of the well's measurements, not
+only those in the window, so its slope and color can differ (see [The Time Series Chart](chart.md#trend-line)).
 
 ## The trend of a well
 
@@ -86,11 +84,3 @@ meters per year, in the region's unit. A well needs measurements in the window a
 Each measurement counts the same in the fit. If a well was read seventy times a year for a decade and twice a year after that, its line
 leans on the decade of frequent readings. If a well was read only in summer in its early years and only in winter later, it shows a rise
 that is partly just the season. Look at the chart before you read much into one well's rate.
-
-## Reading the result
-
-Red and orange wells across a region point to a decline worth looking into. The colors can't tell you whether the cause is pumping, a
-run of dry years or less recharge. Nor can they tell you whether blue wells show recovery, managed recharge or the rebound after a dry
-spell. A straight line also hides the shape of a record: a well that fell for twenty years and then recovered can come out Static. The
-chart of each well, and the maps and storage curve in Part 5 (see [Storage Change](../spatial/storage.md)), show the detail behind the
-colors.

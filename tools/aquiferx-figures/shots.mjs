@@ -481,20 +481,25 @@ if (want('mavg')) {
   await shot('chart-mavg', await chartOnly());
 }
 if (want('trends')) {
-  // Part 3: Analyze Trends with its 30-year window, first over the region's aquifers, then over the example aquifer's
-  // wells with the two example wells selected, so the chart shows their trend lines
+  // Part 3: Analyze Trends with its 30-year window over the region's aquifers
   await load();
   await treeItem(REGION);
   await page.click('button[aria-label="Analyze Trends"]'); await sleep(3000);
   await page.mouse.move(5, 5); await sleep(1000);
   await shot('trends-aquifers');
-  await treeItem(AQUIFER); await clearFilters();
-  await searchWell(WELL); await zoomOut(4);
-  await clickWell(WELL2, true);
-  // Zoom the chart to the window, where the trend lines are fitted
-  await zoomChart(new Date().getFullYear() - 30, new Date().getFullYear() + 1);
+}
+if (want('trendwells')) {
+  // Part 3: the wells of an aquifer where most have a trend, with one selected so the chart shows its trend line. A
+  // taller window leaves room for a tall chart under the whole aquifer
+  await page.setViewport({ width: 1440, height: 1040, deviceScaleFactor: 2 });
+  await load();
+  await treeItem('Oregon'); await treeItem('Williamson'); await clearFilters();
+  await page.click('button[aria-label="Analyze Trends"]'); await sleep(2000);
+  await searchWell({ name: 'KLAM-562' }); await taller(430);   // by name: another well is a few pixels from it
+  await zoomOut(7); await fitAquifer();
   await page.mouse.move(5, 5); await sleep(1500);
   await shot('trends-wells');
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('trendwindow')) {
   // Part 3: the Analyze Trends button, on, and the Window control next to it
