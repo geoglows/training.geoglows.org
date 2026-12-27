@@ -598,6 +598,23 @@ if (want('maps')) {
   await showWells(true); await clearFilters();
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
+if (want('mapintro')) {
+  // Part 4's first picture: the Escalante water table in March 1960, the map alone, from the Sample Data
+  await page.setViewport({ width: 1440, height: 1050, deviceScaleFactor: 2 });
+  await load();
+  await treeItem(REGION); await treeItem(AQUIFER); await clearFilters(); await setMinMeasurements(20);   // fewer wells, so the colors show
+  await treeItem('wte_kriging'); await sleep(4000);
+  await fitAquifer();
+  await page.evaluate(() => {
+    const s = document.querySelector('input[type=range].rfs-range');
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    set.call(s, '19'); s.dispatchEvent(new Event('input', { bubbles: true }));   // March 1941 + 19 years
+  });
+  await page.mouse.move(5, 5); await sleep(2500);
+  await resized();
+  await shot('map-intro', await rect('#map-container', 0));
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+}
 if (want('mapwizard')) {
   // Parts 4 and 5, in a My Data copy of Utah: the wizard's first step, then a second set of Escalante maps from the gap-filling model,
   // compared with the first on the storage chart (mapstorage). The second set's file is saved beside the pictures for the text.

@@ -1,27 +1,44 @@
 # Running a Spatial Analysis
 
-**Spatial Analysis** maps the water table, or a water quality parameter such as nitrate, across one aquifer. It makes a series of maps, one
-for each date in a range you choose. For each date it works out a value at each well from the well's readings, and interpolates between the
-wells across the aquifer's outline. The maps are saved together in the aquifer. You can draw cross sections through them, and for
-water levels, the app works out the change in storage from them (see [Cross Sections](cross-sections.md) and
-[Storage Change](storage.md)).
+A well shows the water level at one place. **Spatial Analysis** takes the readings of all the wells in an aquifer, estimates the level
+everywhere between them, and draws the result as a map. It makes one map for each date in a range you choose, so you can see how the
+water table changes over the years. It maps water quality parameters, such as nitrate or chloride, in the same way.
 
-The button is at the top right once an aquifer is open. It maps the data type selected in the panel: water table elevation, or a water
-quality parameter. The maps are saved in the aquifer, so the region has to be in My Data. In a Sample Data region, the button offers
-**Copy to My Data**, which copies the region and opens the copy (see
-[Sample Data and My Data](../start/my-data.md#sample-data)). Then open the aquifer in the copy and click
-**Spatial Analysis** again. Some Sample Data aquifers come with a set of maps already made, which you can open without copying (see
-[Viewing the Maps](maps.md)).
+![The water table of the Escalante Valley-Beryl-Enterprise aquifer in March 1960, with the wells that have 20 or more measurements](../../static/images/aquiferx/map-intro.webp)
 
-The wizard, **Build Spatial Raster**, has up to four steps: **Temporal**, **Nested Wells**, **Spatial** and **Title & Run**. The
-second step appears only when two or more of the wells that go on the maps are less than 20 m apart (see [Nested Wells](places.md)).
+This map shows the water table of the Escalante Valley-Beryl-Enterprise aquifer, in the Utah sample, in March 1960. The colors and the
+contour lines give its elevation in feet: highest in the south, in red, and lowest in the northeast, in blue. The blue dots are wells.
+The slider at the bottom moves through the other maps in the set, one for each March from 1941 to 1999.
 
-![The Temporal step of Spatial Analysis on Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/map-wizard.webp)
+Once you have a set of maps, you can draw [cross sections](cross-sections.md) through them. From water level maps, the app also works
+out the [change in storage](storage.md), which is how much water the aquifer has gained or lost.
+
+## Starting the analysis
+
+![Spatial Analysis](../../static/images/aquiferx/button-spatial.webp){ align=left width="44" style="margin: 0 18px 12px 0" }
+
+Open an aquifer in My Data. If its region has more than one data type, choose the one to map in the **Data type** list in the panel.
+Then click **Spatial Analysis**, the button shown here, at the top right of the window.
+
+<div style="clear: both"></div>
+
+The maps are saved in the aquifer, so its region has to be in My Data. In a Sample Data region, the button offers **Copy to My Data**,
+which copies the region and opens the copy (see [Sample Data and My Data](../start/my-data.md#sample-data)). Open the aquifer in the
+copy and click **Spatial Analysis** again. Some Sample Data aquifers, such as the one above, come with maps already made, which you can
+open without copying (see [Viewing the Maps](maps.md)).
+
+The button opens a wizard, **Build Spatial Raster**, with up to four steps:
+
+1. **Temporal** sets the dates of the maps, which wells go on them, and how each well's value on a map date is found.
+2. **Nested Wells** keeps one well at each place where two or more are less than 20 m apart. It appears only when there are such places.
+3. **Spatial** sets how the map is filled in between the wells.
+4. **Title & Run** names the set of maps and makes them.
+
+The rest of this page goes through the steps in order.
 
 ## Temporal
 
-The **Temporal** step, in the picture above, sets the dates of the maps, which wells go on them, and how each well's value on a map date
-is found.
+![The Temporal step of Spatial Analysis on Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/map-wizard.webp)
 
 ### Data source
 
