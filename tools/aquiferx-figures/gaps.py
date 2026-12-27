@@ -1,8 +1,8 @@
-"""Draw the two figures of why gaps matter, for Gaps in Well Records in Part 4.
+"""Draw two made-up examples: gap-one-well.png for Gaps in Well Records, gap-map.png for Running a Spatial Analysis.
 
     python3 gaps.py
 
-Both are made-up examples: nothing is read from the sample data. Writes editable SVGs to
+Nothing is read from the sample data. Writes editable SVGs to
 docs/static/images/aquiferx/diagrams/ and 2x PNGs next to the pages' other images, with the helpers of diagrams.py.
 
   gap-one-well.png   one well: a drought the PCHIP curve misses, the last reading held for 10 years, then no level

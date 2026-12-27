@@ -14,27 +14,21 @@ well's own readings:
   only a smooth line. If a drought lowered the water level and it recovered before the next reading, the curve doesn't show it, and
   neither do the maps (see [The Time Series Chart](../timeseries/chart.md#what-the-curve-can-tell-you)).
 - **Before the first reading and after the last,** there is no curve. The app uses the first or last reading for up to 10 years by
-  default. Beyond that, the well is left off the maps.
+  default. Beyond that, the well is left off the maps, which changes the water table drawn around it (see
+  [Running a Spatial Analysis](../spatial/running.md#why-hold-the-readings)).
 
 This example well shows both. The maps miss a drought during the gap, and use the 1996 reading until 2006, while the water level keeps
 falling:
 
 ![An example well: during a 12-year gap the level the maps use misses a drought, and after the last reading it stays flat for 10 years and then ends](../../static/images/aquiferx/gap-one-well.png)
 
-Leaving a well off can make the water table seem to rise or fall when it hasn't. Below, well B sits in a low spot in the water table. It
-is on the map for 2006 but not on the map for 2007. Without it, the app draws the 2007 water table straight across from well A to well C,
-and the low spot is gone. The maps show a rise there, though the water level is the same at every well:
-
-![Two cross sections: the 2006 map follows the low water level at well B, and the 2007 map, without well B, runs straight from well A to well C, a false rise](../../static/images/aquiferx/gap-map.png)
-
 ## What Impute Gaps does
 
-**Impute Gaps** gives each well in an aquifer a value for every month, from the aquifer's first reading to its last. It saves these
-series together as a model of the aquifer.
+**Impute Gaps** gives each well in an aquifer a value for every month of its record, and for up to 10 years before and after it. It saves
+these series together as a model of the aquifer.
 
 Inside a well's record, a gap of less than 6 months keeps the PCHIP curve. A longer gap is filled by MC+LNN, which estimates the well's
-level from other wells in the aquifer whose readings rise and fall with its own. MC+LNN also extends the record before the first reading
-and after the last, up to a limit you set (10 years to start with). Where it can't reach, the first or last reading is held.
+level from other wells in the aquifer whose readings rise and fall with its own.
 
 ![MC+LNN filling the 1961 to 1971 gap of (C-36-16) 3ddc- 1, with the readings of its neighbors below](../../static/images/aquiferx/impute-gap.png)
 
@@ -44,9 +38,16 @@ most closely, were read during those years, and MC+LNN carries their ups and dow
 first half of the decade, where the curve puts it in the second. And the level rises and falls each year, as the well's readings do after
 1971.
 
+Before a well's first reading and after its last, MC+LNN goes on estimating the level from the neighbors. If the neighbors keep falling
+after the last reading, the estimate falls too, where a held reading would stay flat. There are limits to this:
+
+- A well read in fewer than 60 months gets 12 months of estimates, and after that its first or last reading is held. A well read in fewer
+  than 12 months gets no estimates, only the held reading.
+- Ten years from the well's record, the values stop, and the well is left off the maps, as it is when the maps are made from the
+  measurements. You can change the 10 years when you run Impute Gaps (see [Running an Imputation](running.md#the-options)).
+
 You can open a model on the chart (see [Reading the Results](results.md)) and use it instead of the measurements to make water table
-maps (see [Running a Spatial Analysis](../spatial/running.md)). Every well in the model has a value in every month the limit allows, so
-the same wells stay on the maps from one year to the next.
+maps (see [Running a Spatial Analysis](../spatial/running.md)).
 
 Each run can also test the model on readings it never saw. It hides five years of readings from the middle of each well's record,
 fills the well again without them, and compares both MC+LNN and the PCHIP curve with the hidden readings. The chart shows the result for

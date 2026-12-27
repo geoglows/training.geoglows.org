@@ -26,7 +26,7 @@ how each well's value on a map date is found.
 
 For water levels in an aquifer with a saved gap-filling model, the step starts with **Data Source**: **Measurements** or
 **Imputed Data**. **Measurements**, the default, takes each well's value from its readings. **Imputed Data** takes it from a model's
-series, which has a value in every month for every well in the model (see
+series, which has a value for every month of each well's record and some years before and after it (see
 [Reading the Results](../imputation/results.md#using-a-model-for-water-table-maps)). If there is more than one model, pick one from the
 list next to the buttons. Without a model, the step has no Data Source, and the maps use the measurements.
 
@@ -95,8 +95,15 @@ limit beyond each record takes the place of the hold.
 
 #### Why hold the readings
 
-Without the hold, a run of maps over several decades uses a different set of wells each year, as wells join and leave. Where a well has
-left, the map fills its place from the wells around it. Two tests checked whether holding is better. They hid the first or the last 3, 5
+When a well leaves the maps, the water table can seem to rise or fall when it hasn't. In this example, well B sits in a low spot in the
+water table. It was last read in 1996, so with a 10-year hold it is on the map for 2006 but not on the map for 2007. Without it, the app
+draws the 2007 water table straight across from well A to well C, and the low spot is gone. The maps show a rise there, though the water
+level is the same at every well:
+
+![Two cross sections: the 2006 map follows the low water level at well B, and the 2007 map, without well B, runs straight from well A to well C, a false rise](../../static/images/aquiferx/gap-map.png)
+
+Without the hold, every well would leave the maps right after its last reading. Holding the reading keeps it on longer, but the held level
+can be out of date. Two tests checked which is better. They hid the first or the last 3, 5
 or 10 years of each record, at 4,596 wells in 50 aquifers of eight regions, and compared two maps at the hidden readings: one with the
 well's nearest reading held, and one without the well. Holding the reading came closer at 65 to 79% of the stretches after the record,
 and at 63 to 78% of those before it. Over the 10-year stretches after the record it stayed ahead every year. It was closer at 84% of
