@@ -42,9 +42,12 @@ A rate exactly on a limit goes to the class nearer zero. For a well, −0.5 ft/y
 
 ## The trend window
 
-While trends are on, **Window** next to the button sets how many years back from today the fit reaches. It starts at 30. **−** and **+**
-change it by 5 years, from 5 years up to the age of the region's oldest measurement, rounded up to a multiple of 5. In a region with a
-shorter record, the window is cut back to that age. Measurements before the window aren't used.
+While trends are on, **Window** next to the button sets how many years back from today the fit reaches.
+
+![The Analyze Trends button, turned on, with the Window control next to it set to 30 years](../../static/images/aquiferx/trends-window.webp){ width="223" }
+
+It starts at 30 years. **−** and **+** change it by 5 years, from 5 years up to the age of the region's oldest measurement, rounded up to
+a multiple of 5. In a region with a shorter record, the window is cut back to that age. Measurements before the window aren't used.
 
 A long window gives the rate over decades and evens out wet and dry spells. A short window shows what the wells are doing now, but a
 rate over a few years may only reflect a drought or a wet spell. Comparing two windows tells you whether a decline is steady or recent.

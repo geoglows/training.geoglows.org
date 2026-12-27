@@ -496,6 +496,21 @@ if (want('trends')) {
   await page.mouse.move(5, 5); await sleep(1500);
   await shot('trends-wells');
 }
+if (want('trendwindow')) {
+  // Part 3: the Analyze Trends button, on, and the Window control next to it
+  await load();
+  await treeItem(REGION);
+  await page.click('button[aria-label="Analyze Trends"]'); await sleep(2500);
+  await page.mouse.move(700, 600); await sleep(800);   // off the button, so no tooltip
+  const control = await page.evaluate(() => {
+    const b = document.querySelector('button[aria-label="Analyze Trends"]');
+    const [r, w] = [b, b.nextElementSibling].map(e => e.getBoundingClientRect());
+    const top = Math.min(r.top, w.top);
+    const m = 10;   // margin around the two
+    return { x: r.left - m, y: top - m, width: w.right - r.left + 2 * m, height: Math.max(r.bottom, w.bottom) - top + 2 * m };
+  });
+  await shot('trends-window', control);
+}
 if (want('impute')) {
   // Part 4: the Escalante model saved in Sample Data, on a well with a ten-year gap, first with MC+LNN's estimate beside the
   // readings (the chart's default), then combined; then the Impute Gaps wizard on a My Data copy of Utah, in a taller window
