@@ -4,10 +4,6 @@ Well records have gaps for many reasons. A program measures a set of wells twice
 again years later with other wells. A well goes dry or is replaced. A new monitoring network begins long after the old one stopped. The
 records that result are runs of readings with gaps of months to decades between them, and they start and stop at different times.
 
-In Escalante Valley-Beryl-Enterprise in the Utah sample, 213 of the 713 wells have five or more readings spread over five years or
-more. Of those 213, 148 have a gap of more than two years somewhere in their record, 74 have no readings after 1957, and 35 were read
-after 2020.
-
 ## Why gaps matter
 
 The chart joins a well's readings with a PCHIP curve. Across a gap of years, that curve is just a smooth join, and it knows nothing of
@@ -30,8 +26,8 @@ and after the last, up to a limit you set (10 years to start with). Where it can
 
 ![MC+LNN filling the 1961 to 1971 gap of (C-36-16) 3ddc- 1, with the readings of its neighbors below](../../static/images/aquiferx/impute-gap.png)
 
-(C-36-16) 3ddc- 1 in Escalante was not read between March 1961 and March 1971. The PCHIP curve crosses the gap in a smooth arc (dashed).
-Twelve of the well's 15 neighbors, the wells whose readings track it most closely, were read during those years, and MC+LNN carries
+This well, (C-36-16) 3ddc- 1, is in the Escalante Valley-Beryl-Enterprise aquifer in the Utah sample. It was not read between March 1961
+and March 1971. The PCHIP curve crosses the gap in a smooth arc (dashed). Twelve of the well's 15 neighbors, the wells whose readings track it most closely, were read during those years, and MC+LNN carries
 their ups and downs into the gap. It puts most of the 17 ft decline in the first half of the decade, where the curve puts it in the
 second. And the level rises and falls each year, as the well's readings do after 1971.
 
@@ -96,8 +92,9 @@ the last, MC+LNN drops the trend and follows only the neighbors and the seasons.
 
 MC+LNN has four limits to keep in mind.
 
-- **A well needs readings in at least 12 months, and neighbors that track it.** In Escalante, 58 of the 213 wells had fewer than 12
-  months of readings. They keep the PCHIP curve across every gap, and their first and last readings held.
+- **A well needs readings in at least 12 months, and neighbors that track it.** Wells without them keep the
+  PCHIP curve across every gap, and their first and last readings are held. In the Escalante Valley-Beryl-Enterprise model, 58 of the 213
+  wells had fewer than 12 months of readings.
 - **The series can jump where MC+LNN hands over to PCHIP.** MC+LNN fills a long gap right up to the readings on either side, without
   being shifted to meet them (see [How MC+LNN Works](method.md#the-saved-series)).
 - **R² and RMSE are measured at the months with readings.** In those months the neighbors were often read too, so the scores can make
