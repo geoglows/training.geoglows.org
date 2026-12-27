@@ -80,7 +80,3 @@ $$
 Here *y*<sub>i</sub> are the *n* water table elevations in the window and *t*<sub>i</sub> are their dates in years, so *m* is in feet or
 meters per year, in the region's unit. A well needs measurements in the window at least two years apart to get a trend. Otherwise it is
 **Insufficient data**, because two readings a few weeks apart could give a rate of hundreds of feet a year.
-
-Each measurement counts the same in the fit. If a well was read seventy times a year for a decade and twice a year after that, its line
-leans on the decade of frequent readings. If a well was read only in summer in its early years and only in winter later, it shows a rise
-that is partly just the season. Look at the chart before you read much into one well's rate.
