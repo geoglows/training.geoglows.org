@@ -1,8 +1,8 @@
 # Aquifer Analyst Overview
 
 Aquifer Analyst works with groundwater monitoring data: the water levels and water quality measured in wells. It organizes these
-records by region and aquifer, plots them, fills their gaps, and turns them into maps of the water table and estimates of how much water
-an aquifer has gained or lost.
+records by region and aquifer, plots them, and maps the water table and water quality across an aquifer over time. It also fills gaps in
+water level records, and estimates how much water an aquifer has gained or lost.
 
 It complements the [GRACE Regional Analyst](../grace/overview.md). GRACE measures changes in groundwater storage from space, but only
 at a resolution of about 300 km, so it suits large basins and aquifer systems. For smaller aquifers, Aquifer Analyst estimates the same
@@ -34,9 +34,10 @@ regions you add are stored by your browser on your computer, and you keep a copy
 - plot the record of one well or several, with a smooth curve through the measurements, the ground surface, a trend line and a moving
   average
 - classify wells and aquifers by how fast their water levels are rising or falling
-- fill the gaps in well records, month by month, using other wells whose readings rise and fall with each well's own
-- interpolate maps of the water table by kriging or inverse distance weighting, animate them through time, draw cross sections through
-  them, and compute how much water the aquifer has gained or lost
+- interpolate maps of the water table, or of a water quality parameter, by kriging or inverse distance weighting, animate them through
+  time, and draw cross sections through them
+- compute how much water the aquifer has gained or lost from its water level maps
+- fill the gaps in water level records, month by month, using other wells whose readings rise and fall with each well's own
 
 ## What this documentation covers
 
@@ -49,11 +50,11 @@ aquifers to its wells and water levels, and covers water quality data.
 **Part 3, Time Series and Trends,** covers [the well chart](timeseries/chart.md) and how [Analyze Trends](timeseries/trends.md) rates
 wells and aquifers by how fast their water levels change.
 
-**Part 4, Filling Gaps,** explains [why well records have gaps](imputation/gaps.md) and how Impute Gaps fills them with
-[MC+LNN](imputation/method.md).
+**Part 4, Spatial Analysis,** [maps the water table or a water quality parameter](spatial/running.md) between wells over time, and
+computes [how much water the aquifer has gained or lost](spatial/storage.md).
 
-**Part 5, Water Table Maps,** [maps the water table](spatial/running.md) between wells over time and computes [how much water the
-aquifer has gained or lost](spatial/storage.md).
+**Part 5, Filling Gaps,** shows [what gaps in water level records do to the maps](imputation/gaps.md), how Impute Gaps fills them with
+[MC+LNN](imputation/method.md), and how to [make maps from the filled records](imputation/maps.md).
 
 **Part 6, Case Studies,** follows [the East Side Aquifer](case-studies/east-side.md) of the Salinas Valley from its wells to maps and
 storage change.

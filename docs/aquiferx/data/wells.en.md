@@ -89,9 +89,9 @@ elevations**. This changes only the wells that have no elevation. If every well 
 
 ### Well depth
 
-A well's depth is the distance from the ground surface down to the bottom of the well's casing or screen, in the region's length unit.
-It is optional, so leave the cell empty if you don't know it. Pointing at the well on the map shows its depth, and a water table map can
-use it to choose among [nested wells](../spatial/places.md).
+A well's depth is the distance from the ground surface down to the bottom of the well's casing or screen, in the region's length unit. It is
+optional, so leave the cell empty if you don't know it. Pointing at the well on the map shows its depth, and Spatial Analysis can use it to
+choose among [nested wells](../spatial/places.md).
 
 Well records often list two depths. The hole is usually drilled deeper than the well that is built in it, and the extra length is filled
 in. For example, a driller may drill to 500 ft and then install a well that ends at 420 ft. Use the 420 ft, which may be called the
@@ -138,8 +138,8 @@ gets the list again and keeps only the wells the region doesn't have yet.
 
 ![Downloading wells from the USGS](../../static/images/aquiferx/data-wells-usgs.webp){ width="544" }
 
-The USGS often lists nested wells, several wells at different depths at one place. The download keeps them all, and a water table map
-picks one at each place (see [Nested Wells](../spatial/places.md)).
+The USGS often lists nested wells, several wells at different depths at one place. The download keeps them all, and Spatial Analysis picks
+one at each place (see [Nested Wells](../spatial/places.md)).
 
 The download brings the wells without their measurements. To add those, use **USGS Levels** in Add Measurements (see
 [Measurements](measurements.md#downloading-water-levels-from-the-usgs)).

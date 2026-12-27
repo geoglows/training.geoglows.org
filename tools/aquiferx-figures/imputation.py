@@ -1,4 +1,4 @@
-"""Draw the Part 4 figures of how Impute Gaps fills a well's record.
+"""Draw the Part 5 figures of how Impute Gaps fills a well's record.
 
     python3 imputation.py
 

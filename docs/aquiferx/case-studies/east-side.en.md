@@ -112,7 +112,7 @@ months each, so the model also carries their 1990 levels back to 1980.
 ## Maps from the model
 
 Run Spatial Analysis again, choose **Imputed Data**, and keep the other defaults. That gives the same 73 December maps, from the model's
-36 wells (see [Reading the Results](../imputation/results.md#using-a-model-for-water-table-maps)). The title starts as `kriging`, which
+36 wells (see [Making Maps from Imputed Data](../imputation/maps.md)). The title starts as `kriging`, which
 the first set already uses, so give it another one, such as `kriging_mc_lnn`. With the new maps open, Shift-click `wte_kriging` in the
 tree to add the first set's curve to the chart (see [Storage Change](../spatial/storage.md#comparing-sets-of-maps)).
 

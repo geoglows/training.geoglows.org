@@ -28,7 +28,7 @@ From top to bottom:
   be changed. My Data holds the regions you add. In My Data, three buttons sit under the switch, **Add Data**, **Back up** and
   **Restore**, with a line that says when you last backed up. See [Sample Data and My Data](my-data.md).
 - **Regions.** The tree of regions. Click a region to open it and list its aquifers, and click an aquifer to show its wells. Under each
-  aquifer are the water table maps and gap-filling models saved for it. Point at a region, map or model to see three dots at the end of
+  aquifer are the maps and gap-filling models saved for it. Point at a region, map or model to see three dots at the end of
   its row, as on Oregon in the picture, and click them to open its menu. In Sample Data, a region's menu can copy it to My Data,
   download it, or hide its outline, and a map's or model's menu has **Get Info**, which shows its settings. In My Data, the menus can
   also edit and delete, a region's menu can look up missing well elevations, and aquifers have a menu too, to rename or delete them
@@ -85,7 +85,7 @@ Three buttons at the top right start the analyses. Each appears once there is so
 <div style="clear: both"></div>
 
 ![Spatial Analysis](../../static/images/aquiferx/button-spatial.webp){ align=left width="44" style="margin: 0 18px 12px 0" }
-**Spatial Analysis**, once an aquifer is open, interpolates maps of the water table. See [Running a Spatial Analysis](../spatial/running.md).
+**Spatial Analysis**, once an aquifer is open, maps the water table, or a water quality parameter, between the wells. See [Running a Spatial Analysis](../spatial/running.md).
 
 <div style="clear: both"></div>
 

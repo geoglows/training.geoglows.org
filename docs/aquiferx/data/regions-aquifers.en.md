@@ -41,9 +41,9 @@ Then click **Create Region**. The app saves the region and selects it in the Add
 A **single-unit** region is one aquifer. Its outline is also the aquifer's outline, and wells go straight into it. Check **Single-unit
 region** for a study area you treat as a whole, such as one basin.
 
-Leave single-unit off when the region holds several aquifers, such as a state or a large river basin, and you want to explore and map
-each one separately. The region then needs an aquifer file before it can take wells. Water table maps, storage change and gap filling
-all work on one aquifer at a time, so draw the aquifers the way you want those results split.
+Leave single-unit off when the region holds several aquifers, such as a state or a large river basin, and you want to explore and map each
+one separately. The region then needs an aquifer file before it can take wells. Maps, storage change and gap filling all work on one aquifer
+at a time, so draw the aquifers the way you want those results split.
 
 You can change this setting and the length unit in **Edit** until the region has wells. After that they are fixed, because the saved
 wells and measurements depend on them.
@@ -74,9 +74,9 @@ When the region already has aquifers, the **Add Aquifers** window asks what to d
 
 ### Aquifers at different depths
 
-Some places have wells at different depths, such as in the shallow and deep zones of a layered aquifer. These wells can stay in one
-aquifer, and a water table map then uses one of them at each place (see [Nested Wells](../spatial/places.md)). To map each depth
-separately, make each depth its own aquifer, with its own wells and water table maps.
+Some places have wells at different depths, such as in the shallow and deep zones of a layered aquifer. These wells can stay in one aquifer,
+and a map then uses one of them at each place (see [Nested Wells](../spatial/places.md)). To map each depth separately, make each depth its
+own aquifer, with its own wells and maps.
 
 To do that, put the outline in the aquifer file once for each depth, as separate shapes with their own names and IDs, such as
 `Salinas 180 ft` and `Salinas 400 ft`. Then add the wells from a file with an Aquifer ID column that gives each well the ID of its depth,

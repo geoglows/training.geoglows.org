@@ -229,18 +229,19 @@ nav:
       - Part 3 Time Series and Trends:
           - The Time Series Chart: aquiferx/timeseries/chart.md
           - Trend Analysis: aquiferx/timeseries/trends.md
-      - Part 4 Filling Gaps:
-          - Gaps in Well Records: aquiferx/imputation/gaps.md
-          - Running an Imputation: aquiferx/imputation/running.md
-          - How MC+LNN Works: aquiferx/imputation/method.md
-          - Reading the Results: aquiferx/imputation/results.md
-      - Part 5 Water Table Maps:
+      - Part 4 Spatial Analysis:
           - Running a Spatial Analysis: aquiferx/spatial/running.md
           - Nested Wells: aquiferx/spatial/places.md
           - Interpolation Methods: aquiferx/spatial/interpolation.md
           - Viewing the Maps: aquiferx/spatial/maps.md
           - Storage Change: aquiferx/spatial/storage.md
           - Cross Sections: aquiferx/spatial/cross-sections.md
+      - Part 5 Filling Gaps:
+          - Gaps in Well Records: aquiferx/imputation/gaps.md
+          - Running an Imputation: aquiferx/imputation/running.md
+          - How MC+LNN Works: aquiferx/imputation/method.md
+          - Reading the Results: aquiferx/imputation/results.md
+          - Making Maps from Imputed Data: aquiferx/imputation/maps.md
       - Part 6 Case Studies:
           - The East Side Aquifer: aquiferx/case-studies/east-side.md
       - Reference:

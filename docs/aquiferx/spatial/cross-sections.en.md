@@ -1,8 +1,8 @@
 # Cross Sections
 
-A cross section is a profile of the maps along a straight line: the water table's elevation from one end of the line to the other, on
-the date shown. As the date changes, the profile changes with it, so playing the maps shows the water table rising or falling along the
-line.
+A cross section is a profile of the maps along a straight line: the elevation of the water table, or the value of a water quality parameter,
+from one end of the line to the other, on the date shown. As the date changes, the profile changes with it, so playing the maps shows the
+water table rising or falling along the line.
 
 ![A cross section across the Escalante Valley-Beryl-Enterprise maps in March 1999](../../static/images/aquiferx/map-section.webp)
 

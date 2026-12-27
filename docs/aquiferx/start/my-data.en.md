@@ -55,7 +55,7 @@ A backup is an ordinary zip file with one folder per region. Each folder holds p
 - `region.geojson` and `aquifers.geojson`: the outlines
 - `wells.csv`: the wells
 - `data_wte.csv`, and a `data_*.csv` for each water quality parameter: the measurements
-- one folder per aquifer for its saved water table maps and models
+- one folder per aquifer for its saved maps and models
 
 ## Settings
 

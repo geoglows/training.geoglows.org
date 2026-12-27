@@ -1,9 +1,10 @@
 # Running a Spatial Analysis
 
-**Spatial Analysis** makes a series of maps of one aquifer, one map for each date in a range you choose. For each date it takes a value
-at each well, from the readings or from a gap-filling model, and interpolates between the wells across the aquifer's outline. The maps
-are saved together in the aquifer. The storage change curve and cross sections are made from them (see [Storage Change](storage.md) and
-[Cross Sections](cross-sections.md)).
+**Spatial Analysis** maps the water table, or a water quality parameter such as nitrate, across one aquifer. It makes a series of maps, one
+for each date in a range you choose. For each date it works out a value at each well from the well's readings, and interpolates between the
+wells across the aquifer's outline. The maps are saved together in the aquifer. You can draw cross sections through them, and for
+water levels, the app works out the change in storage from them (see [Cross Sections](cross-sections.md) and
+[Storage Change](storage.md)).
 
 The button is at the top right once an aquifer is open. It maps the data type selected in the panel: water table elevation, or a water
 quality parameter. The maps are saved in the aquifer, so the region has to be in My Data. In a Sample Data region, the button offers
@@ -19,25 +20,23 @@ second step appears only when two or more of the wells that go on the maps are l
 
 ## Temporal
 
-The **Temporal** step, in the picture above, sets where the wells' values come from, the dates of the maps, which wells go on them, and
-how each well's value on a map date is found.
+The **Temporal** step, in the picture above, sets the dates of the maps, which wells go on them, and how each well's value on a map date
+is found.
 
 ### Data source
 
-For water levels in an aquifer with a saved gap-filling model, the step starts with **Data Source**: **Measurements** or
-**Imputed Data**. **Measurements**, the default, takes each well's value from its readings. **Imputed Data** takes it from a model's
-series, which has a value for every month of each well's record and some years before and after it (see
-[Reading the Results](../imputation/results.md#using-a-model-for-water-table-maps)). If there is more than one model, pick one from the
-list next to the buttons. Without a model, the step has no Data Source, and the maps use the measurements.
+**Data Source** appears only for water levels in an aquifer whose well records have been filled with Impute Gaps. It starts on
+**Measurements**, which makes the maps from the wells' readings, as this page describes. **Imputed Data** makes them from the filled
+records. Part 5 covers that choice (see [Making Maps from Imputed Data](../imputation/maps.md)).
 
 ### The two charts
 
 The first chart draws the PCHIP curve of every well with two or more readings. The wells that go on the maps are in color and the rest in
-gray, and the title counts both. Two dashed green lines mark the first and last map dates. With Imputed Data, a blue band shows the
-months the model covers. Below it, **Wells read in each half-year** counts the wells with at least one reading in each half of each year:
-green for the wells on the maps, gray for the others. For Escalante Valley-Beryl-Enterprise, the title shows 213 wells on the maps out of
-364 with two or more readings. The bars are tallest in the 1950s. From the late 1980s, the bars for the second half of each year shrink
-to a few wells, because the wells still being read were measured once a year, in March.
+gray, and the title counts both. Two dashed green lines mark the first and last map dates. Below it, **Wells read in each half-year** counts
+the wells with at least one reading in each half of each year: green for the wells on the maps, gray for the others. For Escalante
+Valley-Beryl-Enterprise, the title shows 213 wells on the maps out of 364 with two or more readings. The bars are tallest in the 1950s. From
+the late 1980s, the bars for the second half of each year shrink to a few wells, because the wells still being read were measured once a
+year, in March.
 
 ### Dates
 
@@ -74,24 +73,17 @@ wells are needed. In March 1941, 58 of them were inside their records, in 1960 1
 in 2020), so the years run from 1941 to 1999. You can type other years. Maps after 1999 rest on the wells read then, and on other wells'
 readings held for up to 10 years.
 
-With Imputed Data, the years are found the same way from the readings, and the boxes accept only years whose map date falls inside the
-model's months.
-
 ### Which wells
 
 Two settings choose which wells go on the maps, and for how long.
 
-- **Min Observations / Well** and **Min Time Span / Well (years)**, both 5 to start with, choose the wells for the maps: wells with at
-  least that many readings, spread over at least that many years. The line under them counts the wells that qualify and the wells left
-  out, 213 and 500 for Escalante. A well with fewer readings, or with readings close together, gives a curve that says little about the
-  years between them. These are the same two settings Impute Gaps uses to choose the wells it fills (see
-  [Running an Imputation](../imputation/running.md#the-options)).
+- **Min Observations / Well** and **Min Time Span / Well (years)**, both 5 to start with, choose the wells for the maps: wells with at least
+  that many readings, spread over at least that many years. The line under them counts the wells that qualify and the wells left out, 213
+  and 500 for Escalante. A well with fewer readings, or with readings close together, gives a curve that says little about the years between
+  them.
 - **Hold each well's first and last readings for up to (years)** keeps each well on the maps beyond its record. Before its first reading
   the map uses that reading, and after its last reading the last one, for up to that many years. It is checked for water levels, with 10
   years to start with. When it is unchecked, a well is on the maps only from its first reading to its last.
-
-With Imputed Data these settings go away. The maps use every well in the model, with the values its series holds, and the model's own
-limit beyond each record takes the place of the hold.
 
 #### Why hold the readings
 
@@ -103,26 +95,23 @@ level is the same at every well:
 ![Two cross sections: the 2006 map follows the low water level at well B, and the 2007 map, without well B, runs straight from well A to well C, a false rise](../../static/images/aquiferx/gap-map.png)
 
 Without the hold, every well would leave the maps right after its last reading. Holding the reading keeps it on longer, but the held level
-can be out of date. Two tests checked which is better. They hid the first or the last 3, 5
-or 10 years of each record, at 4,596 wells in 50 aquifers of eight regions, and compared two maps at the hidden readings: one with the
-well's nearest reading held, and one without the well. Holding the reading came closer at 65 to 79% of the stretches after the record,
-and at 63 to 78% of those before it. Over the 10-year stretches after the record it stayed ahead every year. It was closer at 84% of
-the hidden readings in the first year and at 68% in years 7 to 10, so 10 years is the default. The tests covered water levels only, so
-the hold starts unchecked for water quality.
+can be out of date. Two tests checked which is better. They hid the first or the last 3, 5 or 10 years of each record, at 4,596 wells in 50
+aquifers of eight regions, and compared two maps at the hidden readings: one with the well's nearest reading held, and one without the well.
+Holding the reading came closer at 65 to 79% of the stretches after the record, and at 63 to 78% of those before it. Over the 10-year
+stretches after the record it stayed ahead every year. It was closer at 84% of the hidden readings in the first year and at 68% in years 7
+to 10, so 10 years is the default. The tests covered water levels only, so the hold starts unchecked for water quality.
 
 ### Value at each date
 
 The **Temporal Method** list sets how each well's value at a map date is read from its record:
 
-- **PCHIP**, the default for Measurements, reads the PCHIP curve through the readings at the map's date (see
+- **PCHIP**, the default, reads the PCHIP curve through the readings at the map's date (see
   [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)).
-- **Moving Average**, for Measurements, reads the PCHIP curve through a moving average of the readings, with
+- **Moving Average** reads the PCHIP curve through a moving average of the readings, with
   **MA Window (months)** set to 12 to start with. Each reading is replaced by a weighted average of the readings around it, with
   Gaussian weights whose standard deviation is a quarter of the window, as on the chart (see
   [The Time Series Chart](../timeseries/chart.md#moving-average)). It evens out the seasons and single odd readings, so a map shows the
   level the well was heading toward. With the hold on, the value held is the moving average at the first or last reading.
-- **Direct**, the default for Imputed Data, takes the model's value in the map's month.
-- **Moving Average**, for Imputed Data, takes a moving average of the model's monthly series, with the same weights and window.
 
 ## Nested Wells
 

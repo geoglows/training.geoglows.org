@@ -52,16 +52,9 @@ With a set of maps open, hold Shift and click another set in the tree to add its
 The chart's title becomes *Storage Change Comparison*, a legend names each set by its title, and Export CSV writes a column for each set.
 The map shows only the set you opened first.
 
-Comparing the maps an aquifer gets from its measurements with the maps from its gap-filling model shows how much the filled values change
-the curve.
-
-![The storage change of two sets of Escalante maps, from the gap-filling model and from the measurements](../../static/images/aquiferx/map-storage.webp)
-
-The figure compares two sets of Escalante maps. `kriging` was made from the measurements, as in the Sample Data. `kriging_mc_lnn` was made
-in a My Data copy, from the aquifer's gap-filling model, with Direct and the other settings at their defaults. From 1941 to 1999, the maps
-from the model lose 985,000 acre-ft, 5% less than the maps from the measurements. They also gain 36,000 acre-ft by 1946, where the others
-barely change. Both take their largest step from 1988 to 1989. The model, too, extends each well only up to 10 years past its last
-reading, so 29 wells leave its maps that year (see below).
+Use this to see how much a choice in the wizard matters, such as the interpolation method or the month. Part 5 uses it to compare maps
+made from the measurements with maps made from filled records (see
+[Making Maps from Imputed Data](../imputation/maps.md#comparing-with-the-maps-from-the-measurements)).
 
 ## Reading the curve
 
@@ -76,8 +69,7 @@ Four things affect what the curve means.
   1988 to March 1989, against a median of 14,000 acre-ft a year. It comes as 27 wells last read in 1978 leave the maps. At the wells
   themselves, holding still comes closer to the water level than dropping each well at its last reading (see
   [Running a Spatial Analysis](running.md#why-hold-the-readings)). Active Wells shows which wells each map is based on (see
-  [Viewing the Maps](maps.md#what-the-map-shows)). Comparing a set of maps from a gap-filling model with the set from the measurements
-  shows what the filled values change.
+  [Viewing the Maps](maps.md#what-the-map-shows)).
 - **The date sets the season.** With one map a year in March, the curve measures storage from spring to spring, after the winter's
   recovery. Maps in other months, or every 3 or 6 months, also show the swing between seasons, if enough wells were read in each season.
 - **The storage coefficient is a single number.** One value of *S* stands for the whole aquifer and every depth the water table passes

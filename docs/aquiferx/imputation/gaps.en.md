@@ -1,20 +1,23 @@
 # Gaps in Well Records
 
+In Part 4 you made water table maps from the wells' measurements. Those maps depend on well records that are often full of gaps. This page
+shows what the gaps do to the maps, and how **Impute Gaps** fills them, so that you can make the maps again from filled records. Impute Gaps
+works only on water levels, not on water quality.
+
 Well records have gaps for many reasons. A program measures a set of wells twice a year for a decade, loses its funding, and starts
 again years later with other wells. A well goes dry or is replaced. A new monitoring network begins long after the old one stopped. The
 records that result are runs of readings with gaps of months to decades between them, and they start and stop at different times.
 
-## Why gaps matter
+## What gaps do to the maps
 
-Gaps cause trouble when you map the water table. A map for March 1985 needs a water level for March 1985 at each of its wells, and many
-wells weren't read near that date. If you make maps straight from the measurements, the app has to work out the missing levels from each
-well's own readings:
+A map for March 1985 needs a water level for March 1985 at each of its wells, and many wells weren't read near that date. When you make
+maps from the measurements, the app works out the missing levels from each well's own readings:
 
 - **Between two readings,** it takes the level from the PCHIP curve that joins them on the chart. Across a gap of many years, that curve is
   only a smooth line. If a drought lowered the water level and it recovered before the next reading, the curve doesn't show it, and
   neither do the maps (see [The Time Series Chart](../timeseries/chart.md#what-the-curve-can-tell-you)).
-- **Before the first reading and after the last,** there is no curve. The app uses the first or last reading for up to 10 years by
-  default. Beyond that, the well is left off the maps, which changes the water table drawn around it (see
+- **Before the first reading and after the last,** there is no curve. The maps use the first or last reading for up to 10 years by
+  default. Beyond that, the well is left off, which changes the water table drawn around it (see
   [Running a Spatial Analysis](../spatial/running.md#why-hold-the-readings)).
 
 This example well shows both. The maps miss a drought during the gap, and use the 1996 reading until 2006, while the water level keeps
@@ -46,14 +49,12 @@ after the last reading, the estimate falls too, where a held reading would stay 
 - Ten years from the well's record, the values stop, and the well is left off the maps, as it is when the maps are made from the
   measurements. You can change the 10 years when you run Impute Gaps (see [Running an Imputation](running.md#the-options)).
 
-You can open a model on the chart (see [Reading the Results](results.md)) and use it instead of the measurements to make water table
-maps (see [Running a Spatial Analysis](../spatial/running.md)).
-
 Each run can also test the model on readings it never saw. It hides five years of readings from the middle of each well's record,
 fills the well again without them, and compares both MC+LNN and the PCHIP curve with the hidden readings. The chart shows the result for
 each well, and Get Info for the aquifer (see [Reading the Results](results.md#the-hidden-readings-check)).
 
-The next three pages show [how to run it](running.md), [how the method works](method.md), and [how to read the results](results.md).
+The next pages show [how to run Impute Gaps](running.md), [how the method works](method.md), [how to read the results](results.md), and
+[how to make maps from them](maps.md).
 
 ## How close the filled values come
 

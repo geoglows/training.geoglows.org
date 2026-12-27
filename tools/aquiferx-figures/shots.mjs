@@ -517,7 +517,7 @@ if (want('trendwindow')) {
   await shot('trends-window', control);
 }
 if (want('impute')) {
-  // Part 4: the Escalante model saved in Sample Data, on a well with a ten-year gap, first with MC+LNN's estimate beside the
+  // Part 5: the Escalante model saved in Sample Data, on a well with a ten-year gap, first with MC+LNN's estimate beside the
   // readings (the chart's default), then combined; then the Impute Gaps wizard on a My Data copy of Utah, in a taller window
   // so the whole first step shows
   const GAP_WELL = { name: '(C-36-16) 3ddc- 1', lat: 37.67802916, lng: -113.6271865 };
@@ -547,7 +547,7 @@ if (want('impute')) {
 // Leaflet sometimes misses the map's last change of size and leaves part of it without basemap tiles; a resize makes it look again
 const resized = async () => { await page.evaluate(() => window.dispatchEvent(new Event('resize'))); await sleep(1500); };
 if (want('maps')) {
-  // Part 5: the Escalante maps of the Sample Data in March 1960 with their storage change curve, their statistics, and a cross section
+  // Part 4: the Escalante maps of the Sample Data in March 1960 with their storage change curve, their statistics, and a cross section
   // across the valley through the area of the largest fall, in March 1941 (the chart alone) and March 1999. A 1200 px window with
   // the chart panel at 450 px leaves the map as tall as the 1000 px window's did.
   const SECTION = [{ lat: 37.740, lng: -113.808 }, { lat: 37.856, lng: -113.408 }];
@@ -599,7 +599,7 @@ if (want('maps')) {
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('mapwizard')) {
-  // Part 5, in a My Data copy of Utah: the wizard's first step, then a second set of Escalante maps from the gap-filling model,
+  // Parts 4 and 5, in a My Data copy of Utah: the wizard's first step, then a second set of Escalante maps from the gap-filling model,
   // compared with the first on the storage chart (mapstorage). The second set's file is saved beside the pictures for the text.
   await clearMyData();
   await page.evaluate(n => [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === n).nextElementSibling.click(), REGION);
@@ -624,7 +624,7 @@ if (want('mapwizard')) {
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('wizardshot')) {
-  // Only the wizard's first step, in a fresh My Data copy of Utah, without running the model-based maps of the mapwizard step
+  // Only the wizard's first step, with Measurements and with Imputed Data, in a fresh My Data copy of Utah, without running the model-based maps of the mapwizard step
   await clearMyData();
   await page.evaluate(n => [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === n).nextElementSibling.click(), REGION);
   await sleep(600);
@@ -634,6 +634,9 @@ if (want('wizardshot')) {
   await page.click('button[aria-label="Spatial Analysis"]');
   await waitText('wells qualify'); await sleep(2500);
   await shot('map-wizard', await rect('div.fixed.inset-0 > div', 16));
+  // The same step with Imputed Data chosen, for Making Maps from Imputed Data
+  await clickButton('Imputed Data'); await sleep(3000);
+  await shot('map-wizard-imputed', await rect('div.fixed.inset-0 > div', 16));
   await clickButton('Cancel'); await sleep(800);
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }

@@ -47,7 +47,7 @@ measurements in a file of their own, such as `data_nitrate.csv` (see [Water Qual
 elevation, it gives the water table elevation (see [Measurements](../data/measurements.md#data-columns)).
 
 **Direct.** The temporal method that takes a well's value on a map date from a gap-filling model's value in that month (see
-[Running a Spatial Analysis](../spatial/running.md#value-at-each-date)).
+[Making Maps from Imputed Data](../imputation/maps.md#making-the-maps)).
 
 **EPSG code.** See *Coordinate system*.
 
@@ -77,7 +77,7 @@ before and after it by default, and saves the series as a model (see
 [Gaps in Well Records](../imputation/gaps.md#what-impute-gaps-does)).
 
 **Imputed Data.** The Data Source choice in Spatial Analysis that takes the wells' values from a gap-filling model in place of the
-readings (see [Running a Spatial Analysis](../spatial/running.md#data-source)).
+readings (see [Making Maps from Imputed Data](../imputation/maps.md)).
 
 **Insufficient data.** The trend class of a well without readings at least two years apart in the trend window, and of an aquifer
 with no well that has a rate (see [Trend Analysis](../timeseries/trends.md#the-classes)).
@@ -178,7 +178,8 @@ unconfined aquifer, the specific yield. The storage change chart uses 0.1 to sta
 [Storage Change](../spatial/storage.md#the-controls)).
 
 **Temporal method.** How a well's value on a map date is taken from its record: PCHIP or a moving average of the readings, or Direct or
-a moving average from a model (see [Running a Spatial Analysis](../spatial/running.md#value-at-each-date)).
+a moving average from a model (see [Running a Spatial Analysis](../spatial/running.md#value-at-each-date) and
+[Making Maps from Imputed Data](../imputation/maps.md#making-the-maps)).
 
 **Test values.** MC+LNN's estimates at the months with readings, each predicted with that sixth of the record left out. R² and RMSE
 compare them with the readings (see [Reading the Results](../imputation/results.md#mclnns-estimate)).

@@ -4,10 +4,10 @@ This page shows how to open a gap-filling model, read its chart, and check how w
 
 ## Opening a model
 
-A saved model appears in the tree under its aquifer, next to the aquifer's water table maps. Some Sample Data aquifers have one, named
-`mc_lnn` and built with the default settings, among them Escalante Valley-Beryl-Enterprise in the Utah sample. Click a model to open it,
-and click it again to close it. A dot marks the open model. Pointing at a model shows its months, how many wells it fills and how many
-of them by MC+LNN, and when it was made.
+A saved model appears in the tree under its aquifer, next to the aquifer's maps. Some Sample Data aquifers have one, named `mc_lnn` and
+built with the default settings, among them Escalante Valley-Beryl-Enterprise in the Utah sample. Click a model to open it, and click it
+again to close it. A dot marks the open model. Pointing at a model shows its months, how many wells it fills and how many of them by MC+LNN,
+and when it was made.
 
 While a model is open, the map colors each well by how the model filled it, in the chart's colors: blue for MC+LNN, red for PCHIP and
 held readings only, and gray for a well not in the model. The Wells legend switches to these three colors, and pointing at a well says
@@ -101,15 +101,6 @@ A model made before November 2026 used an older method, an extreme learning mach
 marked *older method*, and can no longer be opened. Clicking it offers to delete it. Run Impute Gaps again to replace it. Maps made from
 it keep working, because a map stores its own values.
 
-## Using a model for water table maps
-
-In Spatial Analysis, an aquifer with a saved model offers a **Data Source** choice: **Measurements** or **Imputed Data**. With Imputed
-Data, each map takes its well values from the chosen model's saved series instead of from the readings. The **Temporal Method** list then offers **Direct**, which takes the
-series' value in the map's month, and **Moving Average**, which takes a moving average of it over a window you set. The wells on the maps are the
-model's wells. Each one stays on the maps as long as its series runs, up to 10 years before and after its record unless you changed that
-limit in the run. The Sample Data maps named `wte_kriging_mc_lnn` were made this way, with Direct (see
-[Running a Spatial Analysis](../spatial/running.md)).
-
 ## Reading a model with care
 
 MC+LNN's fills are estimates, so check a model before you rely on it.
@@ -125,3 +116,5 @@ MC+LNN's fills are estimates, so check a model before you rely on it.
   reached the well but not its neighbors doesn't show in them.
 - The same readings and settings always give the same model, so running it again changes nothing. To see how much a well depends on its
   readings, edit or remove a doubtful reading, of the well or of a neighbor, and run Impute Gaps again under a new title.
+
+Once you are satisfied with a model, you can make water table maps from it (see [Making Maps from Imputed Data](maps.md)).

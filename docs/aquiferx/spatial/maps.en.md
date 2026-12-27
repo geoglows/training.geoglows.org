@@ -11,7 +11,7 @@ again to close them. A dot marks the open set. When you open an aquifer again, t
 
 Some aquifers in the Sample Data come with a set made with the defaults (exponential kriging without a nugget, the busiest month, the
 default years, and readings held up to 10 years). A set named `wte_kriging` was made from the measurements, and one named
-`wte_kriging_mc_lnn` from the aquifer's gap-filling model.
+`wte_kriging_mc_lnn` from records filled with Impute Gaps (see [Making Maps from Imputed Data](../imputation/maps.md)).
 
 ![The Escalante Valley-Beryl-Enterprise maps in March 1960, with the storage change curve below](../../static/images/aquiferx/map-view.webp)
 

@@ -7,16 +7,17 @@ and inverse distance weighting (IDW). Both use every well with a value on the da
 
 ## The wells on each date
 
-A well is one point on a map, at its location, with its value on the map's date. That value comes from its readings (by PCHIP or a
-moving average, and held beyond its record) or from a gap-filling model (see [Running a Spatial Analysis](running.md#temporal)). A well
-with no value on a date is left out of that map. Nested wells were already narrowed to one in the wizard (see
-[Nested Wells](places.md)). Any wells still closer together than the place distance are averaged into one point, at their mean
-location with their mean value. A map with only one point has that point's value everywhere, and a date with no points gives no map.
+A well is one point on a map, at its location, with its value on the map's date. That value comes from its readings (by PCHIP or a moving
+average, and held beyond its record; see [Running a Spatial Analysis](running.md#temporal)), or from its filled record if the maps are made
+from Imputed Data (see [Making Maps from Imputed Data](../imputation/maps.md)). A well with no value on a date is left out of that map.
+Nested wells were already narrowed to one in the wizard (see [Nested Wells](places.md)). Any wells still closer together than the place
+distance are averaged into one point, at their mean location with their mean value. A map with only one point has that point's value
+everywhere, and a date with no points gives no map.
 
 ## Kriging
 
-Kriging treats the water table as a surface whose values are more alike the closer together they are. It weights each well by how
-closely its value is expected to agree with the cell's, given the distances between the cell and the wells, and among the wells
+Kriging treats what you map, such as the water table, as a surface whose values are more alike the closer together they are. It weights each
+well by how closely its value is expected to agree with the cell's, given the distances between the cell and the wells, and among the wells
 themselves. The app uses ordinary kriging, which treats the surface's mean as unknown and the same across the aquifer.
 
 ### The covariance
