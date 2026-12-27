@@ -16,8 +16,16 @@ well's own readings:
 - **Before the first reading and after the last,** there is no curve. The app uses the first or last reading for up to 10 years by
   default. Beyond that, the well is left off the maps.
 
-Because wells are left off at different times, the map for one year may be made from different wells than the map for the next. The water
-table can then seem to rise or fall just because the wells changed.
+This example well shows both. The maps miss a drought during the gap, and use the 1996 reading until 2006, while the water level keeps
+falling:
+
+![An example well: during a 12-year gap the level the maps use misses a drought, and after the last reading it stays flat for 10 years and then ends](../../static/images/aquiferx/gap-one-well.png)
+
+Leaving a well off can make the water table seem to rise or fall when it hasn't. Below, well B sits in a low spot in the water table. It
+is on the map for 2006 but not on the map for 2007. Without it, the app draws the 2007 water table straight across from well A to well C,
+and the low spot is gone. The maps show a rise there, though the water level is the same at every well:
+
+![Two cross sections: the 2006 map follows the low water level at well B, and the 2007 map, without well B, runs straight from well A to well C, a false rise](../../static/images/aquiferx/gap-map.png)
 
 ## What Impute Gaps does
 
