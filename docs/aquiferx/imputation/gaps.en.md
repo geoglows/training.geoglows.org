@@ -6,14 +6,18 @@ records that result are runs of readings with gaps of months to decades between 
 
 ## Why gaps matter
 
-The chart joins a well's readings with a PCHIP curve. Across a gap of years, that curve is just a smooth join, and it knows nothing of
-the droughts, pumping seasons or recoveries in between (see
-[The Time Series Chart](../timeseries/chart.md#what-the-curve-can-tell-you)).
+Gaps cause trouble when you map the water table. A map for March 1985 needs a water level for March 1985 at each of its wells, and many
+wells weren't read near that date. If you make maps straight from the measurements, the app has to work out the missing levels from each
+well's own readings:
 
-A water table map needs a value at each of its wells on the map's date. A map made from the measurements reads that value off the
-curve, so a gap carries straight into the maps. Before a well's first reading and after its last there is no curve. There, the map
-holds the first or last reading for up to 10 years by default, and after that the well drops out. A run of maps over several decades
-then uses a different set of wells each year, and some of the change from one map to the next comes from wells joining and leaving.
+- **Between two readings,** it takes the level from the PCHIP curve that joins them on the chart. Across a gap of many years, that curve is
+  only a smooth line. If a drought lowered the water level and it recovered before the next reading, the curve doesn't show it, and
+  neither do the maps (see [The Time Series Chart](../timeseries/chart.md#what-the-curve-can-tell-you)).
+- **Before the first reading and after the last,** there is no curve. The app uses the first or last reading for up to 10 years by
+  default. Beyond that, the well is left off the maps.
+
+Because wells are left off at different times, the map for one year may be made from different wells than the map for the next. The water
+table can then seem to rise or fall just because the wells changed.
 
 ## What Impute Gaps does
 
@@ -26,10 +30,11 @@ and after the last, up to a limit you set (10 years to start with). Where it can
 
 ![MC+LNN filling the 1961 to 1971 gap of (C-36-16) 3ddc- 1, with the readings of its neighbors below](../../static/images/aquiferx/impute-gap.png)
 
-This well, (C-36-16) 3ddc- 1, is in the Escalante Valley-Beryl-Enterprise aquifer in the Utah sample. It was not read between March 1961
-and March 1971. The PCHIP curve crosses the gap in a smooth arc (dashed). Twelve of the well's 15 neighbors, the wells whose readings track it most closely, were read during those years, and MC+LNN carries
-their ups and downs into the gap. It puts most of the 17 ft decline in the first half of the decade, where the curve puts it in the
-second. And the level rises and falls each year, as the well's readings do after 1971.
+This well, (C-36-16) 3ddc- 1, is in the Escalante Valley-Beryl-Enterprise aquifer in the Utah sample. It was not read between March 1961 and
+March 1971. The PCHIP curve crosses the gap in a smooth arc (dashed). Twelve of the well's 15 neighbors, the wells whose readings track it
+most closely, were read during those years, and MC+LNN carries their ups and downs into the gap. It puts most of the 17 ft decline in the
+first half of the decade, where the curve puts it in the second. And the level rises and falls each year, as the well's readings do after
+1971.
 
 You can open a model on the chart (see [Reading the Results](results.md)) and use it instead of the measurements to make water table
 maps (see [Running a Spatial Analysis](../spatial/running.md)). Every well in the model has a value in every month the limit allows, so
@@ -92,9 +97,9 @@ the last, MC+LNN drops the trend and follows only the neighbors and the seasons.
 
 MC+LNN has four limits to keep in mind.
 
-- **A well needs readings in at least 12 months, and neighbors that track it.** Wells without them keep the
-  PCHIP curve across every gap, and their first and last readings are held. In the Escalante Valley-Beryl-Enterprise model, 58 of the 213
-  wells had fewer than 12 months of readings.
+- **A well needs readings in at least 12 months, and neighbors that track it.** Wells without them keep the PCHIP curve across every gap,
+  and their first and last readings are held. In the Escalante Valley-Beryl-Enterprise model, 58 of the 213 wells had fewer than 12 months
+  of readings.
 - **The series can jump where MC+LNN hands over to PCHIP.** MC+LNN fills a long gap right up to the readings on either side, without
   being shifted to meet them (see [How MC+LNN Works](method.md#the-saved-series)).
 - **R² and RMSE are measured at the months with readings.** In those months the neighbors were often read too, so the scores can make
