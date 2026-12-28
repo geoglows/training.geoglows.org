@@ -145,7 +145,7 @@ with the value at the missing well (Dubrule, 1983). The table gives the error of
 with the default:
 
 | Setting | Error compared with the default |
-|---|--:|
+|---|:-:|
 | Exponential without nugget (the default) | 1.00 |
 | Exponential with nugget | 1.01 |
 | Spherical without nugget | 1.02 |
@@ -211,7 +211,7 @@ We tested the three nodal functions, each with the nearest 12 wells and with all
 default, and the number of aquifers where it was more accurate. The last row is kriging, for comparison:
 
 | Setting | Error compared with the default | More accurate than the default in |
-|---|--:|--:|
+|---|:-:|:-:|
 | Classic, nearest 12 wells (the default) | 1.00 | – |
 | Classic, all wells | 1.04 | 16 of 46 aquifers |
 | Gradient Plane, all wells | 1.48 | 4 |
