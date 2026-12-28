@@ -88,11 +88,12 @@ seasons, start from the busier one and set the interval to 6 months to map both.
 
 #### The years
 
-The app suggests the years when enough wells were being read. A year counts when at least 1 in 5 of the wells used, and at least
-10, have readings both before and after that year's map date.
+Measurements start and stop at different times in different wells, so some years have many more wells to make a map from than others. At
+Escalante, 114 of the 213 wells were being measured in 1960, but only 35 in 2020.
 
-At Escalante, that means 43 of the 213 wells. The first year with that many is 1941 and the last is 1999. In 2020 there
-were only 35. You can type an earlier or later year, but those maps rest on fewer wells.
+The app fills in **Start Year** and **End Year** to leave out the years with too few wells. It picks the first and last years when at
+least one fifth of the wells were being measured, and never fewer than 10 wells. At Escalante, one fifth is 43 wells, which gives 1941 to
+1999. You can type other years, but maps before or after the suggested ones are made from fewer wells.
 
 ### Which wells
 
