@@ -142,7 +142,7 @@ in seven regions: Utah, Oregon and Arizona, and four others in the Caribbean, th
 from the measurements on January 1 of each year, with the wells that have at least 5 readings over at least 5 years, 2,201 maps in all. On
 each map with at least 10 wells, it left out each well in turn, made the map from the rest, and read the map at the missing well (Dubrule,
 1983). The wells' first and last readings were not held beyond their records. The table gives the RMSE over all the wells left out, as a
-share of the RMSE of the Gaussian model with a nugget, which was the app's default before:
+share of the RMSE of the Gaussian model with a nugget:
 
 | Setting | RMSE against Gaussian with nugget, median over the aquifers |
 |---|--:|
@@ -152,9 +152,9 @@ share of the RMSE of the Gaussian model with a nugget, which was the app's defau
 | Spherical with nugget | 1.01 |
 | Gaussian without nugget | 1.42 |
 
-Exponential, with or without the nugget, came closer to the wells left out than the old default in 60 to 62% of the aquifers. The old
-default came out best in 16 of the 45. With readings held for 10 years, as the app now does for water levels, the lead of exponential over
-the old default is smaller, about 3%. At the wells themselves, in the aquifers measured in feet, the maps missed by a median of 0.01 ft
+Exponential, with or without the nugget, came closer to the wells left out than Gaussian with a nugget in 60 to 62% of the
+aquifers. Gaussian with a nugget was the best of the six settings in 16 of the 45. With readings held for 10 years, the default for water
+levels, exponential's lead over it is smaller, about 3%. At the wells themselves, in the aquifers measured in feet, the maps missed by a median of 0.01 ft
 without the nugget, 3.5 ft with it, and 11.9 ft for Gaussian with the nugget. Exponential without the nugget comes about as close to the
 wells left out as with it, and it keeps each map true to the readings, so it is the default. Turn the nugget on where readings at nearby
 wells disagree by more than the map should show, for example where wells of slightly different depths stand side by side.
