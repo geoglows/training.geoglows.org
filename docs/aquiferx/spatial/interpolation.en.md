@@ -135,9 +135,6 @@ Wells close together are then no longer expected to agree exactly, and the map r
 the sill. With it, kriging no longer gives each well's own value. For March 1, 1941 at Escalante, it is off by more than 1.4 ft at half of
 the wells, and by 24 ft at one.
 
-When the box is unchecked, the app still uses a trace of a nugget, 0.01% of the sill, to keep the equations solvable. It is too small to
-see on the map.
-
 ### Why exponential without a nugget
 
 The default comes from a leave-one-out test of the six combinations of model and nugget, with the range on Auto. The test used 45 aquifers
