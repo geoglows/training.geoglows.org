@@ -60,7 +60,7 @@ them, and the app's curve matches SciPy's.
 Where measurements are close together, the curve is a fair guess at the water level between them. Across a gap of years it is only a
 smooth join. A drought, a pumping season or a recovery inside the gap leaves no trace on it. In a well read twice a year, the curve
 swings between the summer and winter levels, so a value read off the curve depends on the date as much as on the year. Spatial Analysis
-reads each well's curve at the dates of its maps (see [Running a Spatial Analysis](../spatial/running.md#the-month)), and gap filling
+reads each well's curve at the dates of its maps (see [Running a Spatial Analysis](../spatial/running.md#dates)), and gap filling
 replaces long gaps with a model of the well (see [Gaps in Well Records](../imputation/gaps.md)).
 
 ## Ground surface elevation

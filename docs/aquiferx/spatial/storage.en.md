@@ -68,7 +68,7 @@ Four things affect what the curve means.
   fall. When the hold ends, the fall shows up in one step. On the Escalante maps, the largest step is a loss of 80,000 acre-ft from March
   1988 to March 1989, against a median of 14,000 acre-ft a year. It comes as 27 wells last read in 1978 leave the maps. At the wells
   themselves, holding still comes closer to the water level than dropping each well at its last reading (see
-  [Running a Spatial Analysis](running.md#why-hold-the-readings)). Active Wells shows which wells each map is based on (see
+  [Running a Spatial Analysis](running.md#which-wells)). Active Wells shows which wells each map is based on (see
   [Viewing the Maps](maps.md#what-the-map-shows)).
 - **The date sets the season.** With one map a year in March, the curve measures storage from spring to spring, after the winter's
   recovery. Maps in other months, or every 3 or 6 months, also show the swing between seasons, if enough wells were read in each season.

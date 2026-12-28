@@ -64,36 +64,24 @@ almost disappears, because by then the wells were read once a year, in March.
 
 ### Dates
 
-Each map shows the aquifer on one date. The settings below the charts choose the dates:
+Each map shows the aquifer on one date. The settings below the charts choose the dates.
 
-- **Start Year** and **End Year** set the first and last map.
-- **Month** sets the month. Each map falls on the 1st of that month.
-- **Interval** sets the time between maps: **1 year**, **6 months** or **3 months**. With March and 6 months, you get a map each March and
-  September.
+**Start Year** and **End Year** set the first and last map. Measurements start and stop at different times in different wells, so some
+years have many more wells to make a map from than others. At Escalante, 114 of the 213 wells were being measured in 1960, but only 35 in
+2020. The app fills in the first and last years when at least one fifth of the wells were being measured, and never fewer than 10 wells.
+At Escalante, one fifth is 43 wells, which gives 1941 to 1999. You can type other years, but maps before or after the suggested ones are
+made from fewer wells.
 
-The line under **Interval** tells you what you will get. For Escalante, it is 59 maps, one each March from 1941 to 1999.
+**Month** sets the time of year. Each map falls on the 1st of that month. The best month is one when most wells were read. A map needs a
+value at every well on the same day, but wells are read on different days, so the app takes each value from the curve through the well's
+readings. The closer the readings are to the map's date, the better that value is. The app fills in the month with the most readings,
+which is March at Escalante. From about 1985 on, most wells there were read only in March. A map for September 1 would fall halfway
+between two March readings, and it would miss the low levels at the end of the summer's pumping (see
+[The Time Series Chart](../timeseries/chart.md#what-the-curve-can-tell-you)).
 
-#### The month
-
-The best month is one when most wells were read. A map needs a value at every well on the same day, but wells are read on different days, so
-the app takes each value from the curve through the well's readings. The closer the readings are to the map's date, the better that value
-is.
-
-At Escalante, most wells were read only in March from about 1985 on. A map for March 1 therefore falls next to a reading at most wells. A map
-for September 1 would fall halfway between two March readings, where the curve knows nothing about the summer's pumping (see
-[The Time Series Chart](../timeseries/chart.md#what-the-curve-can-tell-you)). It would miss the low levels of late summer.
-
-The app starts with the month that has the most readings, and the note under the box gives its share of them. If the wells are read in two
-seasons, start from the busier one and set the interval to 6 months to map both.
-
-#### The years
-
-Measurements start and stop at different times in different wells, so some years have many more wells to make a map from than others. At
-Escalante, 114 of the 213 wells were being measured in 1960, but only 35 in 2020.
-
-The app fills in **Start Year** and **End Year** to leave out the years with too few wells. It picks the first and last years when at
-least one fifth of the wells were being measured, and never fewer than 10 wells. At Escalante, one fifth is 43 wells, which gives 1941 to
-1999. You can type other years, but maps before or after the suggested ones are made from fewer wells.
+**Interval** sets the time between maps: **1 year**, **6 months** or **3 months**. With March and 6 months, you get a map each March and
+September, which suits wells that are read in both seasons. The line under the box tells you how many maps you will get. At Escalante, it
+is 59 maps, one each March from 1941 to 1999.
 
 ### Which wells
 
@@ -106,9 +94,7 @@ using a well for some years beyond its record. Before its first reading, the map
 they use the last one. For water levels it is checked and set to 10 years. If you uncheck it, a well is used only for maps from its first
 reading to its last.
 
-#### Why hold the readings
-
-When a well leaves the maps, the water table can seem to rise or fall when it hasn't. In the example below, well B sits in a low spot in
+The hold is there because when a well leaves the maps, the water table can seem to rise or fall when it hasn't. In the example below, well B sits in a low spot in
 the water table. It was last read in 1996, so with a 10-year hold it is on the 2006 map but not on the 2007 map. Without well B, the app
 draws the 2007 water table straight across from well A to well C, and the low spot is gone. The maps show a rise there, though the water
 level is the same at every well.

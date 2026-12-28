@@ -18,7 +18,7 @@ maps from the measurements, the app works out the missing levels from each well'
   neither do the maps (see [The Time Series Chart](../timeseries/chart.md#what-the-curve-can-tell-you)).
 - **Before the first reading and after the last,** there is no curve. The maps use the first or last reading for up to 10 years by
   default. Beyond that, the well is left off, which changes the water table drawn around it (see
-  [Running a Spatial Analysis](../spatial/running.md#why-hold-the-readings)).
+  [Running a Spatial Analysis](../spatial/running.md#which-wells)).
 
 This example well shows both. The maps miss a drought during the gap, and use the 1996 reading until 2006, while the water level keeps
 falling:
