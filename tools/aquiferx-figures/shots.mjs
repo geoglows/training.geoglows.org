@@ -1136,25 +1136,6 @@ if (want('hub')) {
   await page.mouse.move(5, 5); await sleep(800);
   await shot('data-hub', await topCard());
 }
-if (want('places')) {
-  // Spatial Analysis' Nested Wells step, for the 180/400 Foot Aquifer of the Monterey County region the adddata step leaves in
-  // My Data. A tall window, so the list shows every place without scrolling
-  await page.setViewport({ width: 1440, height: 1500, deviceScaleFactor: 2 });
-  // Restore the case study's zip, which is Monterey County as the adddata step leaves it, so this step runs on its own
-  await clearMyData();
-  await clickButton('My Data'); await sleep(1000);
-  await (await page.$('input[type=file][accept=".zip"]')).uploadFile(new URL('../../docs/static/files/aquiferx/monterey-county.zip', import.meta.url).pathname);
-  await waitText('Restore backup'); await sleep(800);
-  await clickButton('Restore');
-  await waitText('restored to My Data', 120000); await sleep(800);
-  await clickButton('Done'); await sleep(2000);
-  await treeItem('Monterey County'); await treeItem('180/400 Foot Aquifer'); await clearFilters(); await sleep(2000);
-  await page.click('button[aria-label="Spatial Analysis"]'); await sleep(2000);
-  await clickButton('Next'); await sleep(3000);
-  await shot('map-places', await topCard());
-  await clickButton('Cancel'); await sleep(800);
-  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
-}
 
 // Part 6: the case study's region, Monterey County as the adddata step leaves it, downloaded with its menu's Download so readers can
 // load it with Restore

@@ -129,16 +129,23 @@ depth, the number of readings in the maps' period, the years of its record, and 
 wells.
 
 **Keep at each place** sets how the app chooses. It starts on **Agrees best with nearby wells**, which keeps the well whose readings are
-closest to those of the wells around it. A well with a much shorter record in the maps' period than the other is passed over, because it
-would leave the place empty on most of the maps. That is what happened at Place 1. The first well agrees better with its neighbors, but
-it was read only from 1952 to 1962, so the app kept the second, which was read from 1976 on.
+closest to those of the wells around it. The app compares each reading with up to six wells within 8 km that were read within 45 days of
+it, and gives the nearer ones more weight.
 
-The other buttons keep the well with the longest record, the most readings, the least depth or the greatest depth. You can also choose for
-yourself: click a well in the list to keep it.
+This rule passes over a well if its record covers less than half as much of the maps' period as the longest one at the place, because it would
+leave the place empty on most of the maps. That is what happened at Place 1. The first well agrees better with its neighbors, but it was
+read only from 1952 to 1962, so the app kept the second, which was read from 1976 on.
 
-**Wells closer than** sets how close wells must be to count as one place. It starts at 20 m.
+The other buttons keep the well with the longest record, the most readings, the least depth or the greatest depth. When the app can't
+decide, it keeps the well with the most readings. This happens when two wells tie, when you
+choose by depth and one of the wells has no [depth](../data/wells.md#well-depth), or when too few nearby wells were read at the same
+times to compare. You can also choose for yourself: click a well in the list to keep it.
 
-[Nested Wells](places.md) gives the details of each rule, and explains how to map each depth separately.
+**Wells closer than** sets how close wells must be to count as one place. It starts at 20 m. **Download the list (CSV)** saves the list,
+with the reason each well was kept or left out.
+
+To map wells at different depths separately, make each depth its own aquifer (see
+[Regions and Aquifers](../data/regions-aquifers.md#aquifers-at-different-depths)).
 
 ## Spatial
 
@@ -175,5 +182,4 @@ The **Options Summary** lists the settings you chose, so you can check them befo
 When you are ready, click **Run Analysis**. A progress bar shows how far along it is, and **Cancel** stops the run without saving anything. When it finishes, the
 wizard shows the number of maps and their first and last dates. If the Nested Wells step ran, it also says how many wells were left out.
 
-Click **View Results** to open the maps. The next pages say more about [nested wells](places.md) and
-[interpolation](interpolation.md), and then [Viewing the Maps](maps.md) shows how to use what you made.
+Click **View Results** to open the maps. [Viewing the Maps](maps.md) shows how to use them.

@@ -57,7 +57,7 @@ Click **Spatial Analysis** and run it with the defaults (see [Running a Spatial 
 - 36 wells have 5 or more readings spread over 5 years or more, and 5 are left out. Each well's first and last readings are held for up
   to 10 years.
 - **Nested Wells** finds one place: two wells 4.3 m apart, finished at 370 and 680 ft. It keeps the 370 ft well, whose readings
-  differ from those of nearby wells by 5.2 ft, against 22.6 ft for the other (see [Nested Wells](../spatial/places.md)).
+  differ from those of nearby wells by 5.2 ft, against 22.6 ft for the other (see [Running a Spatial Analysis](../spatial/running.md#nested-wells)).
 - Kriging on 50 columns makes a grid of 50 by 49 cells about 620 m on a side, 602 of them inside the outline.
 
 The run takes a few seconds and opens the maps, with the storage change chart below them.

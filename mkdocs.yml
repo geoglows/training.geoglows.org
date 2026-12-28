@@ -231,7 +231,6 @@ nav:
           - Trend Analysis: aquiferx/timeseries/trends.md
       - Part 4 Spatial Analysis:
           - Running a Spatial Analysis: aquiferx/spatial/running.md
-          - Nested Wells: aquiferx/spatial/places.md
           - Interpolation Methods: aquiferx/spatial/interpolation.md
           - Viewing the Maps: aquiferx/spatial/maps.md
           - Storage Change: aquiferx/spatial/storage.md

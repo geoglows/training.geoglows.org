@@ -177,5 +177,5 @@ numbers before importing.
 Nested wells are wells at different depths in one borehole, or a few feet apart. Each one measures the water at its own depth. The app
 keeps every well, so you can plot nested wells side by side (see [Exploring a Region](../start/exploring.md#nested-wells)). A water
 table map can use only one of them, so Spatial Analysis keeps one well at each place when it makes a map (see
-[Nested Wells](../spatial/places.md)). To map wells at different depths separately, make each depth its own aquifer (see
+[Running a Spatial Analysis](../spatial/running.md#nested-wells)). To map wells at different depths separately, make each depth its own aquifer (see
 [Regions and Aquifers](regions-aquifers.md#aquifers-at-different-depths)).

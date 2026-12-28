@@ -10,7 +10,7 @@ and inverse distance weighting (IDW). Both use every well with a value on the da
 A well is one point on a map, at its location, with its value on the map's date. That value comes from its readings (by PCHIP or a moving
 average, and held beyond its record; see [Running a Spatial Analysis](running.md#temporal)), or from its filled record if the maps are made
 from Imputed Data (see [Making Maps from Imputed Data](../imputation/maps.md)). A well with no value on a date is left out of that map.
-Nested wells were already narrowed to one in the wizard (see [Nested Wells](places.md)). Any wells still closer together than the place
+Nested wells were already narrowed to one in the wizard (see [Running a Spatial Analysis](running.md#nested-wells)). Any wells still closer together than the place
 distance are averaged into one point, at their mean location with their mean value. A map with only one point has that point's value
 everywhere, and a date with no points gives no map.
 

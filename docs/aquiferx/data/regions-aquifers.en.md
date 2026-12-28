@@ -75,7 +75,7 @@ When the region already has aquifers, the **Add Aquifers** window asks what to d
 ### Aquifers at different depths
 
 Some places have wells at different depths, such as in the shallow and deep zones of a layered aquifer. These wells can stay in one aquifer,
-and a map then uses one of them at each place (see [Nested Wells](../spatial/places.md)). To map each depth separately, make each depth its
+and a map then uses one of them at each place (see [Running a Spatial Analysis](../spatial/running.md#nested-wells)). To map each depth separately, make each depth its
 own aquifer, with its own wells and maps.
 
 To do that, put the outline in the aquifer file once for each depth, as separate shapes with their own names and IDs, such as
