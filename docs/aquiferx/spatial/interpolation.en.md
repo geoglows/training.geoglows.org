@@ -83,13 +83,14 @@ weights depend only on the shape of the curve.
 
 ### The weights
 
-The app uses the variogram to work out how much each well counts at each cell. The figure shows the result for one cell and four made-up
-wells, with the exponential model and a range of 19 km:
+The app uses the variogram to work out how much each well counts at each cell. The figure shows one cell of the Escalante map for March 1,
+1997, the wells around it, and the weight of each:
 
-![A cell with well A 5 km to the east, wells B and C side by side 5 km to the west, and well D behind A, with the weight of each](../../static/images/aquiferx/kriging-weights.png)
+![One cell and the wells around it: A, 2.6 km away, gets 39%, B, 2.4 km, 37%, C, 2.9 km, 11%, D, 3.0 km, 3%, and E, 5.4 km, 10%](../../static/images/aquiferx/kriging-weights.png)
 
-Wells A, B and C are all 5 km from the cell. B and C are side by side, so they share their weight, and together they count about as much as
-A alone. D is farther away, behind A. It gets only 1%, because A already tells us most of what D could.
+The weights come from both kinds of distance. A and B are the nearest wells to the cell, and they get the most weight. D is almost as near
+to the cell as A, but it is only 0.5 km from A, and it gets just 3%. C is 0.8 km from B, and it gets 11%. E is about twice as far from the
+cell, but it is also more than 5 km from the other four, and it gets 10%.
 
 To find the weights, the app solves a set of equations, one for each of the *n* wells and one that makes the weights add up to 1:
 
@@ -108,9 +109,9 @@ $$
 \hat z(x_0) = \sum_{i=1}^{n} \lambda_i z_i
 $$
 
-The app does this for every cell, with all the wells on the map. Most of the weight goes to the few wells nearest the cell. A well behind a
-nearer one can get a negative weight, which lets the map rise above the highest well or fall below the lowest. With the exponential model,
-these negative weights are small. Far from all the wells, the map levels off toward a weighted mean of them.
+The app does this for every cell, with all the wells on the map. Most of the weight goes to the few wells nearest the cell. Some wells
+farther away get a negative weight, as in the figure. This lets the map rise above the highest well or fall below the lowest. With the
+exponential model, these negative weights are small. Far from all the wells, the map levels off toward a weighted mean of them.
 
 ### The nugget
 

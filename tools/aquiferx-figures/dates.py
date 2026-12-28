@@ -36,20 +36,20 @@ def stamp(s):
     return d.replace(tzinfo=timezone.utc).timestamp()
 
 
-def values():
+def values(dates=DATES):
     """{date: {well id: value}} for the wells of the maps."""
     spans, readings = SET['wellSpans'], {}
     for r in csv.DictReader(open(UTAH / 'data_wte.csv')):
         if r['well_id'] in spans:
             readings.setdefault(r['well_id'], {}).setdefault(stamp(r['date']), []).append(float(r['value']))
-    out = {d: {} for d in DATES}
+    out = {d: {} for d in dates}
     for w, by in readings.items():
         t = np.array(sorted(by)); v = np.array([np.mean(by[x]) for x in t])
         f = PchipInterpolator(t, v)
-        for d in DATES:
+        for d in dates:
             if spans[w][0] <= d <= spans[w][1]:
                 out[d][w] = float(f(np.clip(stamp(d), t[0], t[-1])))
-    for d in DATES:
+    for d in dates:
         want = next(s['count'] for s in SET['stats'] if s['date'] == d)
         assert len(out[d]) == want, (d, len(out[d]), want)
     return out
@@ -99,4 +99,5 @@ def main():
     save('map-dates', svg_doc(W, H, '\n'.join(b), 'The values at the wells on three dates, and the map made from each'))
 
 
-main()
+if __name__ == '__main__':
+    main()
