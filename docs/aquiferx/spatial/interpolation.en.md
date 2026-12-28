@@ -109,7 +109,7 @@ $$
 \hat z(x_0) = \sum_{i=1}^{n} \lambda_i z_i
 $$
 
-The app does this for every cell, with all the wells on the map. Most of the weight goes to the few wells nearest the cell. Some wells
+The app does this for every cell, with all the wells on the map. Most of the weight goes to the few wells nearest the cell. Many wells
 farther away get a negative weight, as in the figure. This lets the map rise above the highest well or fall below the lowest. With the
 exponential model, these negative weights are small. Far from all the wells, the map levels off toward a weighted mean of them.
 
