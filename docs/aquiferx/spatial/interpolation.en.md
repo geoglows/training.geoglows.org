@@ -207,15 +207,13 @@ below the lowest. That suits a water table that slopes steadily across an aquife
 
 The tests above did not cover IDW.
 
-## After either method
+## General options
 
-Three steps are the same for both methods.
+The **General Options** box in the Spatial step works with either method:
 
 - With **Log Interpolation**, the wells' values are replaced by their natural logarithms before interpolating, and each cell's result is
-  converted back with the exponential. The box is disabled if any
-  reading is zero or below, because those have no logarithm.
+  converted back with the exponential. The box is disabled if any reading is zero or below, because those have no logarithm.
 - **Truncate Low** and **Truncate High** then clip each cell to the values given.
-- Each value is rounded to three decimals and saved.
 
 The maps' statistics (see [Viewing the Maps](maps.md#raster-statistics)) come from the wells' values in the data's own units, with or
 without the logarithm.
