@@ -135,7 +135,7 @@ measurements, 100 m to start with (see [Measurements](../data/measurements.md#ho
 fit (see [How MC+LNN Works](../imputation/method.md#the-fit-statistics)).
 
 **Range.** In kriging, the distance that sets how fast the relation between well values fades with distance: a third of the diagonal
-of the rectangle around the wells to start with (see [Interpolation Methods](../spatial/interpolation.md#the-covariance)).
+of the rectangle around the wells to start with (see [Interpolation Methods](../spatial/interpolation.md#the-variogram)).
 
 **Raster Statistics.** The chart of the wells' values on each date of a set of maps. It starts with their mean for water levels and
 their median for water quality, and the gear adds bands that show their spread (see
@@ -199,7 +199,7 @@ trend window, in the region's unit per year (see [Trend Analysis](../timeseries/
 
 **Variogram.** Half the mean squared difference between values a distance apart, as a function of that distance. **Variogram Model**
 in Spatial Analysis chooses its shape: exponential, the default, spherical or Gaussian (see
-[Interpolation Methods](../spatial/interpolation.md#the-covariance)).
+[Interpolation Methods](../spatial/interpolation.md#the-variogram)).
 
 **Water Quality Portal (WQP).** A US service that gathers water quality results from the USGS, the EPA and more than 400 state, tribal
 and local agencies, and one of the download sources of Add Measurements (see

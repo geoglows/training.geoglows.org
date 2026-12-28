@@ -75,7 +75,7 @@ repo next to this one. Run it again if those sample maps change.
 python3 dates.py        # map-dates.png
 ```
 
-`kriging.py` draws the covariance curves and the example of the weights for Interpolation Methods, from the app's formulas and default
+`kriging.py` draws the variogram models and the example of the weights for Interpolation Methods, from the app's formulas and default
 settings. Run it again if those change. It needs numpy.
 
 ```

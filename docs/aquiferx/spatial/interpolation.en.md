@@ -21,8 +21,8 @@ Kriging estimates each cell's value as a weighted average of the values at the w
 are more alike than places far apart. The water levels in two wells 500 m apart are usually close, while two wells 50 km apart may have
 little in common.
 
-To set the weights, kriging uses a model of how the likeness between two places fades with the distance between them, called the
-covariance. It applies the model to two kinds of distance:
+To set the weights, kriging uses a model of how the difference between two places grows with the distance between them, called the
+variogram. It applies the model to two kinds of distance:
 
 - **From the cell to each well.** A nearby well is more likely to agree with the cell than a distant one, so it gets more weight.
 - **From each well to the others.** Wells close together tell us nearly the same thing, so they share their weight. Ten wells side by side
@@ -35,27 +35,27 @@ These are the options for kriging in the Spatial step, with their defaults:
 
 ![The Kriging Options box: Variogram Model is Exponential, Enable nugget is unchecked, and Range is Auto](../../static/images/aquiferx/map-wizard-kriging.webp)
 
-**Variogram Model** and **Range** set the covariance, which the app uses to work out the weights. **Enable nugget** sets whether the map
+**Variogram Model** and **Range** set the variogram, which the app uses to work out the weights. **Enable nugget** sets whether the map
 has to match the value at every well.
 
-### The covariance
+### The variogram
 
-The covariance says how alike two places are, given the distance between them. The figure draws it as a curve. At zero distance the two
-places are the same, so the curve starts at 1. It falls as the distance grows. Where it reaches 0, the value at one place says nothing
-about the value at the other.
+The variogram says how different the values at two places are likely to be, given the distance between them. The figure draws it as a
+curve. At zero distance the two places are the same, so the curve starts at 0. It rises as the distance grows, up to a level called the
+sill. Where it reaches the sill, the value at one place says nothing about the value at the other.
 
-![Three curves that fall from 1 as the distance between two places grows: exponential, spherical and Gaussian, with the range at 19 km](../../static/images/aquiferx/kriging-models.png)
+![Three curves that rise from 0 to the sill as the distance between two places grows: exponential, spherical and Gaussian, with the range at 19 km](../../static/images/aquiferx/kriging-models.png)
 
 **Variogram Model** sets the shape of the curve:
 
-- **Exponential**, the default, falls quickly at first and then levels off. Even distant places stay a little alike. It was the most
-  accurate in our tests (see [Why exponential without a nugget](#why-exponential-without-a-nugget)).
-- **Spherical** falls faster and reaches zero at the range. Places farther apart than the range have nothing in common.
-- **Gaussian** hardly falls at first, so wells near each other are expected to have almost the same value. This makes the smoothest maps,
+- **Exponential**, the default, rises quickly at first and then more and more slowly. Even distant places stay a little alike. It was the
+  most accurate in our tests (see [Why exponential without a nugget](#why-exponential-without-a-nugget)).
+- **Spherical** rises faster and reaches the sill at the range. Places farther apart than the range have nothing in common.
+- **Gaussian** hardly rises at first, so wells near each other are expected to have almost the same value. This makes the smoothest maps,
   but they can be far off in parts of the aquifer with no wells nearby.
 
-**Range** sets how far the curve reaches. With a longer range, the likeness between places fades more slowly. **Auto (1/3 diagonal)** takes
-a third of the diagonal of the rectangle around the wells. At Escalante the diagonal is 58 km, so the range is 19 km, as in the figure.
+**Range** sets how quickly the curve rises. With a longer range, it rises more slowly, so distant places stay more alike. **Auto (1/3
+diagonal)** takes a third of the diagonal of the rectangle around the wells. At Escalante the diagonal is 58 km, so the range is 19 km, as in the figure.
 **Custom (meters)** takes a distance you type, and **Percentage** takes a share of the diagonal. The same curve is used for every map in
 the set.
 
@@ -63,27 +63,27 @@ Auto is a good place to start with any of the models. With exponential, the rang
 typically changes a map by about 0.2 ft. The effect is larger with spherical, 1 to 2 ft, and with Gaussian, 4 to 5 ft. With all three,
 halving the range made the maps less accurate.
 
-The equation of the curve is:
+The variogram *γ*(*h*) is half the average squared difference between the values at two places a distance *h* apart. The equation of the
+curve is:
 
 $$
-C(h) = \sigma^2\, \rho(h / a)
+\gamma(h) = \sigma^2\, g(h / a)
 $$
 
-Here *h* is the distance, *a* is the range, and *ρ* is the shape drawn in the figure:
+Here *σ*² is the sill, *a* is the range, and *g* is the shape drawn in the figure:
 
-| Variogram Model | *ρ*(*q*), where *q* = *h* / *a* |
+| Variogram Model | *g*(*q*), where *q* = *h* / *a* |
 |---|---|
-| Exponential | e<sup>−*q*</sup> |
-| Spherical | 1 − 1.5 *q* + 0.5 *q*<sup>3</sup> for *q* < 1, and 0 beyond the range |
-| Gaussian | e<sup>−*q*²</sup> |
+| Exponential | 1 − e<sup>−*q*</sup> |
+| Spherical | 1.5 *q* − 0.5 *q*<sup>3</sup> for *q* < 1, and 1 beyond the range |
+| Gaussian | 1 − e<sup>−*q*²</sup> |
 
-The sill, *σ*², is the covariance at zero distance. The app sets it to the variance of the wells' mean values. It has no effect on the map,
-because the weights depend only on the shape of the curve. A variogram, which gives the option its name, is the same curve turned upside
-down: *γ*(*h*) = *σ*² − *C*(*h*). It says how different two places are, so it rises with distance.
+The app sets the sill to the variance of the wells' mean values. The sill has no effect on the map, because the weights depend only on the
+shape of the curve.
 
 ### The weights
 
-The app uses the covariance to work out how much each well counts at each cell. The figure shows the result for one cell and four made-up
+The app uses the variogram to work out how much each well counts at each cell. The figure shows the result for one cell and four made-up
 wells, with the exponential model and a range of 19 km:
 
 ![A cell with well A 5 km to the east, wells B and C side by side 5 km to the west, and well D behind A, with the weight of each](../../static/images/aquiferx/kriging-weights.png)
@@ -94,13 +94,13 @@ A alone. D is farther away, behind A. It gets only 1%, because A already tells u
 To find the weights, the app solves a set of equations, one for each of the *n* wells and one that makes the weights add up to 1:
 
 $$
-\sum_{j=1}^{n} \lambda_j\, C(x_i - x_j) + \mu = C(x_i - x_0), \quad i = 1, \dots, n, \qquad \sum_{j=1}^{n} \lambda_j = 1
+\sum_{j=1}^{n} \lambda_j\, \gamma(x_i - x_j) + \mu = \gamma(x_i - x_0), \quad i = 1, \dots, n, \qquad \sum_{j=1}^{n} \lambda_j = 1
 $$
 
-Here *λ*<sub>j</sub> is the weight of well *j*. The covariances on the left, *C*(*x*<sub>i</sub> − *x*<sub>j</sub>), are between one well
-and another, and they make wells close together share their weight. The covariances on the right, *C*(*x*<sub>i</sub> − *x*<sub>0</sub>),
-are between each well and the cell *x*<sub>0</sub>, and they give nearer wells more weight. The extra unknown, *μ*, is a Lagrange
-multiplier, needed because there is one more equation than there are weights.
+Here *λ*<sub>j</sub> is the weight of well *j*. The terms on the left, *γ*(*x*<sub>i</sub> − *x*<sub>j</sub>), are the variogram between
+one well and another, and they make wells close together share their weight. The terms on the right, *γ*(*x*<sub>i</sub> −
+*x*<sub>0</sub>), are the variogram between each well and the cell *x*<sub>0</sub>, and they give nearer wells more weight. The extra
+unknown, *μ*, is a Lagrange multiplier, needed because there is one more equation than there are weights.
 
 The cell's value is then the weighted average of the values at the wells, *z*<sub>i</sub>:
 
@@ -117,11 +117,11 @@ these negative weights are small. Far from all the wells, the map levels off tow
 With the default settings, the map passes through the wells: at each well, it has the well's value. But two wells close together can have
 different values, because of measuring error or conditions too local to map, and the map then has a sharp step between them.
 
-**Enable nugget** smooths over such differences. The nugget, *c*<sub>0</sub>, is a small drop in the covariance as soon as two places are
+**Enable nugget** smooths over such differences. The nugget, *c*<sub>0</sub>, is a small jump in the variogram as soon as two places are
 apart, however close they are:
 
 $$
-C(0) = \sigma^2, \qquad C(h) = (\sigma^2 - c_0)\, \rho(h / a) \quad \text{for } h > 0
+\gamma(0) = 0, \qquad \gamma(h) = c_0 + (\sigma^2 - c_0)\, g(h / a) \quad \text{for } h > 0
 $$
 
 Wells close together are then no longer expected to agree exactly, and the map runs between their values. The app sets the nugget to 5% of

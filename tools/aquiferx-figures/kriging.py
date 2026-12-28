@@ -1,9 +1,10 @@
-"""Draw the two kriging figures of Interpolation Methods: the three covariance models, and the weights at one cell.
+"""Draw the two kriging figures of Interpolation Methods: the three variogram models, and the weights at one cell.
 
     python3 kriging.py
 
-Uses the app's formulas (services/kriging.ts) with its default settings and the range it takes for Escalante Valley-Beryl-Enterprise,
-19.4 km. The wells of the second figure are made up. Uses the helpers of diagrams.py; needs numpy.
+Uses the app's models with its default settings, written as variograms (services/kriging.ts has them as covariances, which give the same
+weights), and the range it takes for Escalante Valley-Beryl-Enterprise, 19.4 km. The wells of the second figure are made up. Uses the
+helpers of diagrams.py; needs numpy.
 
   kriging-models.png    the exponential, spherical and Gaussian curves against distance
   kriging-weights.png   four wells around one cell, and the weight of each
@@ -14,9 +15,9 @@ from diagrams import C, line, path, save, svg_doc, text
 
 RANGE = 19.4                      # km
 NUGGET = 1e-4                     # of the sill, the trace the app keeps without a nugget
-MODELS = {'Exponential': ('blue', lambda q: np.exp(-q)),
-          'Spherical': ('orange', lambda q: np.where(q < 1, 1 - 1.5 * q + .5 * q ** 3, 0)),
-          'Gaussian': ('purple', lambda q: np.exp(-q * q))}
+MODELS = {'Exponential': ('blue', lambda q: 1 - np.exp(-q)),
+          'Spherical': ('orange', lambda q: np.where(q < 1, 1.5 * q - .5 * q ** 3, 1)),
+          'Gaussian': ('purple', lambda q: 1 - np.exp(-q * q))}
 
 
 def models():
@@ -30,24 +31,25 @@ def models():
     for d in range(0, 61, 10):
         b += [line(X(d), y1, X(d), y1 + 6, 'gray', 1.2), text(X(d), y1 + 24, d, size=13, anchor='middle', fill='gray')]
     b += [line(X(RANGE), y0 - 8, X(RANGE), y1, 'darkgray', 1.5, '6 5'), text(X(RANGE), y0 - 16, 'Range, 19 km', size=14, anchor='middle', weight='bold', fill='navy')]
+    b += [line(x0, Y(1), x1, Y(1), 'darkgray', 1.5, '6 5'), text(x1, y0 - 12, 'Sill', size=14, anchor='end', weight='bold', fill='navy')]
     d = np.linspace(0, 60, 400)
     for col, f in MODELS.values():
         b.append(path('M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in zip(X(d), Y(f(d / RANGE)))), col, 3.2))
-    for name, (lx, ly) in {'Gaussian': (11.5, .83), 'Exponential': (31, .29), 'Spherical': (1.2, .3)}.items():
+    for name, (lx, ly) in {'Gaussian': (10.2, .1), 'Exponential': (31, .67), 'Spherical': (1.2, .7)}.items():
         x, y = float(X(lx)), float(Y(ly))
         b += [line(x, y - 5, x + 22, y - 5, MODELS[name][0], 3.2), text(x + 30, y, name, size=15, weight='bold')]
     b.append(text((x0 + x1) / 2, H - 12, 'Distance between two places (km)', size=14, anchor='middle'))
-    b.append(f'<g transform="rotate(-90 26 {(y0 + y1) / 2:.0f})">' + text(26, (y0 + y1) / 2, 'How alike they are', size=14, anchor='middle') + '</g>')
-    save('kriging-models', svg_doc(W, H, '\n'.join(b), 'The exponential, spherical and Gaussian covariance models with a range of 19 km'))
+    b.append(f'<g transform="rotate(-90 26 {(y0 + y1) / 2:.0f})">' + text(26, (y0 + y1) / 2, 'How different they are', size=14, anchor='middle') + '</g>')
+    save('kriging-models', svg_doc(W, H, '\n'.join(b), 'The exponential, spherical and Gaussian variogram models with a range of 19 km'))
 
 
 def weights(P):
     """The ordinary kriging weights of wells at P, in km from the cell."""
     n, f = len(P), MODELS['Exponential'][1]
     K = np.ones((n + 1, n + 1)); K[n, n] = 0
-    K[:n, :n] = (1 - NUGGET) * f(np.linalg.norm(P[:, None] - P[None], axis=2) / RANGE)
-    K[range(n), range(n)] = 1
-    return np.linalg.solve(K, np.append((1 - NUGGET) * f(np.linalg.norm(P, axis=1) / RANGE), 1))[:n]
+    K[:n, :n] = NUGGET + (1 - NUGGET) * f(np.linalg.norm(P[:, None] - P[None], axis=2) / RANGE)
+    K[range(n), range(n)] = 0
+    return np.linalg.solve(K, np.append(NUGGET + (1 - NUGGET) * f(np.linalg.norm(P, axis=1) / RANGE), 1))[:n]
 
 
 def one_cell():
