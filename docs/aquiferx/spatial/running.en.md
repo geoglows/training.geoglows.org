@@ -2,7 +2,7 @@
 
 A well shows the water level at one place. **Spatial Analysis** takes the readings of all the wells in an aquifer, estimates the level
 everywhere between them, and draws the result as a map. It makes one map for each date in a range you choose, so you can see how the
-water table changes over the years. It maps water quality parameters, such as nitrate or chloride, in the same way.
+water table changes over the years, and saves the maps together as a set. It maps water quality parameters, such as nitrate or chloride, in the same way.
 
 ![The water table of the Escalante Valley-Beryl-Enterprise aquifer in March 1960, with the wells that have 20 or more measurements](../../static/images/aquiferx/map-intro.webp)
 
@@ -40,9 +40,9 @@ The rest of this page goes through the steps in order.
 
 ## Temporal
 
-The first step sets three things: the dates of the maps, the wells that go on them, and how each well's value on those dates is found. Every
-setting already has a suggested value, so for a first set of maps you can leave them all and click **Next**. This is the step for the
-Escalante aquifer:
+The first step sets three things: the dates of the maps, the wells that go on them, and how each well's value on those dates is found. The
+settings are already filled in, based partly on the aquifer's data. You can keep them and click **Next**, or change them as described
+below. This is the step for the Escalante aquifer:
 
 ![The Temporal step of Spatial Analysis on Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/map-wizard.webp)
 
