@@ -88,10 +88,15 @@ The app uses the variogram to work out how much each well counts at each cell. T
 
 ![One cell and the wells around it: A, 2.6 km away, gets 39%, B, 2.4 km, 37%, C, 2.9 km, 11%, D, 3.0 km, 3%, and E, 5.4 km, 10%](../../static/images/aquiferx/kriging-weights.png)
 
-A and B are the nearest wells to the cell, and they get the most weight. D is almost as near as A, and if A weren't there, D would get 37%.
-But A and D are only 0.5 km apart, so together they count as about one well, and nearly all of that weight goes to A, the nearer one. B and
-C, 0.8 km apart, share their weight in the same way. E is about twice as far from the cell, but it is more than 5 km from the other four, so
-it doesn't share with them, and it gets 10%.
+The weight of each well depends on two kinds of distance: how far the well is from the cell, and how far it is from the other wells. A and B
+are nearest to the cell, and they get the most weight. D is almost as near as A, and if A weren't there, D would get 37%. But A and D are
+only 0.5 km apart, so together they count as about one well, and nearly all of that weight goes to A, the nearer one. B and C, 0.8 km apart,
+share their weight in the same way. E is about twice as far from the cell, but it is more than 5 km from the other four, so it doesn't share
+with them, and it gets 10%.
+
+This weighting gives a good surface even when the wells are spread unevenly, as they are in most aquifers. Each cell follows the wells
+nearest to it. A cluster of wells doesn't bias the surface toward its own values, because its wells share their weight, and a well that
+stands alone still counts in the area around it.
 
 To find the weights, the app solves a set of equations, one for each of the *n* wells and one that makes the weights add up to 1:
 
