@@ -172,11 +172,14 @@ detail where wells are close together, and take longer to compute.
 The app saves all the maps from a run together, as one set. In the last step, you give the set a title, check your settings and start the
 run.
 
-![The Title & Run step, with the title kriging yearly](../../static/images/aquiferx/map-wizard-run.webp)
+![The Title & Run step, with the title kriging_yearly](../../static/images/aquiferx/map-wizard-run.webp)
 
-The **Title** is the name you will see in the region tree. The app suggests the name of the method, such as `kriging`. If you plan to make
-more than one set for an aquifer, use a title that tells them apart, such as `kriging yearly`. If the aquifer already has a set with that
-title, the app says *Name already exists*, and you need to choose another.
+The set's name has two parts: the data type and the **Title** you type here. For water levels the data type is `wte`, short for water table
+elevation, so the title `kriging_yearly` gives a set called `wte_kriging_yearly` in the region tree. The gray line under the box shows the
+file the app will save it in.
+
+The app suggests the name of the method as the title, such as `kriging`. If you plan to make more than one set for an aquifer, use titles
+that tell them apart. If the name is already taken, the app says *Name already exists*, and you need to change the title.
 
 The **Options Summary** lists the settings from the earlier steps. Click **Back** if you want to change one.
 
