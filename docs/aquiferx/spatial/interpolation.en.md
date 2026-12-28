@@ -48,7 +48,8 @@ about the value at the other.
 
 **Variogram Model** sets the shape of the curve:
 
-- **Exponential**, the default, falls quickly at first and then levels off. Even distant places stay a little alike.
+- **Exponential**, the default, falls quickly at first and then levels off. Even distant places stay a little alike. It was the most
+  accurate in our tests (see [Why exponential without a nugget](#why-exponential-without-a-nugget)).
 - **Spherical** falls faster and reaches zero at the range. Places farther apart than the range have nothing in common.
 - **Gaussian** hardly falls at first, so wells near each other are expected to have almost the same value. This makes the smoothest maps,
   but they can be far off in parts of the aquifer with no wells nearby.
