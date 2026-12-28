@@ -140,7 +140,16 @@ To map wells at different depths separately, make each depth its own aquifer (se
 
 ## Spatial
 
-The third step sets how the map is filled in between the wells.
+On each map date, the app now has a value at each well, but nothing in between. The third step sets how it estimates the values
+everywhere else in the aquifer.
+
+The app does this separately for each date. It takes the values at the wells on March 1, 1941, estimates the values between them, and gets
+the map for that date. Then it does the same for March 1, 1942, and so on. At Escalante, it makes 59 maps this way, up to March 1, 1999.
+The number of wells changes along the way, because a well is used only on dates when it has a value.
+
+![The values at the wells on March 1 of 1941, 1942 and 1999, and below each the map made from them](../../static/images/aquiferx/map-dates.png)
+
+The settings in this step apply to every map in the set.
 
 ![The Spatial step, with Kriging chosen](../../static/images/aquiferx/map-wizard-spatial.webp)
 
