@@ -137,29 +137,29 @@ the wells, and by 24 ft at one.
 
 ### Why exponential without a nugget
 
-The default comes from a leave-one-out test of the six combinations of model and nugget, with the range on Auto. The test used 45 aquifers
-in seven regions: Utah, Oregon and Arizona, and four others in the Caribbean, the Middle East and West Africa. For each aquifer it made maps
-from the measurements on January 1 of each year, with the wells that have at least 5 readings over at least 5 years, 2,201 maps in all. On
-each map with at least 10 wells, it left out each well in turn, made the map from the rest, and read the map at the missing well (Dubrule,
-1983). The wells' first and last readings were not held beyond their records. The table gives the RMSE over all the wells left out, as a
-share of the RMSE of the Gaussian model with a nugget:
+The default comes from a test of the three models, each with and without a nugget, with the range on Auto. The test used 46 aquifers in
+seven regions: Utah, Oregon and Arizona, and four others in the Caribbean, the Middle East and West Africa. For each aquifer, it made a map
+for January 1 of each year from the wells with at least 5 readings over at least 5 years, with their first and last readings held for up to
+10 years. On each of the 3,207 maps with at least 10 wells, it left out each well in turn, made the map from the rest, and compared the map
+with the value at the missing well (Dubrule, 1983). The table gives the error of each setting (RMSE, median over the aquifers), compared
+with the default:
 
-| Setting | RMSE against Gaussian with nugget, median over the aquifers |
+| Setting | Error compared with the default |
 |---|--:|
-| Exponential with nugget | 0.93 |
-| Exponential without nugget | 0.95 |
-| Spherical without nugget | 1.00 |
-| Spherical with nugget | 1.01 |
-| Gaussian without nugget | 1.42 |
+| Exponential without nugget (the default) | 1.00 |
+| Exponential with nugget | 1.01 |
+| Spherical without nugget | 1.02 |
+| Spherical with nugget | 1.02 |
+| Gaussian with nugget | 1.03 |
+| Gaussian without nugget | 1.53 |
 
-Exponential had the lowest error of the three models, with or without the nugget. Spherical came next, and the nugget made almost no
-difference to it. Gaussian did about as well as spherical with the nugget, but its error was about 40% higher without it. Holding the wells'
-readings for 10 years gave the same order.
+Exponential without a nugget had the lowest error, though the first five settings are within 3% of each other. Only Gaussian without a
+nugget did much worse.
 
-With exponential, the error was about the same with and without the nugget. Without it, kriging keeps each well's own value. With it, the
-maps missed the wells by a median of 3.5 ft in the aquifers measured in feet. That is why the default is exponential without a nugget. Turn
-the nugget on where wells close together disagree by more than the map should show, for example where wells of slightly different depths
-stand side by side.
+With exponential, the nugget made almost no difference to the error. Without it, kriging keeps each well's own value. With it, the maps
+missed the wells by a median of 3.7 ft in the aquifers measured in feet. That is why the default is exponential without a nugget. Turn the
+nugget on where wells close together disagree by more than the map should show, for example where wells of slightly different depths stand
+side by side.
 
 ## Inverse distance weighting
 
