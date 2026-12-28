@@ -106,9 +106,6 @@ better guide to the water level at that spot than the wells around it.
 
 ![Two cross sections of the 1997 map: with the hold, the water table dips to well B's 1996 reading, and without it, the water table runs straight from well A to well C, a false rise](../../static/images/aquiferx/gap-map.png)
 
-When the 10 years are over, well B leaves the maps, and a false rise like this one can appear then. You can set a longer hold, but we
-haven't tested more than 10 years.
-
 ### Value at each date
 
 The last setting, **Temporal Method**, sets how a well's value on a map date is taken from its readings:
