@@ -45,9 +45,9 @@ app fills in a value for each setting, some of them from the aquifer's data. Thi
 
 ![The Temporal step of Spatial Analysis on Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/map-wizard.webp)
 
-You may not see the **Data Source** buttons at the top. They appear only when the aquifer's water level records have been filled with
-Impute Gaps, which Part 5 covers (see [Making Maps from Imputed Data](../imputation/maps.md)). If you do see them, leave them on
-**Measurements** for now.
+The **Data Source** buttons at the top choose what the maps are made from. **Measurements** uses the wells' readings, and **Imputed Data**
+uses records whose gaps have been filled with Impute Gaps (see [Making Maps from Imputed Data](../imputation/maps.md)). The buttons appear
+only if the aquifer has filled records. Without them, the maps are made from the readings, as described on this page.
 
 ### The two charts
 
