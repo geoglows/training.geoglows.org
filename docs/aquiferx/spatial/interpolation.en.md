@@ -9,8 +9,10 @@ Both methods fill in a grid by interpolating from the values at the well locatio
 value interpolated from the wells' values on that date.
 
 The figure shows this for three of the 59 maps of Escalante Valley-Beryl-Enterprise in the Utah sample, made with kriging. The top row has
-the values at the wells on each date, and the bottom row has the map made from them. The number of wells changes from date to date,
-because a well is used only on dates when it has a value.
+the value at each well on March 1 of that year, and the bottom row has the map made from those values. A well doesn't need a reading on
+March 1 to be used. Its value comes from the curve through its readings, and these maps hold its first and last readings for up to 10 more
+years (see [Which wells](running.md#which-wells)). There are only 49 wells on the 1999 map because the others were last read more than 10
+years before.
 
 ![The values at the wells on March 1 of 1941, 1942 and 1999, and below each the map made from them](../../static/images/aquiferx/map-dates.png)
 
@@ -18,7 +20,8 @@ because a well is used only on dates when it has a value.
 
 A well is one point on a map, at its location, with its value on the map's date. That value comes from its readings (by PCHIP or a moving
 average, and held beyond its record; see [Running a Spatial Analysis](running.md#temporal)), or from its filled record if the maps are made
-from Imputed Data (see [Making Maps from Imputed Data](../imputation/maps.md)). A well with no value on a date is left out of that map.
+from Imputed Data (see [Making Maps from Imputed Data](../imputation/maps.md)). A map leaves out the wells whose records, with
+the years they are held, don't reach its date.
 Nested wells were already narrowed to one in the wizard (see [Running a Spatial Analysis](running.md#nested-wells)). Any wells still closer together than the place
 distance are averaged into one point, at their mean location with their mean value. A map with only one point has that point's value
 everywhere, and a date with no points gives no map.
