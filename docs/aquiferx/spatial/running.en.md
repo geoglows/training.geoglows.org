@@ -169,17 +169,16 @@ detail where wells are close together, and take longer to compute.
 
 ## Title and run
 
-The last step names the set of maps and makes them.
+The app saves all the maps from a run together, as one set. In the last step, you give the set a title, check your settings and start the
+run.
 
-![The Title & Run step](../../static/images/aquiferx/map-wizard-run.webp)
+![The Title & Run step, with the title kriging yearly](../../static/images/aquiferx/map-wizard-run.webp)
 
-The **Title** becomes the name of the set in the tree. It starts as the name of the method, such as `kriging`, and you can use letters,
-numbers, spaces, hyphens and underscores. Two sets of the same data type can't share a title. In the picture, Escalante already has a set
-called `kriging`, so the app says *Name already exists*, and **Run Analysis** stays gray until you type a different title.
+The **Title** is the name you will see in the region tree. The app suggests the name of the method, such as `kriging`. If you plan to make
+more than one set for an aquifer, use a title that tells them apart, such as `kriging yearly`. If the aquifer already has a set with that
+title, the app says *Name already exists*, and you need to choose another.
 
-The **Options Summary** lists the settings you chose, so you can check them before you start.
+The **Options Summary** lists the settings from the earlier steps. Click **Back** if you want to change one.
 
-When you are ready, click **Run Analysis**. A progress bar shows how far along it is, and **Cancel** stops the run without saving anything. When it finishes, the
-wizard shows the number of maps and their first and last dates. If the Nested Wells step ran, it also says how many wells were left out.
-
-Click **View Results** to open the maps. [Viewing the Maps](maps.md) shows how to use them.
+Click **Run Analysis** to make the maps. A progress bar shows how far along it is, and **Cancel** stops the run without saving anything.
+When all the maps are made, click **View Results** to open them. [Viewing the Maps](maps.md) shows how to use them.

@@ -722,6 +722,11 @@ if (want('wizardsteps')) {
   await page.mouse.move(5, 5); await sleep(400);
   await shot('map-wizard-spatial', await rect('div.fixed.inset-0 > div', 16));
   await clickButton('Next'); await sleep(1500);
+  // Utah already has a set called kriging, so type a title of its own over the suggested one
+  const title = await page.$('div.fixed.inset-0 input[type=text]');
+  await title.evaluate(el => { el.focus(); el.select(); }); await title.type('kriging yearly'); await sleep(500);
+  await page.evaluate(() => document.activeElement.blur());
+  await page.mouse.move(5, 5); await sleep(400);
   await shot('map-wizard-run', await rect('div.fixed.inset-0 > div', 16));
   await clickButton('Cancel'); await sleep(500);
 }
