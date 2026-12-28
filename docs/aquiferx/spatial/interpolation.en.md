@@ -168,13 +168,13 @@ the values at the wells. But the weight of a well depends only on its distance f
 is no variogram to choose and there are no equations to solve, so it is easy to see where each value comes from.
 
 The drawback is that IDW ignores the distances between the wells, so wells close together don't share their weight. In the example under
-[The weights](#the-weights), wells A and D are only 0.5 km apart. Kriging gives them 39% and 3%, and IDW gives them 16% and 12%. A cluster
+[The weights](#the-weights), wells A and D are only 0.5 km apart. Kriging gives them 39% and 3%, and IDW gives them 27% and 17%. A cluster
 of wells can therefore pull an IDW map toward its own values. IDW works best where the wells are spread fairly evenly, and it is a useful
 second map to compare with the kriging one.
 
 These are the options for IDW in the Spatial step, with their defaults:
 
-![The IDW Options box: Exponent is 2, Nodal Function is Classic, and Neighbors is All Wells](../../static/images/aquiferx/map-wizard-idw.webp)
+![The IDW Options box: Exponent is 2, Nodal Function is Classic, and Neighbors is Nearest N, 12 wells](../../static/images/aquiferx/map-wizard-idw.webp)
 
 **Exponent** sets how quickly a well's weight falls with distance. **Nodal Function** sets whether a well adds only its value, or also the
 slope of the surface around it. **Neighbors** sets which wells are used for each cell.
@@ -187,8 +187,8 @@ $$
 
 Here *h*<sub>i</sub> is the distance from the cell to well *i*, *p* is the **Exponent** (2 to start with), and *R* is the distance to the
 farthest well used for that cell. That farthest well, at *h* = *R*, gets no weight. The **Neighbors** buttons set which wells are used:
-**All Wells**, or **Nearest N**, the N wells nearest each cell (12 to start with). A larger exponent gives the nearest wells more of the
-weight and makes flat patches around them. A smaller one blends the wells more evenly.
+**Nearest N**, the default, uses the N wells nearest each cell (12 to start with), and **All Wells** uses every well on the map. A larger
+exponent gives the nearest wells more of the weight and makes flat patches around them. A smaller one blends the wells more evenly.
 
 *Q*<sub>i</sub>, the nodal function, is the value well *i* predicts at the cell:
 
@@ -202,10 +202,28 @@ weight and makes flat patches around them. A smaller one blends the wells more e
 The coefficients of each well's plane or quadratic are fitted by weighted least squares to the values of its nearest wells. The number
 of wells is the one in **Nearest N**, 12 to start with, whichever Neighbors you choose, but at least 5 for a plane and 8 for a
 quadratic. They are weighted by the same formula, with *R* the distance to the farthest of them. With Nearest N, a quadratic needs at
-least 6 neighbors. Planes and quadratics let the map carry a slope on past the outermost wells, and rise above the highest well or fall
-below the lowest. That suits a water table that slopes steadily across an aquifer, but it can mislead near the edges.
+least 6 neighbors.
 
-The tests above did not cover IDW.
+### Why Classic with the nearest wells
+
+We tested the three nodal functions, each with the nearest 12 wells and with all the wells, on the same maps as the kriging settings (see
+[Why exponential without a nugget](#why-exponential-without-a-nugget)). The table gives the error of each setting, compared with the
+default:
+
+| Setting | Error compared with the default |
+|---|--:|
+| Classic, nearest 12 wells (the default) | 1.00 |
+| Classic, all wells | 1.04 |
+| Gradient Plane, all wells | 1.48 |
+| Gradient Plane, nearest 12 wells | 1.53 |
+| Quadratic, nearest 12 wells | 4.75 |
+| Quadratic, all wells | 5.35 |
+
+Classic had the lowest error, and using the nearest 12 wells was slightly better than using all of them. Planes and quadratics did much
+worse in most aquifers. They carry a slope on past the well, so the map can go far above the highest well or far below the lowest. If you
+use one, check the map for values that are too high or too low.
+
+Kriging with its defaults had an error about 5% lower than IDW with its defaults, and it was more accurate in 38 of the 46 aquifers.
 
 ## General options
 
