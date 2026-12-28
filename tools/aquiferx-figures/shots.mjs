@@ -704,6 +704,23 @@ if (want('mapwizard')) {
   await clickButton('View Results'); await sleep(4000);
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
+if (want('wizardsteps')) {
+  // The wizard's last two steps, Spatial and Title & Run, with the defaults, in a fresh My Data copy of Utah
+  await clearMyData();
+  await page.evaluate(n => [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === n).nextElementSibling.click(), REGION);
+  await sleep(600);
+  await clickButton('Copy to My Data'); await sleep(15000);   // the app switches to My Data and opens the copy
+  await treeItem(AQUIFER);
+  await page.click('button[aria-label="Spatial Analysis"]');
+  await waitText('wells qualify'); await sleep(2000);
+  await clickButton('Next'); await sleep(3000);               // Nested Wells
+  await clickButton('Next'); await sleep(1500);
+  await page.mouse.move(5, 5); await sleep(400);
+  await shot('map-wizard-spatial', await rect('div.fixed.inset-0 > div', 16));
+  await clickButton('Next'); await sleep(1500);
+  await shot('map-wizard-run', await rect('div.fixed.inset-0 > div', 16));
+  await clickButton('Cancel'); await sleep(500);
+}
 if (want('wizardshot')) {
   // Only the wizard's first step, with Measurements and with Imputed Data, in a fresh My Data copy of Utah, without running the model-based maps of the mapwizard step
   await clearMyData();
