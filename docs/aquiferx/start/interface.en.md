@@ -105,7 +105,7 @@ The panel can hold more than one chart. When it does, tabs above the chart switc
 
 - **Water Level**, or the name of the data type, plots the selected wells, as above.
 - **Storage Change** plots the change in groundwater storage when a water table map is open.
-- **Raster Statistics** plots, for each date of an open map, the mean and spread of the well values the map was made from.
+- **Raster Statistics** plots, for each date of an open set of maps, the mean or median of the well values the map was made from.
 - **Cross Section** plots a profile through the map once you draw one.
 
 For more on these charts, see [The Time Series Chart](../timeseries/chart.md) and [Viewing the Maps](../spatial/maps.md).

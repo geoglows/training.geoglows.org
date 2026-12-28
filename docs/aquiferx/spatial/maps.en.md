@@ -49,13 +49,16 @@ levels, **Raster Statistics**, and **Cross Section** once you draw a line.
 
 ### Raster statistics
 
-The **Raster Statistics** chart shows the values of the wells on each map. The mean is always drawn as a line. For water levels, the chart
-starts with a band one standard deviation on either side of it. For water quality, it starts with the median and a band from the 25th to
-the 75th percentile (see [Water quality maps](#water-quality-maps)). The gear at the top right turns the median and
-the bands on or off, and has one more band, from the lowest to the highest value. Pointing at the chart shows the date, the number of
-wells on that map, and each value shown.
+The **Raster Statistics** chart sums up the values of the wells on each map, so you can see how the typical value changes over the years.
+It starts with one line: the mean of the wells for water levels, and the median for water quality (see
+[Water quality maps](#water-quality-maps)). The dashed red line marks the date of the map shown.
 
-![The Raster Statistics of the Escalante maps: the mean of the wells' values and a band one standard deviation either side](../../static/images/aquiferx/map-stats.webp)
+![The Raster Statistics of the Escalante maps: the mean of the wells' values on each map](../../static/images/aquiferx/map-stats.webp)
+
+The gear at the top right turns the mean and the median on or off, and three bands that show how much the wells differ: one standard
+deviation on either side of the mean, the 25th to the 75th percentile (the middle half of the wells), and the lowest to the highest
+value. The bands are wide in most aquifers, because the water table slopes and concentrations differ from place to place. Pointing at the
+chart shows the date, the number of wells on that map, and the values of whatever is turned on.
 
 The statistics come from the wells' values on each date, the same values the map was interpolated from, and the number of wells changes
 as wells join and leave the maps. On the Escalante maps, the mean falls from 5,140.8 ft in March 1941, over 173 wells, to 5,089.5 ft in
@@ -69,14 +72,13 @@ in place of an elevation. There is no storage change to work out, so the panel o
 
 ![Chloride in the Rio Cobre aquifer, Jamaica, in November 2023, with the wells that have 5 or more samples, and the Raster Statistics chart below](../../static/images/aquiferx/map-quality.webp)
 
-This map shows chloride in the Rio Cobre aquifer in Jamaica in November 2023. Inland, in the north, it is mostly below 30 mg/L. Toward the
+The map shows chloride in the Rio Cobre aquifer in Jamaica in November 2023. Inland, in the north, it is mostly below 30 mg/L. Toward the
 coast in the south it is higher, and in the dark red areas it is above 190 mg/L. The samples range from about 1 mg/L to more than
 1,000 mg/L, so these maps were made with **Log Interpolation** (see [Running a Spatial Analysis](running.md#spatial)).
 
-The chart shows the mean as a solid line and the median as a dashed line, with a band from the 25th to the 75th percentile, which holds
-the middle half of the wells. In water quality data, a few wells often have values far above the rest. They pull the mean up, as they do
-here, and make the standard deviation so large that its band can go below zero, which a concentration can't do. The median and
-percentiles describe such data better, so the chart starts with them.
+The dashed purple line in the chart is the median: half the wells on each map are above it and half below. The chart starts with the
+median for water quality because a few wells often have values far above the rest, and they pull the mean up. In November 2023 the median
+was 52 mg/L and the mean 105 mg/L, about twice as high.
 
 As with water levels, check how many wells are behind each map before you read a change as a trend. The median falls from 86 mg/L in 2016
 to 50 mg/L in 2017, when the number of wells on the map goes from 26 to 59. Many of the added wells are in the north, where chloride is

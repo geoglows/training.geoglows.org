@@ -73,13 +73,14 @@ const tiles = async () => {
   if (gaps) console.log(`MAP GAPS: ${gaps} of 121 sample points have no tile`);
 };
 // The share of a picture's pixels that are magenta, or magenta under a dialog's dimming: the map's background (above)
+// Red and blue are about equal in both, which keeps out the purple of the charts' median line
 const blankShare = buf => page.evaluate(async b64 => {
   const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
   const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d');
   g.drawImage(img, 0, 0);
   const d = g.getImageData(0, 0, img.width, img.height).data;
   let n = 0, sx = 0, sy = 0;
-  for (let i = 0; i < d.length; i += 4) if (d[i] - d[i + 1] > 60 && d[i + 2] - d[i + 1] > 60) { n++; sx += (i / 4) % img.width; sy += Math.floor(i / 4 / img.width); }
+  for (let i = 0; i < d.length; i += 4) if (d[i] - d[i + 1] > 60 && d[i + 2] - d[i + 1] > 60 && Math.abs(d[i] - d[i + 2]) < 40) { n++; sx += (i / 4) % img.width; sy += Math.floor(i / 4 / img.width); }
   return { share: n / (d.length / 4), x: n ? sx / n / devicePixelRatio : 0, y: n ? sy / n / devicePixelRatio : 0 };
 }, Buffer.from(buf).toString('base64'));
 const shot = async (name, clip) => {
