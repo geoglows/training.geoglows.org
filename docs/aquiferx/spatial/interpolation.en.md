@@ -9,7 +9,9 @@ Both methods fill in a grid by interpolating from the values at the well locatio
 value interpolated from the wells' values on that date.
 
 The figure shows this for three of the 59 maps of Escalante Valley-Beryl-Enterprise in the Utah sample, made with kriging. The top row has
-each well's value on that date, estimated from its readings, and the bottom row has the map made from those values.
+the values at the wells on each date, and the bottom row has the map made from them. A well doesn't need a reading on that exact date,
+because the app estimates its value from the readings it has. The number of wells changes from map to map, because wells start and stop
+being read at different times.
 
 ![The values at the wells on March 1 of 1941, 1942 and 1999, and below each the map made from them](../../static/images/aquiferx/map-dates.png)
 
