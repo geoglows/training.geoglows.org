@@ -19,7 +19,7 @@ need an internet connection.
 At the top of the first step, **Water levels** draws the PCHIP curve of every well with two or more readings on one chart. The wells
 that will be filled are in color and the rest in gray, and the title counts both. Below it, **Wells read in each half-year** counts the
 wells with at least one reading in each half year: orange for wells that will be filled, gray for the others. For Escalante
-Valley-Beryl-Enterprise, the first chart shows 213 wells to fill out of 364 with two or more readings. From the late 1980s on, nearly
+Valley-Beryl-Enterprise, 213 of the 713 wells with readings will be filled. From the late 1980s on, nearly
 all the wells were read once a year, in March, so the bars stand in the first half of each year, with a few wells in the second.
 
 ### The options

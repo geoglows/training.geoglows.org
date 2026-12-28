@@ -5,7 +5,7 @@ every well, so you can plot nested wells side by side (see [Exploring a Region](
 one of them. Two values from different depths, averaged into one point, give a value that belongs to neither. And two wells at one spot with
 different values leave the interpolation nothing sensible to draw between them.
 
-After the Temporal step, Spatial Analysis looks for places where two or more of the wells that go on the maps are less than 20 m apart. If
+After the Temporal step, Spatial Analysis looks for places where two or more of the wells used are less than 20 m apart. If
 it finds any, a **Nested Wells** step follows, which keeps one well at each place. If it finds none, the wizard goes straight to the Spatial
 step. Escalante Valley-Beryl-Enterprise in the Utah sample has four places among its 213 wells, each with two wells.
 

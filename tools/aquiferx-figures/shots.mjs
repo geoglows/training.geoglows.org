@@ -736,6 +736,12 @@ if (want('wizardshot')) {
   await clickButton('Imputed Data'); await sleep(3000);
   await shot('map-wizard-imputed', await rect('div.fixed.inset-0 > div', 16));
   await clickButton('Cancel'); await sleep(800);
+  // The Impute Gaps window's first step, as the impute step takes it
+  await page.setViewport({ width: 1440, height: 1250, deviceScaleFactor: 2 }); await sleep(1000);
+  await page.click('button[aria-label="Impute Gaps"]');
+  await waitText('wells will be filled'); await sleep(2500);
+  await shot('impute-wizard', await rect('div.fixed.inset-0 > div', 16));
+  await clickButton('Cancel'); await sleep(500);
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('mapwizard') || want('mapstorage')) {

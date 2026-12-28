@@ -54,8 +54,8 @@ only if the aquifer has filled records.
 The two charts show what data you have to work with, which helps when you choose the dates.
 
 The first chart draws one curve for each well, through its readings. A well with only a few readings isn't used to make the maps (see
-[Which wells](#which-wells)). The wells that are used have colored curves, and the rest have gray ones. In the picture, 213 of the 364
-wells are used. The two dashed green lines mark the dates of the first and last maps.
+[Which wells](#which-wells)). The wells that are used have colored curves, and the rest have gray ones. A well with a single reading
+has no curve. The title above the chart counts the wells: in the picture, 213 of the 713 wells with readings are used. The two dashed green lines mark the dates of the first and last maps.
 
 The second chart, **Wells read in each half-year**, counts the wells that were read in the first and second half of each year. The green
 part of a bar counts the wells used to make the maps, and the gray part counts the rest. A tall green bar means that many of the wells
