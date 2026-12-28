@@ -4,9 +4,9 @@ In the Spatial step of a [Spatial Analysis](running.md#spatial), you choose how 
 methods: kriging and inverse distance weighting (IDW). This page explains how each one works, what its options do, and why the defaults
 are what they are.
 
-Both methods fill in a grid. The app covers the aquifer with square cells, using the number of columns you set in **Resolution
-(columns)**. For each map date, it estimates a value for every cell whose center is inside the aquifer's outline, from the values at the
-wells on that date.
+Both methods fill in a grid by interpolating from the values at the well locations. The grid covers the aquifer with square cells, and
+**Resolution (columns)** sets how many columns it has. For each map date, every cell whose center is inside the aquifer's outline gets a
+value interpolated from the wells' values on that date.
 
 The figure shows this for three of the 59 maps of Escalante Valley-Beryl-Enterprise in the Utah sample, made with kriging. The top row has
 the values at the wells on each date, and the bottom row has the map made from them. The number of wells changes from date to date,
