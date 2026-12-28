@@ -152,12 +152,14 @@ share of the RMSE of the Gaussian model with a nugget:
 | Spherical with nugget | 1.01 |
 | Gaussian without nugget | 1.42 |
 
-Exponential, with or without the nugget, came closer to the wells left out than Gaussian with a nugget in 60 to 62% of the
-aquifers. Gaussian with a nugget was the best of the six settings in 16 of the 45. With readings held for 10 years, the default for water
-levels, exponential's lead over it is smaller, about 3%. At the wells themselves, in the aquifers measured in feet, the maps missed by a median of 0.01 ft
-without the nugget, 3.5 ft with it, and 11.9 ft for Gaussian with the nugget. Exponential without the nugget comes about as close to the
-wells left out as with it, and it keeps each map true to the readings, so it is the default. Turn the nugget on where readings at nearby
-wells disagree by more than the map should show, for example where wells of slightly different depths stand side by side.
+Exponential had the lowest error of the three models, with or without the nugget. Spherical came next, and the nugget made almost no
+difference to it. Gaussian did about as well as spherical with the nugget, but its error was about 40% higher without it. Holding the wells'
+readings for 10 years gave the same order.
+
+With exponential, the error was about the same with and without the nugget. Without it, kriging keeps each well's own value. With it, the
+maps missed the wells by a median of 3.5 ft in the aquifers measured in feet. That is why the default is exponential without a nugget. Turn
+the nugget on where wells close together disagree by more than the map should show, for example where wells of slightly different depths
+stand side by side.
 
 ## Inverse distance weighting
 
