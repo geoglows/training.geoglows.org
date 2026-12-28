@@ -6,7 +6,7 @@ Nothing is read from the sample data. Writes editable SVGs to
 docs/static/images/aquiferx/diagrams/ and 2x PNGs next to the pages' other images, with the helpers of diagrams.py.
 
   gap-one-well.png   one well: a drought the PCHIP curve misses, the last reading held for 10 years, then no level
-  gap-map.png        a cross section of the maps before and after that well is left off: a false rise
+  gap-map.png        a cross section of one map with a well's last reading held, and without it: a false rise
 """
 import numpy as np
 from scipy.interpolate import PchipInterpolator
@@ -70,7 +70,8 @@ def gap_map():
     W, H = 940, 400
     pw, top, bottom = 430, 95, 345
     b = []
-    for k, (ox, title, sub) in enumerate(((20, 'Map for 2006', 'made from wells A, B and C'), (490, 'Map for 2007', 'made from wells A and C only'))):
+    for k, (ox, title, sub) in enumerate(((20, 'Map for 1997 with the hold', "made from wells A and C, and well B's 1996 reading"),
+                                         (490, 'Map for 1997 without the hold', 'made from wells A and C only'))):
         xs = np.linspace(ox, ox + pw, 200)
         u = (xs - ox) / pw
         ground = top + 22 + 10 * np.sin(2.2 * np.pi * u + .5)
@@ -91,14 +92,17 @@ def gap_map():
             x, g = xs[i], ground[i]
             b.append(rect(x - 5, g - 12, 10, 320 - g, 'white', .3 if off else 1, 'gray' if off else 'darkgray', '4 4' if off else None))
             b.append(text(x, g - 20, name, size=15, anchor='middle', weight='bold', fill='gray' if off else 'navy'))
-            if not off:
+            if name == 'B' and not off:                                  # held from the year before: a hollow dot
+                b.append(f'<circle cx="{x:.1f}" cy="{mapped[i]:.1f}" r="5.5" fill="white" stroke="{C["navy"]}" stroke-width="2.5"/>')
+            elif not off:
                 b.append(dot(x, mapped[i], 6))
         if k:
             b.append(text(ox + pw * .5 + 62, 262, 'false rise', size=14, weight='bold', fill='orange'))
-            b.append(text(ox + pw * .5 + 14, ground[99] - 20, '(left off)', size=13, fill='gray', italic=True))
-    b += [line(20, 376, 55, 376, 'blue', 3.5), text(63, 381, 'Water table on the map'), line(270, 376, 305, 376, 'gray', 2, '6 5'),
-          text(313, 381, 'Water table on the 2006 map'), dot(555, 376, 6), text(568, 381, 'Water level at a well, the same in both years')]
-    save('gap-map', svg_doc(W, H, '\n'.join(b), 'The map changes when a well is left off, though no water level changed'))
+            b.append(text(ox + pw * .5 + 14, ground[99] - 20, '(left out)', size=13, fill='gray', italic=True))
+    b += [line(20, 376, 55, 376, 'blue', 3.5), text(63, 381, 'Water table on the map'), line(262, 376, 297, 376, 'gray', 2, '6 5'),
+          text(305, 381, 'Low spot, missing from the map'), dot(560, 376, 6), text(573, 381, '1997 reading'),
+          f'<circle cx="700" cy="376" r="5.5" fill="white" stroke="{C["navy"]}" stroke-width="2.5"/>', text(713, 381, '1996 reading, held')]
+    save('gap-map', svg_doc(W, H, '\n'.join(b), 'The low spot at well B stays on the map when its last reading is held, and disappears when the well is left out'))
 
 
 one_well()
