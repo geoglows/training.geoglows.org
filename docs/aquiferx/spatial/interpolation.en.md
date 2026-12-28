@@ -163,10 +163,21 @@ side by side.
 
 ## Inverse distance weighting
 
-IDW takes each cell's value as a weighted average of the wells, with nearer wells weighted more. These are its options in the Spatial step,
-with their defaults:
+Inverse distance weighting (IDW) is the simpler of the two methods. Like kriging, it estimates each cell's value as a weighted average of
+the values at the wells. But the weight of a well depends only on its distance from the cell: the nearer the well, the more it counts. There
+is no variogram to choose and there are no equations to solve, so it is easy to see where each value comes from.
+
+The drawback is that IDW ignores the distances between the wells, so wells close together don't share their weight. In the example under
+[The weights](#the-weights), wells A and D are only 0.5 km apart. Kriging gives them 39% and 3%, and IDW gives them 16% and 12%. A cluster
+of wells can therefore pull an IDW map toward its own values. IDW works best where the wells are spread fairly evenly, and it is a useful
+second map to compare with the kriging one.
+
+These are the options for IDW in the Spatial step, with their defaults:
 
 ![The IDW Options box: Exponent is 2, Nodal Function is Classic, and Neighbors is All Wells](../../static/images/aquiferx/map-wizard-idw.webp)
+
+**Exponent** sets how quickly a well's weight falls with distance. **Nodal Function** sets whether a well adds only its value, or also the
+slope of the surface around it. **Neighbors** sets which wells are used for each cell.
 
 The app uses Shepard's method with the weights of Franke and Nielson (1980):
 
