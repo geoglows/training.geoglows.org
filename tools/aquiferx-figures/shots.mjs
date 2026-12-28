@@ -546,7 +546,7 @@ if (want('impute')) {
 }
 // Leaflet sometimes misses the map's last change of size and leaves part of it without basemap tiles; a resize makes it look again
 const resized = async () => { await page.evaluate(() => window.dispatchEvent(new Event('resize'))); await sleep(1500); };
-if (want('maps')) {
+if (want('maps') || want('mapstats')) {
   // Part 4: the Escalante maps of the Sample Data in March 1960 with their storage change curve, their statistics, and a cross section
   // across the valley through the area of the largest fall, in March 1941 (the chart alone) and March 1999. A 1200 px window with
   // the chart panel at 450 px leaves the map as tall as the 1000 px window's did.
@@ -577,9 +577,10 @@ if (want('maps')) {
   await fitAquifer();
   await setYear(1960); await page.mouse.move(5, 5); await sleep(1500);
   await resized();
-  await shot('map-view', await lower());
+  if (want('maps')) await shot('map-view', await lower());
   await clickButton('Raster Statistics'); await page.mouse.move(5, 5); await sleep(1500);
   await shot('map-stats', await chartOnly());
+  if (want('maps')) {               // mapstats stops here, with the statistics chart alone
   await setYear(1999);
   await showWells(false);         // the line and its labels, clear of the markers
   await clickButton('Cross Section'); await sleep(800);
@@ -595,7 +596,9 @@ if (want('maps')) {
   await resized();
   await shot('map-section', await lower());
   await clickButton('Clear Cross Section');
-  await showWells(true); await clearFilters();
+  await showWells(true);
+  }
+  await clearFilters();
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('mapintro')) {
