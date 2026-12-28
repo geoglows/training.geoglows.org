@@ -655,13 +655,6 @@ if ((want('mapquality') || want('mapqualityshot')) && process.env.AQX_QUALITY_ZI
   await setMinMeasurements(5);
   if (!(await page.$('input[type=range].rfs-range'))) await treeItem('chloride_kriging');
   await sleep(3000); await taller(330); await fitAquifer();
-  // The median and the middle half of the wells in place of the mean and standard deviation, whose band goes below 0 here
-  await page.click('button[title="Chart settings"]'); await sleep(500);
-  for (const t of ['Mean ± Std Dev', 'Median', 'P25–P75']) {
-    await page.evaluate(t => [...document.querySelectorAll('label')].find(l => l.textContent.trim().startsWith(t)).querySelector('input').click(), t);
-    await sleep(400);
-  }
-  await page.click('button[title="Chart settings"]'); await sleep(500);
   await page.evaluate(() => {
     const s = document.querySelector('input[type=range].rfs-range');
     const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;

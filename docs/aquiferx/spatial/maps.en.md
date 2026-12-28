@@ -49,10 +49,11 @@ levels, **Raster Statistics**, and **Cross Section** once you draw a line.
 
 ### Raster statistics
 
-The **Raster Statistics** chart shows the values of the wells on each map: their mean as a line, and, to start with, a band one standard deviation
-on either side. The gear at the top right adds the median, the band from the 25th to the 75th percentile, and the band from the lowest to
-the highest value, or hides the standard deviation. Pointing at the chart shows the date, the number of wells on that map, and each value
-shown.
+The **Raster Statistics** chart shows the values of the wells on each map. The mean is always drawn as a line. For water levels, the chart
+starts with a band one standard deviation on either side of it. For water quality, it starts with the median and a band from the 25th to
+the 75th percentile (see [Water quality maps](#water-quality-maps)). The gear at the top right turns the median and
+the bands on or off, and has one more band, from the lowest to the highest value. Pointing at the chart shows the date, the number of
+wells on that map, and each value shown.
 
 ![The Raster Statistics of the Escalante maps: the mean of the wells' values and a band one standard deviation either side](../../static/images/aquiferx/map-stats.webp)
 
@@ -72,10 +73,10 @@ This map shows chloride in the Rio Cobre aquifer in Jamaica in November 2023. In
 coast in the south it is higher, and in the dark red areas it is above 190 mg/L. The samples range from about 1 mg/L to more than
 1,000 mg/L, so these maps were made with **Log Interpolation** (see [Running a Spatial Analysis](running.md#spatial)).
 
-The chart here shows the mean as a solid line and the median as a dashed line, with a band from the 25th to the 75th percentile. The
-median and this band were turned on with the gear, and the standard deviation was hidden. A few wells with very high chloride make the
-standard deviation so large that its band goes below zero, which a concentration can't do. Water quality data are often like this, and
-the median and percentiles describe them better.
+The chart shows the mean as a solid line and the median as a dashed line, with a band from the 25th to the 75th percentile, which holds
+the middle half of the wells. In water quality data, a few wells often have values far above the rest. They pull the mean up, as they do
+here, and make the standard deviation so large that its band can go below zero, which a concentration can't do. The median and
+percentiles describe such data better, so the chart starts with them.
 
 As with water levels, check how many wells are behind each map before you read a change as a trend. The median falls from 86 mg/L in 2016
 to 50 mg/L in 2017, when the number of wells on the map goes from 26 to 59. Many of the added wells are in the north, where chloride is

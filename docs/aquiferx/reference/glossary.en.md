@@ -137,8 +137,8 @@ fit (see [How MC+LNN Works](../imputation/method.md#the-fit-statistics)).
 **Range.** In kriging, the distance that sets how fast the relation between well values fades with distance: a third of the diagonal
 of the rectangle around the wells to start with (see [Interpolation Methods](../spatial/interpolation.md#the-covariance)).
 
-**Raster Statistics.** The chart of the wells' values on each date of a set of maps: their mean and standard deviation, and, when
-chosen, the median, quartiles and range (see [Viewing the Maps](../spatial/maps.md#raster-statistics)).
+**Raster Statistics.** The chart of the wells' values on each date of a set of maps: their mean, with the standard deviation for
+water levels or the median and quartiles for water quality. The gear changes what it shows (see [Viewing the Maps](../spatial/maps.md#raster-statistics)).
 
 **Region.** The area you study, with an outline and a length unit. It holds the aquifers, wells and measurements (see
 [Regions and Aquifers](../data/regions-aquifers.md)).
