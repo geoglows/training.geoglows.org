@@ -1,9 +1,12 @@
 # Interpolation Methods
 
-Each map is a grid of cells over the aquifer. Every cell whose center lies inside the outline gets a value interpolated from the wells'
-values on the map's date. The grid has the number of columns set by **Resolution**, square cells, and as many rows as the outline's
-height needs (see [Running a Spatial Analysis](running.md#spatial)). Spatial Analysis offers two interpolation methods: ordinary kriging
-and inverse distance weighting (IDW). Both use every well with a value on the date, and both go through the same steps before and after.
+In the Spatial step of a [Spatial Analysis](running.md#spatial), you choose how the app estimates the values between the wells. There are two
+methods: kriging and inverse distance weighting (IDW). This page explains how each one works, what its options do, and why the defaults
+are what they are.
+
+Both methods fill in a grid. The app covers the aquifer with square cells, using the number of columns you set in **Resolution
+(columns)**. For each map date, it estimates a value for every cell whose center is inside the aquifer's outline, from the values at the
+wells on that date.
 
 ## The wells on each date
 
