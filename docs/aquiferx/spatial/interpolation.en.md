@@ -208,22 +208,23 @@ least 6 neighbors.
 
 We tested the three nodal functions, each with the nearest 12 wells and with all the wells, on the same maps as the kriging settings (see
 [Why exponential without a nugget](#why-exponential-without-a-nugget)). The table gives the error of each setting, compared with the
-default:
+default, and the number of aquifers where it was more accurate. The last row is kriging, for comparison:
 
-| Setting | Error compared with the default |
-|---|--:|
-| Classic, nearest 12 wells (the default) | 1.00 |
-| Classic, all wells | 1.04 |
-| Gradient Plane, all wells | 1.48 |
-| Gradient Plane, nearest 12 wells | 1.53 |
-| Quadratic, nearest 12 wells | 4.75 |
-| Quadratic, all wells | 5.35 |
+| Setting | Error compared with the default | More accurate than the default in |
+|---|--:|--:|
+| Classic, nearest 12 wells (the default) | 1.00 | – |
+| Classic, all wells | 1.04 | 16 of 46 aquifers |
+| Gradient Plane, all wells | 1.48 | 4 |
+| Gradient Plane, nearest 12 wells | 1.53 | 4 |
+| Quadratic, nearest 12 wells | 4.75 | 2 |
+| Quadratic, all wells | 5.35 | 3 |
+| *Kriging, with its defaults* | *0.95* | *38* |
 
 Classic had the lowest error, and using the nearest 12 wells was slightly better than using all of them. Planes and quadratics did much
 worse in most aquifers. They carry a slope on past the well, so the map can go far above the highest well or far below the lowest. If you
 use one, check the map for values that are too high or too low.
 
-Kriging with its defaults had an error about 5% lower than IDW with its defaults, and it was more accurate in 38 of the 46 aquifers.
+Kriging had an error about 5% lower than IDW with its defaults, and it was more accurate in most of the aquifers.
 
 ## General options
 
