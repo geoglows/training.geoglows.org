@@ -9,10 +9,7 @@ Both methods fill in a grid by interpolating from the values at the well locatio
 value interpolated from the wells' values on that date.
 
 The figure shows this for three of the 59 maps of Escalante Valley-Beryl-Enterprise in the Utah sample, made with kriging. The top row has
-the value at each well on March 1 of that year, and the bottom row has the map made from those values. A well doesn't need a reading on
-March 1 to be used. Its value comes from the curve through its readings, and these maps hold its first and last readings for up to 10 more
-years (see [Which wells](running.md#which-wells)). There are only 49 wells on the 1999 map because the others were last read more than 10
-years before.
+each well's value on that date, estimated from its readings, and the bottom row has the map made from those values.
 
 ![The values at the wells on March 1 of 1941, 1942 and 1999, and below each the map made from them](../../static/images/aquiferx/map-dates.png)
 
