@@ -10,19 +10,10 @@ value interpolated from the wells' values on that date.
 
 The figure shows this for three of the 59 maps of Escalante Valley-Beryl-Enterprise in the Utah sample, made with kriging. The top row has
 the values at the wells on each date, and the bottom row has the map made from them. A well doesn't need a reading on that exact date,
-because the app estimates its value from the readings it has. The number of wells changes from map to map, because wells start and stop
-being read at different times.
+because the app estimates its value from the readings it has (see [Value at each date](running.md#value-at-each-date)). The number of
+wells changes from map to map, because wells start and stop being read at different times.
 
 ![The values at the wells on March 1 of 1941, 1942 and 1999, and below each the map made from them](../../static/images/aquiferx/map-dates.png)
-
-## The wells on each date
-
-A well is one point on a map, at its location, with its value on the map's date. That value comes from its readings (by PCHIP or a moving
-average, and held beyond its record; see [Running a Spatial Analysis](running.md#temporal)), or from its filled record if the maps are made
-from Imputed Data (see [Making Maps from Imputed Data](../imputation/maps.md)). A well with no value on a date is left out of that map.
-Nested wells were already narrowed to one in the wizard (see [Running a Spatial Analysis](running.md#nested-wells)). Any wells still closer together than the place
-distance are averaged into one point, at their mean location with their mean value. A map with only one point has that point's value
-everywhere, and a date with no points gives no map.
 
 ## Kriging
 
