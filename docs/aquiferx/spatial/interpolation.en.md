@@ -8,6 +8,12 @@ Both methods fill in a grid. The app covers the aquifer with square cells, using
 (columns)**. For each map date, it estimates a value for every cell whose center is inside the aquifer's outline, from the values at the
 wells on that date.
 
+The figure shows this for three of the 59 maps of Escalante Valley-Beryl-Enterprise in the Utah sample, made with kriging. The top row has
+the values at the wells on each date, and the bottom row has the map made from them. The number of wells changes from date to date,
+because a well is used only on dates when it has a value.
+
+![The values at the wells on March 1 of 1941, 1942 and 1999, and below each the map made from them](../../static/images/aquiferx/map-dates.png)
+
 ## The wells on each date
 
 A well is one point on a map, at its location, with its value on the map's date. That value comes from its readings (by PCHIP or a moving

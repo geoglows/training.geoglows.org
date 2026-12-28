@@ -68,7 +68,7 @@ The aquifer names on the map are placed by hand for the practice region, so chec
 python3 gaps.py         # gap-one-well.png and gap-map.png
 ```
 
-`dates.py` draws the wells' values and the maps on three dates for Running a Spatial Analysis, from the Escalante sample maps in the app
+`dates.py` draws the wells' values and the maps on three dates for Interpolation Methods, from the Escalante sample maps in the app
 repo next to this one. Run it again if those sample maps change.
 
 ```

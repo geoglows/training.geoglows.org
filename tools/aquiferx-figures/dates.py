@@ -1,4 +1,4 @@
-"""Draw map-dates.png for Running a Spatial Analysis: the wells' values on three dates, and the map made from each.
+"""Draw map-dates.png for Interpolation Methods: the wells' values on three dates, and the map made from each.
 
     python3 dates.py
 
