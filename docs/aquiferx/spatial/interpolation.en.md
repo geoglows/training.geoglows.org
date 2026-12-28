@@ -220,8 +220,8 @@ default, and the number of aquifers where it was more accurate. The last row is 
 | Quadratic, all wells | 5.35 | 3 |
 | *Kriging, with its defaults* | *0.95* | *38* |
 
-Classic had the lowest error, and using the nearest 12 wells was slightly better than using all of them. Planes and quadratics did much
-worse in most aquifers. They carry a slope on past the well, so the map can go far above the highest well or far below the lowest. If you
+Classic had the lowest error of the three nodal functions, and using the nearest 12 wells was slightly better than using all of them.
+Planes and quadratics did much worse in most aquifers. They carry a slope on past the well, so the map can go far above the highest well or far below the lowest. If you
 use one, check the map for values that are too high or too low.
 
 Kriging had an error about 5% lower than IDW with its defaults, and it was more accurate in most of the aquifers.
