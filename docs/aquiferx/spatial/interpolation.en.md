@@ -17,9 +17,19 @@ wells changes from map to map, because wells start and stop being read at differ
 
 ## Kriging
 
-Kriging treats what you map, such as the water table, as a surface whose values are more alike the closer together they are. It weights each
-well by how closely its value is expected to agree with the cell's, given the distances between the cell and the wells, and among the wells
-themselves. The app uses ordinary kriging, which treats the surface's mean as unknown and the same across the aquifer.
+Kriging estimates each cell's value as a weighted average of the values at the wells. It is based on the idea that places close together
+are more alike than places far apart. The water levels in two wells 500 m apart are usually close, while two wells 50 km apart may have
+little in common.
+
+To set the weights, kriging uses a model of how the likeness between two places fades with the distance between them, called the
+covariance. It applies the model to two kinds of distance:
+
+- **From the cell to each well.** A nearby well is more likely to agree with the cell than a distant one, so it gets more weight.
+- **From each well to the others.** Wells close together tell us nearly the same thing, so they share their weight. Ten wells side by side
+  to the west of a cell count about as much as a single well the same distance to the east.
+
+The app uses ordinary kriging, the most common kind. It assumes that the values vary around a mean that is the same across the whole
+aquifer, but it doesn't need to know what that mean is.
 
 ### The covariance
 
@@ -72,8 +82,7 @@ $$
 The matrix on the left depends only on the wells, so it is factored once per map, and each cell then costs one back-substitution. Every
 well takes part at every cell.
 
-Wells that agree with each other share their weight, so a cluster of wells counts for less than the same number of wells spread out.
-Wells behind a nearer one get little weight, or a small negative one. Negative weights let the map rise a little above the highest well
+A well behind a nearer one gets little weight, or a small negative one. Negative weights let the map rise a little above the highest well
 or fall a little below the lowest. Away from the wells, the map flattens toward a weighted mean of all of them.
 
 ### The nugget
