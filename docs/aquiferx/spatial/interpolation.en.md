@@ -129,8 +129,7 @@ the sill. With it, kriging no longer gives each well's own value. For March 1, 1
 the wells, and by 24 ft at one.
 
 When the box is unchecked, the app still uses a trace of a nugget, 0.01% of the sill, to keep the equations solvable. It is too small to
-see on the map. The cell around a well can still differ from the well, because each cell shows the value at its center. At Escalante the
-difference is typically about 1 ft.
+see on the map.
 
 ### Why exponential without a nugget
 
