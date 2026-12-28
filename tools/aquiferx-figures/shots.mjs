@@ -705,7 +705,7 @@ if (want('mapwizard')) {
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('wizardsteps')) {
-  // The wizard's last two steps, Spatial and Title & Run, with the defaults, in a fresh My Data copy of Utah
+  // The wizard's last three steps, Nested Wells, Spatial and Title & Run, with the defaults, in a fresh My Data copy of Utah
   await clearMyData();
   await page.evaluate(n => [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === n).nextElementSibling.click(), REGION);
   await sleep(600);
@@ -714,6 +714,10 @@ if (want('wizardsteps')) {
   await page.click('button[aria-label="Spatial Analysis"]');
   await waitText('wells qualify'); await sleep(2000);
   await clickButton('Next'); await sleep(3000);               // Nested Wells
+  await page.setViewport({ width: 1440, height: 1250, deviceScaleFactor: 2 }); await sleep(1500);   // tall, so the list shows every place
+  await page.mouse.move(5, 5); await sleep(400);
+  await shot('map-wizard-nested', await rect('div.fixed.inset-0 > div', 16));
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 }); await sleep(1000);
   await clickButton('Next'); await sleep(1500);
   await page.mouse.move(5, 5); await sleep(400);
   await shot('map-wizard-spatial', await rect('div.fixed.inset-0 > div', 16));

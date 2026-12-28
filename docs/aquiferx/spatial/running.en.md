@@ -118,9 +118,27 @@ The last setting, **Temporal Method**, sets how a well's value on a map date is 
 
 ## Nested Wells
 
-The second step appears only when some of the wells used are less than 20 m apart. Most of these are nested wells, drilled to
-different depths at one place, and their levels can differ. A map can show only one value at a place, so this step keeps one well at each
-(see [Nested Wells](places.md)). Escalante has four such places among its 213 wells.
+The second step deals with wells that are almost at the same spot. Most of these are nested wells, drilled to different depths at one
+place, and their readings can differ. A map can show only one value at a place, so the app keeps one well at each place and leaves the
+others out of the maps. The step appears only when some of the wells used are less than 20 m apart.
+
+![The Nested Wells step for Escalante, with four places and two wells at each](../../static/images/aquiferx/map-wizard-nested.webp)
+
+Escalante has four of these places, with two wells at each. The list shows them with the kept well selected. For each well it gives the
+depth, the number of readings in the maps' period, the years of its record, and how far its readings typically are from those of nearby
+wells.
+
+**Keep at each place** sets how the app chooses. It starts on **Agrees best with nearby wells**, which keeps the well whose readings are
+closest to those of the wells around it. A well with a much shorter record in the maps' period than the other is passed over, because it
+would leave the place empty on most of the maps. That is what happened at Place 1. The first well agrees better with its neighbors, but
+it was read only from 1952 to 1962, so the app kept the second, which was read from 1976 on.
+
+The other buttons keep the well with the longest record, the most readings, the least depth or the greatest depth. You can also choose for
+yourself: click a well in the list to keep it.
+
+**Wells closer than** sets how close wells must be to count as one place. It starts at 20 m.
+
+[Nested Wells](places.md) gives the details of each rule, and explains how to map each depth separately.
 
 ## Spatial
 
