@@ -31,7 +31,7 @@ If you only want to look at some maps, you don't need a copy. Some Sample Data a
 
 In My Data, the button opens a wizard, **Build Spatial Raster**, with up to four steps:
 
-1. **Temporal** sets the dates of the maps, which wells go on them, and how each well's value on a map date is found.
+1. **Temporal** sets the dates of the maps, which wells are used to make them, and how each well's value on a map date is found.
 2. **Nested Wells** keeps one well at each place where two or more are less than 20 m apart. It appears only when there are such places.
 3. **Spatial** sets how the map is filled in between the wells.
 4. **Title & Run** names the set of maps and makes them.
@@ -40,7 +40,7 @@ The rest of this page goes through the steps in order.
 
 ## Temporal
 
-The first step sets three things: the dates of the maps, the wells that go on them, and how each well's value on those dates is found. The
+The first step sets three things: the dates of the maps, the wells used to make them, and how each well's value on those dates is found. The
 app fills in a value for each setting, some of them from the aquifer's data. This is the step for the Escalante aquifer:
 
 ![The Temporal step of Spatial Analysis on Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/map-wizard.webp)
@@ -53,12 +53,14 @@ only if the aquifer has filled records.
 
 The two charts show what data you have to work with, which helps when you choose the dates.
 
-The first draws each well's readings, joined by a smooth curve. Wells that will go on the maps are in color and the others in gray. Here
-213 of the 364 wells with two or more readings will be used. The two dashed green lines mark the dates of the first and last maps.
+The first chart draws one curve for each well, through its readings. A well with only a few readings isn't used to make the maps (see
+[Which wells](#which-wells)). The wells that are used have colored curves, and the rest have gray ones. In the picture, 213 of the 364
+wells are used. The two dashed green lines mark the dates of the first and last maps.
 
-The second, **Wells read in each half-year**, counts the wells that were read in the first and second half of each year. Tall green bars
-mean a map from that time rests on many wells. For Escalante the bars are tallest around 1950. From the late 1980s, the bar for the
-second half of each year almost disappears, because by then the wells were read once a year, in March.
+The second chart, **Wells read in each half-year**, counts the wells that were read in the first and second half of each year. The green
+part of a bar counts the wells used to make the maps, and the gray part counts the rest. A tall green bar means that many of the wells
+were read around that time. For Escalante the bars are tallest around 1950. From the late 1980s, the bar for the second half of each year
+almost disappears, because by then the wells were read once a year, in March.
 
 ### Dates
 
@@ -86,7 +88,7 @@ seasons, start from the busier one and set the interval to 6 months to map both.
 
 #### The years
 
-The app suggests the years when enough wells were being read. A year counts when at least 1 in 5 of the wells on the maps, and at least
+The app suggests the years when enough wells were being read. A year counts when at least 1 in 5 of the wells used, and at least
 10, have readings both before and after that year's map date.
 
 At Escalante, that means 43 of the 213 wells. The first year with that many is 1941 and the last is 1999. In 2020 there
@@ -98,9 +100,9 @@ A well needs enough readings, over enough years, for its curve to mean something
 **Min Time Span / Well (years)** the fewest years they must cover. Both start at 5. The line below them counts the wells that qualify and
 the wells left out.
 
-Few wells were read over the whole period of the maps. The next setting, **Hold each well's first and last readings for up to**, keeps a
-well on the maps for some years beyond its record. Before its first reading, the maps use that first reading, and after its last reading,
-they use the last one. For water levels it is checked and set to 10 years. If you uncheck it, a well is on the maps only from its first
+Few wells were read over the whole period of the maps. The next setting, **Hold each well's first and last readings for up to**, keeps
+using a well for some years beyond its record. Before its first reading, the maps use that first reading, and after its last reading,
+they use the last one. For water levels it is checked and set to 10 years. If you uncheck it, a well is used only for maps from its first
 reading to its last.
 
 #### Why hold the readings
@@ -131,7 +133,7 @@ The last setting, **Temporal Method**, sets how a well's value on a map date is 
 
 ## Nested Wells
 
-The second step appears only when some of the wells on the maps are less than 20 m apart. Most of these are nested wells, drilled to
+The second step appears only when some of the wells used are less than 20 m apart. Most of these are nested wells, drilled to
 different depths at one place, and their levels can differ. A map can show only one value at a place, so this step keeps one well at each
 (see [Nested Wells](places.md)). Escalante has four such places among its 213 wells.
 
