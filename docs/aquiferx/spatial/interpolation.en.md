@@ -50,9 +50,9 @@ about the value at the other.
 
 - **Exponential**, the default, falls quickly at first and then levels off. Even distant places stay a little alike.
 - **Spherical** falls faster and reaches zero at the range. Places farther apart than the range have nothing in common.
-- **Gaussian** hardly falls at first, so wells near each other are expected to have almost the same value. The maps are smooth, but where
-  neighboring wells do differ, the map can swing far above or below them. At Escalante, the Gaussian map for March 1, 1941 rises more
-  than 500 ft above the highest value at a well. The exponential map stays within the values at the wells.
+- **Gaussian** hardly falls at first, so wells near each other are expected to have almost the same value. This makes the smoothest maps,
+  but they are less reliable far from the wells. If the values are rising toward the last wells, the map keeps rising past them, and it
+  can end up much too high at the edge of the aquifer.
 
 **Range** sets how far the curve reaches. With a longer range, the likeness between places fades more slowly. **Auto (1/3 diagonal)** takes
 a third of the diagonal of the rectangle around the wells. At Escalante the diagonal is 58 km, so the range is 19 km, as in the figure.
