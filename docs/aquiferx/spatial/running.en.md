@@ -41,8 +41,7 @@ The rest of this page goes through the steps in order.
 ## Temporal
 
 The first step sets three things: the dates of the maps, the wells that go on them, and how each well's value on those dates is found. The
-settings are already filled in, based partly on the aquifer's data. You can keep them and click **Next**, or change them as described
-below. This is the step for the Escalante aquifer:
+app fills in a value for each setting, some of them from the aquifer's data. This is the step for the Escalante aquifer:
 
 ![The Temporal step of Spatial Analysis on Escalante Valley-Beryl-Enterprise](../../static/images/aquiferx/map-wizard.webp)
 
@@ -130,8 +129,6 @@ The last setting, **Temporal Method**, sets how a well's value on a map date is 
   with (see [The Time Series Chart](../timeseries/chart.md#moving-average)). This evens out the seasons and single odd readings. Use it to
   map the longer-term change.
 
-Click **Next** when you are done.
-
 ## Nested Wells
 
 The second step appears only when some of the wells on the maps are less than 20 m apart. Most of these are nested wells, drilled to
@@ -140,7 +137,7 @@ different depths at one place, and their levels can differ. A map can show only 
 
 ## Spatial
 
-The third step sets how the map is filled in between the wells. You can leave the settings as they are and click **Next**.
+The third step sets how the map is filled in between the wells.
 
 ![The Spatial step, with Kriging chosen](../../static/images/aquiferx/map-wizard-spatial.webp)
 
