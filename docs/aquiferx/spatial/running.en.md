@@ -22,12 +22,14 @@ Then click **Spatial Analysis**, the button shown here, at the top right of the 
 
 <div style="clear: both"></div>
 
-The maps are saved in the aquifer, so its region has to be in My Data. In a Sample Data region, the button offers **Copy to My Data**,
-which copies the region and opens the copy (see [Sample Data and My Data](../start/my-data.md#sample-data)). Open the aquifer in the
-copy and click **Spatial Analysis** again. Some Sample Data aquifers, such as the one above, come with maps already made, which you can
-open without copying (see [Viewing the Maps](maps.md)).
+Sample Data can't be changed, so to map one of its aquifers, you first copy its region to My Data. Click **Spatial Analysis** as usual, and
+the app offers to make the copy. Click **Copy to My Data**. When the copy opens, open the aquifer in it and click **Spatial Analysis**
+again (see [Sample Data and My Data](../start/my-data.md#sample-data)).
 
-The button opens a wizard, **Build Spatial Raster**, with up to four steps:
+If you only want to look at some maps, you don't need a copy. Some Sample Data aquifers, including the one above, already have a set (see
+[Viewing the Maps](maps.md)).
+
+In My Data, the button opens a wizard, **Build Spatial Raster**, with up to four steps:
 
 1. **Temporal** sets the dates of the maps, which wells go on them, and how each well's value on a map date is found.
 2. **Nested Wells** keeps one well at each place where two or more are less than 20 m apart. It appears only when there are such places.

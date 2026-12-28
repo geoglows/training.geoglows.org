@@ -2,11 +2,12 @@
 
 This page shows how to fill the gaps in the water level records of an aquifer's wells, and what each setting does.
 
-To start, open the aquifer with water table elevation as the data type, and click **Impute Gaps** at the top right of the
-map. It fills the wells of that one aquifer and saves the result in the aquifer, so the region has to be in My Data. In a Sample Data region, the button says that Sample
-Data can't be changed and offers **Copy to My Data**, which copies the region and opens the copy (see
-[Sample Data and My Data](../start/my-data.md#sample-data)). Then open the aquifer in the copy and click **Impute Gaps**
-again.
+To start, open an aquifer in My Data with water table elevation as the data type, and click **Impute Gaps** at the top right of the map.
+It fills the wells of that one aquifer and saves the result with it.
+
+Sample Data can't be changed, so to fill the wells of one of its aquifers, you first copy its region to My Data. Click **Impute Gaps** as
+usual, and the app offers to make the copy. Click **Copy to My Data**. When the copy opens, open the aquifer in it and click
+**Impute Gaps** again (see [Sample Data and My Data](../start/my-data.md#sample-data)).
 
 The wizard, **Impute WTE Gaps**, has two steps: **Wells & Options** and **Title & Run**. Everything runs in your browser, so it doesn't
 need an internet connection.
