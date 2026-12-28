@@ -56,8 +56,9 @@ about the value at the other.
 
 **Range** sets how far the curve reaches. With a longer range, the likeness between places fades more slowly. **Auto (1/3 diagonal)** takes
 a third of the diagonal of the rectangle around the wells. At Escalante the diagonal is 58 km, so the range is 19 km, as in the figure.
-**Custom (meters)** takes a distance you type, and **Percentage** takes a share of the diagonal. The app doesn't fit the range to the data,
-so if you have worked one out yourself, type it in. The same curve is used for every map in the set.
+**Custom (meters)** takes a distance you type, and **Percentage** takes a share of the diagonal. With the exponential model, you can
+usually leave the range on Auto, because it has little effect. At Escalante, halving or doubling it changes most of each map by less than
+1 ft. The same curve is used for every map in the set.
 
 The equation of the curve is:
 
