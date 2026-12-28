@@ -94,21 +94,20 @@ using a well for some years beyond its record. Before its first reading, the map
 they use the last one. For water levels it starts checked, at 10 years. You can change the number of
 years or uncheck the box. When it is unchecked, a well is used only for maps from its first reading to its last.
 
-In the example below, well B sits in a low spot in the water table, and it was last read in 1996. With the hold, the map for 1997 still
-uses well B's 1996 reading, and the low spot stays on the map. Without the hold, well B is left out. The app draws the 1997 water table
-straight from well A to well C, and the low spot disappears. The water table seems to have risen there, when all that happened is that
-nobody read well B.
+We use a 10-year hold because our tests showed that it makes the maps more accurate. We took 4,596 wells in 50 aquifers, hid up to 10 years
+of readings at the start or end of each well's record, and made maps with and without the hold. The maps with the hold were closer to the
+hidden readings about seven times in ten, and they were still ahead near the end of the 10 years. The tests used only water levels, so for
+water quality the hold starts unchecked.
+
+The example below shows why the hold helps. Well B sits in a low spot in the water table, and it was last read in 1996. With the hold, the
+map for 1997 still uses that reading, and the low spot stays on the map. Without the hold, well B is left out, and the app draws the water
+table straight from well A to well C. The low spot disappears, and the water table seems to have risen there. Well B's last reading is a
+better guide to the water level at that spot than the wells around it.
 
 ![Two cross sections of the 1997 map: with the hold, the water table dips to well B's 1996 reading, and without it, the water table runs straight from well A to well C, a false rise](../../static/images/aquiferx/gap-map.png)
 
-The hold delays this problem but doesn't remove it. After 10 years, well B leaves the maps and the same false rise appears. You can set a
-longer hold, but the older a reading is, the less it says about the water level on the map's date.
-
-The 10 years come from a test on 4,596 wells in 50 aquifers. We hid up to 10 years of readings at the start or end of each well's record,
-made maps with and without the hold, and compared them with the hidden readings. The maps with the hold were closer about seven times in
-ten, even near the end of the 10 years. We didn't test longer holds.
-
-The test used only water levels, so for water quality the hold starts unchecked.
+When the 10 years are over, well B leaves the maps, and a false rise like this one can appear then. You can set a longer hold, but we
+haven't tested more than 10 years.
 
 ### Value at each date
 
