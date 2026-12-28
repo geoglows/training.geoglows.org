@@ -41,10 +41,10 @@ has to match the value at every well.
 ### The variogram
 
 The variogram says how different the values at two places are likely to be, given the distance between them. The figure draws it as a
-curve. At zero distance the two places are the same, so the curve starts at 0. It rises as the distance grows, up to a level called the
+curve for Escalante. At zero distance the two places are the same, so the curve starts at 0. It rises as the distance grows, up to a level called the
 sill. Where it reaches the sill, the value at one place says nothing about the value at the other.
 
-![Three curves that rise from 0 to the sill as the distance between two places grows: exponential, spherical and Gaussian, with the range at 19 km](../../static/images/aquiferx/kriging-models.png)
+![Three curves that rise from 0 to the sill as the distance between two places grows: exponential, spherical and Gaussian, with the range at 19 km and the sill at 1,717 square feet](../../static/images/aquiferx/kriging-models.png)
 
 **Variogram Model** sets the shape of the curve:
 
@@ -70,7 +70,7 @@ $$
 \gamma(h) = \sigma^2\, g(h / a)
 $$
 
-Here *σ*² is the sill, *a* is the range, and *g* is the shape drawn in the figure:
+Here *σ*² is the sill, *a* is the range, and *g* is the shape of the curve, which goes from 0 to 1:
 
 | Variogram Model | *g*(*q*), where *q* = *h* / *a* |
 |---|---|
@@ -78,7 +78,7 @@ Here *σ*² is the sill, *a* is the range, and *g* is the shape drawn in the fig
 | Spherical | 1.5 *q* − 0.5 *q*<sup>3</sup> for *q* < 1, and 1 beyond the range |
 | Gaussian | 1 − e<sup>−*q*²</sup> |
 
-The app sets the sill to the variance of the wells' mean values. The sill has no effect on the map, because the weights depend only on the
+The app sets the sill to the variance of the wells' mean values, 1,717 ft² at Escalante. The sill has no effect on the map, because the weights depend only on the
 shape of the curve.
 
 ### The weights

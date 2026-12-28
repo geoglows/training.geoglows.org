@@ -3,8 +3,8 @@
     python3 kriging.py
 
 Uses the app's models with its default settings, written as variograms (services/kriging.ts has them as covariances, which give the same
-weights), and the range it takes for Escalante Valley-Beryl-Enterprise, 19.4 km. The wells of the second figure are made up. Uses the
-helpers of diagrams.py; needs numpy.
+weights), and the range and sill it takes for Escalante Valley-Beryl-Enterprise, 19.4 km and 1,717 square feet. The wells of the second
+figure are made up. Uses the helpers of diagrams.py; needs numpy.
 
   kriging-models.png    the exponential, spherical and Gaussian curves against distance
   kriging-weights.png   four wells around one cell, and the weight of each
@@ -14,6 +14,7 @@ import numpy as np
 from diagrams import C, line, path, save, svg_doc, text
 
 RANGE = 19.4                      # km
+SILL = 1717                       # square feet, the variance of the mean values of the 209 wells of the sample maps
 NUGGET = 1e-4                     # of the sill, the trace the app keeps without a nugget
 MODELS = {'Exponential': ('blue', lambda q: 1 - np.exp(-q)),
           'Spherical': ('orange', lambda q: np.where(q < 1, 1.5 * q - .5 * q ** 3, 1)),
@@ -26,12 +27,13 @@ def models():
     X = lambda d: x0 + np.asarray(d) / 60 * (x1 - x0)
     Y = lambda r: y1 - np.asarray(r) * (y1 - y0)
     b = []
-    for r in (0, .25, .5, .75, 1):
-        b += [line(x0, Y(r), x1, Y(r), 'lightgray' if r else 'gray', 1.2), text(x0 - 10, Y(r) + 5, f'{r:g}', size=13, anchor='end', fill='gray')]
+    for v in (0, 500, 1000, 1500):
+        y = float(Y(v / SILL))
+        b += [line(x0, y, x1, y, 'lightgray' if v else 'gray', 1.2), text(x0 - 10, y + 5, f'{v:,}', size=13, anchor='end', fill='gray')]
     for d in range(0, 61, 10):
         b += [line(X(d), y1, X(d), y1 + 6, 'gray', 1.2), text(X(d), y1 + 24, d, size=13, anchor='middle', fill='gray')]
     b += [line(X(RANGE), y0 - 8, X(RANGE), y1, 'darkgray', 1.5, '6 5'), text(X(RANGE), y0 - 16, 'Range, 19 km', size=14, anchor='middle', weight='bold', fill='navy')]
-    b += [line(x0, Y(1), x1, Y(1), 'darkgray', 1.5, '6 5'), text(x1, y0 - 12, 'Sill', size=14, anchor='end', weight='bold', fill='navy')]
+    b += [line(x0, Y(1), x1, Y(1), 'darkgray', 1.5, '6 5'), text(x1, y0 - 12, f'Sill, {SILL:,} ft²', size=14, anchor='end', weight='bold', fill='navy')]
     d = np.linspace(0, 60, 400)
     for col, f in MODELS.values():
         b.append(path('M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in zip(X(d), Y(f(d / RANGE)))), col, 3.2))
@@ -39,7 +41,7 @@ def models():
         x, y = float(X(lx)), float(Y(ly))
         b += [line(x, y - 5, x + 22, y - 5, MODELS[name][0], 3.2), text(x + 30, y, name, size=15, weight='bold')]
     b.append(text((x0 + x1) / 2, H - 12, 'Distance between two places (km)', size=14, anchor='middle'))
-    b.append(f'<g transform="rotate(-90 26 {(y0 + y1) / 2:.0f})">' + text(26, (y0 + y1) / 2, 'How different they are', size=14, anchor='middle') + '</g>')
+    b.append(f'<g transform="rotate(-90 26 {(y0 + y1) / 2:.0f})">' + text(24, (y0 + y1) / 2, 'Variogram, γ (ft²)', size=14, anchor='middle') + '</g>')
     save('kriging-models', svg_doc(W, H, '\n'.join(b), 'The exponential, spherical and Gaussian variogram models with a range of 19 km'))
 
 
