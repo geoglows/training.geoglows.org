@@ -124,25 +124,16 @@ others out of the maps. The step appears only when some of the wells used are le
 
 ![The Nested Wells step for Escalante, with four places and two wells at each](../../static/images/aquiferx/map-wizard-nested.webp)
 
-Escalante has four of these places, with two wells at each. The list shows them with the kept well selected. For each well it gives the
-depth, the number of readings in the maps' period, the years of its record, and how far its readings typically are from those of nearby
-wells.
+Escalante has four of these places, with two wells at each. The app has already selected the well to keep at each one, and the line above
+the wells says why. To keep the other well, click it.
 
-**Keep at each place** sets how the app chooses. It starts on **Agrees best with nearby wells**, which keeps the well whose readings are
-closest to those of the wells around it. The app compares each reading with up to six wells within 8 km that were read within 45 days of
-it, and gives the nearer ones more weight.
+The buttons under **Keep at each place** change how the app chooses:
 
-This rule passes over a well if its record covers less than half as much of the maps' period as the longest one at the place, because it would
-leave the place empty on most of the maps. That is what happened at Place 1. The first well agrees better with its neighbors, but it was
-read only from 1952 to 1962, so the app kept the second, which was read from 1976 on.
-
-The other buttons keep the well with the longest record, the most readings, the least depth or the greatest depth. When the app can't
-decide, it keeps the well with the most readings. This happens when two wells tie, when you
-choose by depth and one of the wells has no [depth](../data/wells.md#well-depth), or when too few nearby wells were read at the same
-times to compare. You can also choose for yourself: click a well in the list to keep it.
-
-**Wells closer than** sets how close wells must be to count as one place. It starts at 20 m. **Download the list (CSV)** saves the list,
-with the reason each well was kept or left out.
+- **Agrees best with nearby wells**, the default, keeps the well whose readings are closest to those of the wells around it. It skips a
+  well with a much shorter record than the other. At Place 1, the first well was read only from 1952 to 1962, so the app kept the second,
+  which has been read since 1976.
+- **Longest record** and **Most readings** keep the well with the most data.
+- **Shallowest well** and **Deepest well** go by the [depth](../data/wells.md#well-depth) of the wells.
 
 To map wells at different depths separately, make each depth its own aquifer (see
 [Regions and Aquifers](../data/regions-aquifers.md#aquifers-at-different-depths)).
