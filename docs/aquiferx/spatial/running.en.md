@@ -92,7 +92,7 @@ the wells left out.
 Few wells were read over the whole period of the maps. The next setting, **Hold each well's first and last readings for up to**, keeps
 using a well for some years beyond its record. Before its first reading, the maps use that first reading, and after its last reading,
 they use the last one. For water levels it starts checked, at 10 years. You can change the number of
-years, or uncheck it, and then a well is used only for maps from its first reading to its last.
+years or uncheck the box. When it is unchecked, a well is used only for maps from its first reading to its last.
 
 The hold is there because when a well leaves the maps, the water table can seem to rise or fall when it hasn't. In the example below, well B sits in a low spot in
 the water table. It was last read in 1996, so with a 10-year hold it is on the 2006 map but not on the 2007 map. Without well B, the app
