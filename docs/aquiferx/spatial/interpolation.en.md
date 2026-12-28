@@ -142,16 +142,16 @@ seven regions: Utah, Oregon and Arizona, and four others in the Caribbean, the M
 for January 1 of each year from the wells with at least 5 readings over at least 5 years, with their first and last readings held for up to
 10 years. On each of the 3,207 maps with at least 10 wells, it left out each well in turn, made the map from the rest, and compared the map
 with the value at the missing well (Dubrule, 1983). The table gives the error of each setting (RMSE, median over the aquifers), compared
-with the default:
+with the default, and the number of aquifers where it was more accurate:
 
-| Setting | Error compared with the default |
-|---|:-:|
-| Exponential without nugget (the default) | 1.00 |
-| Exponential with nugget | 1.01 |
-| Spherical without nugget | 1.02 |
-| Spherical with nugget | 1.02 |
-| Gaussian with nugget | 1.03 |
-| Gaussian without nugget | 1.53 |
+| Setting | Error compared with the default | More accurate than the default in |
+|---|:-:|:-:|
+| Exponential without nugget (the default) | 1.00 | – |
+| Exponential with nugget | 1.01 | 18 of 46 aquifers |
+| Spherical without nugget | 1.02 | 11 |
+| Spherical with nugget | 1.02 | 17 |
+| Gaussian with nugget | 1.03 | 22 |
+| Gaussian without nugget | 1.53 | 3 |
 
 Exponential without a nugget had the lowest error, though the first five settings are within 3% of each other. Only Gaussian without a
 nugget did much worse.
