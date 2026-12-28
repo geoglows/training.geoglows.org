@@ -721,6 +721,12 @@ if (want('wizardsteps')) {
   await clickButton('Next'); await sleep(1500);
   await page.mouse.move(5, 5); await sleep(400);
   await shot('map-wizard-spatial', await rect('div.fixed.inset-0 > div', 16));
+  // Only the options of each method, for Interpolation Methods
+  const options = 'div.fixed.inset-0 div.bg-slate-50.rounded-lg.border.p-4';
+  await shot('map-wizard-kriging', await rect(options, 8));
+  await clickButton('IDW (Inverse Distance)'); await sleep(800); await page.mouse.move(5, 5); await sleep(400);
+  await shot('map-wizard-idw', await rect(options, 8));
+  await clickButton('Kriging'); await sleep(800);
   await clickButton('Next'); await sleep(1500);
   // Utah already has a set called kriging, so type a title of its own over the suggested one
   const title = await page.$('div.fixed.inset-0 input[type=text]');

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="330" viewBox="0 0 940 330">
+<title>The kriging weights of four wells at one cell</title>
+<rect width="940" height="330" fill="white"/>
+<circle cx="440" cy="165" r="135" fill="#f7fafc" stroke="#718096" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="440.0" y="54.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" font-style="italic" text-anchor="middle" fill="#718096">5 km from the cell</text>
+<line x1="440.0" y1="165.0" x2="575.0" y2="165.0" stroke="#2b6cb0" stroke-width="6.527387622222072" stroke-linecap="round" opacity="0.55"/>
+<line x1="440.0" y1="165.0" x2="306.7" y2="143.9" stroke="#2b6cb0" stroke-width="3.6669577949657244" stroke-linecap="round" opacity="0.55"/>
+<line x1="440.0" y1="165.0" x2="306.7" y2="186.1" stroke="#2b6cb0" stroke-width="3.671260361443084" stroke-linecap="round" opacity="0.55"/>
+<rect x="431" y="156" width="18" height="18" fill="#dd6b20" stroke="white" stroke-width="2"/>
+<text x="440.0" y="197.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f3a5f">the cell</text>
+<circle cx="575.0" cy="165.0" r="8" fill="#2b6cb0" stroke="white" stroke-width="2"/>
+<circle cx="306.7" cy="143.9" r="8" fill="#2b6cb0" stroke="white" stroke-width="2"/>
+<circle cx="306.7" cy="186.1" r="8" fill="#2b6cb0" stroke="white" stroke-width="2"/>
+<circle cx="710.0" cy="138.0" r="8" fill="#2b6cb0" stroke="white" stroke-width="2"/>
+<text x="590.0" y="170.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#1f3a5f">A: 47%</text>
+<text x="291.7" y="144.9" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="#1f3a5f">B: 26%</text>
+<text x="291.7" y="195.1" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="#1f3a5f">C: 26%</text>
+<text x="725.0" y="143.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#1f3a5f">D: 1%</text>
+<text x="291.7" y="117.9" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" font-style="italic" text-anchor="end" fill="#4a5568">side by side, so they share</text>
+<text x="702.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" font-style="italic" text-anchor="start" fill="#4a5568">behind A, so it adds little</text>
+</svg>

@@ -31,65 +31,100 @@ covariance. It applies the model to two kinds of distance:
 The app uses ordinary kriging, the most common kind. It assumes that the values vary around a mean that is the same across the whole
 aquifer, but it doesn't need to know what that mean is.
 
+These are the options for kriging in the Spatial step, with their defaults:
+
+![The Kriging Options box: Variogram Model is Exponential, Enable nugget is unchecked, and Range is Auto](../../static/images/aquiferx/map-wizard-kriging.webp)
+
+**Variogram Model** and **Range** set the covariance, which the app uses to work out the weights. **Enable nugget** sets whether the map
+has to match the value at every well.
+
 ### The covariance
 
-The covariance sets how alike two values are at a distance *h* apart:
+The covariance says how alike two places are, given the distance between them. The figure draws it as a curve. At zero distance the two
+places are the same, so the curve starts at 1. It falls as the distance grows. Where it reaches 0, the value at one place says nothing
+about the value at the other.
+
+![Three curves that fall from 1 as the distance between two places grows: exponential, spherical and Gaussian, with the range at 19 km](../../static/images/aquiferx/kriging-models.png)
+
+**Variogram Model** sets the shape of the curve:
+
+- **Exponential**, the default, falls quickly at first and then levels off. Even distant places stay a little alike.
+- **Spherical** falls faster and reaches zero at the range. Places farther apart than the range have nothing in common.
+- **Gaussian** hardly falls at first, so wells near each other are expected to have almost the same value. The maps are smooth, but where
+  neighboring wells do differ, the map can swing far above or below them. At Escalante, the Gaussian map for March 1, 1941 rises more
+  than 500 ft above the highest value at a well. The exponential map stays within the values at the wells.
+
+**Range** sets how far the curve reaches. With a longer range, the likeness between places fades more slowly. **Auto (1/3 diagonal)** takes
+a third of the diagonal of the rectangle around the wells. At Escalante the diagonal is 58 km, so the range is 19 km, as in the figure.
+**Custom (meters)** takes a distance you type, and **Percentage** takes a share of the diagonal. The app doesn't fit the range to the data,
+so if you have worked one out yourself, type it in. The same curve is used for every map in the set.
+
+The equation of the curve is:
 
 $$
-C(0) = \sigma^2, \qquad C(h) = (\sigma^2 - c_0)\, \rho(h / a) \quad \text{for } h > 0
+C(h) = \sigma^2\, \rho(h / a)
 $$
 
-Here *σ*² is the sill, *c*<sub>0</sub> the nugget, *a* the range, and *ρ* the correlation chosen by **Variogram Model**:
+Here *h* is the distance, *a* is the range, and *ρ* is the shape drawn in the figure:
 
-| Model | *ρ*(*q*), *q* = *h* / *a* |
+| Variogram Model | *ρ*(*q*), where *q* = *h* / *a* |
 |---|---|
 | Exponential | e<sup>−*q*</sup> |
 | Spherical | 1 − 1.5 *q* + 0.5 *q*<sup>3</sup> for *q* < 1, and 0 beyond the range |
 | Gaussian | e<sup>−*q*²</sup> |
 
-At the range, the exponential and Gaussian correlations have fallen to 0.37, and the spherical one to zero. So under the spherical model,
-wells farther apart than the range are unrelated. Near zero distance, the exponential correlation falls steeply and the Gaussian one
-hardly falls at all. That makes Gaussian maps smooth, and sensitive to wells close together. A variogram, half the mean square difference
-between values *h* apart, is the same model written the other way: *γ*(*h*) = *σ*² − *C*(*h*).
-
-The app sets the three parameters from the wells, without fitting them to the data:
-
-- **Sill**: the variance of the wells' mean values, with each well's mean taken over the map dates on which it has a value.
-- **Range**: with **Auto (1/3 diagonal)**, a third of the diagonal of the rectangle around the wells. With **Custom (meters)**, the
-  distance you give. With **Percentage**, that share of the diagonal. Escalante Valley-Beryl-Enterprise's 209 mapped wells fill a
-  rectangle 58 km across its diagonal, so the range is 19 km. The median distance from a well there to its nearest neighbor is 0.8 km.
-- **Nugget**: with **Enable nugget**, 5% of the sill. Without it, 0.01% of the sill (at least 0.001), a trace that keeps the equations
-  solvable.
-
-Distances are measured along the earth's surface, in meters. One covariance is used for every map in the run. Because the nugget is a
-fixed share of the sill, the sill drops out of the weights below. So the maps depend only on the model, the range, and whether the
-nugget is on.
+The sill, *σ*², is the covariance at zero distance. The app sets it to the variance of the wells' mean values. It has no effect on the map,
+because the weights depend only on the shape of the curve. A variogram, which gives the option its name, is the same curve turned upside
+down: *γ*(*h*) = *σ*² − *C*(*h*). It says how different two places are, so it rises with distance.
 
 ### The weights
 
-At each cell *x*<sub>0</sub>, the weights *λ*<sub>i</sub> of the *n* wells solve:
+The app uses the covariance to work out how much each well counts at each cell. The figure shows the result for one cell and four made-up
+wells, with the exponential model and a range of 19 km:
+
+![A cell with well A 5 km to the east, wells B and C side by side 5 km to the west, and well D behind A, with the weight of each](../../static/images/aquiferx/kriging-weights.png)
+
+Wells A, B and C are all 5 km from the cell. B and C are side by side, so they share their weight, and together they count about as much as
+A alone. D is farther away, behind A. It gets only 1%, because A already tells us most of what D could.
+
+To find the weights, the app solves a set of equations, one for each of the *n* wells and one that makes the weights add up to 1:
 
 $$
 \sum_{j=1}^{n} \lambda_j\, C(x_i - x_j) + \mu = C(x_i - x_0), \quad i = 1, \dots, n, \qquad \sum_{j=1}^{n} \lambda_j = 1
 $$
 
-Here *μ* is a Lagrange multiplier that makes the weights add up to one. The cell's value is then:
+Here *λ*<sub>j</sub> is the weight of well *j*. The covariances on the left, *C*(*x*<sub>i</sub> − *x*<sub>j</sub>), are between one well
+and another, and they make wells close together share their weight. The covariances on the right, *C*(*x*<sub>i</sub> − *x*<sub>0</sub>),
+are between each well and the cell *x*<sub>0</sub>, and they give nearer wells more weight. The extra unknown, *μ*, is a Lagrange
+multiplier, needed because there is one more equation than there are weights.
+
+The cell's value is then the weighted average of the values at the wells, *z*<sub>i</sub>:
 
 $$
 \hat z(x_0) = \sum_{i=1}^{n} \lambda_i z_i
 $$
 
-The matrix on the left depends only on the wells, so it is factored once per map, and each cell then costs one back-substitution. Every
-well takes part at every cell.
-
-A well behind a nearer one gets little weight, or a small negative one. Negative weights let the map rise a little above the highest well
-or fall a little below the lowest. Away from the wells, the map flattens toward a weighted mean of all of them.
+The app does this for every cell, with all the wells on the map. Most of the weight goes to the few wells nearest the cell. A well behind a
+nearer one can get a negative weight, which lets the map rise above the highest well or fall below the lowest. With the exponential model,
+these negative weights are small. Far from all the wells, the map levels off toward a weighted mean of them.
 
 ### The nugget
 
-The nugget is the gap between *C*(0) and the covariance just beyond zero distance. It says how much two readings at almost the same
-place can differ, because of measuring error or conditions too local to map. Without a nugget, the map passes through the wells: the
-value at a well's location is the well's value. With a nugget, the map smooths across the wells and can miss each one by several feet.
+With the default settings, the map passes through the wells: at each well, it has the well's value. But two wells close together can have
+different values, because of measuring error or conditions too local to map, and the map then has a sharp step between them.
+
+**Enable nugget** smooths over such differences. The nugget, *c*<sub>0</sub>, is a small drop in the covariance as soon as two places are
+apart, however close they are:
+
+$$
+C(0) = \sigma^2, \qquad C(h) = (\sigma^2 - c_0)\, \rho(h / a) \quad \text{for } h > 0
+$$
+
+Wells close together are then no longer expected to agree exactly, and the map runs between their values. The app sets the nugget to 5% of
+the sill. With it, the map of Escalante for March 1, 1941 misses half of the wells by more than 1.4 ft, and one of them by 24 ft.
+
+When the box is unchecked, the app still uses a trace of a nugget, 0.01% of the sill, to keep the equations solvable. It is too small to
+see on the map.
 
 ### Why exponential without a nugget
 
@@ -116,8 +151,12 @@ wells disagree by more than the map should show, for example where wells of slig
 
 ## Inverse distance weighting
 
-IDW takes each cell's value as a weighted average of the wells, with nearer wells weighted more. The app uses Shepard's method with the
-weights of Franke and Nielson (1980):
+IDW takes each cell's value as a weighted average of the wells, with nearer wells weighted more. These are its options in the Spatial step,
+with their defaults:
+
+![The IDW Options box: Exponent is 2, Nodal Function is Classic, and Neighbors is All Wells](../../static/images/aquiferx/map-wizard-idw.webp)
+
+The app uses Shepard's method with the weights of Franke and Nielson (1980):
 
 $$
 \hat z(x) = \frac{\sum_i w_i\, Q_i(x)}{\sum_i w_i}, \qquad w_i = \left( \frac{R - h_i}{R\, h_i} \right)^{p}
