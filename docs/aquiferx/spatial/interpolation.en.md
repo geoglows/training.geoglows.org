@@ -28,8 +28,8 @@ variogram. It applies the model to two kinds of distance:
 - **From each well to the others.** Wells close together tell us nearly the same thing, so they share their weight. Ten wells side by side
   to the west of a cell count about as much as a single well the same distance to the east.
 
-The app uses ordinary kriging, the most common kind. It assumes that the values vary around a mean that is the same across the whole
-aquifer, but it doesn't need to know what that mean is.
+The app uses ordinary kriging, the most common kind (Isaaks and Srivastava, 1989). It assumes that the values vary around a mean that is the
+same across the whole aquifer, but it doesn't need to know what that mean is.
 
 These are the options for kriging in the Spatial step, with their defaults:
 
@@ -40,28 +40,28 @@ has to match the value at every well.
 
 ### The variogram
 
-The variogram says how different the values at two places are likely to be, given the distance between them. The figure draws it as a
-curve for Escalante. At zero distance the two places are the same, so the curve starts at 0. It rises as the distance grows, up to a level called the
-sill. Where it reaches the sill, the value at one place says nothing about the value at the other.
+The variogram says how different the values at two places are likely to be, given the distance between them. The figure draws it as a curve
+for Escalante. At zero distance the two places are the same, so the curve starts at 0. It rises as the distance grows, up to a level called
+the sill. Where it reaches the sill, the value at one place says nothing about the value at the other.
 
 ![Three curves that rise from 0 to the sill as the distance between two places grows: exponential, spherical and Gaussian, with the range at 19 km and the sill at 1,717 square feet](../../static/images/aquiferx/kriging-models.png)
 
 **Variogram Model** sets the shape of the curve:
 
-- **Exponential**, the default, rises quickly at first and then more and more slowly. Even distant places stay a little alike. It was the
-  most accurate in our tests (see [Why exponential without a nugget](#why-exponential-without-a-nugget)).
+- **Exponential**, the default, rises quickly at first and then more and more slowly. Even distant places stay a little alike. It was a
+  little more accurate than the others in our tests (see [Why exponential without a nugget](#why-exponential-without-a-nugget)).
 - **Spherical** rises faster and reaches the sill at the range. Places farther apart than the range have nothing in common.
 - **Gaussian** hardly rises at first, so wells near each other are expected to have almost the same value. This makes the smoothest maps,
   but they can be far off in parts of the aquifer with no wells nearby.
 
 **Range** sets how quickly the curve rises. With a longer range, it rises more slowly, so distant places stay more alike. **Auto (1/3
-diagonal)** takes a third of the diagonal of the rectangle around the wells. At Escalante the diagonal is 58 km, so the range is 19 km, as in the figure.
-**Custom (meters)** takes a distance you type, and **Percentage** takes a share of the diagonal. The same curve is used for every map in
-the set.
+diagonal)** takes a third of the diagonal of the rectangle around the wells. At Escalante the diagonal is 58 km, so the range is 19 km, as
+in the figure. **Custom (meters)** takes a distance you type, and **Percentage** takes a share of the diagonal. The same curve is used for
+every map in the set.
 
-Auto is a good place to start with any of the models. With exponential, the range has little effect: at Escalante, halving or doubling it
-typically changes a map by about 0.2 ft. The effect is larger with spherical, 1 to 2 ft, and with Gaussian, 4 to 5 ft. With all three,
-halving the range made the maps less accurate.
+With exponential, leave the range on Auto. In our tests, halving or doubling it made almost no difference to the accuracy of the maps. With
+spherical and Gaussian the range matters more, and a longer one was usually more accurate than Auto, most of all with Gaussian. To double
+the range, choose Percentage and type 67.
 
 The variogram *γ*(*h*) is half the average squared difference between the values at two places a distance *h* apart. The equation of the
 curve is:
@@ -78,8 +78,8 @@ Here *σ*² is the sill, *a* is the range, and *g* is the shape of the curve, wh
 | Spherical | 1.5 *q* − 0.5 *q*<sup>3</sup> for *q* < 1, and 1 beyond the range |
 | Gaussian | 1 − e<sup>−*q*²</sup> |
 
-The app sets the sill to the variance of the wells' mean values, 1,717 ft² at Escalante. The sill has no effect on the map, because the weights depend only on the
-shape of the curve.
+The app sets the sill to the variance of the wells' mean values, 1,717 ft² at Escalante. The sill has no effect on the map, because the
+weights depend only on the shape of the curve.
 
 ### The weights
 
@@ -114,8 +114,8 @@ these negative weights are small. Far from all the wells, the map levels off tow
 
 ### The nugget
 
-With the default settings, the map passes through the wells: at each well, it has the well's value. But two wells close together can have
-different values, because of measuring error or conditions too local to map, and the map then has a sharp step between them.
+With the default settings, kriging gives each well's own value at the exact location of the well. But two wells close together can have
+different values, because of measuring error or conditions too local to map, and the map then changes sharply between them.
 
 **Enable nugget** smooths over such differences. The nugget, *c*<sub>0</sub>, is a small jump in the variogram as soon as two places are
 apart, however close they are:
@@ -125,19 +125,21 @@ $$
 $$
 
 Wells close together are then no longer expected to agree exactly, and the map runs between their values. The app sets the nugget to 5% of
-the sill. With it, the map of Escalante for March 1, 1941 misses half of the wells by more than 1.4 ft, and one of them by 24 ft.
+the sill. With it, kriging no longer gives each well's own value. For March 1, 1941 at Escalante, it is off by more than 1.4 ft at half of
+the wells, and by 24 ft at one.
 
 When the box is unchecked, the app still uses a trace of a nugget, 0.01% of the sill, to keep the equations solvable. It is too small to
-see on the map.
+see on the map. The cell around a well can still differ from the well, because each cell shows the value at its center. At Escalante the
+difference is typically about 1 ft.
 
 ### Why exponential without a nugget
 
-The default comes from a leave-one-out test of the six combinations of model and nugget, with the range on Auto. The test used 45
-aquifers in seven regions: Utah, Oregon and Arizona, and four others in the Caribbean, the Middle East and West Africa. For each aquifer
-it made maps from the measurements on January 1 of each year, with the wells that have at least 5 readings over at least 5 years, 2,201
-maps in all. On each map with at least 10 wells, it left out each well in turn, made the map from the rest, and read the map at the
-missing well (Dubrule, 1983). The table gives the RMSE over all the wells left out, as a share of the RMSE of the Gaussian model with a
-nugget, which was the app's default before:
+The default comes from a leave-one-out test of the six combinations of model and nugget, with the range on Auto. The test used 45 aquifers
+in seven regions: Utah, Oregon and Arizona, and four others in the Caribbean, the Middle East and West Africa. For each aquifer it made maps
+from the measurements on January 1 of each year, with the wells that have at least 5 readings over at least 5 years, 2,201 maps in all. On
+each map with at least 10 wells, it left out each well in turn, made the map from the rest, and read the map at the missing well (Dubrule,
+1983). The wells' first and last readings were not held beyond their records. The table gives the RMSE over all the wells left out, as a
+share of the RMSE of the Gaussian model with a nugget, which was the app's default before:
 
 | Setting | RMSE against Gaussian with nugget, median over the aquifers |
 |---|--:|
@@ -148,7 +150,8 @@ nugget, which was the app's default before:
 | Gaussian without nugget | 1.42 |
 
 Exponential, with or without the nugget, came closer to the wells left out than the old default in 60 to 62% of the aquifers. The old
-default came out best in 16 of the 45. At the wells themselves, in the aquifers measured in feet, the maps missed by a median of 0.01 ft
+default came out best in 16 of the 45. With readings held for 10 years, as the app now does for water levels, the lead of exponential over
+the old default is smaller, about 3%. At the wells themselves, in the aquifers measured in feet, the maps missed by a median of 0.01 ft
 without the nugget, 3.5 ft with it, and 11.9 ft for Gaussian with the nugget. Exponential without the nugget comes about as close to the
 wells left out as with it, and it keeps each map true to the readings, so it is the default. Turn the nugget on where readings at nearby
 wells disagree by more than the map should show, for example where wells of slightly different depths stand side by side.
@@ -194,7 +197,8 @@ The tests above did not cover IDW.
 Three steps are the same for both methods.
 
 - With **Log Interpolation**, the wells' values are replaced by their natural logarithms before interpolating, and each cell's result is
-  converted back with the exponential. A well with a value of zero or less is left out for that date.
+  converted back with the exponential. The box is disabled if any
+  reading is zero or below, because those have no logarithm.
 - **Truncate Low** and **Truncate High** then clip each cell to the values given.
 - Each value is rounded to three decimals and saved.
 
