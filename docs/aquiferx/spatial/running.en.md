@@ -47,7 +47,7 @@ app fills in a value for each setting, some of them from the aquifer's data. Thi
 
 The **Data Source** buttons at the top choose what the maps are made from. **Measurements** uses the wells' readings, and **Imputed Data**
 uses records whose gaps have been filled with Impute Gaps (see [Making Maps from Imputed Data](../imputation/maps.md)). The buttons appear
-only if the aquifer has filled records. Without them, the maps are made from the readings, as described on this page.
+only if the aquifer has filled records.
 
 ### The two charts
 
