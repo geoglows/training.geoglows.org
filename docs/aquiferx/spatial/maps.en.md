@@ -4,10 +4,12 @@ This page shows how to open a set of maps from Spatial Analysis, step through it
 
 ## Opening a set of maps
 
-Each run of Spatial Analysis is saved as one set of maps. It is listed in the tree under its aquifer, next to any gap-filling models, or
-under the region itself in a single-unit region. Its name is the data type's code and the title, such as `wte_kriging`. Pointing at it
-shows its first and last date, the interval, the resolution, the data type, and when it was made. Click it to open the maps, and click it
-again to close them. A dot marks the open set. When you open an aquifer again, the set that was last open in it opens again too.
+Each run of Spatial Analysis makes one set of maps, with a map for each date. The set is listed in the region tree under its aquifer, or
+under the region itself in a single-unit region. Its name is the code of the data type followed by the title you gave it, such as
+`wte_kriging`.
+
+Click the set in the tree to show its maps, and click it again to close them. To see which dates a set covers before you open it, hold the
+pointer over its name.
 
 Some aquifers in the Sample Data come with a set made with the defaults (exponential kriging without a nugget, the busiest month, the
 default years, and readings held up to 10 years). A set named `wte_kriging` was made from the measurements, and one named
