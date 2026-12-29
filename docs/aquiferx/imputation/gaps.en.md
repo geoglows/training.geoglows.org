@@ -1,20 +1,25 @@
 # Gaps in Well Records
 
 Few wells are read regularly for decades, and many go unread for years at a time. In Escalante Valley-Beryl-Enterprise, the example aquifer
-in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years.
+in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years. When a map falls inside one of these gaps, the level it uses for
+the well comes from readings taken years earlier and years later, and the real level may have been quite different.
 
-The maps in Part 4 take each well's water level from the PCHIP curve, the smooth curve through the well's readings (see
-[The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)). Across a gap of several years, the curve can't show what the
-water level did. **Impute Gaps** fills the long gaps from the readings of other wells in the aquifer, and you can then make the maps again
-from the filled records. It works only on water levels, not on water quality.
+**Impute Gaps** helps by looking at the rest of the aquifer. While one well wasn't being read, other wells usually were, and the water levels
+in an aquifer tend to rise and fall together. The app uses the readings from those other wells to estimate the level at the unread well for
+each month of the gap. When it has done this for all the wells, you can make the maps again from the filled records and see how much they
+change.
+
+Impute Gaps works only on water levels. It can't fill gaps in water quality data.
 
 ## What gaps do to the maps
 
-For every map, the app reads each well's level off its PCHIP curve on the date of the map. This causes one problem
-in the gaps and another at the ends of the record:
+The maps in Part 4 take each well's water level from the PCHIP curve, the smooth curve through the well's readings (see
+[The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)). Between two readings, the curve stays between their two
+levels, so it doesn't add highs or lows that nobody measured. That works well when a well is read every few months. The maps can be wrong in
+two places:
 
-- **In a long gap,** the curve runs smoothly from the last reading before the gap to the first reading after it. If there was a drought in
-  between, the maps miss it.
+- **In a long gap,** the water level may have gone well above or below the two readings. If it fell 20 ft in a drought and came back up before
+  the next reading, the curve doesn't show the fall, so the maps don't either.
 - **Before the first reading and after the last,** there is no curve. The app holds the first or last reading, using the same level for up to
   10 years, and then leaves the well off the maps.
 
@@ -25,9 +30,8 @@ falling:
 
 ## What Impute Gaps does
 
-**Impute Gaps** fills the gaps in a well's record from other wells in the same aquifer. While one well wasn't being read, others often
-were, and wells in the same aquifer tend to rise and fall together. For each well, the app finds the wells that follow it most closely,
-called its **neighbors**, and uses their readings to estimate the missing levels. The neighbors don't have to be close by. The method is
+For each well, the app finds the wells in the aquifer whose water levels have followed it most closely, called its **neighbors**. It then uses
+the neighbors' readings to estimate the missing levels. The neighbors don't have to be close by. The method is
 called **MC+LNN** (see [How MC+LNN Works](method.md)).
 
 This well in the Escalante Valley-Beryl-Enterprise aquifer wasn't read from 1961 to 1971:
