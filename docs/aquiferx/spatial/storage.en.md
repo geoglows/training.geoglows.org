@@ -24,9 +24,9 @@ Escalante, the water table fell by an average of 37.5 ft from 1941 to 1999, over
 ## The controls
 
 The most important control above the chart is **Storage Coeff.**, because every volume depends on it. If you double it, the volumes double
-too. It starts at 0.1 for every aquifer, so change it to a value that fits yours. The best place to find one is a published study of the
-aquifer, where it may be called the *specific yield*. In an unconfined aquifer, it is usually between 0.1 and 0.3. In a confined aquifer, it
-is 0.001 or less. That is smaller than the app accepts, so the volumes on the chart would be far too large.
+too. It starts at 0.1 for every aquifer, so type a value that fits yours. The best place to find one is a published study of the aquifer,
+where it may be called the *specific yield*. In an unconfined aquifer, it is usually between 0.1 and 0.3. In a confined aquifer, it is much
+smaller, 0.001 or less.
 
 The app uses one storage coefficient for the whole aquifer, and it goes back to 0.1 when you reload the page.
 
