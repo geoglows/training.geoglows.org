@@ -62,16 +62,18 @@ The results differ from one aquifer to another. Each run can make the same kind 
 
 ## Before the first reading and after the last
 
-Few wells were read over the whole period of your maps. For dates before a well's first reading, the maps in Part 4 use that first reading,
-going back up to 10 years. For dates after its last reading, they use the last one, for up to 10 years (see
-[Running a Spatial Analysis](../spatial/running.md#which-wells)).
+Impute Gaps also adds up to 10 years to each end of a well's record. Take a well that was read for the last time in December 1996. What
+Impute Gaps fills in for 1997 to 2006 depends on how many different months the well has readings in:
 
-Impute Gaps uses MC+LNN for as many of these years as it can. In our tests, that was a little more accurate than using the first or last
-reading, with a typical error 5 to 18% smaller. How many years it can fill depends on how many different months the well has readings in:
+- **60 months or more:** MC+LNN estimates all 10 years from the neighbors.
+- **12 to 59 months:** MC+LNN estimates 1997, and the app repeats the 1996 reading from 1998 to 2006.
+- **Fewer than 12 months:** the app repeats the 1996 reading for all 10 years.
 
-- **60 months or more:** MC+LNN fills up to 10 years.
-- **12 to 59 months:** MC+LNN fills one year, and the first or last reading is used for the other nine.
-- **Fewer than 12 months:** the first or last reading is used for all 10 years.
+The years before a well's first reading are filled in the same way, going back in time.
+
+Repeating the last reading is what the maps in Part 4 do at every well (see
+[Running a Spatial Analysis](../spatial/running.md#which-wells)). In our tests, MC+LNN was a little more accurate than that, with a typical
+error 5 to 18% smaller.
 
 ## Limits of the method
 
