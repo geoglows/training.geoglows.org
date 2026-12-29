@@ -15,9 +15,15 @@ When the water table falls, water drains from the ground it leaves behind. Most 
 drains takes up only a small part of the space. That part is the **storage coefficient**. If it is 0.1, a fall of 1 ft over one acre
 releases 0.1 acre-ft of water (or a fall of 1 m over 1 km² releases 0.1 million m³).
 
-The app compares each map with the one before it and multiplies the change in the water table by the area and the storage coefficient. At
-Escalante, the water table fell by an average of 37.5 ft from 1941 to 1999, over an area of 276,000 acres. With a storage coefficient of
-0.1, the loss is:
+![A block of ground 1 ft thick over 1 acre, and the 0.1 acre-ft of water that drains from it](../../static/images/aquiferx/storage-coefficient.png)
+
+To find the change in storage between two maps, the app works out the volume between the two water tables and multiplies it by the storage
+coefficient. The picture shows this volume at Escalante for 1941 and 1999, along a line across the aquifer:
+
+![The Escalante map of March 1941 with a line from A to A′, and the water tables of March 1941 and March 1999 along the line, with the volume between them filled in](../../static/images/aquiferx/storage-volume.png)
+
+Over the whole aquifer, the water table fell by an average of 37.5 ft from 1941 to 1999, over an area of 276,000 acres. With a storage
+coefficient of 0.1, the loss is:
 
 37.5 ft × 276,000 acres × 0.1 = about 1 million acre-ft
 

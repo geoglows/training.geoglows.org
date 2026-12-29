@@ -81,3 +81,10 @@ maps, from the app's formulas and default settings. Run it again if those or the
 ```
 python3 kriging.py      # kriging-models.png and kriging-weights.png
 ```
+
+`storage.py` draws the storage coefficient and the volume between two of the Escalante sample maps for Storage Change. Run it again if the
+sample maps change. It needs numpy, scipy and shapely.
+
+```
+python3 storage.py      # storage-coefficient.png and storage-volume.png
+```
