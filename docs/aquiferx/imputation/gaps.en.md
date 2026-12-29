@@ -6,9 +6,9 @@ the well comes from readings taken years earlier and years later, and the real l
 
 **Impute Gaps** helps by looking at the rest of the aquifer. While one well wasn't being read, other wells usually were, and the water levels
 in an aquifer tend to rise and fall together. The app uses the readings from those other wells to estimate the level at the unread well for
-each month of the gap. In tests on real wells, these estimates were usually closer to the true level in gaps of 6 months or more (see
-[How close the filled values come](#how-close-the-filled-values-come)). Once the gaps are filled, you can make the maps again from the filled
-records, and they should be more accurate, especially for the years when many wells weren't read.
+each month of the gap. In our tests, these estimates were usually closer to the real level than the ones in the Part 4 maps when the gap was 6
+months or longer (see [How close the filled values come](#how-close-the-filled-values-come)). Once the gaps are filled, you can make the maps
+again from the filled records, and they should be more accurate, especially for the years when many wells weren't read.
 
 Impute Gaps works only on water levels. It can't fill gaps in water quality data.
 
@@ -41,14 +41,6 @@ The PCHIP curve joins the last reading before the gap to the first one after it.
 down for the season, so the curve stays low for all five years. It is typically 12 ft off the hidden readings. The MC+LNN estimate rises and
 falls every year and declines slowly, as the hidden readings do, and it is typically less than 2 ft off.
 
-Each well ends up with a water level for every month, filled in one of three ways:
-
-- **Gaps shorter than 6 months** keep the PCHIP curve, which does well across a short gap.
-- **Longer gaps** are filled by MC+LNN.
-- **The years before the first reading and after the last** are also filled by MC+LNN, for up to 10 years, if the well has plenty of readings.
-  If it has readings in fewer than 60 different months, MC+LNN fills one year at most, and the app uses the first or last reading for the rest
-  of the 10 years.
-
 ## How close the filled values come
 
 We ran the same kind of test on more than 4,400 wells in 51 aquifers, with gaps of different lengths. This table compares MC+LNN with the
@@ -63,22 +55,29 @@ PCHIP curve:
 | 3 to 5 years | 63% | 17% smaller |
 | Over 5 years | 57% | 11% smaller |
 
-MC+LNN did better in gaps of 6 months or more, so the app leaves the shorter ones to PCHIP.
-
-We also tested the years before a well's first reading and after its last, by hiding up to 10 years of readings at the start or end of each
-record. For those years, the maps in Part 4 hold the well's nearest reading. Without the hold, a map would be made without the well, and the
-level at that spot would come from the wells around it. Holding the reading was more accurate in about 7 of 10 tests. Where MC+LNN could fill
-those years, it came a little closer still, with a typical error 5 to 18% smaller than holding.
+MC+LNN did better in gaps of 6 months or longer, so Impute Gaps uses it for those and leaves the shorter gaps to the PCHIP curve.
 
 The results differ from one aquifer to another. Each run can make the same kind of test on your own wells (see
 [Reading the Results](results.md#the-hidden-readings-check)).
+
+## Before the first reading and after the last
+
+Few wells were read over the whole period of your maps. For the years before a well's first reading and after its last, the maps in Part 4 use
+the nearest reading, for up to 10 years (see [Running a Spatial Analysis](../spatial/running.md#which-wells)).
+
+Impute Gaps uses MC+LNN for as many of these years as it can. In our tests, that was a little more accurate than using the nearest reading,
+with a typical error 5 to 18% smaller. How many years it can fill depends on how many different months the well has readings in:
+
+- **60 months or more:** MC+LNN fills up to 10 years.
+- **12 to 59 months:** MC+LNN fills one year, and the nearest reading is used for the other nine.
+- **Fewer than 12 months:** the nearest reading is used for all 10 years.
 
 ## Limits of the method
 
 The filled values are estimates, so keep these limits in mind:
 
-- **Some wells have too few readings.** MC+LNN needs readings in at least 12 months, and neighbors that follow the well. Without them, a
-  well keeps the PCHIP curve in all its gaps, and its first and last readings are held.
+- **Some wells can't be filled by MC+LNN.** A well needs readings in at least 12 different months, and neighbors that follow it. Without
+  them, it keeps the PCHIP curve in all its gaps.
 - **MC+LNN knows only what the neighbors show.** If a new pump lowers the water level at one well and not at its neighbors, the filled
   values won't show it.
 - **A bad reading can spread.** One wrong reading at a neighbor can show up in the wells it helps to fill, so check your data for bad
