@@ -6,8 +6,7 @@ This page shows how to open a gap-filling model, read its chart, and check how w
 
 A saved model appears in the tree under its aquifer, next to the aquifer's maps. Some Sample Data aquifers have one, named `mc_lnn` and
 built with the default settings, among them Escalante Valley-Beryl-Enterprise in the Utah sample. Click a model to open it, and click it
-again to close it. A dot marks the open model. Pointing at a model shows its months, how many wells it fills and how many of them by MC+LNN,
-and when it was made.
+again to close it. A dot marks the open model.
 
 While a model is open, the map colors each well by how the model filled it, in the chart's colors: blue for MC+LNN, red for PCHIP and
 held readings only, and gray for a well not in the model. The Wells legend switches to these three colors, and pointing at a well says
