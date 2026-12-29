@@ -1,9 +1,15 @@
 # Storage Change
 
 A set of water level maps gives the water table across the aquifer on each date. The change from one map to the next, times the
-aquifer's storage coefficient, gives the volume of water the aquifer gained or lost. The **Storage Change** chart shows that volume, added up from
-the first map, so the curve starts at zero and each point is the change in storage since the first date. The figure in
-[Viewing the Maps](maps.md#opening-a-set-of-maps) shows it under the Escalante Valley-Beryl-Enterprise maps.
+aquifer's storage coefficient, gives the volume of water the aquifer gained or lost. The **Storage Change** chart adds up that volume from
+the first map on. It opens when you open a set of water level maps (see [Viewing the Maps](maps.md#opening-a-set-of-maps)). This is the
+chart for the Escalante Valley-Beryl-Enterprise maps:
+
+![The storage change curve of the Escalante Valley-Beryl-Enterprise maps, from 1941 to 1999](../../static/images/aquiferx/storage-curve.webp)
+
+The curve starts at zero, and each point shows how much water the aquifer has gained or lost since the first map. At Escalante, the curve is
+almost flat in the 1940s and falls in most years after that. By March 1999 the aquifer had lost about 1.04 million acre-ft, using a storage
+coefficient of 0.1. That is an average fall of the water table of 37.5 ft over the aquifer's 276,000 acres.
 
 ## How it is computed
 
@@ -40,11 +46,6 @@ The **Storage Change** tab has four controls.
 
 The note next to the controls gives the set's interval and resolution. The curve has a point for each map, and pointing at the chart
 shows the date and the volume.
-
-On the Escalante maps, with *S* = 0.1, the aquifer lost about 1.04 million acre-ft from March 1941 to March 1999. That is an average
-fall of the water table of 37.5 ft over its 276,000 acres. The loss was slow in the 1940s, about 3,000 acre-ft from 1941 to 1946. It
-looks fastest from 1986 to 1991, about 230,000 acre-ft in five years, but a third of that comes in one year, when 27 wells left the maps
-(see below).
 
 ## Comparing sets of maps
 

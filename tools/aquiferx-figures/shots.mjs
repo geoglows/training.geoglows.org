@@ -579,9 +579,13 @@ if (want('maps') || want('mapstats')) {
   await setYear(1960); await page.mouse.move(5, 5); await sleep(1500);
   await resized();
   if (want('maps')) await shot('map-view', await lower());
+  // The storage change curve alone, for Storage Change, with the slider's red line on the axis at the first map
+  await setYear(1941); await page.mouse.move(5, 5); await sleep(1500);
+  await shot('storage-curve', await chartOnly());
+  await setYear(1960);
   await clickButton('Raster Statistics'); await page.mouse.move(5, 5); await sleep(1500);
   await shot('map-stats', await chartOnly());
-  if (want('maps')) {               // mapstats stops here, with the statistics chart alone
+  if (want('maps')) {               // mapstats stops here, with the storage and statistics charts alone
   await setYear(1999);
   await showWells(false);         // the line and its labels, clear of the markers
   await clickButton('Cross Section'); await sleep(800);
