@@ -1,77 +1,61 @@
 # Storage Change
 
-A set of water level maps gives the water table across the aquifer on each date. The change from one map to the next, times the
-aquifer's storage coefficient, gives the volume of water the aquifer gained or lost. The **Storage Change** chart adds up that volume from
-the first map on. It opens when you open a set of water level maps (see [Viewing the Maps](maps.md#opening-a-set-of-maps)). This is the
-chart for the Escalante Valley-Beryl-Enterprise maps:
+The **Storage Change** chart shows how much water an aquifer has gained or lost over the years. It opens under the map when you open a set of
+water level maps (see [Viewing the Maps](maps.md#opening-a-set-of-maps)). This is the chart for the Escalante Valley-Beryl-Enterprise maps:
 
 ![The storage change curve of the Escalante Valley-Beryl-Enterprise maps, from 1941 to 1999](../../static/images/aquiferx/storage-curve.webp)
 
-The curve starts at zero, and each point shows how much water the aquifer has gained or lost since the first map. At Escalante, the curve is
-almost flat in the 1940s and falls in most years after that. By March 1999 the aquifer had lost about 1.04 million acre-ft, using a storage
-coefficient of 0.1. That is an average fall of the water table of 37.5 ft over the aquifer's 276,000 acres.
+The curve starts at zero on the date of the first map, and each point shows how much water the aquifer has gained or lost since then. At
+Escalante, the curve is almost flat in the 1940s and falls in most years after that. By 1999 the aquifer had lost about 1 million acre-ft of
+water. To read the value on a date, point at the curve.
 
 ## How it is computed
 
-For each pair of maps in a row, the change in storage is added up over the cells:
+When the water table falls, water drains from the ground it leaves behind. Most of that ground is rock, sand, or clay, so the water that
+drains takes up only a small part of the space. That part is the **storage coefficient**. If it is 0.1, a fall of 1 ft over one acre
+releases 0.1 acre-ft of water.
 
-$$
-\Delta V_k = S \sum_{c} \left( h_{c,k} - h_{c,k-1} \right) A_c
-$$
+The app compares each map with the one before it and multiplies the change in the water table by the area and the storage coefficient. At
+Escalante, the water table fell by an average of 37.5 ft from 1941 to 1999, over an area of 276,000 acres. With a storage coefficient of
+0.1, the loss is:
 
-Here *h*<sub>c,k</sub> is the value of cell *c* on map *k*, *S* is the storage coefficient, and *A*<sub>c</sub> is the cell's area. A
-cell with no value on either map is skipped. The curve is the running total: *V*<sub>0</sub> = 0 and *V*<sub>k</sub> =
-*V*<sub>k−1</sub> + Δ*V*<sub>k</sub>. Every cell on the grid spans the same longitude and latitude, so its area shrinks with the cosine
-of its latitude:
-
-$$
-A_c = R^2\, \Delta\lambda\, \Delta\varphi\, \cos\varphi_c
-$$
-
-Here *R* = 6,371 km, Δ*λ* and Δ*φ* are the cell's width and height in radians, and *φ*<sub>c</sub> is the latitude of its center. The
-Escalante Valley-Beryl-Enterprise grid has 1,381 cells inside the outline, each about 0.81 km², for 1,118 km² (276,000 acres) in all.
+37.5 ft × 276,000 acres × 0.1 = about 1 million acre-ft
 
 ## The controls
 
-The **Storage Change** tab has four controls.
+The most important control above the chart is **Storage Coeff.**, because every volume depends on it. If you double it, the volumes double
+too. It starts at 0.1 for every aquifer, so change it to a value that fits yours. The best place to find one is a published study of the
+aquifer, where it may be called the *specific yield*. In an unconfined aquifer, it is usually between 0.1 and 0.3. In a confined aquifer, it
+is 0.001 or less. That is smaller than the app accepts, so the volumes on the chart would be far too large.
 
-- **Storage Coeff.**, 0.1 to start with, is *S*. The − and + buttons change it by 0.05, and the box takes any value from 0.01 to 1. For an
-  unconfined aquifer it is the specific yield: the volume of water drained from a unit area of the aquifer when the water table falls by
-  one unit. At 0.1, a 1 ft fall across one acre releases 0.1 acre-ft. The curve is proportional to *S*, so doubling it doubles every
-  value.
-- The unit list gives the volume in **acre-ft** (the default) or **ft³** in a region measured in feet, and in **MCM** (million cubic
-  meters, the default), **m³** or **km³** in a region measured in meters.
-- **PCHIP**, checked to start with, draws the line between the maps' dates as a smooth curve instead of straight segments.
-- **Export CSV** saves the curve as `storage_change_<code>.csv`, with the date and the volume for each set of maps on the chart.
+The app uses one storage coefficient for the whole aquifer, and it goes back to 0.1 when you reload the page.
 
-The note next to the controls gives the set's interval and resolution. The curve has a point for each map, and pointing at the chart
-shows the date and the volume.
+The other controls change how the chart looks or save it:
 
-## Comparing sets of maps
-
-With a set of maps open, hold Shift and click another set in the tree to add its curve to the chart. Shift-click it again to take it off.
-The chart's title becomes *Storage Change Comparison*, a legend names each set by its title, and Export CSV writes a column for each set.
-The map shows only the set you opened first.
-
-Use this to see how much a choice in the wizard matters, such as the interpolation method or the month. Part 5 uses it to compare maps
-made from the measurements with maps made from filled records (see
-[Making Maps from Imputed Data](../imputation/maps.md#comparing-with-the-maps-from-the-measurements)).
+- **The unit list** sets the unit of volume: **acre-ft** or **ft³** if the region is in feet, and **MCM** (million cubic meters), **m³**, or
+  **km³** if it is in meters.
+- **PCHIP** draws a smooth curve through the points. Uncheck it to join them with straight lines.
+- **Export CSV** saves the dates and volumes to a file.
 
 ## Reading the curve
 
-Four things affect what the curve means.
+The curve comes from the maps, so anything that affects the maps affects the curve too:
 
-- **The maps cover the whole outline.** Every cell has a value on every map, whether it is near the wells or far from them. Where there
-  are no wells nearby, the map follows a weighted mean of all the wells, so those cells rise and fall with the aquifer's wells as a
-  whole.
-- **Wells joining and leaving move the surface.** When a well joins or leaves the maps, the surface around it changes even though the
-  water hasn't, and the curve steps. While a well's last reading is held, the map keeps the well at that level as the wells around it
-  fall. When the hold ends, the fall shows up in one step. On the Escalante maps, the largest step is a loss of 80,000 acre-ft from March
-  1988 to March 1989, against a median of 14,000 acre-ft a year. It comes as 27 wells last read in 1978 leave the maps. At the wells
-  themselves, holding still comes closer to the water level than dropping each well at its last reading (see
-  [Running a Spatial Analysis](running.md#which-wells)). Active Wells shows which wells each map is based on (see
-  [Viewing the Maps](maps.md#what-the-map-shows)).
-- **The date sets the season.** With one map a year in March, the curve measures storage from spring to spring, after the winter's
-  recovery. Maps in other months, or every 3 or 6 months, also show the swing between seasons, if enough wells were read in each season.
-- **The storage coefficient is a single number.** One value of *S* stands for the whole aquifer and every depth the water table passes
-  through. Where it is known only roughly, read the curve for its shape, and judge the size of the change against other estimates of *S*.
+- **A sudden step can come from the wells.** Wells join and leave the maps over the years (see [Which wells](running.md#which-wells)). When
+  a well leaves, the map around it changes, even if the water table didn't. The largest drop on the Escalante curve, from 1988 to 1989,
+  comes partly from this: 27 wells left the maps that year. To check a step on your own curve, click **Active Wells** and move the slider
+  across it.
+- **Some areas have no wells.** The curve covers the whole aquifer, and where there are no wells nearby, the water table is estimated from
+  wells farther away.
+- **One map a year leaves out the seasons.** The Escalante maps are all for March, so the curve compares one spring with the next. To see
+  how storage rises and falls within a year, make a map every 3 or 6 months, if your wells are read that often.
+
+## Comparing sets of maps
+
+If you make two sets of maps of the same aquifer with different settings, you can put both curves on one chart. Open one set, then hold
+Shift and click the other set in the region tree. A legend shows which curve is which, and the map stays on the first set. Shift-click the
+second set again to remove its curve.
+
+The closer the curves are, the less the settings matter. For an example, see
+[Making Maps from Imputed Data](../imputation/maps.md#comparing-with-the-maps-from-the-measurements), which compares maps made from the
+measurements with maps made from filled records.
