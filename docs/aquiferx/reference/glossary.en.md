@@ -74,7 +74,7 @@ nearer ones weighted more (see [Interpolation Methods](../spatial/interpolation.
 
 **Impute Gaps.** The analysis that gives each well of an aquifer a value for every month of its record, and for up to 10 years
 before and after it by default, and saves the series as a model (see
-[Gaps in Well Records](../imputation/gaps.md#what-impute-gaps-does)).
+[Gaps in Well Records](../imputation/gaps.md#with-imputation)).
 
 **Imputed Data.** The Data Source choice in Spatial Analysis that takes the wells' values from a gap-filling model in place of the
 readings (see [Making Maps from Imputed Data](../imputation/maps.md)).

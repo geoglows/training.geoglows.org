@@ -1,23 +1,31 @@
 # Gaps in Well Records
 
 Few wells are read regularly for decades, and many go unread for years at a time. In Escalante Valley-Beryl-Enterprise, the example aquifer
-in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years. When a map falls inside one of these gaps, the level it uses for
-the well comes from readings taken years earlier and years later, and the real level may have been quite different.
+in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years. The app has two ways to make maps from records like these.
 
-**Impute Gaps** helps by looking at the rest of the aquifer. While one well wasn't being read, other wells usually were, and the water levels
-in an aquifer tend to rise and fall together. The app uses the readings from those other wells to estimate the level at the unread well for
-each month of the gap. In our tests, these estimates were usually closer to the real level than the ones in the Part 4 maps when the gap was 6
-months or longer (see [How close the filled values come](#how-close-the-filled-values-come)). Once the gaps are filled, you can make the maps
-again from the filled records, and they should be more accurate, especially for the years when many wells weren't read.
+**Without imputation**, which is what you did in Part 4, you run Spatial Analysis on the measurements. For each map, the app works out the
+water level at a well from that well's own readings.
 
-Impute Gaps works only on water levels. It can't fill gaps in water quality data.
+**With imputation**, there are two steps:
 
-## What gaps do to the maps
+1. **Fill the gaps.** You run **Impute Gaps** on the aquifer. It builds a model, which is a time series for each well with a water level for
+   every month. Where a well has a long gap, the levels are estimated from other wells in the aquifer (see
+   [Running an Imputation](running.md)).
+2. **Make the maps.** You run **Spatial Analysis** and choose the model as the data source in place of the measurements. The maps are then
+   made from the filled time series (see [Making Maps from Imputed Data](maps.md)).
 
-The maps in Part 4 take each well's water level from the PCHIP curve, the smooth curve through the well's readings (see
-[The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)). Between two readings, the curve stays between their two
-levels, so it doesn't add highs or lows that nobody measured. When a well is read often, that is what you want. In a long gap, the real water
-level can go well above or below the two readings, and the curve doesn't show it.
+The second way takes an extra step, but the maps should be more accurate, especially for the years when many wells weren't read. In our tests,
+the levels Impute Gaps put in long gaps were usually closer to the real ones (see
+[How close the filled values come](#how-close-the-filled-values-come)).
+
+Imputation works only on water levels. It can't fill gaps in water quality data.
+
+## Without imputation
+
+When you make maps from the measurements, the app takes each well's water level from the PCHIP curve, the smooth curve through the well's
+readings (see [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)). Between two readings, the curve stays between
+their two levels, so it doesn't add highs or lows that nobody measured. When a well is read often, that is what you want. In a long gap, the
+real water level can go well above or below the two readings, and the curve doesn't show it.
 
 This example well was read every year until 1978, and then not again until 1990:
 
@@ -26,11 +34,12 @@ This example well was read every year until 1978, and then not again until 1990:
 During the gap, the water level fell in a drought and came back up. The curve goes smoothly from the 1978 reading to the 1990 reading, so the
 maps from the mid-1980s show a level that is much too high at this well.
 
-## What Impute Gaps does
+## With imputation
 
-For each well, the app finds the wells in the aquifer whose water levels have followed it most closely, called its **neighbors**. It then uses
-the neighbors' readings to estimate the missing levels. The neighbors don't have to be close by. The method is
-called **MC+LNN** (see [How MC+LNN Works](method.md)).
+Impute Gaps fills the gap from other wells. While one well wasn't being read, others usually were, and the water levels in an aquifer tend to
+rise and fall together. For each well, the app finds the wells in the aquifer whose water levels have followed it most closely, called its
+**neighbors**, and uses their readings to estimate the missing levels. The neighbors don't have to be close by. The method is called
+**MC+LNN** (see [How MC+LNN Works](method.md)).
 
 To see how well this works, we took a well at Escalante that was read several times a year, hid five years of its readings, and let the app
 fill the gap:
@@ -62,18 +71,15 @@ The results differ from one aquifer to another. Each run can make the same kind 
 
 ## Before the first reading and after the last
 
-Impute Gaps also adds up to 10 years to each end of a well's record. Take a well that was read for the last time in December 1996. What
-Impute Gaps fills in for 1997 to 2006 depends on how many different months the well has readings in:
+Many wells were first read after your first map, or last read before your last one. Both ways of making maps can keep using these wells for up
+to 10 years beyond their readings:
 
-- **60 months or more:** MC+LNN estimates all 10 years from the neighbors.
-- **12 to 59 months:** MC+LNN estimates 1997, and the app repeats the 1996 reading from 1998 to 2006.
-- **Fewer than 12 months:** the app repeats the 1996 reading for all 10 years.
+- **Without imputation,** the app repeats the well's first or last reading (see
+  [Running a Spatial Analysis](../spatial/running.md#which-wells)).
+- **With imputation,** MC+LNN estimates the levels from the neighbors, if the well has readings in at least 60 different months. For wells
+  with fewer, it estimates at most one year, and the app repeats the first or last reading after that.
 
-The years before a well's first reading are filled in the same way, going back in time.
-
-Repeating the last reading is what the maps in Part 4 do at every well (see
-[Running a Spatial Analysis](../spatial/running.md#which-wells)). In our tests, MC+LNN was a little more accurate than that, with a typical
-error 5 to 18% smaller.
+In our tests, the MC+LNN estimates were a little more accurate than repeating a reading, with a typical error 5 to 18% smaller.
 
 ## Limits of the method
 
