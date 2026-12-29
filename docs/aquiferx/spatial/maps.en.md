@@ -18,84 +18,68 @@ If you haven't made any maps yet, open a set from the Sample Data: in the Utah r
 
 ## What the map shows
 
-The open map colors each cell of the aquifer by its value on the date shown, under the aquifer's outline and the wells. Thin dark lines
-are contours, at eight levels evenly spaced across the color scale. Pointing at the map shows the value of the cell under the pointer.
+The colors show the value at each place in the aquifer on one date. In the picture above, that is the elevation of the water table: highest
+where the map is red, in the south, and lowest where it is blue, in the northeast. The legend at the top right gives the values for the
+colors. The dark lines are contours: the value is the same all along a line. To read the value at one spot, point at it.
 
-The color scale stays the same for every date in the set, so a color means the same value from one map to the next. It runs from the 2nd
-to the 98th percentile of all the cells of all the maps, and the few values beyond those ends take the end colors. For the Escalante maps
-that is 5,070 to 5,217 ft. The card at the top right shows the scale with five values. To choose another color ramp, click the data
-type's name above it: BGYR (blue, green, yellow, red; the default), Viridis, Plasma, Turbo, Inferno or Blues. The contours also keep the
-same levels on every date, so a contour moving across the aquifer from one map to the next shows the water table rising or falling there.
+A color means the same value on every date, so you can compare the maps as you move through the years. In the middle of the Escalante
+aquifer, the map turns from yellow-green in 1941 to dark blue in 1999, because the water table there fell by about 80 ft.
 
-The card also has **Cross Section**, which draws a profile of the maps along a line (see [Cross Sections](cross-sections.md)), and
-**Active Wells**. With Active Wells on, the wells with a value on the date shown are green and the rest dark gray, so you can see which
-wells each map is based on. For maps made before November 2026, the app works out this list again from the readings. For such maps made
-from a model, it then leaves out the years the model added beyond each record.
+The two buttons under the legend tell you more about the map:
+
+- **Active Wells** shows which wells were used for the map on the date shown. They turn green, and the other wells turn gray. The map is
+  most reliable near the green wells.
+- **Cross Section** lets you draw a line across the aquifer and see the water table along it (see [Cross Sections](cross-sections.md)).
+
+To change the colors, click the name at the top of the legend and choose another color scale.
 
 ## Moving through the dates
 
-The bar at the bottom of the map shows the set's title, a play button, a slider and the date shown. Drag the slider to a date, or click
-play to step through the maps, two a second, from the date shown to the last. Play stops at the last map and goes back to the first. The
-button at the right end of the bar closes the maps.
-
-While a set of maps is open, the well chart, storage change chart and statistics chart in the panel below mark the date shown with a red
-dashed line. The line moves as the date changes, and the cross section follows the date too.
+Use the bar at the bottom of the map to move through the dates. Drag the slider to a date, or click the play button to watch the maps change
+over time. A red dashed line on the chart below moves with the date, so you can match the map to the curve.
 
 ## The charts
 
-When you open a set of water level maps, the panel under the map opens on **Storage Change**: the change in the volume of water stored in
-the aquifer since the first map (see [Storage Change](storage.md)). A set of water quality maps opens on **Raster Statistics**. The panel
-has a tab for each chart that applies: **Water Level** (or the data type's name) when wells are selected, **Storage Change** for water
-levels, **Raster Statistics**, and **Cross Section** once you draw a line.
+The charts under the map sum up the whole aquifer. A set of water level maps opens with **Storage Change**, which shows how much water the
+aquifer has gained or lost since the first map (see [Storage Change](storage.md)). The tab next to it, **Raster Statistics**, shows the
+typical value at the wells. If you select a well, its own chart opens in another tab.
 
 ### Raster statistics
 
-The **Raster Statistics** chart sums up the values of the wells on each map, so you can see how the typical value changes over the years.
-It starts with one line: the mean of the wells for water levels, and the median for water quality (see
-[Water quality maps](#water-quality-maps)). The dashed red line marks the date of the map shown.
+For water levels, the **Raster Statistics** chart shows the mean of the wells on each map. At Escalante, it falls by about 50 ft from 1941 to
+1999:
 
 ![The Raster Statistics of the Escalante maps: the mean of the wells' values on each map](../../static/images/aquiferx/map-stats.webp)
 
-The gear at the top right turns the mean and the median on or off, and three bands that show how much the wells differ: one standard
-deviation on either side of the mean, the 25th to the 75th percentile (the middle half of the wells), and the lowest to the highest
-value. The bands are wide in most aquifers, because the water table slopes and concentrations differ from place to place. Pointing at the
-chart shows the date, the number of wells on that map, and the values of whatever is turned on.
+Some of a change like this can come from the wells and not the water. The 1941 map has 173 wells and the 1999 map has 49, and only 26 wells
+are on both. To see what happened to the aquifer as a whole, use the Storage Change chart, which compares the same places from one map to
+the next.
 
-The statistics come from the wells' values on each date, the same values the map was interpolated from, and the number of wells changes
-as wells join and leave the maps. On the Escalante maps, the mean falls from 5,140.8 ft in March 1941, over 173 wells, to 5,089.5 ft in
-March 1999, over 49. Part of that change comes from which wells were read, because the wells still read in the 1990s are not the wells
-read in the 1940s. The storage change curve compares each cell with itself, so it separates the two better.
+To see how much the wells differ from each other, click the gear and turn on one of the bands, such as **25th to 75th percentile**, which
+covers the middle half of the wells. Point at the chart to see the values for a date and the number of wells.
 
 ## Water quality maps
 
-You open maps of a water quality parameter, and move through their dates, in the same way. The colors and contours show a concentration
-in place of an elevation. There is no storage change to work out, so the panel opens on Raster Statistics.
+Maps of a water quality parameter work the same way, but the colors show a concentration. These are the maps of chloride in the Rio Cobre
+aquifer in Jamaica, with the slider at November 2023:
 
 ![Chloride in the Rio Cobre aquifer, Jamaica, in November 2023, with the wells that have 5 or more samples, and the Raster Statistics chart below](../../static/images/aquiferx/map-quality.webp)
 
-The map shows chloride in the Rio Cobre aquifer in Jamaica in November 2023. Inland, in the north, it is mostly below 30 mg/L. Toward the
-coast in the south it is higher, and in the dark red areas it is above 190 mg/L. The samples range from about 1 mg/L to more than
-1,000 mg/L, so these maps were made with **Log Interpolation** (see [Running a Spatial Analysis](running.md#spatial)).
+Chloride is low inland, in the north, and higher toward the coast in the south. In the dark red areas it is above 190 mg/L.
 
-The dashed purple line in the chart is the median: half the wells on each map are above it and half below. The chart starts with the
-median for water quality because a few wells often have values far above the rest, and they pull the mean up. In November 2023 the median
-was 52 mg/L and the mean 105 mg/L, about twice as high.
+Storage change applies only to water levels, so the chart below the map is Raster Statistics. For water quality it shows the median: half
+the wells are above it and half below. A few wells with very high values can pull the mean far up, and they have little effect on the
+median. In November 2023 the mean was 105 mg/L and the median 52 mg/L.
 
-As with water levels, check how many wells are behind each map before you read a change as a trend. The median falls from 86 mg/L in 2016
-to 50 mg/L in 2017, when the number of wells on the map goes from 26 to 59. Many of the added wells are in the north, where chloride is
-low.
+Check how many wells are behind the maps before you read a change as a trend. Here the median drops from 86 mg/L in 2016 to 50 mg/L in
+2017, but the number of wells more than doubles, from 26 to 59. Many of the added wells are in the north, where chloride is low.
 
 ## Managing maps
 
-Click the three dots next to a set of maps to open its menu:
+Click the three dots next to a set of maps in the region tree to open its menu:
 
-- **Edit** renames the set, and its file too.
-- **Get Info** shows its settings in four parts. **General**: the title, the code, the data type, the aquifer, and when it was made.
-  **Temporal**: the first and last dates, the interval, the data source (Measurements, or Imputed Data with the model's code), the
-  method, and for Measurements the well settings and the hold. **Spatial**: the method, the resolution, the nested wells (the
-  places, the distance, the wells left out and the rule), and the kriging or IDW settings. **Post-Processing**: any truncation or log
-  transform.
-- **Delete** deletes the set, after you confirm in the tree.
+- **Edit** renames the set.
+- **Get Info** shows how the maps were made: the dates, the data, and the settings chosen in Spatial Analysis.
+- **Delete** deletes the set, after you confirm.
 
-You can open Sample Data maps and read their Get Info, but you can't rename or delete them. Copy the region to My Data to change them, or
-to make your own maps next to them.
+Maps in the Sample Data can't be renamed or deleted. To change them, or to add maps of your own, copy the region to My Data first.
