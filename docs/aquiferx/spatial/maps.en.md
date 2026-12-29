@@ -4,15 +4,15 @@ This page shows how to open a set of maps from Spatial Analysis, step through it
 
 ## Opening a set of maps
 
-Each run of Spatial Analysis makes one set of maps, with a map for each date. The set is listed in the region tree under its aquifer, or
-under the region itself in a single-unit region. Its name is the code of the data type followed by the title you gave it, such as
-`wte_kriging`.
+A set of maps shows how the water table, or the concentration of a water quality parameter, changed across an aquifer over the years. Each
+run of Spatial Analysis makes one set, with a map for each date.
 
-Click the set in the tree to show its maps, and click it again to close them.
+To open a set, click it in the region tree, where it is listed under its aquifer. In a single-unit region, it is listed under the region.
+The map for the first date appears over the aquifer, with a slider at the bottom for moving to the other dates, and a chart opens under the
+map. Click the set again to close it.
 
-Some aquifers in the Sample Data come with a set made with the defaults (exponential kriging without a nugget, the busiest month, the
-default years, and readings held up to 10 years). A set named `wte_kriging` was made from the measurements, and one named
-`wte_kriging_mc_lnn` from records filled with Impute Gaps (see [Making Maps from Imputed Data](../imputation/maps.md)).
+If you haven't made any maps yet, open a set from the Sample Data: in the Utah region, click **Escalante Valley-Beryl-Enterprise**, then
+**wte_kriging**. The picture shows this set with the slider moved to March 1960:
 
 ![The Escalante Valley-Beryl-Enterprise maps in March 1960, with the storage change curve below](../../static/images/aquiferx/map-view.webp)
 
