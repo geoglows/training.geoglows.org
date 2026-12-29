@@ -76,18 +76,19 @@ to 10 years beyond their readings:
 
 - **Without imputation,** the app repeats the well's first or last reading (see
   [Running a Spatial Analysis](../spatial/running.md#which-wells)).
-- **With imputation,** MC+LNN estimates the levels from the neighbors, if the well has readings in at least 60 different months. For wells
-  with fewer, it estimates at most one year, and the app repeats the first or last reading after that.
+- **With imputation,** the app takes the average of the MC+LNN estimate and the first or last reading. In our tests, the average came closer
+  to the real levels than either one alone (see [How MC+LNN Works](method.md#beyond-the-record)).
 
-To compare the two, we took a well at Escalante, hid the first 10 years and the last 10 years of its readings, and filled them both ways:
+This well was read about once a year. We hid the first 10 years and the last 10 years of its readings, and filled them both ways:
 
-![A well at Escalante with 10 years of readings hidden at each end: the repeated readings stay level, and the MC+LNN estimate follows the decline](../../static/images/aquiferx/impute-ends.png)
+![A well with 10 years of readings hidden at each end: without imputation the level stays the same, and with imputation it follows part of the decline](../../static/images/aquiferx/impute-ends.png)
 
-The water level at this well was falling, so the repeated reading is too low before the record and too high after it. The MC+LNN estimate
-follows the decline. It is typically about 3 ft off the hidden readings at both ends, and the repeated reading is about 7 ft off before the
-record and 11 ft off after it.
+The water level was falling, so the repeated reading is too low before the first reading and too high after the last. Imputation does better
+at both ends. It follows the decline closely after the last reading, with a typical error of 3 ft instead of 6. Before the first reading, it
+catches only part of the change, with a typical error of 6 ft instead of 9.
 
-At most wells, the two ways are closer than this. Over all our tests, the typical error of the MC+LNN estimates was 5 to 18% smaller.
+We ran this test more than 1,100 times, at wells in six regions. The levels were closer with imputation in 68% of the tests, but the
+difference was usually small. The typical error was 7% smaller.
 
 ## Limits of the method
 

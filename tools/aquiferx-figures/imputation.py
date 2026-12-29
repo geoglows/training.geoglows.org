@@ -8,8 +8,8 @@ helpers of diagrams.py. impute-hidden.png reads hidden-check.json, which hidden-
   impute-steps.png     MC+LNN's four steps, on a made-up well with a gap and three neighbors
   impute-hidden.png    (C-36-16)31ccc- 1 at Escalante with 5 years of its readings hidden: the readings, the PCHIP curve,
                        MC+LNN's estimate and the hidden readings
-  impute-ends.png      (C-35-17) 2dcc- 1 at Escalante with the first and last 10 years of its readings hidden: the reading
-                       repeated, MC+LNN's estimate and the hidden readings (ends-check.json, from ends-check.ts)
+  impute-ends.png      (C-34-17)32cca- 1 at Escalante with the first and last 10 years of its readings hidden: the reading
+                       repeated, the levels of Impute Gaps and the hidden readings (ends-check.json, from ends-check.ts)
 """
 import json
 from datetime import date
@@ -121,7 +121,7 @@ def ends_figure():
     from scipy.interpolate import PchipInterpolator
     d = json.loads((HERE / 'ends-check.json').read_text())
     kept, hidden, before, after = ([(year(t), v) for t, v in d[k]] for k in ('kept', 'hidden', 'before', 'after'))
-    x0, x1, y0, y1 = 1948, 2001, 5060, 5140
+    x0, x1, y0, y1 = 1979, 2020, 5070, 5130
     W, H, L, R, T, B = 900, 430, 78, 24, 92, 375
     X = lambda x: L + (x - x0) / (x1 - x0) * (W - L - R)
     Y = lambda y: B - (y - y0) / (y1 - y0) * (B - T)
@@ -133,7 +133,7 @@ def ends_figure():
     for yv in range(y0, y1 + 1, 20):
         body += [line(L, Y(yv), W - R, Y(yv), col='lightgray', w=1), text(L - 8, Y(yv) + 4, f'{yv:,}', size=12, anchor='end', fill='gray')]
     body.append(line(L, B, W - R, B, col='gray', w=1))
-    for xv in range(1950, x1 + 1, 10):
+    for xv in range(1980, x1 + 1, 10):
         body += [line(X(xv), B, X(xv), B + 5, col='gray', w=1), text(X(xv), B + 20, str(xv), size=12, anchor='middle', fill='gray')]
     body.append(f'<text transform="translate(20 {(T + B) / 2:.0f}) rotate(-90)" font-family="{FONT}" font-size="12" '
                 f'text-anchor="middle" fill="{C["gray"]}">Water table elevation (ft)</text>')
@@ -146,9 +146,9 @@ def ends_figure():
                                 f'stroke="{C["navy"] if hollow else "white"}" stroke-width="{1.8 if hollow else 1}"/>')
     body += [dot(X(t), Y(v), False) for t, v in kept] + [dot(X(t), Y(v), True) for t, v in hidden]
     body += [dot(L + 6, 30, False), text(L + 16, 34, 'Readings', size=13), dot(L + 98, 30, True), text(L + 108, 34, 'Hidden readings', size=13),
-             line(L + 232, 30, L + 262, 30, col='orange', w=2.9), text(L + 270, 34, 'Without imputation: reading repeated', size=13),
-             line(L + 520, 30, L + 550, 30, col='blue', w=3.2), text(L + 558, 34, 'With imputation: MC+LNN', size=13)]
-    save('impute-ends', svg_doc(W, H, '\n'.join(body), "Beyond a well's record, the repeated reading stays level and MC+LNN's estimate follows the hidden readings"))
+             line(L + 232, 30, L + 262, 30, col='orange', w=2.9), text(L + 270, 34, 'Without imputation', size=13),
+             line(L + 412, 30, L + 442, 30, col='blue', w=3.2), text(L + 450, 34, 'With imputation', size=13)]
+    save('impute-ends', svg_doc(W, H, '\n'.join(body), "Beyond a well's record, the level without imputation stays the same and the level with imputation follows the hidden readings"))
     print(d['well'], 'RMSE', d['rmse'])
 
 

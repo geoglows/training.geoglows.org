@@ -1,11 +1,11 @@
-// Fill wells of the Utah Sample Data with the first and last 10 years of their readings hidden, with the app's own code. Writes
+// Fill one well of the Utah Sample Data with the first and last 10 years of its readings hidden, with the app's own code. Writes
 // ends-check.json for imputation.py. From this folder, with the aquiferx repo beside this one:
 //   ../../../aquiferx/node_modules/.bin/esbuild ends-check.ts --bundle --platform=node --format=esm --outfile=raw/ends-check.mjs
-//   node raw/ends-check.mjs        (node raw/ends-check.mjs list: the typical errors at every well that can be tested)
+//   node raw/ends-check.mjs
 import * as fs from 'fs';
-import { planImputation, basinOf, fillTask } from '../../../aquiferx/services/imputationPipeline';
+import { planImputation, basinOf, fillTask, assembleModel } from '../../../aquiferx/services/imputationPipeline';
 
-const DIR = '../../../aquiferx/public/data/utah', AQUIFER = '17', WELL = '374648113430901';
+const DIR = '../../../aquiferx/public/data/utah', AQUIFER = '17', WELL = '374753113464601';
 
 const csv = (file: string) => {
   const [head, ...rows] = fs.readFileSync(`${DIR}/${file}`, 'utf8').trim().split(/\r?\n/);
@@ -22,31 +22,27 @@ const readings = csv('data_wte.csv').filter(r => r.aquifer_id === AQUIFER && r.v
 });
 
 const YEARS = 10, YEAR = 365.25 * 864e5;
-const plan = planImputation({ title: 'check', minObservations: 5, minTimeSpan: 5, holdYears: YEARS, check: false }, wells as any, readings as any);
-const basin = basinOf(plan);
-const day = (ts: number) => new Date(ts).toISOString().slice(0, 10);
-const monthOf = (ts: number) => plan.months.findIndex(m => m.slice(0, 7) === day(ts).slice(0, 7));
-const rmse = (e: number[]) => +Math.sqrt(e.reduce((a, x) => a + x * x, 0) / e.length).toFixed(2);
+const own = readings.filter(r => r.wellId === WELL).map(r => ({ ...r, ts: Date.parse(r.date) })).sort((a, b) => a.ts - b.ts);
+const a = own[0].ts + YEARS * YEAR, b = own[own.length - 1].ts - YEARS * YEAR;
+const kept = own.filter(r => r.ts >= a && r.ts <= b);
 
-function run(target: (typeof plan.targets)[number]) {
-  const R = target.readings, a = R[0].ts + YEARS * YEAR, b = R[R.length - 1].ts - YEARS * YEAR;
-  const kept = R.filter(r => r.ts >= a && r.ts <= b), before = R.filter(r => r.ts < a), after = R.filter(r => r.ts > b);
-  const months = new Set(kept.map(r => monthOf(r.ts)));
-  if (target.row < 0 || months.size < 60 || before.length < 5 || after.length < 5 || kept[kept.length - 1].ts - kept[0].ts < 5 * YEAR) return null;
-  const hidden = [...new Set([...before, ...after].map(r => monthOf(r.ts)))].filter(m => !months.has(m));
-  const fill = fillTask(basin, { id: '', row: target.row, hidden } as any);
-  if (!fill?.outside) return null;
-  const first = kept[0], last = kept[kept.length - 1];
-  const est = (r: { ts: number; value: number }) => fill.outside![monthOf(r.ts)] - r.value;
-  const errors = (side: typeof before, held: number) => ({ mclnn: rmse(side.map(est)), repeat: rmse(side.map(r => held - r.value)) });
-  const curve = (from: number, to: number) => plan.monthTs.flatMap((ts, i) => ts >= from && ts <= to ? [[day(ts), +fill.outside![i].toFixed(2)]] : []);
-  return {
-    well: target.well.name, id: target.well.id, months: months.size,
-    kept: kept.map(r => [day(r.ts), r.value]), hidden: [...before, ...after].map(r => [day(r.ts), r.value]),
-    before: curve(R[0].ts, first.ts), after: curve(last.ts, R[R.length - 1].ts),
-    rmse: { before: errors(before, first.value), after: errors(after, last.value) },
-  };
-}
-if (process.argv[2] === 'list') {
-  for (const t of plan.targets) { const r = run(t); if (r) console.log(r.id, r.well, r.kept[0][0], r.kept[r.kept.length - 1][0], r.months, 'hidden', r.hidden.length, JSON.stringify(r.rmse)); }
-} else fs.writeFileSync('ends-check.json', JSON.stringify(run(plan.targets.find(t => t.well.id === WELL)!)) + '\n');
+// The model of the aquifer without those readings; only this well is filled
+const input = { title: 'check', minObservations: 5, minTimeSpan: 5, holdYears: YEARS, check: false };
+const plan = planImputation(input, wells as any, [...readings.filter(r => r.wellId !== WELL), ...kept] as any);
+const task = plan.tasks.find(t => t.id === `${WELL}|fill`)!;
+const model = await assembleModel(input, { id: AQUIFER, name: '' } as any, { id: 'utah' } as any, plan, new Map([[task.id, fillTask(basinOf(plan), task)]]), () => {});
+const series = model.data[WELL], i0 = plan.months.indexOf(series.start);
+const day = (ts: number) => new Date(ts).toISOString().slice(0, 10);
+const level = (ts: number) => series.values[plan.months.findIndex(m => m.slice(0, 7) === day(ts).slice(0, 7)) - i0];
+const rmse = (e: number[]) => +Math.sqrt(e.reduce((s, x) => s + x * x, 0) / e.length).toFixed(2);
+const first = kept[0], last = kept[kept.length - 1];
+const inModel = own.filter(r => Number.isFinite(level(r.ts))), before = inModel.filter(r => r.ts < a), after = inModel.filter(r => r.ts > b);
+const errors = (side: typeof before, held: number) => ({ imputed: rmse(side.map(r => level(r.ts) - r.value)), repeat: rmse(side.map(r => held - r.value)) });
+const curve = (from: number, to: number) => series.values.flatMap((v, k) => plan.monthTs[i0 + k] >= from && plan.monthTs[i0 + k] <= to ? [[plan.months[i0 + k], v]] : []);
+
+fs.writeFileSync('ends-check.json', JSON.stringify({
+  well: wells.find(w => w.id === WELL)!.name, how: series.source,
+  kept: kept.map(r => [r.date, r.value]), hidden: [...before, ...after].map(r => [r.date, r.value]),
+  before: curve(own[0].ts, first.ts), after: curve(last.ts, own[own.length - 1].ts),
+  rmse: { before: errors(before, first.value), after: errors(after, last.value) },
+}) + '\n');

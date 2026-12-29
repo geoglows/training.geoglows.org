@@ -41,13 +41,19 @@ same result.
 Before a well's first reading and after its last, the app leaves out the steady trend, because a trend that keeps going for years can end up
 far from the real water level. The estimate follows only the neighbors and the season.
 
-How far it goes depends on the well. With readings in 60 months or more, it goes as far as the limit you set. With fewer, it goes 12
-months, and the first or last reading is held after that.
+Even then, the estimate can go too far, mostly at wells with few readings. So the app uses the average of the estimate and the well's first
+or last reading. In our tests, the average was closer to the real levels than the estimate alone or the reading alone.
+
+The estimate also needs neighbors to follow. In a month when fewer than 5 of them have data, the app doesn't use the estimate and holds the
+last level it had.
 
 ## The saved series
 
-Each month in the filled record holds one of three values: the PCHIP curve in gaps shorter than 6 months, the MC+LNN estimate in longer
-gaps and beyond the record, or a held reading where MC+LNN doesn't reach.
+Each month in the filled record is filled in one of three ways:
+
+- **PCHIP** in gaps shorter than 6 months
+- **MC+LNN** in longer gaps, and beyond the record, where it is averaged with the first or last reading
+- **A held level** beyond the record, in months when MC+LNN isn't used
 
 The estimate isn't moved to meet the readings on either side of a gap, so you may see a small jump there. At Escalante, the typical jump is
 less than 1 ft.

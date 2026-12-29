@@ -23,7 +23,7 @@ My Data (see [Sample Data and My Data](../start/my-data.md#backing-up-and-restor
 [Water Quality](../data/water-quality.md#the-catalog)).
 
 **Combined.** The checkbox on a model's chart that shows the series the model saved, colored by how each month was filled: PCHIP,
-MC+LNN or a held reading (see [Reading the Results](../imputation/results.md#the-filled-series)).
+MC+LNN or a held level (see [Reading the Results](../imputation/results.md#the-filled-series)).
 
 **Contour.** A line on a map joining cells of equal value. The maps draw eight levels evenly spaced across the color scale, the same
 levels on every date (see [Viewing the Maps](../spatial/maps.md#what-the-map-shows)).

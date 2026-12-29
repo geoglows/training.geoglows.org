@@ -23,7 +23,7 @@ This lets you compare the two. Here they are close together where the well was r
 ## The filled series
 
 Check **Combined** to see the filled record, the one that maps are made from. The colors show how each part was filled: red for PCHIP, blue
-for MC+LNN, and dashed gray for a held reading.
+for MC+LNN, and dashed gray for a held level (see [How MC+LNN Works](method.md#the-saved-series)).
 
 ![The filled record of (C-36-16) 3ddc- 1 with Combined checked](../../static/images/aquiferx/impute-combined.webp)
 
