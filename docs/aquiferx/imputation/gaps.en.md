@@ -41,16 +41,13 @@ The PCHIP curve joins the last reading before the gap to the first one after it.
 down for the season, so the curve stays low for all five years. It is typically 12 ft off the hidden readings. The MC+LNN estimate rises and
 falls every year and declines slowly, as the hidden readings do, and it is typically less than 2 ft off.
 
-This is one of the best results at Escalante. At most wells, the two are closer together.
-
 Each well ends up with a water level for every month, filled in one of three ways:
 
 - **Gaps shorter than 6 months** keep the PCHIP curve, which does well across a short gap.
 - **Longer gaps** are filled by MC+LNN.
-- **Before the first reading and after the last,** MC+LNN goes up to 10 years, but only if the well has readings in at least 60 different
-  months. With fewer, it goes 12 months, and after that the first or last reading is held, as in the maps from Part 4. In our tests, holding
-  the reading was more accurate than leaving the well off the maps (see [Running a Spatial Analysis](../spatial/running.md#which-wells)).
-  At Escalante, 52 of the 213 wells have enough readings for the full 10 years.
+- **The years before the first reading and after the last** are also filled by MC+LNN, for up to 10 years, if the well has plenty of readings.
+  If it has readings in fewer than 60 different months, MC+LNN fills one year at most, and the app uses the first or last reading for the rest
+  of the 10 years.
 
 ## How close the filled values come
 
