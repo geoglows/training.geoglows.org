@@ -13,7 +13,7 @@ water. To read the value on a date, point at the curve.
 
 When the water table falls, water drains from the ground it leaves behind. Most of that ground is rock, sand, or clay, so the water that
 drains takes up only a small part of the space. That part is the **storage coefficient**. If it is 0.1, a fall of 1 ft over one acre
-releases 0.1 acre-ft of water.
+releases 0.1 acre-ft of water (or a fall of 1 m over 1 km² releases 0.1 million m³).
 
 The app compares each map with the one before it and multiplies the change in the water table by the area and the storage coefficient. At
 Escalante, the water table fell by an average of 37.5 ft from 1941 to 1999, over an area of 276,000 acres. With a storage coefficient of
