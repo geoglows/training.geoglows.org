@@ -125,8 +125,7 @@ def volume():
     b += [text(x0 + f * (x1 - x0), yy + 5, 'volume', size=17, anchor='middle', weight='bold', fill='#7b341e')]
     b += [text(x0 - 12, (Y['one'][0] + Y['next'][0]) / 2 + 6, 'A', size=18, anchor='end', weight='bold', fill='black'),
           text(x1 + 10, (Y['one'][-1] + Y['next'][-1]) / 2 + 6, 'A′', size=18, weight='bold', fill='black')]
-    b.append(text((x0 + x1) / 2, H - 14, 'The fall is drawn larger than it is.', size=13, anchor='middle', fill='gray'))
-    b.append(text((x0 + x1) / 2, H - 42, 'Change in storage = volume × storage coefficient', size=17, anchor='middle', weight='bold', fill='navy'))
+    b.append(text((x0 + x1) / 2, H - 34, 'Change in storage = volume × storage coefficient', size=17, anchor='middle', weight='bold', fill='navy'))
     save('storage-volume', svg_doc(W, H, '\n'.join(b), 'A map of the water table with a line from A to A′, and the water tables of this map and the next along the line'))
 
 

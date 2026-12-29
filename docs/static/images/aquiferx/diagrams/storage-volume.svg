@@ -1400,6 +1400,5 @@
 <text x="571.0" y="206.8" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#7b341e">volume</text>
 <text x="418.0" y="120.6" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="end" fill="black">A</text>
 <text x="910.0" y="245.2" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="black">A′</text>
-<text x="665.0" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#718096">The fall is drawn larger than it is.</text>
-<text x="665.0" y="333.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f3a5f">Change in storage = volume × storage coefficient</text>
+<text x="665.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f3a5f">Change in storage = volume × storage coefficient</text>
 </svg>
