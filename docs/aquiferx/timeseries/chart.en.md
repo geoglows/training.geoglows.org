@@ -148,7 +148,7 @@ measurement, with the well's ID and name, the date, the value and the aquifer ID
 region.
 
 If a gap-filling model is open for the well, the button saves the model's monthly values instead (see
-[Reading the Results](../imputation/results.md#mclnns-estimate)).
+[Reading the Results](../imputation/results.md#the-filled-series)).
 
 ## References
 

@@ -6,8 +6,7 @@ Uses the saved model and the readings of the Utah Sample Data in the aquiferx re
 Writes editable SVGs to docs/static/images/aquiferx/diagrams/ and 2x PNGs next to the pages' other images, with the
 helpers of diagrams.py.
 
-  impute-network.png   MC+LNN's steps for one well: neighbors and anchors, SoftImpute, the inputs of a month, the 18
-                       fixed reservoirs, the ridge readout
+  impute-steps.png     MC+LNN's four steps, on a made-up well with a gap and three neighbors
   impute-gap.png       (C-36-16) 3ddc- 1 around its 1961-1971 gap: readings, the saved series (PCHIP and MC+LNN), the
                        PCHIP curve across the gap; below, the readings of its 15 neighbors, standardized
 """
@@ -28,14 +27,6 @@ AQUIFER = '17'
 GAP_DAYS = 183                                 # gaps this long or longer are MC+LNN's
 
 
-def box(x, y, w, h, title, lines, col):
-    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="white" stroke="{C[col]}" stroke-width="2"/>',
-           text(x + w / 2, y + 24, title, size=14, anchor='middle', weight='bold', fill=col)]
-    for k, s in enumerate(lines):
-        out.append(text(x + w / 2, y + 46 + 18 * k, s, size=12, anchor='middle', fill='darkgray'))
-    return out
-
-
 def arrow(x1, y1, x2, y2, col='gray'):
     ang = np.arctan2(y2 - y1, x2 - x1)
     a = [(x2 - 10 * np.cos(ang) + 5 * np.sin(ang), y2 - 10 * np.sin(ang) - 5 * np.cos(ang)),
@@ -44,37 +35,52 @@ def arrow(x1, y1, x2, y2, col='gray'):
             path(f'M{x2:.1f},{y2:.1f} L{a[0][0]:.1f},{a[0][1]:.1f} L{a[1][0]:.1f},{a[1][1]:.1f} Z', stroke=col, w=1, fill=col)]
 
 
-def network():
-    W, H = 940, 640
+def steps():
+    """MC+LNN in four small pictures of a made-up well with a gap and its three neighbors."""
+    W, H, pw, ph, top = 940, 240, 205, 170, 40
+    xs = [15 + k * (pw + 30) for k in range(4)]
+    t = np.linspace(0, 1, 121)
+    level = -.55 * t - .3 * np.exp(-((t - .52) / .13) ** 2) + .035 * np.sin(2 * np.pi * 9 * t)
+    gap = (.34, .72)                                  # the well's gap
+    blanks = [(.05, .2), (.55, .68), (.82, .95)]      # one in each neighbor
+    inside = lambda g: (t > g[0]) & (t < g[1])
+    lanes = [118, 136, 154]                           # the neighbors' lanes in the panel
+    X = lambda x0, v: x0 + 10 + v * (pw - 20)
+    well = lambda v: top + 22 + -v * 70
+    nb = lambda k, v: top + lanes[k] - 22 - (v + .3) * 26
+    def curve(x0, y, keep, col, w, dash=None):
+        out, seg = [], []
+        for ok, a, b in list(zip(keep, X(x0, t), y)) + [(False, 0, 0)]:
+            if ok:
+                seg.append(f'{a:.1f},{b:.1f}')
+            elif seg:
+                out.append(path('M' + ' L'.join(seg), stroke=col, w=w, dash=dash)); seg = []
+        return out
+    every = np.ones_like(t, bool)
     body = []
-    # Row 1: the monthly records, the neighbors and anchors, SoftImpute
-    body += box(30, 40, 250, 110, 'Monthly records', ['every well of the aquifer with', 'readings in 10 months or more,', 'gaps left blank'], 'navy')
-    body += box(345, 40, 250, 110, 'Neighbors and anchors', ['the 15 wells that track the well', 'best (largest |r|), and the 60', 'most complete other wells'], 'navy')
-    body += box(660, 40, 250, 110, 'SoftImpute', ["fills the neighbors' blanks", 'from the patterns all 75 share;', 'the well itself is never a row'], 'teal')
-    body += arrow(280, 95, 345, 95) + arrow(595, 95, 660, 95)
-    # Row 2: the well's readings, the inputs of a month
-    body += box(30, 215, 250, 110, "The well's readings", ['averaged by month; they choose', 'the neighbors and are what', 'the regression is fitted to'], 'green')
-    body += arrow(200, 215, 400, 150, col='green')
-    body += box(345, 215, 565, 110, 'The inputs of a month (18)', ['15 completed neighbor records, standardized',
-                                                                 'season: sin and cos of the calendar month',
-                                                                 'trend: \u22121 to 1 across the model\'s months'], 'gold')
-    body += arrow(785, 150, 785, 215)
-    # Row 3: the readout, the reservoirs
-    body += box(30, 390, 250, 110, 'Ridge regression', ['maps the reservoirs\' states to', 'the well\'s level; penalty chosen', 'by 6-block cross-fitting'], 'orange')
-    body += box(345, 390, 565, 110, '18 reservoirs of 64 units, weights fixed', ['memory \u03c1 = 0.5, 0.9 and 0.99, each run forward and backward',
-                                                                     'in time, with 3 draws of the weights; each month a new',
-                                                                     'state from the inputs and the state before'], 'purple')
-    body += arrow(627, 325, 627, 390) + arrow(345, 445, 280, 445) + arrow(155, 325, 155, 390, col='green')
-    # Row 4: the estimate
-    body += box(30, 555, 250, 70, 'MC+LNN estimate', ['every month, average of 3 draws'], 'blue')
-    body += arrow(155, 500, 155, 555)
-    body.append(text(345, 580, 'Only the regression is fitted. Before the first reading and after the last,', size=12,
-                     fill='darkgray', italic=True))
-    body.append(text(345, 598, 'a second regression, on inputs without the trend, gives the estimate.', size=12,
-                     fill='darkgray', italic=True))
-    save('impute-network', svg_doc(W, H, '\n'.join(body),
-                                   'MC+LNN for one well: neighbors completed by SoftImpute, fed with the season and a trend '
-                                   'through 18 fixed reservoirs, and a ridge regression fitted to the well'))
+    for n, (x0, title) in enumerate(zip(xs, ('1. Find the neighbors', '2. Fill their gaps', '3. Learn from the readings', "4. Fill the well's gap"))):
+        body.append(text(x0 + pw / 2, top - 16, title, size=15, anchor='middle', weight='bold', fill='navy'))
+        body.append(f'<rect x="{x0}" y="{top}" width="{pw}" height="{ph}" rx="6" fill="{C["sky"]}" stroke="{C["lightgray"]}" stroke-width="1.2"/>')
+        for k, g in enumerate(blanks):
+            y = nb(k, level)
+            body += curve(x0, y, ~inside(g), 'teal', 2)
+            if n:
+                body += curve(x0, y, inside(g), 'teal', 2, '3 4')
+        if n >= 2:
+            body += curve(x0, well(level), ~inside(gap), 'blue', 2.6)
+        if n == 3:
+            body += curve(x0, well(level), inside(gap) | (np.abs(t - gap[0]) < .01) | (np.abs(t - gap[1]) < .01), 'blue', 2.6)
+        for v in np.arange(.02, 1, .055):
+            if not gap[0] < v < gap[1]:
+                body.append(f'<circle cx="{X(x0, v):.1f}" cy="{well(np.interp(v, t, level)):.1f}" r="3.6" fill="{C["navy"]}" stroke="white" stroke-width="1"/>')
+        if n < 3:
+            body += arrow(x0 + pw + 5, top + ph / 2, x0 + pw + 26, top + ph / 2)
+    # Legend
+    lx, ly = 250, H - 10
+    body += [f'<circle cx="{lx}" cy="{ly - 4}" r="4.5" fill="{C["navy"]}"/>', text(lx + 11, ly, "The well's readings", size=13),
+             line(lx + 160, ly - 4, lx + 188, ly - 4, 'teal', 2.4), text(lx + 196, ly, 'Neighbors', size=13),
+             line(lx + 290, ly - 4, lx + 318, ly - 4, 'blue', 2.8), text(lx + 326, ly, 'MC+LNN estimate', size=13)]
+    save('impute-steps', svg_doc(W, H, '\n'.join(body), 'MC+LNN in four steps: find the neighbors, fill their gaps, learn from the readings, fill the gap of the well'))
 
 
 def parse(s):
@@ -210,5 +216,5 @@ def gap_figure():
 
 
 if __name__ == '__main__':
-    network()
+    steps()
     gap_figure()

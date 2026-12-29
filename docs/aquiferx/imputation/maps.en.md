@@ -1,42 +1,35 @@
 # Making Maps from Imputed Data
 
-Once Impute Gaps has filled an aquifer's well records, you can make water table maps from them. In the long gaps, the maps then use
-MC+LNN's estimates in place of the PCHIP curve. This page shows how to make the maps, and how to compare them with the maps from the
-measurements.
+Once you have run Impute Gaps, you can make water table maps from the filled records. This page shows how to make the maps, and how to
+compare them with the maps from the measurements.
 
 ## Making the maps
 
 Open the aquifer and click **Spatial Analysis**, as you did in Part 4 (see [Running a Spatial Analysis](../spatial/running.md)). At the top
-of the Temporal step, set **Data Source** to **Imputed Data**. If the aquifer has more than one model, pick one from the list next to the
+of the first step, set **Data Source** to **Imputed Data**. If the aquifer has more than one model, pick one from the list next to the
 buttons.
 
 ![The Temporal step on Escalante Valley-Beryl-Enterprise with Imputed Data chosen](../../static/images/aquiferx/map-wizard-imputed.webp){ width="800" }
 
-The rest of the wizard works the same way, with a few differences:
+The rest works as it does for measurements, with a few differences:
 
-- **Dates:** a blue band on the first chart shows the months the model covers, here nearly the whole chart. Start Year and End Year accept only years whose map date
-  falls inside those months.
-- **Wells:** the settings for choosing wells and for holding readings are gone. The maps use every well in the model. Each one stays on the
-  maps for its whole record, and for up to 10 years before and after it unless you changed that limit when you ran Impute Gaps.
-- **Temporal Method:** **Direct**, the default, takes the model's value in the map's month. **Moving Average** takes a moving average of the
-  model's monthly values, with the same weights and window as for the measurements.
-- **Title:** it starts as `kriging`, the same as for the measurements. If the aquifer already has maps with that title, change it, for
-  example to `kriging_mc_lnn`.
+- **Dates.** You can choose only dates that the model covers.
+- **Wells.** The maps use every well in the model, so there are no settings for choosing wells.
+- **Temporal Method.** **Direct** uses the model's value for the month of the map. **Moving Average** smooths the values first.
+- **Title.** The app suggests `kriging`, as it does for measurements. If the aquifer already has maps with that title, use another one, such
+  as `kriging_mc_lnn`.
 
-Some Sample Data aquifers come with maps made this way. They are named `wte_kriging_mc_lnn` in the tree.
+Some aquifers in the Sample Data come with maps made this way, listed as `wte_kriging_mc_lnn`.
 
 ## Comparing with the maps from the measurements
 
-The storage change chart shows how much the filled values matter. Open one set of maps, then hold Shift and click the other set in the tree
-to add its curve (see [Storage Change](../spatial/storage.md#comparing-sets-of-maps)).
+To see how much the filled records change the result, put the storage change of both sets on one chart. Open one set, then hold Shift and
+click the other (see [Storage Change](../spatial/storage.md#comparing-sets-of-maps)).
 
 ![The storage change of two sets of Escalante maps, from the filled records and from the measurements](../../static/images/aquiferx/map-storage.webp)
 
-This chart compares two sets of maps of Escalante Valley-Beryl-Enterprise. `kriging` was made from the measurements, and `kriging_mc_lnn`
-from the filled records, both with the default settings. From 1941 to 1999, the maps from the filled records lose 985,000 acre-ft, 5% less
-than the maps from the measurements. The two curves differ from the start: by 1946 the filled records gain 36,000 acre-ft, where the
-measurements barely change.
+At Escalante, the two curves stay close. From 1941 to 1999, the maps from the filled records (`kriging_mc_lnn`) show a loss of 985,000
+acre-ft, 5% less than the maps from the measurements (`kriging`).
 
-Both curves take their largest step from 1988 to 1989. Impute Gaps doesn't remove that step, because it comes from wells leaving the maps.
-Many wells were last read in 1978, and by default both sets of maps keep a well for only 10 years after its last reading (see
-[Storage Change](../spatial/storage.md#reading-the-curve)).
+Both curves drop sharply from 1988 to 1989. Filling the gaps doesn't change that, because the drop comes partly from wells that leave the
+maps that year (see [Storage Change](../spatial/storage.md#reading-the-curve)).

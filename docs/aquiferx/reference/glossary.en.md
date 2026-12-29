@@ -183,7 +183,7 @@ a moving average from a model (see [Running a Spatial Analysis](../spatial/runni
 [Making Maps from Imputed Data](../imputation/maps.md#making-the-maps)).
 
 **Test values.** MC+LNN's estimates at the months with readings, each predicted with that sixth of the record left out. R² and RMSE
-compare them with the readings (see [Reading the Results](../imputation/results.md#mclnns-estimate)).
+compare them with the readings (see [Reading the Results](../imputation/results.md#the-hidden-readings-check)).
 
 **Trend.** The rate at which a well's water level changes: the slope of a straight line fitted by least squares to its readings in the
 trend window, in the region's unit per year (see [Trend Analysis](../timeseries/trends.md#the-trend-of-a-well)).
