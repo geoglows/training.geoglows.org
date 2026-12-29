@@ -32,15 +32,18 @@ For each well, the app finds the wells in the aquifer whose water levels have fo
 the neighbors' readings to estimate the missing levels. The neighbors don't have to be close by. The method is
 called **MC+LNN** (see [How MC+LNN Works](method.md)).
 
-This well in the Escalante Valley-Beryl-Enterprise aquifer wasn't read from 1961 to 1971:
+To see how well this works, we took a well at Escalante that was read several times a year, hid five years of its readings, and let the app
+fill the gap:
 
-![MC+LNN filling the 1961 to 1971 gap of (C-36-16) 3ddc- 1, with the readings of its neighbors below](../../static/images/aquiferx/impute-gap.png)
+![Five years of hidden readings at (C-36-16)31ccc- 1: the MC+LNN estimate runs close to them, and the PCHIP curve runs well below them](../../static/images/aquiferx/impute-hidden.png)
 
-The dashed line is the PCHIP curve, which crosses the gap in a smooth arc. The blue line is the MC+LNN estimate. It follows the neighbors,
-shown at the bottom. The water level falls earlier in the gap than the curve suggests, and it rises and falls every year, as it does when
-the well is being read.
+The PCHIP curve joins the last reading before the gap to the first one after it. They were taken in July and October, when the water level was
+down for the season, so the curve stays low for all five years. It is typically 12 ft off the hidden readings. The MC+LNN estimate rises and
+falls every year and declines slowly, as the hidden readings do, and it is typically less than 2 ft off.
 
-The result is a water level for every month, filled in one of three ways:
+This is one of the best results at Escalante. At most wells, the two are closer together.
+
+Each well ends up with a water level for every month, filled in one of three ways:
 
 - **Gaps shorter than 6 months** keep the PCHIP curve, which does well across a short gap.
 - **Longer gaps** are filled by MC+LNN.
@@ -51,8 +54,8 @@ The result is a water level for every month, filled in one of three ways:
 
 ## How close the filled values come
 
-The method was tested by hiding real readings, filling the gaps, and comparing the filled values with the hidden readings. The test used
-more than 4,400 wells in 51 aquifers. This table compares MC+LNN with the PCHIP curve:
+We ran the same kind of test on more than 4,400 wells in 51 aquifers, with gaps of different lengths. This table compares MC+LNN with the
+PCHIP curve:
 
 | Length of the gap | MC+LNN was closer in | Typical error, compared with PCHIP |
 |---|:-:|:-:|

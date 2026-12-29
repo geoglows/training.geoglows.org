@@ -88,3 +88,11 @@ sample maps change. It needs numpy, scipy and shapely.
 ```
 python3 storage.py      # storage-coefficient.png and storage-volume.png
 ```
+
+`imputation.py` draws the steps of MC+LNN for How MC+LNN Works, and a test with hidden readings for Gaps in Well Records. The test's
+numbers are in `hidden-check.json`, which `hidden-check.ts` makes with the app's own code. Run both again if the Escalante sample data or
+the app's MC+LNN changes. The commands for `hidden-check.ts` are at its top.
+
+```
+python3 imputation.py   # impute-steps.png and impute-hidden.png
+```
