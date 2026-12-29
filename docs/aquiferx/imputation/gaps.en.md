@@ -4,13 +4,14 @@ Few wells are read regularly for decades. Many go unread for years at a time, an
 Escalante Valley-Beryl-Enterprise, the example aquifer in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years, and 164
 were read for the last time before 1990.
 
-To make a map, the app has to work out the missing water levels. Spatial Analysis uses only the well's own readings, and across a long gap
-the result can be far off. **Impute Gaps** also uses the readings of other wells in the aquifer, and usually comes closer. You can then make
-the maps again from the filled records. Impute Gaps works only on water levels, not on water quality.
+A water table map needs a level for each well on the date of the map. If a well wasn't read around that date, the app has to estimate the
+level, and the longer the gap, the less you can trust the estimate. **Impute Gaps** usually makes a better estimate, because it looks at what
+other wells in the aquifer did during the gap. You can then make the maps again from the filled records. Impute Gaps works only on water
+levels, not on water quality.
 
 ## What gaps do to the maps
 
-If a well wasn't read around the date of a map, Spatial Analysis works out its level in one of two ways:
+Without Impute Gaps, the app estimates a missing level in one of two ways:
 
 - **Between two readings,** it follows the PCHIP curve, the smooth line that joins the readings on the well's chart. If there was a
   drought during a long gap, the curve misses it.
