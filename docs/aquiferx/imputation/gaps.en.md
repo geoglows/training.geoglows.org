@@ -1,8 +1,7 @@
 # Gaps in Well Records
 
-Few wells are read regularly for decades. Many go unread for years at a time, and many others are read for a while and then dropped. In
-Escalante Valley-Beryl-Enterprise, the example aquifer in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years, and 164
-were read for the last time before 1990.
+Few wells are read regularly for decades, and many go unread for years at a time. In Escalante Valley-Beryl-Enterprise, the example aquifer
+in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years.
 
 The maps in Part 4 take each well's water level from the PCHIP curve, the smooth curve through the well's readings (see
 [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)). Across a gap of several years, the curve can't show what the
@@ -11,7 +10,8 @@ from the filled records. It works only on water levels, not on water quality.
 
 ## What gaps do to the maps
 
-For every map, the app reads each well's level off its PCHIP curve on the date of the map. This causes two problems:
+For every map, the app reads each well's level off its PCHIP curve on the date of the map. This causes one problem
+in the gaps and another at the ends of the record:
 
 - **In a long gap,** the curve runs smoothly from the last reading before the gap to the first reading after it. If there was a drought in
   between, the maps miss it.
