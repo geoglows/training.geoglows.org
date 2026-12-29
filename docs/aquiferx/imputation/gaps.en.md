@@ -1,13 +1,16 @@
 # Gaps in Well Records
 
-Well records are often full of gaps. A monitoring program loses its funding and starts again years later with other wells, or a well goes
-dry and is replaced. This page shows what the gaps do to the maps you made in Part 4, and how **Impute Gaps** fills them, so that you can
-make the maps again from complete records. Impute Gaps works only on water levels, not on water quality.
+Few wells are read regularly for decades. Many go unread for years at a time, and many others are read for a while and then dropped. In
+Escalante Valley-Beryl-Enterprise, the example aquifer in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years, and 164
+were read for the last time before 1990.
+
+To make a map, the app has to work out the missing water levels. Spatial Analysis uses only the well's own readings, and across a long gap
+the result can be far off. **Impute Gaps** also uses the readings of other wells in the aquifer, and usually comes closer. You can then make
+the maps again from the filled records. Impute Gaps works only on water levels, not on water quality.
 
 ## What gaps do to the maps
 
-A map needs a water level at each well on the date of the map. If a well wasn't read around that date, the app works out a level from the
-well's other readings:
+If a well wasn't read around the date of a map, Spatial Analysis works out its level in one of two ways:
 
 - **Between two readings,** it follows the PCHIP curve, the smooth line that joins the readings on the well's chart. If there was a
   drought during a long gap, the curve misses it.
