@@ -17,13 +17,14 @@ releases 0.1 acre-ft of water (or a fall of 1 m over 1 km² releases 0.1 million
 
 ![A block of ground 1 ft thick over 1 acre, with the water that can drain as blue dots, and the same water by itself, 0.1 acre-ft](../../static/images/aquiferx/storage-coefficient.png)
 
-To find the change in storage between two maps, the app works out the volume between the two water tables and multiplies it by the storage
-coefficient. The picture shows this volume at Escalante for 1941 and 1999, along a line across the aquifer:
+To find the change in storage from one map to the next, the app works out the volume between the two water tables and multiplies it by the
+storage coefficient:
 
-![The Escalante map of March 1941 with a line from A to A′, and the water tables of March 1941 and March 1999 along the line, with the volume between them filled in](../../static/images/aquiferx/storage-volume.png)
+![A map of the water table with a line from A to A′, and the water tables of this map and the next along the line, with the volume between them filled in](../../static/images/aquiferx/storage-volume.png)
 
-Over the whole aquifer, the water table fell by an average of 37.5 ft from 1941 to 1999, over an area of 276,000 acres. With a storage
-coefficient of 0.1, the loss is:
+It does this from each map to the next and adds up the changes to draw the curve. Escalante has one map a year, so each point on its curve
+adds one year's change. In all, the water table there fell by an average of 37.5 ft from 1941 to 1999, over an area of 276,000 acres. With a
+storage coefficient of 0.1, the changes add up to a loss of:
 
 37.5 ft × 276,000 acres × 0.1 = about 1 million acre-ft
 

@@ -2,11 +2,11 @@
 
     python3 storage.py
 
-The second figure is made from the Escalante sample maps of 1941 and 1999 (see dates.py), along the line of the Cross Sections page's
-pictures (SECTION in shots.mjs). Uses the helpers of diagrams.py; needs numpy and scipy.
+The second figure uses the Escalante sample map of 1941 (see dates.py), along the line of the Cross Sections page's pictures (SECTION in
+shots.mjs). A year's fall there averages under 1 ft, too thin to see, so the next map is drawn FALL of the way down to the 1999 map. Uses the helpers of diagrams.py; needs numpy and scipy.
 
   storage-coefficient.png   a block of ground, and the water that drains from it at a storage coefficient of 0.1
-  storage-volume.png        the 1941 map with a line across it, and the two water tables along the line with the space between them
+  storage-volume.png        a map with a line across it, and the water tables of that map and the next along the line, with the space between them
 """
 import json
 
@@ -20,6 +20,7 @@ from diagrams import C, Projection, line, path, save, svg_doc, text
 
 A, B = (-113.808, 37.740), (-113.408, 37.856)
 WATER, DRAINED = '#4299e1', '#f6ad55'
+FALL = .5
 dates.LOW, dates.HIGH = 5070, 5217      # ft, the ends of the app's color scale for these maps, as in map-view.webp
 
 
@@ -86,6 +87,7 @@ def volume():
     z = {y: RegularGridInterpolator((lat, lng), frames[y])(along) for y in ('1941', '1999')}
     assert not any(np.isnan(v).any() for v in z.values()), 'the line leaves the maps'
     print({y: (round(float(v[0])), round(float(v[-1])), round(float(v.min()))) for y, v in z.items()})
+    z = {'one': z['1941'], 'next': z['1941'] - FALL * (z['1941'] - z['1999'])}
     a, c = frames['1941'], frames['1999']; ok = ~np.isnan(a) & ~np.isnan(c)
     area = np.cos(np.radians(lat))[:, None] * ok
     print('mean fall', round(float((np.where(ok, a - c, 0) * area).sum() / area.sum()), 1), 'ft')
@@ -93,7 +95,7 @@ def volume():
     aquifer = next(f for f in json.loads((UTAH / 'aquifers.geojson').read_text())['features'] if str(f['properties'].get('aquifer_id')) == str(SET['aquiferId']))
     outline = shape(aquifer['geometry'])
     W, H = 940, 375
-    b = [text(190, 26, 'The map of March 1941', size=16, anchor='middle', weight='bold', fill='navy')]
+    b = [text(190, 26, 'A map of the water table', size=16, anchor='middle', weight='bold', fill='navy')]
     m = Projection(outline.bounds, (30, 45, 320, 310))
     for i, v in enumerate(frames['1941'].ravel()):
         if np.isnan(v) or not g['mask'][i]:
@@ -108,23 +110,24 @@ def volume():
         halo = text(x, y, t_, size=18, anchor=anchor, weight='bold', fill='white')
         b += [halo.replace('<text ', '<text stroke="white" stroke-width="5" stroke-linejoin="round" '), text(x, y, t_, size=18, anchor=anchor, weight='bold', fill='black')]
     # The section
-    x0, x1, y0, y1 = 430, 900, 90, 280
+    x0, x1, y0, y1 = 430, 900, 75, 255
     lo, hi = min(v.min() for v in z.values()), max(v.max() for v in z.values())
     X = x0 + t * (x1 - x0); Y = {y: y1 - (v - lo) / (hi - lo) * (y1 - y0) for y, v in z.items()}
     P = lambda y, rev=False: ' L'.join(f'{p:.1f},{q:.1f}' for p, q in (list(zip(X, Y[y]))[::-1] if rev else zip(X, Y[y])))
     b.append(text((x0 + x1) / 2, 26, 'The water table from A to A′', size=16, anchor='middle', weight='bold', fill='navy'))
-    b += [f'<path d="M{P("1941")} L{P("1999", True)} Z" fill="{DRAINED}"/>', path('M' + P('1941'), 'blue', 3.5), path('M' + P('1999'), 'blue', 3.5, dash='9 7')]
+    b += [f'<path d="M{P("one")} L{P("next", True)} Z" fill="{DRAINED}"/>', path('M' + P('one'), 'blue', 3.5), path('M' + P('next'), 'blue', 3.5, dash='9 7')]
     mid = lambda f, y: float(np.interp(f, t, Y[y]))
     f = .62
-    b += [text(x0 + f * (x1 - x0), mid(f, '1941') - 16, 'March 1941', size=15, weight='bold', fill='blue')]
+    b += [text(x0 + f * (x1 - x0), mid(f, 'one') - 16, 'This map', size=15, weight='bold', fill='blue')]
     f = .62
-    b += [text(x0 + f * (x1 - x0), mid(f, '1999') + 32, 'March 1999', size=15, weight='bold', fill='blue')]
-    f = .3; yy = (mid(f, '1941') + mid(f, '1999')) / 2
+    b += [text(x0 + f * (x1 - x0), mid(f, 'next') + 30, 'The next map', size=15, weight='bold', fill='blue')]
+    f = .3; yy = (mid(f, 'one') + mid(f, 'next')) / 2
     b += [text(x0 + f * (x1 - x0), yy + 5, 'volume', size=17, anchor='middle', weight='bold', fill='#7b341e')]
-    b += [text(x0 - 12, (Y['1941'][0] + Y['1999'][0]) / 2 + 6, 'A', size=18, anchor='end', weight='bold', fill='black'),
-          text(x1 + 10, (Y['1941'][-1] + Y['1999'][-1]) / 2 + 6, 'A′', size=18, weight='bold', fill='black')]
-    b.append(text((x0 + x1) / 2, H - 28, 'Change in storage = volume × storage coefficient', size=17, anchor='middle', weight='bold', fill='navy'))
-    save('storage-volume', svg_doc(W, H, '\n'.join(b), 'The Escalante map of March 1941 with a line from A to A′, and the water tables of 1941 and 1999 along the line'))
+    b += [text(x0 - 12, (Y['one'][0] + Y['next'][0]) / 2 + 6, 'A', size=18, anchor='end', weight='bold', fill='black'),
+          text(x1 + 10, (Y['one'][-1] + Y['next'][-1]) / 2 + 6, 'A′', size=18, weight='bold', fill='black')]
+    b.append(text((x0 + x1) / 2, H - 14, 'The fall is drawn larger than it is.', size=13, anchor='middle', fill='gray'))
+    b.append(text((x0 + x1) / 2, H - 42, 'Change in storage = volume × storage coefficient', size=17, anchor='middle', weight='bold', fill='navy'))
+    save('storage-volume', svg_doc(W, H, '\n'.join(b), 'A map of the water table with a line from A to A′, and the water tables of this map and the next along the line'))
 
 
 coefficient()
