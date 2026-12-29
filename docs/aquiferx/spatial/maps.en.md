@@ -8,8 +8,7 @@ Each run of Spatial Analysis makes one set of maps, with a map for each date. Th
 under the region itself in a single-unit region. Its name is the code of the data type followed by the title you gave it, such as
 `wte_kriging`.
 
-Click the set in the tree to show its maps, and click it again to close them. To see which dates a set covers before you open it, hold the
-pointer over its name.
+Click the set in the tree to show its maps, and click it again to close them.
 
 Some aquifers in the Sample Data come with a set made with the defaults (exponential kriging without a nugget, the busiest month, the
 default years, and readings held up to 10 years). A set named `wte_kriging` was made from the measurements, and one named
