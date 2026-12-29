@@ -53,8 +53,8 @@ For water levels, the **Raster Statistics** chart shows the mean of the wells on
 ![The Raster Statistics of the Escalante maps: the mean of the wells' values on each map](../../static/images/aquiferx/map-stats.webp)
 
 The mean covers only the wells on each map, and the wells change over the years as new ones are measured and old ones stop. If the wells
-that stop are the ones with the highest water levels, the mean goes down even if the water table hasn't moved. To see the change across the
-whole aquifer, use the Storage Change chart.
+that stop are the ones with the highest water levels, the mean goes down even if the water table hasn't moved. A more holistic way to see
+how the aquifer has changed is the [Storage Change](storage.md) chart, which adds up the change over the whole map.
 
 To see how much the wells differ from each other, click the gear and turn on one of the bands, such as **25th to 75th percentile**, which
 covers the middle half of the wells. Point at the chart to see the values for a date and the number of wells.
