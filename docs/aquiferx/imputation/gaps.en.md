@@ -6,8 +6,9 @@ the well comes from readings taken years earlier and years later, and the real l
 
 **Impute Gaps** helps by looking at the rest of the aquifer. While one well wasn't being read, other wells usually were, and the water levels
 in an aquifer tend to rise and fall together. The app uses the readings from those other wells to estimate the level at the unread well for
-each month of the gap. When it has done this for all the wells, you can make the maps again from the filled records and see how much they
-change.
+each month of the gap. In tests on real wells, these estimates were usually closer to the true level in gaps of 6 months or more (see
+[How close the filled values come](#how-close-the-filled-values-come)). Once the gaps are filled, you can make the maps again from the filled
+records, and they should be more accurate, especially for the years when many wells weren't read.
 
 Impute Gaps works only on water levels. It can't fill gaps in water quality data.
 
