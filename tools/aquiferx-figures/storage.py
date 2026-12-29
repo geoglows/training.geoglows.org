@@ -36,28 +36,45 @@ def slab(x, y, w, h, dx, dy, front, top, side, edge):
             P([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], front)]
 
 
+def dots(rng, w, h, share, clear=None):
+    """Circles that cover a share of a w by h face without touching, leaving the box clear (x0, y0, x1, y1) free for a label."""
+    out, area = [], 0
+    while area < share * w * h:
+        r, best = rng.uniform(2.2, 4.2), None
+        for _ in range(12):       # of 12 random places, the one farthest from the other dots, so they spread evenly
+            x, y = rng.uniform(r + 2.5, w - r - 2.5), rng.uniform(r + 2.5, h - r - 2.5)
+            if clear and clear[0] - r < x < clear[2] + r and clear[1] - r < y < clear[3] + r:
+                continue
+            room = min((np.hypot(x - a, y - b) - q for a, b, q in out), default=1e9) - r
+            if room > 2.5 and (best is None or room > best[0]):
+                best = (room, x, y)
+        if best:
+            out.append((best[1], best[2], r)); area += np.pi * r * r
+    return ''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"/>' for x, y, r in out)
+
+
 def coefficient():
     W, H = 940, 240
     w, h, dx, dy, y = 250, 110, 90, 55, 72
-    x1, x2 = 95, 555
-    b = slab(x1, y, w, h, dx, dy, '#e9d8b4', '#f3e8cf', '#d8c294', '#8c7545')
-    # Grains on the front face, from a fixed seed
-    rng, spots = np.random.default_rng(4), []
-    while len(spots) < 210:
-        r = rng.uniform(2.2, 5.2); p = (rng.uniform(x1 + r + 2, x1 + w - r - 2), rng.uniform(y + r + 2, y + h - r - 2), r)
-        if all(np.hypot(p[0] - q[0], p[1] - q[1]) > p[2] + q[2] + .8 for q in spots):
-            spots.append(p)
-    b += [f'<circle cx="{a:.1f}" cy="{c:.1f}" r="{r:.1f}" fill="#c9ad74"/>' for a, c, r in spots]
+    x1, x2, D, share = 95, 555, 125, .1       # D: the depth of the box on the scale of its front
+    b = slab(x1, y, w, h, dx, dy, '#ead9b5', '#f3e8cf', '#dcc79a', '#8c7545')
+    # The water, as dots over a tenth of each face, drawn flat and then slanted onto it
+    rng = np.random.default_rng(7)
+    mid = (w / 2, D / 2)
+    for m, face in (((1, 0, 0, 1, x1, y), dots(rng, w, h, share)),
+                    ((1, 0, dx / D, -dy / D, x1, y), dots(rng, w, D, share, (mid[0] - 34, mid[1] - 26, mid[0] + 34, mid[1] + 26))),
+                    ((dx / D, -dy / D, 0, 1, x1 + w, y), dots(rng, D, h, share))):
+        b.append(f'<g transform="matrix({" ".join(f"{v:.4f}" for v in m)})" fill="{WATER}">{face}</g>')
     b += [line(x1 - 22, y + 2, x1 - 22, y + h - 2, 'darkgray', 1.5), line(x1 - 28, y, x1 - 16, y, 'darkgray', 1.5), line(x1 - 28, y + h, x1 - 16, y + h, 'darkgray', 1.5),
           text(x1 - 34, y + h / 2 + 5, '1 ft', size=15, anchor='end', weight='bold', fill='navy')]
     b += [text(x1 + (w + dx) / 2, y - dy / 2 + 5, '1 acre', size=15, anchor='middle', weight='bold', fill='navy')]
-    b += [text(x1 + w / 2, y + h + 32, 'The ground the water table leaves behind', size=15, anchor='middle')]
+    b += [text(x1 + w / 2, y + h + 32, 'The water that can drain, 10% of the ground', size=15, anchor='middle')]
     b += [arrow(x1 + w + dx + 25, y + h / 2 - 5, x2 - 25, y + h / 2 - 5)]
-    t = .1 * h
+    t = share * h
     b += slab(x2, y + h - t, w, t, dx, dy, WATER, '#90cdf4', '#3182ce', '#2b6cb0')
     b += [text(x2 + (w + dx) / 2, y + h - t - dy / 2 + 5, '0.1 acre-ft', size=15, anchor='middle', weight='bold', fill='navy'),
-          text(x2 + w / 2, y + h + 32, 'The water that drains from it', size=15, anchor='middle')]
-    save('storage-coefficient', svg_doc(W, H, '\n'.join(b), 'A block of ground 1 ft thick over 1 acre, and the 0.1 acre-ft of water that drains from it'))
+          text(x2 + w / 2, y + h + 32, 'The same water by itself', size=15, anchor='middle')]
+    save('storage-coefficient', svg_doc(W, H, '\n'.join(b), 'A block of ground 1 ft thick over 1 acre with the water that can drain as blue dots, and the same water by itself, 0.1 acre-ft'))
 
 
 def volume():
