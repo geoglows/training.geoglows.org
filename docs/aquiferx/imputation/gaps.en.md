@@ -21,14 +21,10 @@ level can go well above or below the two readings, and the curve doesn't show it
 
 This example well was read every year until 1978, and then not again until 1990:
 
-![An example well: during a 12-year gap the level the maps use misses a drought, and after the last reading it stays flat for 10 years and then ends](../../static/images/aquiferx/gap-one-well.png)
+![An example well: during a 12-year gap, the level the maps use misses a drought](../../static/images/aquiferx/gap-one-well.png)
 
 During the gap, the water level fell in a drought and came back up. The curve goes smoothly from the 1978 reading to the 1990 reading, so the
 maps from the mid-1980s show a level that is much too high at this well.
-
-The well was read for the last time in 1996. By default, the app goes on using the 1996 reading for 10 more years, which is the flat orange
-line, and then leaves the well off the maps. In this example, the real water level keeps falling after 1996, so the maps show it too high in
-those years as well.
 
 ## What Impute Gaps does
 
@@ -49,8 +45,9 @@ The result is a water level for every month, filled in one of three ways:
 - **Gaps shorter than 6 months** keep the PCHIP curve, which does well across a short gap.
 - **Longer gaps** are filled by MC+LNN.
 - **Before the first reading and after the last,** MC+LNN goes up to 10 years, but only if the well has readings in at least 60 different
-  months. With fewer, it goes 12 months, and after that the first or last reading is held, as in the maps from Part 4. At Escalante, 52 of the
-  213 wells have enough readings for the full 10 years.
+  months. With fewer, it goes 12 months, and after that the first or last reading is held, as in the maps from Part 4. In our tests, holding
+  the reading was more accurate than leaving the well off the maps (see [Running a Spatial Analysis](../spatial/running.md#which-wells)).
+  At Escalante, 52 of the 213 wells have enough readings for the full 10 years.
 
 ## How close the filled values come
 

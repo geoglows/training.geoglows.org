@@ -5,15 +5,13 @@
 Nothing is read from the sample data. Writes editable SVGs to
 docs/static/images/aquiferx/diagrams/ and 2x PNGs next to the pages' other images, with the helpers of diagrams.py.
 
-  gap-one-well.png   one well: a drought the PCHIP curve misses, the last reading held for 10 years, then no level
+  gap-one-well.png   one well with a 12-year gap: a drought the PCHIP curve misses
   gap-map.png        a cross section of one map with a well's last reading held, and without it: a false rise
 """
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
 from diagrams import C, line, path, save, svg_doc, text
-
-LAST, HOLD = 1996.2, 10          # the well's last reading, and the years the app holds it by default
 
 
 def dot(x, y, r=5, col='navy'):
@@ -33,37 +31,33 @@ def poly(xs, ys):
 def actual(t):
     """The well's level in feet: a slow fall, a yearly swing, and a drought from 1981 to 1988."""
     t = np.asarray(t, float)
-    return 100 - 0.35 * (t - 1970) + 0.8 * np.cos(2 * np.pi * (t - 0.2)) - 17 * np.exp(-((t - 1984.5) / 2.1) ** 2) \
-        - 0.45 * np.clip(t - 1997, 0, None)
+    return 100 - 0.35 * (t - 1970) + 0.8 * np.cos(2 * np.pi * (t - 0.2)) - 17 * np.exp(-((t - 1984.5) / 2.1) ** 2)
 
 
 def one_well():
     W, H = 940, 400
     x0, x1, y0, y1 = 60, 915, 75, 340
-    X = lambda t: x0 + (np.asarray(t) - 1970) / 40 * (x1 - x0)
+    X = lambda t: x0 + (np.asarray(t) - 1970) / 30 * (x1 - x0)
     Y = lambda v: y1 - (np.asarray(v) - 72) / 32 * (y1 - y0)
-    readings = np.r_[np.arange(1970.2, 1979), np.arange(1990.2, LAST + .1)]
+    readings = np.r_[np.arange(1970.2, 1979), np.arange(1990.2, 2000)]
     curve = PchipInterpolator(readings, actual(readings))
-    end = LAST + HOLD
-    b = [rect(X(1978.2), y0, X(1990.2) - X(1978.2), y1 - y0, 'faint'), rect(X(LAST), y0, X(end) - X(LAST), y1 - y0, 'faint')]
+    b = [rect(X(1978.2), y0, X(1990.2) - X(1978.2), y1 - y0, 'faint')]
     # Legend
     b += [line(60, 26, 95, 26, 'gray', 2), text(103, 31, 'Actual water level'),
           line(260, 26, 295, 26, 'orange', 3.5), text(303, 31, 'Level the maps use'),
           dot(475, 26), text(487, 31, 'Readings')]
-    for t, s in ((1984.2, 'no readings for 12 years'), ((LAST + end) / 2, 'last reading held'), ((end + 2010) / 2, 'left off')):
-        b.append(text(X(t), y0 - 10, s, size=13, anchor='middle', italic=True))
-    t = np.arange(1970, 2010.01, 1 / 24)
+    b.append(text(X(1984.2), y0 - 10, 'no readings for 12 years', size=13, anchor='middle', italic=True))
+    t = np.arange(1970, 2000.01, 1 / 24)
     b.append(path(poly(X(t), Y(actual(t))), 'gray', 1.6))
-    t = np.arange(readings[0], LAST, 1 / 24)
+    t = np.arange(readings[0], readings[-1], 1 / 24)
     b.append(path(poly(X(t), Y(curve(t))), 'orange', 3.5))
-    b.append(line(X(LAST), Y(actual(LAST)), X(end), Y(actual(LAST)), 'orange', 3.5))
     b += [dot(X(r), Y(actual(r))) for r in readings]
     b.append(text(X(1984.5), Y(76.5) + 14, 'a drought the maps miss', size=13, anchor='middle', fill='darkgray'))
     b.append(line(x0, y1, x1, y1, 'gray', 1.2))
-    for yr in range(1970, 2011, 5):
+    for yr in range(1970, 2001, 5):
         b += [line(X(yr), y1, X(yr), y1 + 6, 'gray', 1.2), text(X(yr), y1 + 24, yr, size=13, anchor='middle', fill='gray')]
     b.append(f'<g transform="rotate(-90 32 {(y0 + y1) / 2:.0f})">' + text(32, (y0 + y1) / 2, 'Water level', size=13, anchor='middle', fill='gray') + '</g>')
-    save('gap-one-well', svg_doc(W, H, '\n'.join(b), 'A well with a gap and an early last reading, and the level the maps use'))
+    save('gap-one-well', svg_doc(W, H, '\n'.join(b), 'A well with a 12-year gap, and the level the maps use'))
 
 
 def gap_map():
