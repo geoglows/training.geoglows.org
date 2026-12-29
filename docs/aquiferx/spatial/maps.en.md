@@ -27,9 +27,11 @@ aquifer, the map turns from yellow-green in 1941 to dark blue in 1999, because t
 
 The two buttons under the legend tell you more about the map:
 
-- **Active Wells** shows which wells the map is based on. Most maps don't use every well in the aquifer: some wells have too few readings,
-  and others have records that start later or end earlier. Click the button, and the wells used for the date shown turn green and the rest
-  turn gray. The values between the green wells are estimates, so the map is most reliable near them.
+- **Active Wells** shows which wells the map is based on. Click it, and the wells used for the date shown turn green and the rest turn gray.
+  Escalante has 713 wells, but the March 1960 map uses only 175 of them. Most of the others have fewer than 5 readings, or readings over
+  less than 5 years. Some were last read more than 10 years before that date, or first read more than 10 years after it. You set these
+  limits when you run Spatial Analysis (see [Which wells](running.md#which-wells)). The farther a place is from the green wells, the less
+  certain the map is there.
 - **Cross Section** lets you draw a line across the aquifer and see the water table along it (see [Cross Sections](cross-sections.md)).
 
 To change the colors, click the name at the top of the legend and choose another color scale.
