@@ -65,9 +65,9 @@ PCHIP curve:
 
 MC+LNN did better in gaps of 6 months or more, so the app leaves the shorter ones to PCHIP.
 
-We also tested the years before a well's first reading and after its last. We hid up to 10 years of readings at the start or end of each
-record, and filled those years in two ways: with MC+LNN, and by repeating the nearest reading that was left. MC+LNN was closer to the hidden
-readings in about 6 of 10 tests at the start of a record, and in a little more than half of the tests at the end.
+We also tested the years before a well's first reading and after its last, by hiding up to 10 years of readings at the start or end of each
+record. Holding the nearest reading, as the maps in Part 4 do, was more accurate than leaving the well off the maps in about 7 of 10 tests.
+Where MC+LNN could fill those years, it came a little closer still, with a typical error 5 to 18% smaller than holding.
 
 The results differ from one aquifer to another. Each run can make the same kind of test on your own wells (see
 [Reading the Results](results.md#the-hidden-readings-check)).
