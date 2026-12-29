@@ -4,19 +4,19 @@ Few wells are read regularly for decades. Many go unread for years at a time, an
 Escalante Valley-Beryl-Enterprise, the example aquifer in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years, and 164
 were read for the last time before 1990.
 
-A water table map needs a level for each well on the date of the map. If a well wasn't read around that date, the app has to estimate the
-level, and the longer the gap, the less you can trust the estimate. **Impute Gaps** usually makes a better estimate, because it looks at what
-other wells in the aquifer did during the gap. You can then make the maps again from the filled records. Impute Gaps works only on water
-levels, not on water quality.
+The maps in Part 4 take each well's water level from the PCHIP curve, the smooth curve through the well's readings (see
+[The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)). Across a gap of several years, the curve can't show what the
+water level did. **Impute Gaps** fills the long gaps from the readings of other wells in the aquifer, and you can then make the maps again
+from the filled records. It works only on water levels, not on water quality.
 
 ## What gaps do to the maps
 
-Without Impute Gaps, the app estimates a missing level in one of two ways:
+For every map, the app reads each well's level off its PCHIP curve on the date of the map. This causes two problems:
 
-- **Between two readings,** it follows the PCHIP curve, the smooth line that joins the readings on the well's chart. If there was a
-  drought during a long gap, the curve misses it.
-- **Before the first reading and after the last,** it holds that reading, using the same level for up to 10 years. After that, the well is left
-  off the map.
+- **In a long gap,** the curve runs smoothly from the last reading before the gap to the first reading after it. If there was a drought in
+  between, the maps miss it.
+- **Before the first reading and after the last,** there is no curve. The app holds the first or last reading, using the same level for up to
+  10 years, and then leaves the well off the maps.
 
 This example well shows both. The maps miss a drought during the gap, and after 1996 they use the last reading while the water level keeps
 falling:
