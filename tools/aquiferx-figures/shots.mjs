@@ -549,7 +549,7 @@ if (want('impute')) {
 const resized = async () => { await page.evaluate(() => window.dispatchEvent(new Event('resize'))); await sleep(1500); };
 if (want('maps') || want('mapstats')) {
   // Part 4: the Escalante maps of the Sample Data in March 1960 with their storage change curve, their statistics, and a cross section
-  // across the valley through the area of the largest fall, in March 1941 (the chart alone) and March 1999. A 1200 px window with
+  // across the valley through the area of the largest fall, in March 1999. A 1200 px window with
   // the chart panel at 450 px leaves the map as tall as the 1000 px window's did.
   const SECTION = [{ lat: 37.740, lng: -113.808 }, { lat: 37.856, lng: -113.408 }];
   const setYear = async year => {
@@ -595,8 +595,6 @@ if (want('maps') || want('mapstats')) {
   await page.evaluate(() => [...document.querySelectorAll('label')].find(l => l.textContent.trim() === 'GSE').querySelector('input').click());
   await page.waitForFunction(() => !document.body.innerText.includes('Loading ground surface'), { timeout: 60000 }); await sleep(1500);
   if (await page.evaluate(() => document.body.innerText.includes('Ground surface unavailable'))) throw new Error('no ground surface');
-  await setYear(1941); await page.mouse.move(5, 5); await sleep(1500);
-  await shot('map-section-1941', await chartOnly());
   await setYear(1999); await page.mouse.move(5, 5); await sleep(1500);
   await resized();
   await shot('map-section', await lower());

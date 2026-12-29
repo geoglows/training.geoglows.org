@@ -5,10 +5,8 @@ Valley-Beryl-Enterprise aquifer in March 1999:
 
 ![A cross section across the Escalante Valley-Beryl-Enterprise maps in March 1999](../../static/images/aquiferx/map-section.webp)
 
-In the chart, the blue line is the water table and the brown line is the ground surface. In 1999 the water table dips in the middle. In
-1941 there was no dip. The water table was closer to the ground, and it sloped down from A to A′:
-
-![The same cross section in March 1941](../../static/images/aquiferx/map-section-1941.webp)
+In the chart, the blue line is the water table and the brown line is the ground surface. Here the water table dips in the middle of the
+aquifer.
 
 ## Drawing a section
 
