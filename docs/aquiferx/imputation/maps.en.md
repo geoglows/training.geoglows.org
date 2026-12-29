@@ -28,8 +28,8 @@ click the other (see [Storage Change](../spatial/storage.md#comparing-sets-of-ma
 
 ![The storage change of two sets of Escalante maps, from the filled records and from the measurements](../../static/images/aquiferx/map-storage.webp)
 
-At Escalante, the two curves stay close. From 1941 to 1999, the maps from the filled records (`kriging_mc_lnn`) show a loss of 985,000
-acre-ft, 5% less than the maps from the measurements (`kriging`).
+At Escalante, the two curves stay close. From 1941 to 1999, the maps from the filled records (`kriging_mc_lnn`) show a loss of
+1,033,000 acre-ft, and the maps from the measurements (`kriging`) show a loss of 1,038,000 acre-ft.
 
 Both curves drop sharply from 1988 to 1989. Filling the gaps doesn't change that, because the drop comes partly from wells that leave the
 maps that year (see [Storage Change](../spatial/storage.md#reading-the-curve)).

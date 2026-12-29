@@ -13,7 +13,7 @@ only the PCHIP curve and held readings, and gray for wells that aren't in the mo
 
 ## MC+LNN's estimate
 
-The chart first shows the MC+LNN estimate for every month in blue, the PCHIP curve in red, and the readings as green dots:
+The chart first shows the MC+LNN estimate in blue, the PCHIP curve in red, and the readings as green dots:
 
 ![MC+LNN's estimate for (C-36-16) 3ddc- 1, beside the readings and their PCHIP curve](../../static/images/aquiferx/impute-separate.webp)
 

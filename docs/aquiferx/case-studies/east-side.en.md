@@ -97,17 +97,17 @@ all of them by MC+LNN, in about 15 seconds on a laptop. In the hidden-readings c
 checked, with a median RMSE of 7.92 ft against PCHIP's 16.39 ft (see
 [Reading the Results](../imputation/results.md#the-hidden-readings-check)).
 
-![The model on well 1825 with Combined checked: readings, PCHIP, MC+LNN and the held first reading](../../static/images/aquiferx/case-impute.webp)
+![The model on well 1825 with Combined checked: readings, PCHIP and MC+LNN](../../static/images/aquiferx/case-impute.webp)
 
 Well 1825, near Salinas, was read each August and December from 1990, with no readings from August 1996 to August 2005. Across that gap,
 PCHIP joins two August lows and stays near −84 ft, so on the maps from the measurements the well's December value from 1996 to 2004 is
-about −83 ft. MC+LNN fills the gap with the yearly swing of the wells around it, and its December values lie between −64 and −28 ft. The
+about −83 ft. MC+LNN fills the gap with the yearly swing of other wells in the aquifer, and its December values lie between −64 and −28 ft. The
 other six wells first read in August 1990 have the same gap.
 
-Before 1990, the chart shows the first reading held, dashed. 1825 has readings in 41 months, fewer than 60, so MC+LNN fills only the 12
-months before its record and holds the first reading for the rest of the 10 years (see
-[How MC+LNN Works](../imputation/method.md#beyond-the-record)). The seven wells that join the maps in 1980 have readings in 34 to 42
-months each, so the model also carries their 1990 levels back to 1980.
+Before 1990, the model gives the average of the MC+LNN estimate and the first reading (see
+[How MC+LNN Works](../imputation/method.md#beyond-the-record)). The first reading at 1825, in August 1990, was −113 ft. Most of the other
+wells stood higher in the early 1980s than in 1990, so the model puts 1825 at −75 ft in December 1980. It also raises the other six wells
+that join the maps that year, by 9 to 39 ft above their first readings.
 
 ## Maps from the model
 
@@ -118,10 +118,14 @@ tree to add the first set's curve to the chart (see [Storage Change](../spatial/
 
 ![The storage change of the maps from the model and from the measurements](../../static/images/aquiferx/case-storage.webp)
 
-The two curves follow each other closely. By December 1992 the maps from the model lose 274,000 acre-ft, against 280,000. They differ most
-from 1996 to 2005, where the model's curve stands up to 34,000 acre-ft higher. The seven wells near Salinas explain it. In December 1998,
-the model puts them 11 to 69 ft above the PCHIP lines between their August lows, while the other 22 wells on that map differ by a median
-of 2 ft, up or down. Both curves keep the step in 1980. In December 2025 the model's curve stands at −141,000 acre-ft.
+The two curves have the same shape and end close together. By December 1992 the maps from the model lose 278,000 acre-ft, against 280,000,
+and in December 2025 they stand at −147,000, against −152,000. The model's curve is higher in two periods, and the seven wells near Salinas
+explain both:
+
+- **1980 to 1989,** by up to 25,000 acre-ft. The maps from the measurements carry the 1990 readings of these wells back to 1980. The model
+  gives them higher levels, so the fall from 1979 to 1980 is 34,000 acre-ft instead of 53,000.
+- **1996 to 2005,** by up to 29,000 acre-ft. In December 1998, the model puts these wells 11 to 69 ft above the PCHIP lines between their
+  August lows. The other wells on that map differ by a median of 3 ft, up or down.
 
 ## A section along the valley
 
