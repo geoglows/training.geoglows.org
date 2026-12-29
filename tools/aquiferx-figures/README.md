@@ -23,7 +23,7 @@ node shots.mjs raw region,multiwell     # just these steps
 
 `AQX_URL` points the script at another address, such as the deployed preview. The steps are `home`, `overview`, `panel`, `region`,
 `mapparts`, `menu`, `multiwell`, `nested`, `filter`, `datatype`, `mydata` and `settings` for Part 1, `adddata`, `usgslevels` (a real download from the USGS), `wqpcleanup` (a real download from the Water Quality Portal), `wq` and
-`edit` for Part 2, `chart`, `mavg`, `trends`, `trendwells` and `trendwindow` for Part 3, `mapintro`, `maps`, `mapstats` (only the storage change and statistics charts of `maps`), `mapquality`, `mapwizard`, `wizardshot` and `wizardsteps` for Part 4, `impute`, `wizardshot` and `mapstorage` for Part 5, and
+`edit` for Part 2, `chart`, `mavg`, `trends`, `trendwells` and `trendwindow` for Part 3, `mapintro`, `maps`, `mapstats` (only the storage change and statistics charts of `maps`), `mapquality`, `mapwizard`, `wizardshot` and `wizardsteps` for Part 4, `impute` and `wizardshot` for Part 5, and
 `casedata` and `casestudy` for Part 6; each names the shots it saves in the script. The browser profile in `.chrome-profile/` keeps the app's My Data and its remembered settings
 between runs, so every page load clears the remembered map display (wells, labels, filters) and every step picks its data set.
 
@@ -87,6 +87,13 @@ sample maps change. It needs numpy, scipy and shapely.
 
 ```
 python3 storage.py      # storage-coefficient.png and storage-volume.png
+```
+
+`imputed-maps.py` draws the December 1998 maps of the East Side Aquifer for Making Maps from Imputed Data, from `imputed-maps.json`,
+which holds the two maps of the case study. Take them again from the `casestudy` step's maps if the app's MC+LNN changes.
+
+```
+python3 imputed-maps.py # imputed-maps.png
 ```
 
 `imputation.py` draws the steps of MC+LNN for How MC+LNN Works, and two tests with hidden readings for Gaps in Well Records. The tests'

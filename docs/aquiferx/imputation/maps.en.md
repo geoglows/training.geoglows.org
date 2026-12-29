@@ -23,13 +23,21 @@ Some aquifers in the Sample Data come with maps made this way, listed as `wte_kr
 
 ## Comparing with the maps from the measurements
 
-To see how much the filled records change the result, put the storage change of both sets on one chart. Open one set, then hold Shift and
-click the other (see [Storage Change](../spatial/storage.md#comparing-sets-of-maps)).
+Imputation changes a map most where wells have long gaps around its date. The East Side Aquifer in California, the example in
+[Part 6](../case-studies/east-side.md), has seven wells that weren't read for nine years, from August 1996 to 2005. These are two maps of
+its northern end for December 1998, in the middle of that gap:
 
-![The storage change of two sets of Escalante maps, from the filled records and from the measurements](../../static/images/aquiferx/map-storage.webp)
+![The north of the East Side Aquifer in December 1998: the map from the measurements is much lower around seven wells than the map from the filled records](../../static/images/aquiferx/imputed-maps.png)
 
-At Escalante, the two curves stay close. From 1941 to 1999, the maps from the filled records (`kriging_mc_lnn`) show a loss of
-1,033,000 acre-ft, and the maps from the measurements (`kriging`) show a loss of 1,038,000 acre-ft.
+At these wells, the water level is low in August and typically 38 ft higher by December. The last reading before the gap was taken in August,
+and at six of the seven wells so was the first reading after it. The PCHIP curve joins the two, so it stays at the August level all year
+round, and the December map from the measurements comes out too low there.
 
-Both curves drop sharply from 1988 to 1989. Filling the gaps doesn't change that, because the drop comes partly from wells that leave the
-maps that year (see [Storage Change](../spatial/storage.md#reading-the-curve)).
+About 20 other wells in the aquifer were read that winter. MC+LNN uses wells like these to put the winter rise back, so the map from the
+filled records is up to 55 ft higher. In the app's check, which hides five years of readings and fills them again, MC+LNN came closer than PCHIP at all seven
+wells. It was typically 11 ft off, and PCHIP was 33 ft off (see [Reading the Results](results.md#the-hidden-readings-check)).
+
+If most of your wells were read every year around the date of your maps, the two sets will be nearly the same.
+
+To compare two sets of your own, put their storage change on one chart: open one set, then hold Shift and click the other (see
+[Storage Change](../spatial/storage.md#comparing-sets-of-maps)).

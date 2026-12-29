@@ -64,5 +64,5 @@ Shift and click the other set in the region tree. A legend shows which curve is 
 second set again to remove its curve.
 
 The closer the curves are, the less the settings matter. For an example, see
-[Making Maps from Imputed Data](../imputation/maps.md#comparing-with-the-maps-from-the-measurements), which compares maps made from the
-measurements with maps made from filled records.
+[The East Side Aquifer](../case-studies/east-side.md#maps-from-the-model), which compares maps made from the measurements with maps made
+from filled records.

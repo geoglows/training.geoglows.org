@@ -682,8 +682,7 @@ if ((want('mapquality') || want('mapqualityshot')) && process.env.AQX_QUALITY_ZI
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('mapwizard')) {
-  // Parts 4 and 5, in a My Data copy of Utah: the wizard's first step, then a second set of Escalante maps from the gap-filling model,
-  // compared with the first on the storage chart (mapstorage). The second set's file is saved beside the pictures for the text.
+  // The wizard's first step for Part 4, in a My Data copy of Utah
   await clearMyData();
   await page.evaluate(n => [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === n).nextElementSibling.click(), REGION);
   await sleep(600);
@@ -693,17 +692,6 @@ if (want('mapwizard')) {
   await page.click('button[aria-label="Spatial Analysis"]');
   await waitText('wells qualify'); await sleep(2500);
   await shot('map-wizard', await rect('div.fixed.inset-0 > div', 16));
-  await clickButton('Imputed Data'); await sleep(3000);
-  for (let k = 0; k < 4 && !(await page.$('input[placeholder="e.g. Annual Analysis 2024"]')); k++) { await clickButton('Next'); await sleep(4000); }
-  await page.evaluate(() => {
-    const el = document.querySelector('input[placeholder="e.g. Annual Analysis 2024"]');
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, 'kriging_mc_lnn');
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  await sleep(500);
-  await clickButton('Run Analysis');
-  await waitText('Analysis Complete', 900000); await sleep(1000);
-  await clickButton('View Results'); await sleep(4000);
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('wizardsteps')) {
@@ -759,30 +747,6 @@ if (want('wizardshot')) {
   await waitText('wells will be filled'); await sleep(2500);
   await shot('impute-wizard', await rect('div.fixed.inset-0 > div', 16));
   await clickButton('Cancel'); await sleep(500);
-  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
-}
-if (want('mapwizard') || want('mapstorage')) {
-  // The two Escalante sets the mapwizard step leaves in My Data, on one storage chart
-  await page.setViewport({ width: 1440, height: 1200, deviceScaleFactor: 2 });
-  await load();
-  await clickButton('My Data'); await sleep(1500);
-  await treeItem(REGION); await treeItem(AQUIFER);
-  await treeItem('wte_kriging_mc_lnn'); await sleep(4000);
-  // Shift-click the set from the measurements to add its curve
-  const other = await page.evaluateHandle(() => [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === 'wte_kriging'));
-  await page.keyboard.down('Shift'); await other.click(); await page.keyboard.up('Shift'); await sleep(3000);
-  await taller(450);
-  await shot('map-storage', await chartOnly());
-  const file = await page.evaluate(() => new Promise((res, rej) => {
-    const r = indexedDB.open('aquifer-analyst-my-data');
-    r.onsuccess = () => {
-      const q = r.result.transaction('files').objectStore('files').getAll();
-      q.onsuccess = () => res(q.result.find(x => /escalante_valley_beryl_enterprise\/raster_wte_kriging_mc_lnn\.json$/.test(x.path))?.text);
-      q.onerror = rej;
-    };
-    r.onerror = rej;
-  }));
-  if (file) { (await import('fs')).writeFileSync(`${OUT}/escalante_raster_wte_kriging_mc_lnn.json`, file); console.log('saved the model maps'); }
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('filter')) {
