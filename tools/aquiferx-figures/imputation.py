@@ -8,6 +8,8 @@ helpers of diagrams.py. impute-hidden.png reads hidden-check.json, which hidden-
   impute-steps.png     MC+LNN's four steps, on a made-up well with a gap and three neighbors
   impute-hidden.png    (C-36-16)31ccc- 1 at Escalante with 5 years of its readings hidden: the readings, the PCHIP curve,
                        MC+LNN's estimate and the hidden readings
+  impute-ends.png      (C-35-17) 2dcc- 1 at Escalante with the first and last 10 years of its readings hidden: the reading
+                       repeated, MC+LNN's estimate and the hidden readings (ends-check.json, from ends-check.ts)
 """
 import json
 from datetime import date
@@ -115,6 +117,42 @@ def hidden_figure():
     print(d['well'], 'RMSE', d['rmse'], 'gap', round(ga, 2), round(gb, 2))
 
 
+def ends_figure():
+    from scipy.interpolate import PchipInterpolator
+    d = json.loads((HERE / 'ends-check.json').read_text())
+    kept, hidden, before, after = ([(year(t), v) for t, v in d[k]] for k in ('kept', 'hidden', 'before', 'after'))
+    x0, x1, y0, y1 = 1948, 2001, 5060, 5140
+    W, H, L, R, T, B = 900, 430, 78, 24, 92, 375
+    X = lambda x: L + (x - x0) / (x1 - x0) * (W - L - R)
+    Y = lambda y: B - (y - y0) / (y1 - y0) * (B - T)
+    a, b = kept[0], kept[-1]
+    body = []
+    for lo, hi, label in ((a[0] - 10, a[0], 'before the first reading'), (b[0], b[0] + 10, 'after the last reading')):
+        body.append(f'<rect x="{X(lo):.1f}" y="{T}" width="{X(hi) - X(lo):.1f}" height="{B - T}" fill="{C["faint"]}"/>')
+        body.append(text((X(lo) + X(hi)) / 2, T - 10, label, size=13, anchor='middle', italic=True))
+    for yv in range(y0, y1 + 1, 20):
+        body += [line(L, Y(yv), W - R, Y(yv), col='lightgray', w=1), text(L - 8, Y(yv) + 4, f'{yv:,}', size=12, anchor='end', fill='gray')]
+    body.append(line(L, B, W - R, B, col='gray', w=1))
+    for xv in range(1950, x1 + 1, 10):
+        body += [line(X(xv), B, X(xv), B + 5, col='gray', w=1), text(X(xv), B + 20, str(xv), size=12, anchor='middle', fill='gray')]
+    body.append(f'<text transform="translate(20 {(T + B) / 2:.0f}) rotate(-90)" font-family="{FONT}" font-size="12" '
+                f'text-anchor="middle" fill="{C["gray"]}">Water table elevation (ft)</text>')
+    pts = lambda c: 'M' + ' L'.join(f'{X(t):.1f},{Y(v):.1f}' for t, v in c)
+    curve = PchipInterpolator(*zip(*kept))
+    body.append(path(pts([(t, float(curve(t))) for t in np.arange(a[0], b[0], 1 / 24)]), stroke='gray', w=1.6))
+    for (t0, v), (lo, hi), est in ((a, (a[0] - 10, a[0]), before), (b, (b[0], b[0] + 10), after)):
+        body += [line(X(lo), Y(v), X(hi), Y(v), col='orange', w=2.8), path(pts(est), stroke='blue', w=2.6)]
+    dot = lambda x, y, hollow: (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{4.2 if hollow else 3.8}" fill="{"white" if hollow else C["navy"]}" '
+                                f'stroke="{C["navy"] if hollow else "white"}" stroke-width="{1.8 if hollow else 1}"/>')
+    body += [dot(X(t), Y(v), False) for t, v in kept] + [dot(X(t), Y(v), True) for t, v in hidden]
+    body += [dot(L + 6, 30, False), text(L + 16, 34, 'Readings', size=13), dot(L + 98, 30, True), text(L + 108, 34, 'Hidden readings', size=13),
+             line(L + 232, 30, L + 262, 30, col='orange', w=2.9), text(L + 270, 34, 'Without imputation: reading repeated', size=13),
+             line(L + 520, 30, L + 550, 30, col='blue', w=3.2), text(L + 558, 34, 'With imputation: MC+LNN', size=13)]
+    save('impute-ends', svg_doc(W, H, '\n'.join(body), "Beyond a well's record, the repeated reading stays level and MC+LNN's estimate follows the hidden readings"))
+    print(d['well'], 'RMSE', d['rmse'])
+
+
 if __name__ == '__main__':
     steps()
     hidden_figure()
+    ends_figure()

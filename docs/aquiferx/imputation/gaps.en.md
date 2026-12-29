@@ -79,7 +79,15 @@ to 10 years beyond their readings:
 - **With imputation,** MC+LNN estimates the levels from the neighbors, if the well has readings in at least 60 different months. For wells
   with fewer, it estimates at most one year, and the app repeats the first or last reading after that.
 
-In our tests, the MC+LNN estimates were a little more accurate than repeating a reading, with a typical error 5 to 18% smaller.
+To compare the two, we took a well at Escalante, hid the first 10 years and the last 10 years of its readings, and filled them both ways:
+
+![A well at Escalante with 10 years of readings hidden at each end: the repeated readings stay level, and the MC+LNN estimate follows the decline](../../static/images/aquiferx/impute-ends.png)
+
+The water level at this well was falling, so the repeated reading is too low before the record and too high after it. The MC+LNN estimate
+follows the decline. It is typically about 3 ft off the hidden readings at both ends, and the repeated reading is about 7 ft off before the
+record and 11 ft off after it.
+
+At most wells, the two ways are closer than this. Over all our tests, the typical error of the MC+LNN estimates was 5 to 18% smaller.
 
 ## Limits of the method
 
