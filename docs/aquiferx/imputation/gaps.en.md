@@ -79,16 +79,17 @@ to 10 years beyond their readings:
 - **With imputation,** the app takes the average of the MC+LNN estimate and the first or last reading. In our tests, the average came closer
   to the real levels than either one alone (see [How MC+LNN Works](method.md#beyond-the-record)).
 
-This well was read about once a year. We hid the first 10 years and the last 10 years of its readings, and filled them both ways:
+These two wells in Utah were read about once a year. We hid the first 10 years of readings at one and the last 10 years at the other, and
+filled them both ways:
 
-![A well with 10 years of readings hidden at each end: without imputation the level stays the same, and with imputation it follows part of the decline](../../static/images/aquiferx/impute-ends.png)
+![Two wells with 10 years of readings hidden, one before its first reading and one after its last: without imputation the level stays the same, and with imputation it follows the hidden readings](../../static/images/aquiferx/impute-ends.png)
 
-The water level was falling, so the repeated reading is too low before the first reading and too high after the last. Imputation does better
-at both ends. It follows the decline closely after the last reading, with a typical error of 3 ft instead of 6. Before the first reading, it
-catches only part of the change, with a typical error of 6 ft instead of 9.
+At the first well, the water level was falling, so the first reading is too low for the years before it. At the second, the water level rose
+after the last reading, and repeating that reading misses the rise. The neighbors show both changes, so imputation follows them. It is
+typically less than 2 ft off the hidden readings, and the repeated readings are 7 to 9 ft off.
 
-We ran this test more than 1,100 times, at wells in six regions. The levels were closer with imputation in 68% of the tests, but the
-difference was usually small. The typical error was 7% smaller.
+Most wells improve less than these two. We ran this test more than 1,100 times, at wells in six regions. The levels were closer with
+imputation in 68% of the tests, and the typical error was 7% smaller.
 
 ## Limits of the method
 

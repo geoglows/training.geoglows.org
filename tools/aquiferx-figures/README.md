@@ -97,7 +97,7 @@ python3 imputed-maps.py # imputed-maps.png
 ```
 
 `imputation.py` draws the steps of MC+LNN for How MC+LNN Works, and two tests with hidden readings for Gaps in Well Records. The tests'
-numbers are in `hidden-check.json` (readings hidden inside a record) and `ends-check.json` (10 years hidden at each end), which
+numbers are in `hidden-check.json` (readings hidden inside a record) and `ends-check.json` (10 years hidden before or after a record), which
 `hidden-check.ts` and `ends-check.ts` make with the app's own code. Run them again if the Escalante sample data or the app's MC+LNN
 changes. Their commands are at the top of each.
 
