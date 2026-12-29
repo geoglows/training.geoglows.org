@@ -3,13 +3,14 @@
 Few wells are read regularly for decades, and many go unread for years at a time. In Escalante Valley-Beryl-Enterprise, the example aquifer
 in Part 4, 94 of the 213 wells on the maps have a gap of more than 5 years. The app has two ways to make maps from records like these.
 
-**Without imputation**, which is what you did in Part 4, you run Spatial Analysis on the measurements. For each map, the app works out the
-water level at a well from that well's own readings.
+**Without imputation**, which is what you did in Part 4, you run Spatial Analysis on the measurements. The app draws a PCHIP curve, a smooth
+curve through each well's readings (see [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)). For each map, it
+takes the water level at the well from that curve, in the gaps too.
 
 **With imputation**, there are two steps:
 
 1. **Fill the gaps.** You run **Impute Gaps** on the aquifer. It builds a model, which is a time series for each well with a water level for
-   every month. Where a well has a long gap, the levels are estimated from other wells in the aquifer (see
+   every month. Where a well has a long gap, the levels are estimated from other wells in the aquifer instead of the PCHIP curve (see
    [Running an Imputation](running.md)).
 2. **Make the maps.** You run **Spatial Analysis** and choose the model as the data source in place of the measurements. The maps are then
    made from the filled time series (see [Making Maps from Imputed Data](maps.md)).
@@ -22,10 +23,9 @@ Imputation works only on water levels. It can't fill gaps in water quality data.
 
 ## Without imputation
 
-When you make maps from the measurements, the app takes each well's water level from the PCHIP curve, the smooth curve through the well's
-readings (see [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)). Between two readings, the curve stays between
-their two levels, so it doesn't add highs or lows that nobody measured. When a well is read often, that is what you want. In a long gap, the
-real water level can go well above or below the two readings, and the curve doesn't show it.
+Between two readings, the PCHIP curve stays between their two levels, so it doesn't add highs or lows that nobody measured. When a well is
+read often, that is what you want. In a long gap, the real water level can go well above or below the two readings, and the curve doesn't
+show it.
 
 This example well was read every year until 1978, and then not again until 1990:
 
