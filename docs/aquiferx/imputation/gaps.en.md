@@ -16,18 +16,19 @@ Impute Gaps works only on water levels. It can't fill gaps in water quality data
 
 The maps in Part 4 take each well's water level from the PCHIP curve, the smooth curve through the well's readings (see
 [The Time Series Chart](../timeseries/chart.md#the-curve-between-measurements)). Between two readings, the curve stays between their two
-levels, so it doesn't add highs or lows that nobody measured. That works well when a well is read every few months. The maps can be wrong in
-two places:
+levels, so it doesn't add highs or lows that nobody measured. When a well is read often, that is what you want. In a long gap, the real water
+level can go well above or below the two readings, and the curve doesn't show it.
 
-- **In a long gap,** the water level may have gone well above or below the two readings. If it fell 20 ft in a drought and came back up before
-  the next reading, the curve doesn't show the fall, so the maps don't either.
-- **Before the first reading and after the last,** there is no curve. The app holds the first or last reading, using the same level for up to
-  10 years, and then leaves the well off the maps.
-
-This example well shows both. The maps miss a drought during the gap, and after 1996 they use the last reading while the water level keeps
-falling:
+This example well was read every year until 1978, and then not again until 1990:
 
 ![An example well: during a 12-year gap the level the maps use misses a drought, and after the last reading it stays flat for 10 years and then ends](../../static/images/aquiferx/gap-one-well.png)
+
+During the gap, the water level fell in a drought and came back up. The curve goes smoothly from the 1978 reading to the 1990 reading, so the
+maps from the mid-1980s show a level that is much too high at this well.
+
+The picture also shows what happens when a record ends. There is no curve after the last reading, in 1996, so the app keeps using that
+reading for up to 10 years, and then leaves the well off the maps. Here, the real water level kept falling, so the maps are too high again.
+The app does the same before a well's first reading. Impute Gaps estimates the levels in these years too.
 
 ## What Impute Gaps does
 
