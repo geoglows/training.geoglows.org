@@ -27,8 +27,9 @@ aquifer, the map turns from yellow-green in 1941 to dark blue in 1999, because t
 
 The two buttons under the legend tell you more about the map:
 
-- **Active Wells** shows which wells were used for the map on the date shown. They turn green, and the other wells turn gray. The map is
-  most reliable near the green wells.
+- **Active Wells** shows which wells the map is based on. Most maps don't use every well in the aquifer: some wells have too few readings,
+  and others have records that start later or end earlier. Click the button, and the wells used for the date shown turn green and the rest
+  turn gray. The values between the green wells are estimates, so the map is most reliable near them.
 - **Cross Section** lets you draw a line across the aquifer and see the water table along it (see [Cross Sections](cross-sections.md)).
 
 To change the colors, click the name at the top of the legend and choose another color scale.
