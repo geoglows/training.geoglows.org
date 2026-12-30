@@ -125,8 +125,8 @@ read once or twice a year:
 Two numbers sum up how close the estimates are to the readings that were left out. **RMSE** is the typical size of the error, in feet or
 meters. **R²** tells you how well the estimates follow the ups and downs of the readings, and a value close to 1 is good.
 
-These numbers can look better than the filled gaps really are. When the well was read, its neighbors were often read too, and in a gap, there
-may be fewer readings at the neighbors to follow.
+In a real gap, the estimate can be further off than these two tests suggest. MC+LNN depends on the readings at the neighbors, and in the years
+when a well wasn't read, its neighbors were often read less too.
 
 ## The equations
 
