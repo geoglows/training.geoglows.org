@@ -9,11 +9,11 @@ To add to a Sample Data region, copy it to My Data first (see [Sample Data and M
 
 ![The Add Data window with three regions in My Data and Oregon chosen](../../static/images/aquiferx/data-hub.webp){ width="800" }
 
-The buttons along the top are your My Data regions. Click one to choose it, or click **Add Region** to make a new one. The three cards
-below add aquifers, wells and measurements to the chosen region. Each card shows how many the region has, and the Measurements card
+The buttons along the top are your My Data regions. Click one to choose it, or click **Add Region** to make a new one. The three boxes
+below add aquifers, wells and measurements to the chosen region. Each box shows how many the region has, and the **Measurements** box
 breaks them down by data type.
 
-A card you can't use yet is dimmed, with the reason under it. All three are dimmed until you choose a region. **Aquifers** stays dimmed
+A box you can't use yet is dimmed, with the reason under it. All three are dimmed until you choose a region. **Aquifers** stays dimmed
 in a single-unit region, marked *(single)*, which has no aquifers. In a region with aquifers, **Wells** and **Measurements** stay dimmed until you add
 aquifers, because each well has to belong to one.
 
@@ -50,7 +50,7 @@ wells and measurements depend on them.
 
 ## Adding aquifers
 
-On the **Aquifers** card, click **Add Aquifers**. In the **Add Aquifers** window, click **Choose File** and pick a GeoJSON file or a
+Under **Aquifers**, click **Add Aquifers**. In the **Add Aquifers** window, click **Choose File** and pick a GeoJSON file or a
 zipped shapefile with one shape per aquifer.
 
 ![The Add Aquifers window with a file chosen](../../static/images/aquiferx/data-aquifers.webp){ width="480" }

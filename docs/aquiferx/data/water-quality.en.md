@@ -182,6 +182,6 @@ columns** in Add Measurements, set the column's type to **+ New custom type** an
 A custom type is created only by importing data for it. After that, imports into your other regions suggest it for columns with the
 same name, so your codes stay the same across regions.
 
-The gear on the **Measurements** card of the Add Data window opens **Custom Data Types**, which lists the region's custom types. There
+The gear next to **Add Measurements** in the Add Data window opens **Custom Data Types**, which lists the region's custom types. There
 you can rename a type, change its unit, or delete it with all its measurements. Changing the unit changes only the label shown with the
 values. It doesn't convert them.

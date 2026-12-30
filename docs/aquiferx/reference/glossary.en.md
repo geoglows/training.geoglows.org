@@ -7,7 +7,7 @@ The terms used in Aquifer Analyst and this documentation, each with a link to th
 **Acre-foot (acre-ft).** The volume of water that covers one acre to a depth of one foot: 43,560 ft³, or about 1,233 m³. The storage
 change chart's default unit in a region measured in feet (see [Storage Change](../spatial/storage.md#the-controls)).
 
-**Active Wells.** A button on the card at the top right of an open set of maps. It colors the wells with a value on the date shown green
+**Active Wells.** A button at the right of the map when a set of maps is open. It colors the wells with a value on the date shown green
 and the rest dark gray, to show which wells each map is based on (see [Viewing the Maps](../spatial/maps.md#what-the-map-shows)).
 
 **Aquifer.** One of the units a region is divided into, with its own outline. Each well belongs to one aquifer, and gap filling, water

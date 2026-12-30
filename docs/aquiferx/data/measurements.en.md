@@ -7,7 +7,7 @@ Before you add measurements, set up the region and its aquifers (see [Regions an
 [Wells](wells.md)). You can skip adding the wells if your file has both wells and measurements in it, as water quality files often do.
 Each row then needs the well's coordinates, and the app adds the wells as it imports the measurements.
 
-To start, open the Add Data window, choose the region, and click **Add Measurements** on the **Measurements** card. The window offers up
+To start, open the Add Data window, choose the region, and click **Add Measurements** under **Measurements**. The window offers up
 to three sources:
 
 - **Upload CSV**, for your own files

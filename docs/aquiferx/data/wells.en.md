@@ -3,7 +3,7 @@
 Once a region is set up, the next step is to add its wells. This page shows how to import them from a file of your own, or download
 them from the USGS if the region is in the United States.
 
-To start, open the Add Data window, choose the region, and click **Add Wells** on the **Wells** card. For a region in the United States,
+To start, open the Add Data window, choose the region, and click **Add Wells** under **Wells**. For a region in the United States,
 the **Add Wells** window lets you choose between **Upload CSV** and **USGS Download**. For a region anywhere else, it goes straight to
 uploading a file.
 
