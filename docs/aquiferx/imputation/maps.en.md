@@ -28,14 +28,15 @@ Some aquifers in the Sample Data come with maps made this way, listed as `wte_kr
 ## Comparing maps with and without imputation
 
 Imputation changes a map most where wells have long gaps around its date. The East Side Aquifer in California, the example in
-[Part 6](../case-studies/east-side.md), has seven wells that weren't read for nine years, from August 1996 to 2005. These are two maps of
-its northern end for December 1998, in the middle of that gap:
+[Part 6](../case-studies/east-side.md), has seven wells that weren't read for nine years, from August 1996 to 2005. The first two maps show
+the water table around these wells in December 1998, in the middle of that gap. The third shows how much higher it is with imputation:
 
-![The north of the East Side Aquifer in December 1998: around seven wells, the map without imputation is much lower than the map with imputation](../../static/images/aquiferx/imputed-maps.png)
+![The water table around seven wells in December 1998: a deep low without imputation, most of it gone with imputation, and the difference, up to 55 ft](../../static/images/aquiferx/imputed-maps.png)
 
-At these wells, the water level is low in August and typically 38 ft higher by December. The last reading before the gap was taken in August,
-and at six of the seven wells so was the first reading after it. The PCHIP curve joins the two, so it stays at the August level all year
-round. Without imputation, the December map takes its levels from that curve, and it comes out too low there.
+Without imputation, there is a deep low in the water table around the wells in the north. With imputation, most of it is gone, because the
+low comes mainly from the gap. At these wells, the water level is low in August and typically 38 ft higher by December. The last reading
+before the gap was taken in August, and at six of the seven wells so was the first reading after it. The PCHIP curve joins the two, so it
+stays at the August level all year round, and the December map without imputation comes out too low.
 
 About 20 other wells in the aquifer were read that winter. MC+LNN uses wells like these to put the winter rise back, so the map with
 imputation is up to 55 ft higher. In the app's check, which hides five years of readings and fills them again, MC+LNN came closer than PCHIP
