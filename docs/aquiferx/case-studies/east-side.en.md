@@ -75,43 +75,41 @@ With a storage coefficient of 0.1, it had lost about 280,000 acre-ft by December
 50 ft across the whole aquifer. The curve drops for a few years at a time and then recovers part of the loss. By December 2025, nearly half
 of the water lost by 1992 had come back.
 
-## A step that is not water
+## The drop in 1980
 
-The largest one-year fall on the curve, 53,000 acre-ft, comes from December 1979 to December 1980. Turn on **Active Wells** on the map's
-card and step from 1979 to 1980 (see [Viewing the Maps](../spatial/maps.md#what-the-map-shows)). Seven wells near Salinas turn from gray
-to green.
+The largest one-year drop on the curve, 53,000 acre-ft, is from December 1979 to December 1980. To see where it comes from, click
+**Active Wells** at the right of the map, and move the slider from 1979 to 1980 (see
+[Viewing the Maps](../spatial/maps.md#what-the-map-shows)). Seven wells near Salinas turn from gray to green:
 
 ![December 1979 with Active Wells on](../../static/images/aquiferx/case-active-1979.webp){ width="49%" }
 ![December 1980: seven more wells near Salinas are on the map](../../static/images/aquiferx/case-active-1980.webp){ width="49%" }
 
-The seven were first read in August 1990, at levels between −54 and −113 ft. The hold carries each first reading back 10 years, so from
-the 1980 map on, they bring 1990's levels into the low near Salinas, which earlier maps drew from fewer wells. The 21 wells on both maps
-changed by +0.1 ft at the median from 1979 to 1980. The low did deepen through the 1980s, as 901's December level fell from −17 to −50 ft.
-But the maps show the seven wells' share of that fall all at once, in 1980.
+The green wells have a level on that date, and the gray ones don't. The seven wells were first read in August 1990, when their levels were
+very low. The app uses a well's first reading for the 10 years before it, so these wells join the maps in 1980 with their levels of 1990.
+The map turns blue near Salinas, and the curve drops. Levels near Salinas did fall in the 1980s, but over several years. The 21 wells that are
+on both maps hardly changed from 1979 to 1980.
 
-A smaller step of the same kind comes in 2005, when five wells first read in March 2015 join the maps. The curve gains 20,000 acre-ft,
-while the wells already on the maps changed by −0.1 ft at the median. Before you read a step in a storage curve as water gained or lost,
-use Active Wells to check whether wells joined or left the maps that year (see
+The same thing happens on a smaller scale in 2005, when five more wells join the maps and the curve rises. Before you read a step in a curve
+as water gained or lost, use Active Wells to check whether wells joined or left the maps that year (see
 [Storage Change](../spatial/storage.md#reading-the-curve)).
 
 ## Filling the gaps
 
-Click **Impute Gaps** and run it with the defaults (see [Running an Imputation](../imputation/running.md)). It fills the same 36 wells,
-all of them by MC+LNN, in about 15 seconds on a laptop. In the hidden-readings check, MC+LNN came closer than PCHIP at 27 of the 29 wells
-checked, with a median RMSE of 7.92 ft against PCHIP's 16.39 ft (see
-[Reading the Results](../imputation/results.md#checking-one-well)).
+Click **Impute Gaps** and run it with the defaults (see [Running an Imputation](../imputation/running.md)). It fills the same 36 wells in
+about 15 seconds on a laptop. In the hidden-readings test, MC+LNN came closer than PCHIP at 27 of the 29 wells tested, and it was typically
+about 8 ft off, against 16 ft for PCHIP (see [Reading the Results](../imputation/results.md#checking-one-well)). This is well 1825, one of the
+seven wells near Salinas:
 
 ![The model on well 1825 with Combined checked: readings, PCHIP and MC+LNN](../../static/images/aquiferx/case-impute.webp)
 
-Well 1825, near Salinas, was read each August and December from 1990, with no readings from August 1996 to August 2005. Across that gap,
-PCHIP joins two August lows and stays near −84 ft, so on the maps from the measurements the well's December value from 1996 to 2004 is
-about −83 ft. MC+LNN fills the gap with the yearly swing of other wells in the aquifer, and its December values lie between −64 and −28 ft. The
-other six wells first read in August 1990 have the same gap.
+The well was usually read in August and December, but not at all from August 1996 to August 2005. The first set of maps uses the PCHIP curve,
+which is nearly flat across those nine years, because it joins one August low to another. So on those maps, the well is as low every December
+as it was in August. The blue line shows what MC+LNN gives. The well goes up and down each year as other wells in the aquifer do, and its
+December levels are about 20 to 55 ft higher than on the PCHIP curve. The other six wells have the same gap.
 
-Before 1990, the model gives the average of the MC+LNN estimate and the first reading (see
-[How MC+LNN Works](../imputation/method.md#beyond-the-record)). The first reading at 1825, in August 1990, was −113 ft. Most of the other
-wells stood higher in the early 1980s than in 1990, so the model puts 1825 at −75 ft in December 1980. It also raises the other six wells
-that join the maps that year, by 9 to 39 ft above their first readings.
+The years before 1990 change too. The first set of maps uses the first reading, −113 ft, all the way back to 1980. The model uses the average
+of that reading and the MC+LNN estimate (see [How MC+LNN Works](../imputation/method.md#beyond-the-record)), which puts the well at −75 ft in
+December 1980. The other six wells are higher that year as well.
 
 ## Maps from the model
 
@@ -122,14 +120,11 @@ tree to add the first set's curve to the chart (see [Storage Change](../spatial/
 
 ![The storage change of the maps from the model and from the measurements](../../static/images/aquiferx/case-storage.webp)
 
-The two curves have the same shape and end close together. By December 1992 the maps from the model lose 278,000 acre-ft, against 280,000,
-and in December 2025 they stand at −147,000, against −152,000. The model's curve is higher in two periods, and the seven wells near Salinas
-explain both:
+The green curve is from the model, and the blue one is from the measurements. They have the same shape, and they show almost the same loss
+in 1992 and in 2025. The green curve is higher in two periods, by up to 29,000 acre-ft, and the seven wells near Salinas explain both:
 
-- **1980 to 1989,** by up to 25,000 acre-ft. The maps from the measurements carry the 1990 readings of these wells back to 1980. The model
-  gives them higher levels, so the fall from 1979 to 1980 is 34,000 acre-ft instead of 53,000.
-- **1996 to 2005,** by up to 29,000 acre-ft. In December 1998, the model puts these wells 11 to 69 ft above the PCHIP lines between their
-  August lows. The other wells on that map differ by a median of 3 ft, up or down.
+- **1980 to 1989:** the model gives these wells higher levels than their first readings. The drop from 1979 to 1980 is about a third smaller.
+- **1996 to 2005:** the model gives them higher December levels than the PCHIP curve does.
 
 ## A section along the valley
 
@@ -138,21 +133,22 @@ near Salinas. Then check **GSE** (see [Cross Sections](../spatial/cross-sections
 
 ![A cross section of the model's maps along the valley in December 1992, with the ground surface](../../static/images/aquiferx/case-section.webp)
 
-The line is 114,518 ft (21.7 miles) long. In December 1992 the water table along it stands at 53 ft at A, a little higher 10,000 ft on,
-falls below sea level about 42,000 ft from A, and is lowest, at −76 ft, about 96,000 ft from A, near Salinas. The ground falls from 275 ft
-at A to about 100 ft over the last 50,000 ft. Pointing at the chart shows the depth to water at each point: up to 250 ft under the higher
-ground of the first 40,000 ft, and between about 105 and 180 ft from 60,000 ft on. The section follows the slider, so moving through the
-dates shows the water table along the line year by year.
+The blue area shows the water table, and the brown line is the ground. The section is about 22 miles long, from A near Gonzales to A' near
+Salinas. The water table slopes down toward Salinas. It falls below sea level more than a third of the way along, and its lowest point, near
+Salinas, is 76 ft below sea level.
+
+The space between the two lines is the depth to water. Point at the chart to read it. It is up to 250 ft under the higher ground near A, and
+between about 105 and 180 ft in the second half of the section. The section follows the slider, so you can move through the dates to watch the
+water table rise and fall.
 
 ## What the case study shows
 
 The steps above show four things about the East Side Aquifer and about the app's tools.
 
-- From 1953 to 1992, the East Side Aquifer lost about 280,000 acre-ft at a storage coefficient of 0.1, in three spells of falling levels.
+- From 1953 to 1992, the East Side Aquifer lost about 280,000 acre-ft at a storage coefficient of 0.1.
   By 2025 nearly half of it had come back. The storage coefficient scales every number on the curve, so the size of the loss is only as
   good as that one value.
-- The largest step on the curve came from wells joining the maps with readings held from ten years later. Active Wells finds such a step
-  in a few clicks.
-- Gap filling changed the curve most where wells read only in August and December went years without a reading.
+- The largest one-year drop on the curve came from seven wells joining the maps. Active Wells shows this in a few clicks.
+- Filling the gaps changed the curve most in the years when those seven wells had no readings.
 - Over the last 30 years, more wells fell than rose, and over the last 10 years, most of them rose. Check more than one window before you
   describe a trend.
