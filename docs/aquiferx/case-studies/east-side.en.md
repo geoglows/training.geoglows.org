@@ -67,12 +67,13 @@ The run takes a few seconds and opens the maps, with the storage change chart be
 
 ![The maps from the measurements in December 1992, with their storage change curve](../../static/images/aquiferx/case-map-1992.webp)
 
-December 1992 is the lowest map. The water table runs from 73 ft at the southeast end to −100 ft in the low near Salinas. With a storage
-coefficient of 0.1 (see [Storage Change](../spatial/storage.md)), the storage curve shows the aquifer losing about 280,000 acre-ft from
-December 1953 to December 1992. That is a fall of 48.5 ft averaged over its 57,600 acres. The losses came in spells, in 1959 to 1962, in
-1976 and 1977, and in 1984 to 1992, and the years after each spell made up part of it, as in 1963, 1978 and 1983. After 1992 the curve
-rose to −148,000 acre-ft by 1998, fell to −260,000 in 2014 and stayed near there until 2018, and stood at −152,000 in December 2025.
-Nearly half the water lost by 1992 had come back.
+The map shows December 1992, when the water table was at its lowest. It is highest near Gonzales, in red, and lowest near Salinas, in blue,
+where it was as much as 100 ft below sea level.
+
+The curve below the map shows how much water the aquifer has gained or lost since December 1953 (see [Storage Change](../spatial/storage.md)).
+With a storage coefficient of 0.1, it had lost about 280,000 acre-ft by December 1992. That is the same as the water table falling almost
+50 ft across the whole aquifer. The curve drops for a few years at a time and then recovers part of the loss. By December 2025, nearly half
+of the water lost by 1992 had come back.
 
 ## A step that is not water
 
