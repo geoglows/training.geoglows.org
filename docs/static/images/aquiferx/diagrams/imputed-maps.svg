@@ -1229,7 +1229,7 @@
 <circle cx="403.2" cy="148.8" r="6" fill="black" stroke="white" stroke-width="1.8"/>
 <circle cx="417.5" cy="129.5" r="6" fill="black" stroke="white" stroke-width="1.8"/>
 <clipPath id="map2"><rect x="638" y="46" width="290" height="324"/></clipPath>
-<text x="783.0" y="28.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f3a5f">How much higher with imputation</text>
+<text x="783.0" y="28.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f3a5f">Difference</text>
 <g clip-path="url(#map2)">
 <rect x="1168.59" y="717.47" width="14.35" height="14.36" fill="rgb(239,233,244)"/>
 <rect x="1182.63" y="717.47" width="14.35" height="14.36" fill="rgb(239,233,244)"/>
@@ -1845,9 +1845,9 @@
 <rect x="190" y="392" width="230" height="12" fill="url(#scale)"/>
 <text x="180.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#4a5568">−100 ft</text>
 <text x="430.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5568">0 ft or higher</text>
-<rect x="700" y="392" width="150" height="12" fill="url(#more)" stroke="#cbd5e1" stroke-width="0.8"/>
-<text x="690.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#4a5568">0 ft</text>
-<text x="860.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5568">55 ft</text>
+<rect x="690" y="392" width="140" height="12" fill="url(#more)" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="680.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#4a5568">0 ft</text>
+<text x="840.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5568">55 ft higher</text>
 <circle cx="320.0" cy="434.0" r="6" fill="black" stroke="white" stroke-width="1.8"/>
 <text x="335.0" y="439.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#4a5568">Well with no readings from 1996 to 2005</text>
 </svg>

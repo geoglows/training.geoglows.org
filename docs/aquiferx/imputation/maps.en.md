@@ -29,7 +29,8 @@ Some aquifers in the Sample Data come with maps made this way, listed as `wte_kr
 
 Imputation changes a map most where wells have long gaps around its date. The East Side Aquifer in California, the example in
 [Part 6](../case-studies/east-side.md), has seven wells that weren't read for nine years, from August 1996 to 2005. The first two maps show
-the water table around these wells in December 1998, in the middle of that gap. The third shows how much higher it is with imputation:
+the water table around these wells in December 1998, in the middle of that gap. The third is the difference between them, which is how much
+higher the water table is with imputation:
 
 ![The water table around seven wells in December 1998: a deep low without imputation, most of it gone with imputation, and the difference, up to 55 ft](../../static/images/aquiferx/imputed-maps.png)
 

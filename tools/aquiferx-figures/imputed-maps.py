@@ -37,7 +37,7 @@ def main():
     difference = [None if p is None or q is None else q - p for p, q in zip(without, with_)]
     b = []
     for k, (values, fill, name) in enumerate(((without, dates.color, 'Without imputation'), (with_, dates.color, 'With imputation'),
-                                              (difference, shade, 'How much higher with imputation'))):
+                                              (difference, shade, 'Difference'))):
         x = 12 + k * (w + 23)
         b.append(f'<clipPath id="map{k}"><rect x="{x}" y="{y0}" width="{w}" height="{h}"/></clipPath>')
         b.append(text(x + w / 2, 28, name, size=16, anchor='middle', weight='bold', fill='navy'))
@@ -58,8 +58,8 @@ def main():
              f'<linearGradient id="more"><stop offset="0" stop-color="{shade(0)}"/><stop offset="1" stop-color="{shade(MOST)}"/></linearGradient></defs>')
     b += [f'<rect x="190" y="{sy}" width="230" height="12" fill="url(#scale)"/>', text(180, sy + 11, f'−{-dates.LOW} ft', size=13, anchor='end'),
           text(430, sy + 11, f'{dates.HIGH} ft or higher', size=13),
-          f'<rect x="700" y="{sy}" width="150" height="12" fill="url(#more)" stroke="#cbd5e1" stroke-width="0.8"/>',
-          text(690, sy + 11, '0 ft', size=13, anchor='end'), text(860, sy + 11, f'{MOST} ft', size=13),
+          f'<rect x="690" y="{sy}" width="140" height="12" fill="url(#more)" stroke="#cbd5e1" stroke-width="0.8"/>',
+          text(680, sy + 11, '0 ft', size=13, anchor='end'), text(840, sy + 11, f'{MOST} ft higher', size=13),
           dot(320, sy + 42), text(335, sy + 47, 'Well with no readings from 1996 to 2005', size=14)]
     save('imputed-maps', svg_doc(W, H, '\n'.join(b), 'Part of the East Side Aquifer in December 1998, mapped without and with imputation, and the difference'))
     a, c = (np.array([np.nan if v is None else v for v in D[k]], float) for k in ('measurements', 'imputed'))
