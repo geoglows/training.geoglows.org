@@ -24,15 +24,14 @@ Open Monterey County, then East Side Aquifer. It has 41 wells, with 3,100 readin
 Click well 901, near Salinas at the aquifer's northwest end. Then Shift-click 10410, near Gonzales at the southeast end, to chart both
 (see [Exploring a Region](../start/exploring.md)).
 
-![The East Side Aquifer with wells 901 and 10410 selected and their records on the chart](../../static/images/aquiferx/case-wells.webp)
+![The East Side Aquifer with wells 901 and 10410 selected and labeled, and their records on the chart](../../static/images/aquiferx/case-wells.webp)
 
-10410, 299 ft deep, was first read in January 1916, at 126.5 ft. Its level stood between 115 and 120 ft in the 1940s, fell to about 78 ft
-by 1960, and has stayed between 61 and 84 ft since.
+Both wells are lower now than when they were first read, but they fell at different times. At 10410, the red curve, the level dropped about
+25 ft around 1960 and has stayed about the same since. At 901, the blue curve, it kept falling until the early 1990s. The level was 24 ft
+above sea level in 1944 and about 50 ft below sea level in December 1990. It has come back part of the way since then.
 
-901, 385 ft deep, lies in the low of the water table. Its first reading, in November 1944, was 24 ft above sea level. From 1960 on it was
-read each August and again in November or December. The August reading is the year's low, 30 to 60 ft below the later one, which gives
-its curve the zigzag in the figure. Its late-year level stayed near sea level through the 1950s and 1960s, fell to −17 ft in 1980 and to
-−50 ft in 1990 and 1991, and has been between −43 and −19 ft since 1998. Its lowest reading, in August 1992, was −111 ft.
+The zigzag in the blue curve comes from the seasons. For most of its record, 901 was read in August and again in November or December, and
+the August level is typically about 40 ft lower. This is common where wells pump water for crops in summer.
 
 ## Trends
 

@@ -24,7 +24,7 @@ node shots.mjs raw region,multiwell     # just these steps
 `AQX_URL` points the script at another address, such as the deployed preview. The steps are `home`, `overview`, `panel`, `region`,
 `mapparts`, `menu`, `multiwell`, `nested`, `filter`, `datatype`, `mydata` and `settings` for Part 1, `adddata`, `usgslevels` (a real download from the USGS), `wqpcleanup` (a real download from the Water Quality Portal), `wq` and
 `edit` for Part 2, `chart`, `mavg`, `trends`, `trendwells` and `trendwindow` for Part 3, `mapintro`, `maps`, `mapstats` (only the storage change and statistics charts of `maps`), `mapquality`, `mapwizard`, `wizardshot` and `wizardsteps` for Part 4, `impute`, `imputechart` (only its three charts), `imputerun`, `modelwells`, `modelinfo` and `wizardshot` for Part 5, and
-`casedata` and `casestudy` for Part 6; each names the shots it saves in the script. The browser profile in `.chrome-profile/` keeps the app's My Data and its remembered settings
+`casedata`, `casestudy` and `casewells` (only its first picture, the two labeled wells) for Part 6; each names the shots it saves in the script. The browser profile in `.chrome-profile/` keeps the app's My Data and its remembered settings
 between runs, so every page load clears the remembered map display (wells, labels, filters) and every step picks its data set.
 
 Each shot is checked before it is saved. Chrome sometimes leaves a column or row of basemap tiles unpainted though the page has

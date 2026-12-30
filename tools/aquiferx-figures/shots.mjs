@@ -1200,7 +1200,7 @@ if (want('casedata')) {
   console.log('saved', CASE_ZIP, fs.statSync(CASE_ZIP).size, 'bytes,', files.length, 'files');
 }
 
-if (want('casestudy')) {
+casestudy: if (want('casestudy') || want('casewells')) {      // casewells: only the first picture, case-wells
   // Part 6: the East Side Aquifer, Salinas Valley, in the Monterey County region restored from the casedata zip into an empty My Data:
   // two wells and their trends, maps from the measurements, Impute Gaps, maps from the model, the two storage curves, a cross section
   const AQ = 'East Side Aquifer';
@@ -1240,6 +1240,20 @@ if (want('casestudy')) {
     console.log((await page.evaluate(() => document.querySelector('div.fixed.inset-0').innerText)).replace(/\s+/g, ' ').slice(0, 300));
     await clickButton('View Results'); await sleep(4000);
   };
+  // A label beside a selected well, with a line to it, outlined in the color of the well's curve; dx, dy from the well to the label's middle
+  const tagWell = async (well, text, dx, dy) => {
+    await tiles();
+    const { x, y } = await toScreen(well);
+    await page.evaluate((x, y, text, dx, dy) => {
+      const item = [...document.querySelectorAll('.recharts-legend-item')].find(e => e.textContent.trim() === text);
+      const color = item.querySelector('[stroke]:not([stroke="none"])').getAttribute('stroke'), r = 10 / Math.hypot(dx, dy);
+      const el = document.createElement('div');
+      el.className = 'shot-tag'; el.style.cssText = 'position:fixed;inset:0;z-index:2000;pointer-events:none';
+      el.innerHTML = `<svg width="100%" height="100%" style="position:absolute"><line x1="${x + dx * r}" y1="${y + dy * r}" x2="${x + dx}" y2="${y + dy}" stroke="#0f172a" stroke-width="1.5"/></svg>`
+        + `<span style="position:absolute;left:${x + dx}px;top:${y + dy}px;transform:translate(-50%,-50%);background:#fff;color:#0f172a;border:2px solid ${color};border-radius:6px;padding:1px 8px;font:700 15px/22px sans-serif">${text}</span>`;
+      document.body.appendChild(el);
+    }, x, y, text, dx, dy);
+  };
   const toggleTrends = async () => { await page.click('button[aria-label="Analyze Trends"]'); await sleep(3000); };
   // fitAquifer only zooms out, and selecting the far well left the map zoomed out further than the aquifer needs: zoom in while the
   // outline would still fit at the next half level, then centre it
@@ -1276,7 +1290,10 @@ if (want('casestudy')) {
   await searchWell(W901); await zoomOut(4);
   await clickWell(W10410, true);
   await closeFit(); await page.mouse.move(5, 5); await sleep(1500);
+  await tagWell(W901, '901', -78, 44); await tagWell(W10410, '10410', 62, 0);
   await shot('case-wells');
+  await page.evaluate(() => document.querySelectorAll('.shot-tag').forEach(e => e.remove()));
+  if (!want('casestudy')) break casestudy;
   // Their trends over 30 years, then over 10
   await toggleTrends(); await page.mouse.move(5, 5); await sleep(1500);
   await shot('case-trends-30');
