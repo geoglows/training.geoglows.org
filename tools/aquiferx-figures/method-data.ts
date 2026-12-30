@@ -95,7 +95,7 @@ const even = (() => {
   return { ...w, block };
 })();
 
-// The hidden readings of a well: the app's check, with the estimate and the PCHIP curve of the years it hides
+// The hidden readings of a well: the app's check, with the estimate and the PCHIP curve from the first reading to the last
 const checked = (() => {
   const A = '12', w = well(CHECKED), day = (ts: number) => new Date(ts).toISOString().slice(0, 10);
   const p = planImputation({ title: 'x', minObservations: 5, minTimeSpan: 5, holdYears: 10, check: true },
@@ -103,11 +103,11 @@ const checked = (() => {
   const f = fillTask(basinOf(p), p.tasks.find(t => t.id === `${CHECKED}|check`)!)!;
   const { from, to } = checkWindow(w.readings.map(r => Date.parse(r[0])));
   const hid = (r: [string, number]) => Date.parse(r[0]) > from && Date.parse(r[0]) < to, kept = w.readings.filter(r => !hid(r)), hidden = w.readings.filter(hid);
-  const last = Date.parse(kept.filter(r => Date.parse(r[0]) <= from).pop()![0]), next = Date.parse(kept.find(r => Date.parse(r[0]) >= to)![0]);
+  const first = Date.parse(kept[0][0]), last = Date.parse(kept[kept.length - 1][0]);
   const pchip = (ts: number[]) => interpolatePCHIP(kept.map(r => Date.parse(r[0])), kept.map(r => r[1]), ts);
-  const inGap = p.monthTs.map((ts, k) => [ts, k]).filter(([ts]) => ts > last && ts < next), at = (d: string) => f.inside[p.months.findIndex(m => m.slice(0, 7) === d.slice(0, 7))];
+  const inRecord = p.monthTs.map((ts, k) => [ts, k]).filter(([ts]) => ts > first && ts < last), at = (d: string) => f.inside[p.months.findIndex(m => m.slice(0, 7) === d.slice(0, 7))];
   const rmse = (e: number[]) => +Math.sqrt(e.reduce((q, x) => q + x * x, 0) / e.length).toFixed(2), curve = pchip(hidden.map(r => Date.parse(r[0])));
-  return { name: w.name, kept, hidden, estimate: inGap.map(([ts, k]) => [day(ts), +f.inside[k].toFixed(2)]), pchip: pchip(inGap.map(([ts]) => ts)).map((v, k) => [day(inGap[k][0]), +v.toFixed(2)]),
+  return { name: w.name, kept, hidden, estimate: inRecord.map(([ts, k]) => [day(ts), +f.inside[k].toFixed(2)]), pchip: pchip(inRecord.map(([ts]) => ts)).map((v, k) => [day(inRecord[k][0]), +v.toFixed(2)]),
     rmse: { estimate: rmse(hidden.map(r => at(r[0]) - r[1])), pchip: rmse(hidden.map((r, k) => curve[k] - r[1])) } };
 })();
 

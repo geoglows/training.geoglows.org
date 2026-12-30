@@ -280,12 +280,12 @@ def sixths():
 
 def hidden():
     W, H, L, R, T, B = 940, 400, 78, 24, 84, 350
-    x0, x1, lo, hi = 2000, 2026, 5285, 5310
+    x0, x1, lo, hi = 2000, 2027, 5285, 5310
     c = D['checked']
     kept, hid, est, cur = ([(year(d), v) for d, v in c[k] if x0 <= year(d) <= x1] for k in ('kept', 'hidden', 'estimate', 'pchip'))
     X = lambda q: L + (q - x0) / (x1 - x0) * (W - L - R)
     Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
-    a, z = est[0][0], est[-1][0]
+    a, z = max(q for q, _ in kept if q < hid[0][0]), min(q for q, _ in kept if q > hid[-1][0])     # the readings around the hidden ones
     b = [f'<rect x="{X(a):.1f}" y="{T}" width="{X(z) - X(a):.1f}" height="{B - T}" fill="{BAND}"/>',
          text((X(a) + X(z)) / 2, T - 10, '2011 to 2015 hidden', size=13, anchor='middle', weight='bold', fill='navy')]
     for v in range(lo, hi + 1, 5):
@@ -294,7 +294,11 @@ def hidden():
     for q in range(x0, x1 + 1, 5):
         b += [line(X(q), B, X(q), B + 5, 'gray', 1), text(X(q), B + 20, q, size=12, anchor='middle', fill='gray')]
     pts = lambda s: 'M' + ' L'.join(f'{X(q):.1f},{Y(v):.1f}' for q, v in s)
-    b += [path(pts(cur), 'orange', 2.6), path(pts(est), 'blue', 2.6)]
+    for line_, col in ((cur, 'orange'), (est, 'blue')):      # dashed outside the hidden years
+        inside = [p for p in line_ if a <= p[0] <= z]
+        for part in ([p for p in line_ if p[0] <= inside[0][0]], [p for p in line_ if p[0] >= inside[-1][0]]):
+            b.append(path(pts(part), col, 1.4, dash='5 4'))
+    b += [path(pts([p for p in s if a <= p[0] <= z]), col, 2.8) for s, col in ((cur, 'orange'), (est, 'blue'))]
     b += [dot(X(q), Y(v), 'navy', 4.6, True) for q, v in hid] + [dot(X(q), Y(v), 'navy', 4.4) for q, v in kept]
     b += [dot(L + 6, 22, 'navy', 4.5), text(L + 18, 26, 'Readings', size=13), dot(L + 106, 22, 'navy', 4.8, True), text(L + 118, 26, 'Hidden readings', size=13),
           line(L + 252, 22, L + 282, 22, 'blue', 3), text(L + 290, 26, 'MC+LNN estimate', size=13), line(L + 428, 22, L + 458, 22, 'orange', 3), text(L + 466, 26, 'PCHIP curve', size=13)]

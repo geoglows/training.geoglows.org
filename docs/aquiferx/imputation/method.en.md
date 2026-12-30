@@ -108,6 +108,7 @@ Central Sevier Valley that was read once a year:
 
 The white dots are the hidden readings. They show a rise in 2012 that the app doesn't know about during the test. The MC+LNN estimate shows the
 rise too, and it is typically 0.85 ft off the hidden readings. The PCHIP curve misses it and is typically 5.19 ft off.
+In the other years, where the lines are dashed, the app has the readings, and both lines stay close to them.
 
 A well can be tested this way only if it has enough readings around the middle of its record. At Escalante, 109 of the 213 wells could be
 tested, and MC+LNN was closer than PCHIP at 87 of them. In three other aquifers in the Sample Data, it was closer at 67 to 80% of the wells
