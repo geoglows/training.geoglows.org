@@ -43,7 +43,7 @@ On the left, the white cells are the years when a neighbor has no level. On the 
 Now the app learns how the well's water level is related to its neighbors'. It does this in two parts, a network and a regression. This is how
 they work for well A, with three of its neighbors:
 
-![The neighbors' records, the season and a steady trend go into the network, and the regression turns the network's output into well A's water level in every month](../../static/images/aquiferx/mclnn-network.png)
+![The neighbors' records, the season and a steady trend go into the network, and the regression turns the network's output into levels that follow well A's readings](../../static/images/aquiferx/mclnn-network.png)
 
 First, the neighbors' records go through a network that remembers, because a water level depends on the months before as well as on the month
 itself. The records go in one month at a time, together with the season and a steady trend. The network is made of parts called **reservoirs**.
@@ -52,13 +52,18 @@ and the one with the long memory changes slowly. The reservoirs run through the 
 described by what came before it and what came after.
 
 Then the app compares the network's output with the well's own readings, in the months when the well was read, and fits a regression between
-them. The regression turns the output into water levels that follow the readings, the blue line in both diagrams. It is the only part that is
+them. The regression turns the output into water levels that follow the readings, the blue line in the diagram. It is the only part that is
 fitted to the well, so each well takes only seconds. The same readings and settings always give the same result.
 
 ## Step 4: Fill the well's gap
 
-The regression gives a water level for every month, including the months when the well wasn't read. In the diagram at the top of the page, the
-blue line now crosses the gap, and it goes down and comes back up as the neighbors do.
+The regression was fitted in the months with readings, but it gives a water level for every month. So the blue line now continues across the
+gap. This is the result for well A:
+
+![Well A's readings, and the MC+LNN estimate rising across the gap from 1961 to 1984](../../static/images/aquiferx/mclnn-filled.png)
+
+In the gap, the estimate rises over the years, as well B does, and it goes up and down with the seasons. When the readings start again in 1984,
+the estimate is close to them.
 
 The app uses this estimate only where the well needs it. Each month in the filled record is filled in one of three ways:
 
