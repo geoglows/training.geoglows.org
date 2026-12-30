@@ -24,7 +24,7 @@ The app organizes data in four levels:
 change in groundwater storage since 1940](../static/images/aquiferx/app-overview.webp)
 
 The app is free and runs in a web browser at
-[apps.geoglows.org/previews/aquiferx](https://apps.geoglows.org/previews/aquiferx){:target="_blank"}. It has no server of its own. The
+[apps.geoglows.org/aquiferx](https://apps.geoglows.org/aquiferx){:target="_blank"}. It has no server of its own. The
 regions you add are stored by your browser on your computer, and you keep a copy by downloading a backup. With it you can:
 
 - explore the ready-made Sample Data regions without loading anything
