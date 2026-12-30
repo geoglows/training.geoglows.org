@@ -27,7 +27,7 @@ def main():
     g, outline = D['grid'], next(a for n, a in aquifers.values() if n == 'East Side Aquifer')
     W, H, y0, w, h = 940, 520, 46, 420, 400
     b = []
-    for x, key, name in ((30, 'measurements', 'From the measurements'), (490, 'imputed', 'From the filled records')):
+    for x, key, name in ((30, 'measurements', 'Without imputation'), (490, 'imputed', 'With imputation')):
         b.append(f'<clipPath id="{key}"><rect x="{x}" y="{y0}" width="{w}" height="{h}"/></clipPath>')
         b.append(text(x + w / 2, 28, name, size=17, anchor='middle', weight='bold', fill='navy'))
         m = Projection(VIEW, (x, y0, w, h))

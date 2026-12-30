@@ -1,7 +1,7 @@
 # Making Maps from Imputed Data
 
-Once you have run Impute Gaps, you can make water table maps from the filled records. This page shows how to make the maps, and how to
-compare them with the maps from the measurements.
+Once you have run Impute Gaps, you can make water table maps from the filled records. This page shows how to make these maps, and how they
+differ from maps made without imputation.
 
 ## Making the maps
 
@@ -11,33 +11,36 @@ buttons.
 
 ![The Temporal step on Escalante Valley-Beryl-Enterprise with Imputed Data chosen](../../static/images/aquiferx/map-wizard-imputed.webp){ width="800" }
 
-The rest works as it does for measurements, with a few differences:
+The rest of the steps are the same as in Part 4, except for these settings:
 
-- **Dates.** You can choose only dates that the model covers.
-- **Wells.** The maps use every well in the model, so there are no settings for choosing wells.
-- **Temporal Method.** **Direct** uses the model's value for the month of the map. **Moving Average** smooths the values first.
-- **Title.** The app suggests `kriging`, as it does for measurements. If the aquifer already has maps with that title, use another one, such
-  as `kriging_mc_lnn`.
+- **Wells.** You don't choose wells here, because you already chose them when you ran Impute Gaps. The maps use the wells in the model.
+- **Start Year and End Year.** The app suggests the same years as it does without imputation, and you can change them. A model ends at the
+  last reading the aquifer had when you ran Impute Gaps. If you add newer readings later, run Impute Gaps again before you make maps of those
+  years.
+- **Temporal Method.** Keep **Direct** to map the water level in the month of each map, taken from the filled records. To map the longer-term
+  change, choose **Moving Average**, which averages the levels over several months first.
+- **Title.** The app suggests `kriging`, as it does without imputation. Add the name of the model, as in `kriging_mc_lnn`, so you can tell the
+  two sets of maps apart in the region tree.
 
 Some aquifers in the Sample Data come with maps made this way, listed as `wte_kriging_mc_lnn`.
 
-## Comparing with the maps from the measurements
+## Comparing maps with and without imputation
 
 Imputation changes a map most where wells have long gaps around its date. The East Side Aquifer in California, the example in
 [Part 6](../case-studies/east-side.md), has seven wells that weren't read for nine years, from August 1996 to 2005. These are two maps of
 its northern end for December 1998, in the middle of that gap:
 
-![The north of the East Side Aquifer in December 1998: the map from the measurements is much lower around seven wells than the map from the filled records](../../static/images/aquiferx/imputed-maps.png)
+![The north of the East Side Aquifer in December 1998: around seven wells, the map without imputation is much lower than the map with imputation](../../static/images/aquiferx/imputed-maps.png)
 
 At these wells, the water level is low in August and typically 38 ft higher by December. The last reading before the gap was taken in August,
 and at six of the seven wells so was the first reading after it. The PCHIP curve joins the two, so it stays at the August level all year
-round, and the December map from the measurements comes out too low there.
+round. Without imputation, the December map takes its levels from that curve, and it comes out too low there.
 
-About 20 other wells in the aquifer were read that winter. MC+LNN uses wells like these to put the winter rise back, so the map from the
-filled records is up to 55 ft higher. In the app's check, which hides five years of readings and fills them again, MC+LNN came closer than PCHIP at all seven
-wells. It was typically 11 ft off, and PCHIP was 33 ft off (see [Reading the Results](results.md#checking-one-well)).
+About 20 other wells in the aquifer were read that winter. MC+LNN uses wells like these to put the winter rise back, so the map with
+imputation is up to 55 ft higher. In the app's check, which hides five years of readings and fills them again, MC+LNN came closer than PCHIP
+at all seven wells. It was typically 11 ft off, and PCHIP was 33 ft off (see [Reading the Results](results.md#checking-one-well)).
 
-If most of your wells were read every year around the date of your maps, the two sets will be nearly the same.
+If most of your wells were read every year around the date of your maps, the maps with and without imputation will be nearly the same.
 
 To compare two sets of your own, put their storage change on one chart: open one set, then hold Shift and click the other (see
 [Storage Change](../spatial/storage.md#comparing-sets-of-maps)).
