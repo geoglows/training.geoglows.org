@@ -11,9 +11,11 @@ buttons.
 
 ![The Temporal step on Escalante Valley-Beryl-Enterprise with Imputed Data chosen](../../static/images/aquiferx/map-wizard-imputed.webp){ width="800" }
 
-Two things in this step are different from Part 4:
+These settings work a little differently with a model:
 
 - **Wells.** You don't choose wells here, because you already chose them when you ran Impute Gaps. The maps use the wells in the model.
+- **Start Year and End Year.** The app suggests the same years as it does without imputation, and you can change them. A model ends at the
+  last reading the aquifer had when you ran Impute Gaps.
 - **Temporal Method.** Keep **Direct** to map the water level in the month of each map, taken from the filled records. To map the longer-term
   change, choose **Moving Average**, which averages the levels over several months first.
 
