@@ -3,11 +3,13 @@
     python3 imputation.py
 
 Writes editable SVGs to docs/static/images/aquiferx/diagrams/ and 2x PNGs next to the pages' other images, with the
-helpers of diagrams.py. impute-hidden.png reads hidden-check.json, which hidden-check.ts writes with the app's own code.
+helpers of diagrams.py. gap-one-well.png and impute-hidden.png read hidden-check.json, which hidden-check.ts writes with the
+app's own code.
 
   impute-steps.png     MC+LNN's four steps, on a made-up well with a gap and three neighbors
-  impute-hidden.png    (C-36-16)31ccc- 1 at Escalante with 5 years of its readings hidden: the readings, the PCHIP curve,
-                       MC+LNN's estimate and the hidden readings
+  gap-one-well.png     (D- 9- 1)26aab- 1 in Southern Utah Valley with 12 years of its readings hidden: the readings, the hidden
+                       readings and the PCHIP curve
+  impute-hidden.png    The same with MC+LNN's estimate
   impute-ends.png      Two Utah wells, one with the first 10 years of its readings hidden and one with the last 10: the reading
                        repeated, the levels of Impute Gaps and the hidden readings (ends-check.json, from ends-check.ts)
 """
@@ -83,38 +85,41 @@ def year(day):
     return d.year + (d.timetuple().tm_yday - 1) / 365.25
 
 
-def hidden_figure():
+def hidden_figure(name, title, with_estimate):
     from scipy.interpolate import PchipInterpolator
     d = json.loads((HERE / 'hidden-check.json').read_text())
     kept, hidden, est = ([(year(t), v) for t, v in d[k]] for k in ('kept', 'hidden', 'mclnn'))
-    x0, x1, y0, y1 = 1950, 1963, 5115, 5155
+    x0, x1, y0, y1 = 1965, 2000, 4642, 4688
     ga = max(t for t, _ in kept if t < hidden[0][0]); gb = min(t for t, _ in kept if t > hidden[-1][0])
     W, H, L, R, T, B = 900, 420, 78, 24, 84, 365
     X = lambda x: L + (x - x0) / (x1 - x0) * (W - L - R)
     Y = lambda y: B - (y - y0) / (y1 - y0) * (B - T)
     body = [f'<rect x="{X(ga):.1f}" y="{T}" width="{X(gb) - X(ga):.1f}" height="{B - T}" fill="{C["faint"]}"/>']
-    for yv in range(y0 + 5, y1 + 1, 10):
+    for yv in range(4650, y1, 10):
         body += [line(L, Y(yv), W - R, Y(yv), col='lightgray', w=1), text(L - 8, Y(yv) + 4, f'{yv:,}', size=12, anchor='end', fill='gray')]
     body.append(line(L, B, W - R, B, col='gray', w=1))
-    for xv in range(x0, x1 + 1):
-        body.append(line(X(xv), B, X(xv), B + 5, col='gray', w=1))
-        if xv % 2 == 0:
-            body.append(text(X(xv), B + 20, str(xv), size=12, anchor='middle', fill='gray'))
+    for xv in range(x0, x1 + 1, 5):
+        body += [line(X(xv), B, X(xv), B + 5, col='gray', w=1), text(X(xv), B + 20, str(xv), size=12, anchor='middle', fill='gray')]
     body.append(f'<text transform="translate(20 {(T + B) / 2:.0f}) rotate(-90)" font-family="{FONT}" font-size="12" '
                 f'text-anchor="middle" fill="{C["gray"]}">Water table elevation (ft)</text>')
     curve = PchipInterpolator(*zip(*kept))
-    first = min(t for t, _ in kept if t >= x0); last = max(t for t, _ in kept if t <= x1)
-    body.append(path('M' + ' L'.join(f'{X(t):.1f},{Y(float(curve(t))):.1f}' for t in np.arange(first, last, 1 / 48)), stroke='orange', w=2.4))
-    body.append(path('M' + ' L'.join(f'{X(t):.1f},{Y(v):.1f}' for t, v in est), stroke='blue', w=2.8))
+    shown = [(t, v) for t, v in kept if x0 <= t <= x1]
+    body.append(path('M' + ' L'.join(f'{X(t):.1f},{Y(float(curve(t))):.1f}' for t in np.arange(shown[0][0], shown[-1][0], 1 / 48)), stroke='orange', w=2.6))
+    if with_estimate:
+        body.append(path('M' + ' L'.join(f'{X(t):.1f},{Y(v):.1f}' for t, v in est), stroke='blue', w=2.8))
     dot = lambda x, y, hollow: (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{5 if hollow else 4.5}" fill="{"white" if hollow else C["navy"]}" '
                                 f'stroke="{C["navy"] if hollow else "white"}" stroke-width="{2 if hollow else 1.2}"/>')
-    body += [dot(X(t), Y(v), False) for t, v in kept if x0 <= t <= x1] + [dot(X(t), Y(v), True) for t, v in hidden]
-    body.append(text((X(ga) + X(gb)) / 2, T - 10, 'readings hidden for the test', size=13, anchor='middle', italic=True))
+    body += [dot(X(t), Y(v), True) for t, v in hidden] + [dot(X(t), Y(v), False) for t, v in shown]
+    body.append(text((X(ga) + X(gb)) / 2, T - 10, '12 years of readings hidden', size=13, anchor='middle', italic=True))
     body += [dot(L + 6, 30, False), text(L + 18, 34, 'Readings', size=13), dot(L + 116, 30, True), text(L + 128, 34, 'Hidden readings', size=13),
-             line(L + 262, 30, L + 292, 30, col='orange', w=2.9), text(L + 300, 34, 'PCHIP curve', size=13),
-             line(L + 412, 30, L + 442, 30, col='blue', w=3.2), text(L + 450, 34, 'MC+LNN estimate', size=13)]
-    save('impute-hidden', svg_doc(W, H, '\n'.join(body), "MC+LNN's estimate runs through the hidden readings, and the PCHIP curve runs below them"))
-    print(d['well'], 'RMSE', d['rmse'], 'gap', round(ga, 2), round(gb, 2))
+             line(L + 262, 30, L + 292, 30, col='orange', w=2.9), text(L + 300, 34, 'PCHIP curve', size=13)]
+    if with_estimate:
+        body += [line(L + 412, 30, L + 442, 30, col='blue', w=3.2), text(L + 450, 34, 'MC+LNN estimate', size=13)]
+    save(name, svg_doc(W, H, '\n'.join(body), title))
+    if with_estimate:
+        at = lambda t: float(np.interp(t, *zip(*est)))
+        print(d['well'], 'RMSE', d['rmse'], 'gap', round(ga, 2), round(gb, 2), 'ends', float(curve(ga)), float(curve(gb)))
+        print('1984 and 1985, hidden, PCHIP, MC+LNN:', [(round(t, 2), v, round(float(curve(t)), 1), round(at(t), 1)) for t, v in hidden if 1984 <= t < 1986])
 
 
 def ends_figure():
@@ -157,5 +162,6 @@ def ends_figure():
 
 if __name__ == '__main__':
     steps()
-    hidden_figure()
+    hidden_figure('gap-one-well', 'A well with 12 years of readings hidden: the PCHIP curve runs flat below a rise of about 30 ft', False)
+    hidden_figure('impute-hidden', "MC+LNN's estimate rises and falls with the hidden readings, and the PCHIP curve runs flat below them", True)
     ends_figure()

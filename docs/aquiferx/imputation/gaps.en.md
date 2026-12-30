@@ -27,12 +27,13 @@ Between two readings, the PCHIP curve stays between their two levels, so it does
 read often, that is what you want. In a long gap, the real water level can go well above or below the two readings, and the curve doesn't
 show it.
 
-For example, we took a well in Utah that was read at least once a year, and hid its readings from 1980 through 1991:
+For example, we took a well in Utah that was read every year, and hid its readings from 1979 through 1990:
 
-![A well with 12 years of its readings hidden: the level the maps use misses a rise of about 45 ft](../../static/images/aquiferx/gap-one-well.png)
+![A well with 12 years of its readings hidden: the PCHIP curve runs flat below a rise of about 30 ft](../../static/images/aquiferx/gap-one-well.png)
 
-In the wet years of the mid-1980s, the water level rose about 45 ft, and then it came back down. The curve misses all of it, because the
-readings on the two sides of the gap are only 12 ft apart. Maps from 1984 to 1987 would show the water level at this well about 35 ft too low.
+By the wet years of the mid-1980s, the water level had risen about 30 ft, and then it came back down. The curve misses all of it, because the
+readings on the two sides of the gap are at almost the same level. Maps from 1984 and 1985 would show the water level at this well about 30 ft
+too low.
 
 ## With imputation
 
@@ -41,14 +42,13 @@ rise and fall together. For each well, the app finds the wells in the aquifer wh
 **neighbors**, and uses their readings to estimate the missing levels. The neighbors don't have to be close by. The method is called
 **MC+LNN** (see [How MC+LNN Works](method.md)).
 
-To see how well this works, we took a well at Escalante that was read several times a year, hid five years of its readings, and let the app
-fill the gap:
+Here is the same well, with the gap filled by Impute Gaps. The app didn't see the hidden readings:
 
-![Five years of hidden readings at (C-36-16)31ccc- 1: the MC+LNN estimate runs close to them, and the PCHIP curve runs well below them](../../static/images/aquiferx/impute-hidden.png)
+![The same well: the MC+LNN estimate rises and falls with the hidden readings, and the PCHIP curve runs flat below them](../../static/images/aquiferx/impute-hidden.png)
 
-The PCHIP curve joins the last reading before the gap to the first one after it. They were taken in July and October, when the water level was
-down for the season, so the curve stays low for all five years. It is typically 12 ft off the hidden readings. The MC+LNN estimate rises and
-falls every year and declines slowly, as the hidden readings do, and it is typically less than 2 ft off.
+The MC+LNN estimate rises and falls with the hidden readings, because the neighbors went through the same wet years. At the highest readings,
+in 1984 and 1985, it is about 7 ft too low, and the curve is about 30 ft too low. Over the whole gap, the estimate is typically about 4 ft
+off, and the curve about 12 ft.
 
 ## Accuracy with and without imputation
 

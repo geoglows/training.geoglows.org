@@ -62,11 +62,10 @@ python3 diagrams.py     # files-map.png and files-links.png
 
 The aquifer names on the map are placed by hand for the practice region, so check them if the practice files change.
 
-`gaps.py` draws the well with hidden readings on Gaps in Well Records, from the Utah sample data in the app repo next to this one, and the
-made-up example on Running a Spatial Analysis. It uses the same helpers, and also needs numpy and scipy.
+`gaps.py` draws the made-up example on Running a Spatial Analysis with the same helpers, and also needs numpy.
 
 ```
-python3 gaps.py         # gap-one-well.png and gap-map.png
+python3 gaps.py         # gap-map.png
 ```
 
 `dates.py` draws the wells' values and the maps on three dates for Interpolation Methods, from the Escalante sample maps in the app
@@ -99,9 +98,9 @@ python3 imputed-maps.py # imputed-maps.png
 
 `imputation.py` draws the steps of MC+LNN for How MC+LNN Works, and two tests with hidden readings for Gaps in Well Records. The tests'
 numbers are in `hidden-check.json` (readings hidden inside a record) and `ends-check.json` (10 years hidden before or after a record), which
-`hidden-check.ts` and `ends-check.ts` make with the app's own code. Run them again if the Escalante sample data or the app's MC+LNN
+`hidden-check.ts` and `ends-check.ts` make with the app's own code. Run them again if the Utah sample data or the app's MC+LNN
 changes. Their commands are at the top of each.
 
 ```
-python3 imputation.py   # impute-steps.png, impute-hidden.png and impute-ends.png
+python3 imputation.py   # impute-steps.png, gap-one-well.png, impute-hidden.png and impute-ends.png
 ```
