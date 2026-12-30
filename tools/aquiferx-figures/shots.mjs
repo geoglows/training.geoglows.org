@@ -1200,7 +1200,7 @@ if (want('casedata')) {
   console.log('saved', CASE_ZIP, fs.statSync(CASE_ZIP).size, 'bytes,', files.length, 'files');
 }
 
-casestudy: if (want('casestudy') || want('casewells')) {      // casewells: only the first picture, case-wells
+casestudy: if (want('casestudy') || want('casewells') || want('casemaps')) {      // casewells: only case-wells; casemaps: case-map-1992 and case-active-*
   // Part 6: the East Side Aquifer, Salinas Valley, in the Monterey County region restored from the casedata zip into an empty My Data:
   // two wells and their trends, maps from the measurements, Impute Gaps, maps from the model, the two storage curves, a cross section
   const AQ = 'East Side Aquifer';
@@ -1240,20 +1240,35 @@ casestudy: if (want('casestudy') || want('casewells')) {      // casewells: only
     console.log((await page.evaluate(() => document.querySelector('div.fixed.inset-0').innerText)).replace(/\s+/g, ' ').slice(0, 300));
     await clickButton('View Results'); await sleep(4000);
   };
-  // A label beside a selected well, with a line to it, outlined in the color of the well's curve; dx, dy from the well to the label's middle
-  const tagWell = async (well, text, dx, dy) => {
+  // A label beside a place on the map, with a line to it; dx, dy from the place to the label's middle
+  const tag = async (place, text, dx, dy, { color = '#0f172a', size = 15, gap = 10 } = {}) => {
     await tiles();
-    const { x, y } = await toScreen(well);
-    await page.evaluate((x, y, text, dx, dy) => {
-      const item = [...document.querySelectorAll('.recharts-legend-item')].find(e => e.textContent.trim() === text);
-      const color = item.querySelector('[stroke]:not([stroke="none"])').getAttribute('stroke'), r = 10 / Math.hypot(dx, dy);
-      const el = document.createElement('div');
+    const { x, y } = await toScreen(place);
+    await page.evaluate((x, y, text, dx, dy, color, size, gap) => {
+      const r = gap / Math.hypot(dx, dy), el = document.createElement('div');
       el.className = 'shot-tag'; el.style.cssText = 'position:fixed;inset:0;z-index:2000;pointer-events:none';
-      el.innerHTML = `<svg width="100%" height="100%" style="position:absolute"><line x1="${x + dx * r}" y1="${y + dy * r}" x2="${x + dx}" y2="${y + dy}" stroke="#0f172a" stroke-width="1.5"/></svg>`
-        + `<span style="position:absolute;left:${x + dx}px;top:${y + dy}px;transform:translate(-50%,-50%);background:#fff;color:#0f172a;border:2px solid ${color};border-radius:6px;padding:1px 8px;font:700 15px/22px sans-serif">${text}</span>`;
+      el.innerHTML = `<svg width="100%" height="100%" style="position:absolute"><line x1="${x + dx * r}" y1="${y + dy * r}" x2="${x + dx}" y2="${y + dy}" stroke="#0f172a" stroke-width="${size / 10}"/></svg>`
+        + `<span style="position:absolute;left:${x + dx}px;top:${y + dy}px;transform:translate(-50%,-50%);background:#fff;color:#0f172a;border:2px solid ${color};border-radius:6px;padding:1px 8px;font:700 ${size}px/1.45 sans-serif">${text}</span>`;
       document.body.appendChild(el);
-    }, x, y, text, dx, dy);
+    }, x, y, text, dx, dy, color, size, gap);
   };
+  // The same for a selected well, outlined in the color of its curve
+  const tagWell = async (well, text, dx, dy) => tag(well, text, dx, dy, { color: await page.evaluate(t =>
+    [...document.querySelectorAll('.recharts-legend-item')].find(e => e.textContent.trim() === t).querySelector('[stroke]:not([stroke="none"])').getAttribute('stroke'), text) });
+  const circle = async place => {
+    const { x, y } = await toScreen(place);
+    await page.evaluate((x, y) => {
+      const el = document.createElement('div');
+      el.className = 'shot-tag'; el.style.cssText = `position:fixed;left:${x - 13}px;top:${y - 13}px;width:26px;height:26px;box-sizing:border-box;border:3px solid #0f172a;border-radius:50%;z-index:2000;pointer-events:none`;
+      document.body.appendChild(el);
+    }, x, y);
+  };
+  const untag = () => page.evaluate(() => document.querySelectorAll('.shot-tag').forEach(e => e.remove()));
+  // The two cities the text places things by; the maps' colors cover Salinas on the basemap
+  const SALINAS = { lat: 36.6777, lng: -121.6555 }, GONZALES = { lat: 36.5066, lng: -121.4444 };
+  // First read in August 1990, so on the maps from December 1980 on: 685, 686, 671, 1969, 57, 1825 and 1831
+  const SEVEN = [[36.65946, -121.606], [36.67812, -121.63009], [36.69859, -121.64738], [36.70994, -121.63268], [36.72506, -121.65818],
+    [36.71552, -121.6595], [36.73275, -121.65105]].map(([lat, lng]) => ({ lat, lng }));
   const toggleTrends = async () => { await page.click('button[aria-label="Analyze Trends"]'); await sleep(3000); };
   // fitAquifer only zooms out, and selecting the far well left the map zoomed out further than the aquifer needs: zoom in while the
   // outline would still fit at the next half level, then centre it
@@ -1292,15 +1307,17 @@ casestudy: if (want('casestudy') || want('casewells')) {      // casewells: only
   await closeFit(); await page.mouse.move(5, 5); await sleep(1500);
   await tagWell(W901, '901', -78, 44); await tagWell(W10410, '10410', 62, 0);
   await shot('case-wells');
-  await page.evaluate(() => document.querySelectorAll('.shot-tag').forEach(e => e.remove()));
-  if (!want('casestudy')) break casestudy;
-  // Their trends over 30 years, then over 10
-  await toggleTrends(); await page.mouse.move(5, 5); await sleep(1500);
-  await shot('case-trends-30');
-  for (let i = 0; i < 4; i++) { await page.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '−' && b.nextElementSibling?.textContent.includes('yr')).click()); await sleep(1200); }
-  await page.mouse.move(5, 5); await sleep(1500);
-  await shot('case-trends-10');
-  await toggleTrends();
+  await untag();
+  if (!want('casestudy') && !want('casemaps')) break casestudy;
+  if (want('casestudy')) {
+    // Their trends over 30 years, then over 10
+    await toggleTrends(); await page.mouse.move(5, 5); await sleep(1500);
+    await shot('case-trends-30');
+    for (let i = 0; i < 4; i++) { await page.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '−' && b.nextElementSibling?.textContent.includes('yr')).click()); await sleep(1200); }
+    await page.mouse.move(5, 5); await sleep(1500);
+    await shot('case-trends-10');
+    await toggleTrends();
+  }
 
   // Maps from the measurements, with the defaults
   await page.setViewport({ width: 1440, height: 1200, deviceScaleFactor: 2 }); await sleep(1500);
@@ -1308,14 +1325,26 @@ casestudy: if (want('casestudy') || want('casewells')) {      // casewells: only
   await taller(450); await closeFit();
   await setYear(1992); await page.mouse.move(5, 5); await sleep(1500);
   await resized();
+  await tag(SALINAS, 'Salinas', -95, 28); await tag(GONZALES, 'Gonzales', -95, 28);
   await shot('case-map-1992', await lower());
+  await untag();
   // The seven wells that join the maps in December 1980
   await clickButton('Active Wells'); await sleep(1500);
-  const mapOnly = () => rect('#map-container', 0);
-  await setYear(1979); await page.mouse.move(5, 5); await sleep(1500);
-  await shot('case-active-1979', await mapOnly());
-  await setYear(1980); await page.mouse.move(5, 5); await sleep(1500);
-  await shot('case-active-1980', await mapOnly());
+  // Only the aquifer, with room for the label at its left and the slider under it, so the wells are large enough side by side on the page
+  const aquiferOnly = async () => {
+    const m = await rect('#map-container'), a = await page.evaluate(() => {
+      const r = [...document.querySelectorAll('path[stroke="#6366f1"]')].map(e => e.getBoundingClientRect());
+      return { x0: Math.min(...r.map(q => q.left)), x1: Math.max(...r.map(q => q.right)), y0: Math.min(...r.map(q => q.top)) };
+    });
+    return { x: a.x0 - 70, y: a.y0 - 12, width: a.x1 - a.x0 + 95, height: m.y + m.height - a.y0 + 12 };
+  };
+  for (const y of [1979, 1980]) {
+    await setYear(y); await page.mouse.move(5, 5); await sleep(1500);
+    await tag(SALINAS, 'Salinas', -62, 55, { size: 22 }); for (const w of SEVEN) await circle(w);
+    await shot(`case-active-${y}`, await aquiferOnly());
+    await untag();
+  }
+  if (!want('casestudy')) break casestudy;
   await clickButton('Active Wells'); await sleep(1000);
 
   // Impute Gaps with the defaults, then the model's series at 1825 across its 1996-2005 gap

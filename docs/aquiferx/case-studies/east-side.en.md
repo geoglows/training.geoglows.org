@@ -82,10 +82,10 @@ of the water lost by 1992 had come back.
 
 The largest one-year drop on the curve, 53,000 acre-ft, is from December 1979 to December 1980. To see where it comes from, click
 **Active Wells** at the right of the map, and move the slider from 1979 to 1980 (see
-[Viewing the Maps](../spatial/maps.md#what-the-map-shows)). Seven wells near Salinas turn from gray to green:
+[Viewing the Maps](../spatial/maps.md#what-the-map-shows)). Seven wells near Salinas, circled here, turn from gray to green:
 
-![December 1979 with Active Wells on](../../static/images/aquiferx/case-active-1979.webp){ width="49%" }
-![December 1980: seven more wells near Salinas are on the map](../../static/images/aquiferx/case-active-1980.webp){ width="49%" }
+![December 1979 with Active Wells on: the seven circled wells near Salinas are gray](../../static/images/aquiferx/case-active-1979.webp){ width="49%" }
+![December 1980: the seven circled wells are green, and the map near Salinas is blue](../../static/images/aquiferx/case-active-1980.webp){ width="49%" }
 
 The green wells have a level on that date, and the gray ones don't. The seven wells were first read in August 1990, when their levels were
 very low. The app uses a well's first reading for the 10 years before it, so these wells join the maps in 1980 with their levels of 1990.
