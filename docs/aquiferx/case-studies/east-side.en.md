@@ -21,7 +21,7 @@ Open Monterey County, then East Side Aquifer. It has 41 wells, with 3,100 readin
 
 ## Two wells
 
-Click well 901, near Salinas at the aquifer's northwest end. Then Shift-click 10410, near Gonzales at the southeast end, to chart both
+Two wells, one at each end of the aquifer, show how its water levels have changed. Click well 901, near Salinas at the aquifer's northwest end. Then Shift-click 10410, near Gonzales at the southeast end, to chart both
 (see [Exploring a Region](../start/exploring.md)).
 
 ![The East Side Aquifer with wells 901 and 10410 selected and labeled, and their records on the chart](../../static/images/aquiferx/case-wells.webp)
@@ -35,7 +35,8 @@ the August level is typically about 40 ft lower. This is common where wells pump
 
 ## Trends
 
-Click **Analyze Trends** at the top right (see [Trend Analysis](../timeseries/trends.md)). Each well takes a color that shows how fast its
+To see whether the other wells are rising or falling too, click **Analyze Trends** at the top right (see
+[Trend Analysis](../timeseries/trends.md)). Each well takes a color that shows how fast its
 level has risen or fallen over the last 30 years:
 
 ![The wells colored by their trends over 30 years](../../static/images/aquiferx/case-trends-30.webp)
@@ -54,7 +55,9 @@ The window always ends on the day you open it, so your counts may differ a littl
 
 ## Maps from the measurements
 
-Click **Spatial Analysis** and run it with the defaults (see [Running a Spatial Analysis](../spatial/running.md)):
+The wells give the water level at 41 points. To see the water table across the whole aquifer, and how much water it has lost, make maps from
+their readings. Click **Spatial Analysis** at the top right and run it with the defaults (see
+[Running a Spatial Analysis](../spatial/running.md)):
 
 - Most readings fall in December (38%), so the maps are dated December 1, one a year from 1953 to 2025: 73 maps.
 - 36 wells have 5 or more readings spread over 5 years or more, and 5 are left out. Each well's first and last readings are held for up
@@ -95,25 +98,33 @@ as water gained or lost, use Active Wells to check whether wells joined or left 
 
 ## Filling the gaps
 
-Click **Impute Gaps** and run it with the defaults (see [Running an Imputation](../imputation/running.md)). It fills the same 36 wells in
-about 15 seconds on a laptop. In the hidden-readings test, MC+LNN came closer than PCHIP at 27 of the 29 wells tested, and it was typically
-about 8 ft off, against 16 ft for PCHIP (see [Reading the Results](../imputation/results.md#checking-one-well)). This is well 1825, one of the
-seven wells near Salinas:
+The drop in 1980 shows a weakness of these maps. In the years when a well wasn't read, they have only the well's own readings to go by. They
+repeat its first reading in the years before it, and across a gap, they use a PCHIP curve between the readings on either side. The seven wells
+near Salinas have both problems. They were first read in 1990, and they weren't read from August 1996 to August 2005.
+
+**Impute Gaps** fills these years with MC+LNN, which also uses the readings of the other wells in the aquifer (see
+[Gaps in Well Records](../imputation/gaps.md)). Click it at the top right, and run it with the defaults (see
+[Running an Imputation](../imputation/running.md)). It takes about 15 seconds on a laptop, and the app saves the filled records of the 36 wells
+as a **model**. This is the model at well 1825, one of the seven:
 
 ![The model on well 1825 with Combined checked: readings, PCHIP and MC+LNN](../../static/images/aquiferx/case-impute.webp)
 
-The well was usually read in August and December, but not at all from August 1996 to August 2005. The first set of maps uses the PCHIP curve,
-which is nearly flat across those nine years, because it joins one August low to another. So on those maps, the well is as low every December
-as it was in August. The blue line shows what MC+LNN gives. The well goes up and down each year as other wells in the aquifer do, and its
-December levels are about 20 to 55 ft higher than on the PCHIP curve. The other six wells have the same gap.
+The well was usually read in August and December. Across the gap from 1996 to 2005, the PCHIP curve joins one August low to another, so it is
+nearly flat. On the first set of maps, the well is therefore as low every December as it was in August. The blue line shows MC+LNN. It goes up
+and down each year as other wells in the aquifer do, and its December levels are about 20 to 55 ft higher than the PCHIP curve.
 
-The years before 1990 change too. The first set of maps uses the first reading, −113 ft, all the way back to 1980. The model uses the average
-of that reading and the MC+LNN estimate (see [How MC+LNN Works](../imputation/method.md#beyond-the-record)), which puts the well at −75 ft in
-December 1980. The other six wells are higher that year as well.
+The years before 1990 change too. On the first set of maps, the well stays at its first reading, −113 ft, all the way back to 1980. The model
+uses the average of that reading and the MC+LNN estimate (see [How MC+LNN Works](../imputation/method.md#beyond-the-record)), which puts the
+well at −75 ft in December 1980. The other six wells are higher that year as well.
+
+To test the filled levels, the app hides five years of a well's readings and estimates them (see
+[Reading the Results](../imputation/results.md#checking-one-well)). MC+LNN came closer than PCHIP at 27 of the 29 wells tested. It was typically
+about 8 ft off, against 16 ft for PCHIP.
 
 ## Maps from the model
 
-Run Spatial Analysis again, choose **Imputed Data**, and keep the other defaults. That gives the same 73 December maps, from the model's
+To see what the filled records change, make a second set of maps from them and compare the storage curves of the two sets. Run Spatial Analysis
+again, choose **Imputed Data**, and keep the other defaults. That gives the same 73 December maps, from the model's
 36 wells (see [Making Maps from Imputed Data](../imputation/maps.md)). The title starts as `kriging`, which
 the first set already uses, so give it another one, such as `kriging_mc_lnn`. With the new maps open, Shift-click `wte_kriging` in the
 tree to add the first set's curve to the chart (see [Storage Change](../spatial/storage.md#comparing-sets-of-maps)).
@@ -128,7 +139,7 @@ in 1992 and in 2025. The green curve is higher in two periods, by up to 29,000 a
 
 ## A section along the valley
 
-Open the model's maps and move to December 1992. Click **Cross Section** and draw a line from the southeast end of the aquifer to the low
+A cross section shows how the water table slopes along the valley and how far it is below the ground. Open the model's maps and move to December 1992. Click **Cross Section** and draw a line from the southeast end of the aquifer to the low
 near Salinas. Then check **GSE** (see [Cross Sections](../spatial/cross-sections.md)).
 
 ![A cross section of the model's maps along the valley in December 1992, with the ground surface](../../static/images/aquiferx/case-section.webp)
