@@ -25,13 +25,17 @@ This lets you compare the two. Where the well was read often, they are close tog
 differ. The PCHIP curve runs flat across the gap, because the readings on its two sides are at the same level. The MC+LNN estimate shows
 the water level rising 8 to 10 ft in 1969 and again in 1973, because two of the well's neighbors rose in those years.
 
-## The filled series
+## The filled record
 
-Check **Combined** to see the filled record, the one that maps are made from. The colors show how each part was filled: red for PCHIP, blue
-for MC+LNN, and dashed gray for a held level. A held level is one that is repeated, before the first reading or after the last, in months
-when the app has no MC+LNN estimate to use (see [How MC+LNN Works](method.md#the-saved-series)).
+The MC+LNN estimate covers every month, but the model uses it only where it is needed. Where the readings are less than 6 months apart, the
+model keeps the PCHIP curve. In longer gaps, it uses the estimate. To see the two put together, check the **Combined** box above the chart:
 
 ![The filled record of (C-37-17)14dcd- 2 with Combined checked](../../static/images/aquiferx/impute-combined.webp)
+
+This is the well's filled record. When you make maps from the model, Spatial Analysis takes the water levels from it. The parts from the PCHIP
+curve are red, and the parts from MC+LNN are blue. The dashed gray line is a held level, which is one level repeated because there is no
+estimate to use. Here it covers the years up to 1949, when too few of the well's neighbors were read (see
+[How MC+LNN Works](method.md#beyond-the-record)).
 
 To save the record to a file, click **Export CSV**.
 
