@@ -130,8 +130,8 @@ when a well wasn't read, its neighbors were often read less too.
 
 ## The equations
 
-Step 2 fills the neighbors' gaps with a matrix completion method called SoftImpute (Mazumder et al., 2010). Each well's record is a row of the
-matrix **X**, scaled to a mean of 0 and a standard deviation of 1. The empty cells start at 0 and are replaced again and again by
+In **step 2**, the app fills the neighbors' gaps with a matrix completion method called SoftImpute (Mazumder et al., 2010). Each well's record
+is a row of the matrix **X**, scaled to a mean of 0 and a standard deviation of 1. The empty cells start at 0 and are replaced again and again by
 
 $$
 \mathbf{Z} = \mathbf{U}\,\max(\mathbf{S} - \lambda, 0)\,\mathbf{V}^\mathsf{T}
@@ -139,8 +139,8 @@ $$
 
 until they stop changing. Here **U S V**<sup>T</sup> is the singular value decomposition of **X**, and λ removes the weak patterns.
 
-Each reservoir of the network has 64 units with random weights that never change. In month *t*, it combines the inputs **u**<sub>t</sub> with its own state
-from the month before, **h**<sub>t−1</sub>:
+In **step 3**, the network turns the filled records into the inputs of the rule. Each of its reservoirs has 64 units with random weights that
+never change. In month *t*, a reservoir combines the inputs **u**<sub>t</sub> with its own state from the month before, **h**<sub>t−1</sub>:
 
 $$
 \begin{aligned}
@@ -150,15 +150,18 @@ $$
 \end{aligned}
 $$
 
-The gate **g**<sub>t</sub> sets how much of the old state each unit keeps. The rule of step 3 is a ridge regression on the states and the inputs
-in the months with readings, **F**, fitted to the readings, **y**, after both are centered on their means:
+The gate **g**<sub>t</sub> sets how much of the old state each unit keeps. The rule itself is a ridge regression. It is fitted to the readings,
+**y**, from the states and the inputs in the months with readings, **F**. Each column of **F** is scaled to a mean of 0 and a standard
+deviation of 1, and **y** is centered on its mean:
 
 $$
 \mathbf{w} = \left(\mathbf{F}^\mathsf{T}\mathbf{F} + \alpha \mathbf{I}\right)^{-1} \mathbf{F}^\mathsf{T}\mathbf{y}
 $$
 
-The penalty α is the one that best predicts the parts of the record left out of the fit. The estimate is the average of three networks with
-different random weights.
+The penalty α is the one that best predicts the parts of the record left out of the fit.
+
+In **step 4**, the app applies the weights **w** to the states and the inputs in the months of the gap. It does this with three networks that
+have different random weights, and the estimate is their average.
 
 ## References
 
