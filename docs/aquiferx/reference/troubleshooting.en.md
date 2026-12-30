@@ -233,7 +233,7 @@ spot on that date's map. Select the well, look at its record on the chart, and c
 
 Wells joining or leaving the maps move the surface even though the water hasn't moved. Turn on **Active Wells** and step across the jump
 to see which wells changed (see [Storage Change](../spatial/storage.md#reading-the-curve) and the
-[East Side case study](../case-studies/east-side.md#a-step-that-is-not-water)).
+[East Side case study](../case-studies/east-side.md#the-drop-in-1980)).
 
 ### The cross section has a gap
 
