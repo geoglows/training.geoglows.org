@@ -34,14 +34,19 @@ higher the water table is with imputation:
 
 ![The water table around seven wells in December 1998: a deep low without imputation, most of it gone with imputation, and the difference, up to 55 ft](../../static/images/aquiferx/imputed-maps.png)
 
-Without imputation, there is a deep low in the water table around the wells in the north. With imputation, most of it is gone, because the
-low comes mainly from the gap. At these wells, the water level is low in August and typically 38 ft higher by December. The last reading
-before the gap was taken in August, and at six of the seven wells so was the first reading after it. The PCHIP curve joins the two, so it
-stays at the August level all year round, and the December map without imputation comes out too low.
+Without imputation, there is a deep low in the water table around the wells in the north. With imputation, most of it is gone. The time
+series of wells A and B show why:
 
-About 20 other wells in the aquifer were read that winter. MC+LNN uses wells like these to put the winter rise back, so the map with
-imputation is up to 55 ft higher. In the app's check, which hides five years of readings and fills them again, MC+LNN came closer than PCHIP
-at all seven wells. It was typically 11 ft off, and PCHIP was 33 ft off (see [Reading the Results](results.md#checking-one-well)).
+![Wells A and B from 1994 to 2010: across the gap, the PCHIP curve stays at the August level, and the filled record rises every winter](../../static/images/aquiferx/imputed-wells.png)
+
+At both wells, the water level goes down in summer and comes back up in winter. In the years with readings in both months, December is
+typically 48 ft higher than August at well A, and 36 ft higher at well B. The last reading before the gap was taken in August, and so was the
+first one after it. The PCHIP curve joins the two and stays at the August level for nine years, so without imputation, the December 1998 map
+is too low here.
+
+The filled record rises every winter, because MC+LNN follows other wells that were read in those years. In December 1998, it is at −35 ft at
+well A, and the PCHIP curve is at −104 ft. In the app's check, which hides five years of readings and fills them again, MC+LNN came closer than
+PCHIP at all seven wells. It was typically 11 ft off, and PCHIP was 33 ft off (see [Reading the Results](results.md#checking-one-well)).
 
 If most of your wells were read every year around the date of your maps, the maps with and without imputation will be nearly the same.
 

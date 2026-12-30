@@ -90,10 +90,10 @@ python3 storage.py      # storage-coefficient.png and storage-volume.png
 ```
 
 `imputed-maps.py` draws the December 1998 maps of the East Side Aquifer for Making Maps from Imputed Data, from `imputed-maps.json`,
-which holds the two maps of the case study. Take them again from the `casestudy` step's maps if the app's MC+LNN changes.
+which holds the two maps of the case study, and two wells' readings and filled records. Take them again from the `casestudy` step's maps if the app's MC+LNN changes.
 
 ```
-python3 imputed-maps.py # imputed-maps.png
+python3 imputed-maps.py # imputed-maps.png and imputed-wells.png
 ```
 
 `imputation.py` draws the steps of MC+LNN for How MC+LNN Works, and two tests with hidden readings for Gaps in Well Records. The tests'
