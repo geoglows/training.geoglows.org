@@ -11,13 +11,15 @@ buttons.
 
 ![The Temporal step on Escalante Valley-Beryl-Enterprise with Imputed Data chosen](../../static/images/aquiferx/map-wizard-imputed.webp){ width="800" }
 
-The rest of the steps are the same as in Part 4, except for these settings:
+Two things in this step are different from Part 4:
 
 - **Wells.** You don't choose wells here, because you already chose them when you ran Impute Gaps. The maps use the wells in the model.
 - **Temporal Method.** Keep **Direct** to map the water level in the month of each map, taken from the filled records. To map the longer-term
   change, choose **Moving Average**, which averages the levels over several months first.
-- **Title.** The app suggests `kriging`, as it does without imputation. Add the name of the model, as in `kriging_mc_lnn`, so you can tell the
-  two sets of maps apart in the region tree.
+
+Click **Next** and go through the other steps as you did in Part 4. In the last one, **Title & Run**, the app suggests the title `kriging`, as
+it does without imputation. Add the name of the model, as in `kriging_mc_lnn`, so you can tell the two sets of maps apart in the region tree.
+Then click **Run Analysis**.
 
 Some aquifers in the Sample Data come with maps made this way, listed as `wte_kriging_mc_lnn`.
 
