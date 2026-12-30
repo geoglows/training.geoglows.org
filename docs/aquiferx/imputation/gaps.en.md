@@ -77,7 +77,8 @@ to 10 years beyond their readings:
 - **Without imputation,** the app repeats the well's first or last reading (see
   [Running a Spatial Analysis](../spatial/running.md#which-wells)).
 - **With imputation,** the app takes the average of the MC+LNN estimate and the first or last reading. In our tests, the average came closer
-  to the real levels than either one alone (see [How MC+LNN Works](method.md#beyond-the-record)).
+  to the real levels than either one alone. When too few of the well's neighbors have data to make an estimate, the app repeats one level
+  instead (see [How MC+LNN Works](method.md#beyond-the-record)).
 
 These two wells in Utah were read about once a year. We hid the first 10 years of readings at one and the last 10 years at the other, and
 filled them both ways:
