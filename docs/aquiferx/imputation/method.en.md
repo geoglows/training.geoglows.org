@@ -83,30 +83,42 @@ season.
 Even then, the estimate can go too far, mostly at wells with few readings. So the app uses the average of the estimate and the well's first
 or last reading. In our tests, the average was closer to the real levels than the estimate alone or the reading alone.
 
-The estimate also needs neighbors to follow. In a month when fewer than 5 of them have data, the app doesn't use the estimate and holds the
-last level it had.
+The estimate also needs neighbors to follow. In a month when fewer than 5 of them have data, the app doesn't use the estimate and repeats the
+last level it had. Well A shows both cases before its first reading in 1953:
 
-## The fit statistics
+![Well A before its first reading in 1953: the average of the MC+LNN estimate and the first reading back to 1944, and one level repeated back to 1943](../../static/images/aquiferx/mclnn-beyond.png)
 
-**R²** and **RMSE** tell you how closely the estimates match the well's own readings. RMSE is the typical size of the error, in feet or
-meters. An R² close to 1 means the estimates follow the readings well.
+Back to October 1944, enough of the neighbors have data, so the app uses the average, halfway between the estimate and the first reading. In
+the months before that, it repeats the level of October 1944. It stops in 1943, 10 years before the first reading.
 
-To make the test fair, the app never compares a reading with an estimate that used it. It leaves out one sixth of the record at a time,
-works out the rule of step 3 from the rest, and estimates the part it left out. Even so, the scores can look better than the filled gaps really are,
-because the neighbors were often read in the same months as the well.
+## Testing the estimates
 
-## The hidden-readings check
-
-The check is a harder test, because it makes a real gap. For each well, the app hides five years of readings from the middle of the record
-and goes through all four steps again without them. Then it compares the filled values with the hidden readings, and does the same with the PCHIP curve.
-A well can be checked only if it has enough readings around the middle of its record.
-
-This diagram compares the two tests at a well that was read about once a year. It shows which readings each test leaves out:
+In a gap, there are no readings to show how good the estimate is. So the app tests MC+LNN in the years when the well was read. It leaves out
+some of the readings, estimates them from the rest, and compares the estimates with the readings it left out. It does this in two ways, and
+you see the results above the well's chart (see [Reading the Results](results.md#checking-one-well)). This diagram shows which readings each
+test leaves out, at a well that was read about once a year:
 
 ![Two tests on one well: a sixth of its readings left out at a time, six times, and five years in the middle hidden once](../../static/images/aquiferx/mclnn-tests.png)
 
-At Escalante, 109 of the 213 wells could be checked, and MC+LNN was closer than PCHIP at 87 of them. In three other aquifers in the Sample
-Data, it was closer at 67 to 80% of the wells checked.
+### R² and RMSE
+
+The first test covers the whole record. The app leaves out one sixth of the readings, works out the rule of step 3 from the rest, and
+estimates the ones it left out. It does this six times, until every reading has been compared with an estimate made without it.
+
+Two numbers sum up the comparison. **RMSE** is the typical size of the error, in feet or meters. **R²** tells you how well the estimates
+follow the ups and downs of the readings, and a value close to 1 is good.
+
+These numbers can look better than the filled gaps really are. When the well was read, its neighbors were often read too, and in a gap, there
+may be fewer readings at the neighbors to follow.
+
+### Hidden readings
+
+The second test is harder, because it makes a real gap. The app hides five years of readings from the middle of the record and goes through all
+four steps again without them. Then it compares the filled values with the hidden readings, and does the same with the PCHIP curve. A well can
+be tested this way only if it has enough readings around the middle of its record.
+
+At Escalante, 109 of the 213 wells could be tested, and MC+LNN was closer than PCHIP at 87 of them. In three other aquifers in the Sample
+Data, it was closer at 67 to 80% of the wells tested.
 
 ## The equations
 

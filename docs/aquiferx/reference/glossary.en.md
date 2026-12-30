@@ -132,7 +132,7 @@ keeps one well at each place (see [Running a Spatial Analysis](../spatial/runnin
 measurements, 100 m to start with (see [Measurements](../data/measurements.md#how-rows-find-their-wells)).
 
 **R².** One minus the mean squared miss of MC+LNN's test values divided by the variance of the well's readings. One is a perfect
-fit (see [How MC+LNN Works](../imputation/method.md#the-fit-statistics)).
+fit (see [How MC+LNN Works](../imputation/method.md#r2-and-rmse)).
 
 **Range.** In kriging, the distance that sets how fast the relation between well values fades with distance: a third of the diagonal
 of the rectangle around the wells to start with (see [Interpolation Methods](../spatial/interpolation.md#the-variogram)).
@@ -151,7 +151,7 @@ them (see [How MC+LNN Works](../imputation/method.md#step-3-learn-from-the-readi
 [Running a Spatial Analysis](../spatial/running.md#spatial)).
 
 **RMSE.** Root mean square error: the square root of the mean of the squared differences between estimates and readings, in the
-region's unit (see [How MC+LNN Works](../imputation/method.md#the-fit-statistics)).
+region's unit (see [How MC+LNN Works](../imputation/method.md#r2-and-rmse)).
 
 ## S–Z
 

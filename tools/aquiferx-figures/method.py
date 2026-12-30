@@ -9,6 +9,7 @@ Reads method-data.json, which method-data.ts writes from the Utah Sample Data wi
   mclnn-learn.png       step 3: the neighbors and the well, with the months when the well was read marked
   mclnn-fill.png        step 4: the same with the gap marked, and filled
   mclnn-network.png     from the neighbors' records through the reservoirs to the rule, fitted to the well's readings
+  mclnn-beyond.png      the well before its first reading: the estimate, its average with the reading, and the repeated level
   mclnn-tests.png       the readings each of the two tests leaves out
 """
 import json
@@ -206,6 +207,44 @@ def step(name, fill, title):
     save(name, svg_doc(W, H, '\n'.join(b), title))
 
 
+def beyond():
+    W, H, L, R, T, B = 940, 400, 78, 24, 104, 350
+    x0, x1, lo, hi = 1942, 1962, 4180, 4210
+    m = json.loads((UTAH / 'east_shore_area' / 'model_wte_mc_lnn.json').read_text())['data']['410523112053301']
+    y, mo = int(m['start'][:4]), int(m['start'][5:7])
+    t = np.array([y + (mo - 1 + i) / 12 for i in range(len(m['values']))])
+    r = [(year(d), v) for d, v in D['well']['readings'] if year(d) <= x1]
+    t0, v0 = r[0]
+    first = m['test'][0][0]
+    est = [i for i in range(first) if m['source'][i] == 'm']
+    held = [i for i in range(first) if m['source'][i] == 'h']
+    assert held == list(range(len(held))) and est == list(range(len(held), first))
+    X = lambda q: L + (q - x0) / (x1 - x0) * (W - L - R)
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    a, b_, c = t[held[0]], t[est[0]], t0
+    b = [f'<rect x="{X(b_):.1f}" y="{T}" width="{X(c) - X(b_):.1f}" height="{B - T}" fill="{BAND}"/>',
+         f'<rect x="{X(a):.1f}" y="{T}" width="{X(b_) - X(a):.1f}" height="{B - T}" fill="#fbe3d0"/>',
+         text((X(b_) + X(c)) / 2, T - 28, 'Enough neighbors have data:', size=13, anchor='middle', fill='navy'),
+         text((X(b_) + X(c)) / 2, T - 11, 'use the average', size=13, anchor='middle', weight='bold', fill='navy'),
+         text(X(b_) - 6, T - 28, 'Too few neighbors:', size=13, anchor='end', fill='navy'), text(X(b_) - 6, T - 11, 'repeat the level', size=13, anchor='end', weight='bold', fill='navy')]
+    for v in range(lo, hi + 1, 10):
+        b += [line(L, Y(v), W - R, Y(v), '#c3cfdd', .8), text(L - 8, Y(v) + 4, f'{v:,}', size=12, anchor='end', fill='gray')]
+    b.append(line(L, B, W - R, B, 'gray', 1))
+    for q in range(x0, x1 + 1, 2):
+        b += [line(X(q), B, X(q), B + 5, 'gray', 1), text(X(q), B + 20, q, size=12, anchor='middle', fill='gray')]
+    pts = lambda idx, v: 'M' + ' L'.join(f'{X(t[i]):.1f},{Y(v[i]):.1f}' for i in idx)
+    b += [line(X(b_), Y(v0), X(c), Y(v0), 'darkgray', 1.6, '2 5'), path(pts(est, m['model']), 'blue', 1.6, dash='6 4'), path(pts(est, m['values']), 'blue', 3),
+          path(pts(held, m['values']), 'orange', 3)]
+    b += [dot(X(q), Y(v), 'navy', 4.2) for q, v in r]
+    ly = 22
+    b += [dot(L + 6, ly, 'navy', 4.5), text(L + 17, ly + 4, 'Readings', size=13), line(L + 98, ly, L + 128, ly, 'darkgray', 1.6, '2 5'), text(L + 136, ly + 4, 'First reading', size=13),
+          line(L + 238, ly, L + 268, ly, 'blue', 1.6, '6 4'), text(L + 276, ly + 4, 'MC+LNN estimate', size=13), line(L + 406, ly, L + 436, ly, 'blue', 3.2),
+          text(L + 444, ly + 4, 'Average of the two', size=13), line(L + 582, ly, L + 612, ly, 'orange', 3.2), text(L + 620, ly + 4, 'Repeated level', size=13)]
+    b.append(f'<text transform="translate(20 {(T + B) / 2:.0f}) rotate(-90)" font-family="{FONT}" font-size="12" text-anchor="middle" fill="{C["gray"]}">Water table elevation (ft)</text>')
+    save('mclnn-beyond', svg_doc(W, H, '\n'.join(b), "Well A before its first reading in 1953: the average of the MC+LNN estimate and the first reading back to 1944, and one level repeated back to 1943"))
+    print('first reading', round(t0, 2), v0, 'average from', round(b_, 2), 'held from', round(a, 2), 'at', m['values'][held[0]], 'estimate', round(min(m['model'][i] for i in est), 1), round(max(m['model'][i] for i in est), 1))
+
+
 def slope():
     """How much well A rises when well B rises 1 ft, from the months when both were read."""
     mean = lambda one: {m: np.mean([v for t, v in one['readings'] if t[:7] == m]) for m in {t[:7] for t, _ in one['readings']}}
@@ -248,4 +287,5 @@ if __name__ == '__main__':
     step('mclnn-fill', True, 'The same wells with the gap from 1961 to 1984 marked: here the app uses the rule, and a blue line fills the gap in well A')
     network()
     slope()
+    beyond()
     tests()
