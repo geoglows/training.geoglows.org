@@ -30,7 +30,7 @@ them:
   wells stay on the maps longer, but the filled values get further from any reading.
 - **Check** tests the result on your own wells. It hides five years of readings from each well, fills them again, and compares. The run
   takes longer, but you learn how far to trust the filled values (see
-  [Reading the Results](results.md#the-hidden-readings-check)).
+  [Reading the Results](results.md#checking-one-well)).
 
 ## Title and run
 

@@ -35,7 +35,7 @@ round, and the December map from the measurements comes out too low there.
 
 About 20 other wells in the aquifer were read that winter. MC+LNN uses wells like these to put the winter rise back, so the map from the
 filled records is up to 55 ft higher. In the app's check, which hides five years of readings and fills them again, MC+LNN came closer than PCHIP at all seven
-wells. It was typically 11 ft off, and PCHIP was 33 ft off (see [Reading the Results](results.md#the-hidden-readings-check)).
+wells. It was typically 11 ft off, and PCHIP was 33 ft off (see [Reading the Results](results.md#checking-one-well)).
 
 If most of your wells were read every year around the date of your maps, the two sets will be nearly the same.
 

@@ -95,7 +95,7 @@ use Active Wells to check whether wells joined or left the maps that year (see
 Click **Impute Gaps** and run it with the defaults (see [Running an Imputation](../imputation/running.md)). It fills the same 36 wells,
 all of them by MC+LNN, in about 15 seconds on a laptop. In the hidden-readings check, MC+LNN came closer than PCHIP at 27 of the 29 wells
 checked, with a median RMSE of 7.92 ft against PCHIP's 16.39 ft (see
-[Reading the Results](../imputation/results.md#the-hidden-readings-check)).
+[Reading the Results](../imputation/results.md#checking-one-well)).
 
 ![The model on well 1825 with Combined checked: readings, PCHIP and MC+LNN](../../static/images/aquiferx/case-impute.webp)
 

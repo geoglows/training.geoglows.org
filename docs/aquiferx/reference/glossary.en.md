@@ -62,7 +62,7 @@ section draws it (see [Wells](../data/wells.md#ground-surface-elevation)).
 
 **Hidden-readings check.** A test an Impute Gaps run can add: it hides five years of each well's readings, fills the well again without
 them, and compares MC+LNN and the PCHIP curve with the hidden readings (see
-[Reading the Results](../imputation/results.md#the-hidden-readings-check)).
+[Reading the Results](../imputation/results.md#checking-one-well)).
 
 **Hold.** Keeping a well on the maps beyond its record, with its first reading before the record and its last reading after it, up to a
 set number of years, 10 to start with (see [Running a Spatial Analysis](../spatial/running.md#which-wells)).
@@ -183,7 +183,7 @@ a moving average from a model (see [Running a Spatial Analysis](../spatial/runni
 [Making Maps from Imputed Data](../imputation/maps.md#making-the-maps)).
 
 **Test values.** MC+LNN's estimates at the months with readings, each predicted with that sixth of the record left out. R² and RMSE
-compare them with the readings (see [Reading the Results](../imputation/results.md#the-hidden-readings-check)).
+compare them with the readings (see [Reading the Results](../imputation/results.md#checking-one-well)).
 
 **Trend.** The rate at which a well's water level changes: the slope of a straight line fitted by least squares to its readings in the
 trend window, in the region's unit per year (see [Trend Analysis](../timeseries/trends.md#the-trend-of-a-well)).

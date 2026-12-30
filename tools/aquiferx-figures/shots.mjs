@@ -531,6 +531,11 @@ if (want('impute') || want('imputechart')) {
   await page.evaluate(() => [...document.querySelectorAll('label')].find(x => x.textContent.trim() === 'Combined').querySelector('input').click());
   await page.mouse.move(5, 5); await sleep(2500);
   await shot('impute-combined', await chartBox());
+  // Then the test values
+  const check = label => page.evaluate(l => [...document.querySelectorAll('label')].find(x => x.textContent.trim() === l).querySelector('input').click(), label);
+  await check('Combined'); await sleep(800); await check('Test values');
+  await page.mouse.move(5, 5); await sleep(2500);
+  await shot('impute-test', await chartBox());
 }
 if (want('impute')) {
   // The Impute Gaps wizard on a My Data copy of Utah, in a taller window so the whole first step shows
@@ -761,6 +766,27 @@ if (want('modelwells')) {
   await tiles(); await page.mouse.move(5, 5); await sleep(1500);
   const m = await rect('#map-container', 0);
   await shot('model-wells', { x: m.x, y: m.y + 118, width: 600, height: 462 });   // the legend and the aquifer
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+}
+if (want('modelinfo')) {
+  // The Hidden Readings Check part of a model's Get Info window, for Reading the Results
+  await page.setViewport({ width: 1440, height: 1100, deviceScaleFactor: 2 });
+  await load();
+  await treeItem(REGION); await treeItem(AQUIFER);
+  await page.evaluate(() => {
+    const dots = [...document.querySelectorAll('div[class*="group-hover/model"]')].find(d => d.parentElement.textContent.trim() === 'mc_lnn');
+    dots.click();
+  });
+  await sleep(800);
+  await clickButton('Get Info'); await sleep(1500);
+  await page.mouse.move(5, 5); await sleep(500);
+  const box = await page.evaluate(() => {
+    const h = [...document.querySelectorAll('h3')].find(x => x.textContent.trim() === 'Hidden Readings Check');
+    h.scrollIntoView({ block: 'end' }); h.parentElement.scrollIntoView({ block: 'end' });
+    const r = h.parentElement.getBoundingClientRect();
+    return { x: r.x - 16, y: r.y - 10, width: r.width + 32, height: r.height + 20 };
+  });
+  await shot('model-info', box);
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
 }
 if (want('imputerun')) {

@@ -39,19 +39,36 @@ estimate to use. Here it covers the years up to 1949, when too few of the well's
 
 To save the record to a file, click **Export CSV**.
 
-## The hidden-readings check
+## Checking one well
 
-The numbers above the chart tell you how good the estimates are. The most useful one is **Hidden readings**. The app hid five years of this
-well's readings, filled them again, and compared. The typical error was 4.91 ft for MC+LNN and 18.91 ft for PCHIP, so MC+LNN did much better here.
+The numbers above the chart tell you how close the model comes to this well's readings.
 
-**R²** and **RMSE** compare the estimates with all of the well's readings. RMSE is the typical size of the error, and an R² close to 1 means
-the estimates follow the readings well (see [How MC+LNN Works](method.md#the-fit-statistics)). To see where the errors are, uncheck
-**Combined** and check **Test values**. Each hollow dot is an estimate made without the reading next to it. Where the dots are far from the
-readings, don't rely on the filled values nearby.
+**Hidden readings** is the most useful one. When the model was made, the app hid five years of this well's readings, filled the gap both ways,
+and compared the results with the hidden readings. At this well, the MC+LNN estimate was typically 4.91 ft off, and the PCHIP curve was 18.91 ft
+off. So the estimate is the better choice for its long gaps.
 
-To see the check for the whole aquifer, click the three dots next to the model and choose **Get Info**. At Escalante, MC+LNN was closer than
-PCHIP at 87 of the 109 wells checked. If it is closer at most of your wells too, the model fills long gaps better than the maps you made from
-the measurements do.
+**R²** and **RMSE** come from a second test, which covers the whole record. The app leaves out one sixth of the record at a time, estimates it
+from the rest, and compares the estimates with the readings it left out. RMSE is the typical error, here 4.61 ft. An R² close to 1 means the
+estimates follow the ups and downs of the readings.
+
+To see this second test on the chart, check the **Test values** box. It is there only when **Combined** is unchecked:
+
+![The test values of (C-37-17)14dcd- 2: hollow blue dots close to the green readings since 1979, and far from some of them before 1953](../../static/images/aquiferx/impute-test.webp)
+
+Each hollow blue dot is the estimate for a month when the well was read, made without that reading. The farther it is from the green dot of the
+same month, the larger the error. At this well, the estimates are typically about 3 ft off since 1979. Before 1953, they are about 14 ft off,
+so the filled levels in those early years are less certain.
+
+## Checking the whole aquifer
+
+One well can do better or worse than the rest. To see how the hidden readings came out for all the wells together, click the three dots next to
+the model in the region tree and choose **Get Info**. The result is at the bottom of the window:
+
+![The Hidden Readings Check in Get Info: MC+LNN closer at 87 of the 109 wells checked](../../static/images/aquiferx/model-info.webp){ width="480" }
+
+At Escalante, 109 wells had enough readings for the check, and MC+LNN came closer to the hidden readings at 87 of them. So for this aquifer,
+maps made from the model should be more accurate than maps made from the measurements, mostly in years when many wells weren't read. If PCHIP
+comes closer at most of your wells, maps made from the measurements are the better choice.
 
 ## Managing models
 

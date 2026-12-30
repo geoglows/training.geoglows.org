@@ -67,7 +67,7 @@ PCHIP curve:
 MC+LNN did better in gaps of 6 months or longer, so Impute Gaps uses it for those and leaves the shorter gaps to the PCHIP curve.
 
 The results differ from one aquifer to another. Each run can make the same kind of test on your own wells (see
-[Reading the Results](results.md#the-hidden-readings-check)).
+[Reading the Results](results.md#checking-one-well)).
 
 ## Before the first reading and after the last
 
