@@ -137,6 +137,10 @@ in 1992 and in 2025. The green curve is higher in two periods, by up to 29,000 a
 - **1980 to 1989:** the model gives these wells higher levels than their first readings. The drop from 1979 to 1980 is about a third smaller.
 - **1996 to 2005:** the model gives them higher December levels than the PCHIP curve does.
 
+Filling the gaps hardly changes the total for the aquifer, but it changes the maps near Salinas a lot. In December 1998, the model puts the
+seven wells 11 to 69 ft higher. The other wells typically differ by about 3 ft, some up and some down, and the storage curve averages them all
+over the whole aquifer. The filled records matter most when you use the maps to find the water level in one place.
+
 ## A section along the valley
 
 A cross section shows how the water table slopes along the valley and how far it is below the ground. Open the model's maps and move to December 1992. Click **Cross Section** and draw a line from the southeast end of the aquifer to the low
@@ -160,6 +164,6 @@ The steps above show four things about the East Side Aquifer and about the app's
   By 2025 nearly half of it had come back. The storage coefficient scales every number on the curve, so the size of the loss is only as
   good as that one value.
 - The largest one-year drop on the curve came from seven wells joining the maps. Active Wells shows this in a few clicks.
-- Filling the gaps changed the curve most in the years when those seven wells had no readings.
+- Filling the gaps hardly changed the total loss, but it changed the levels near Salinas a lot in the years when those seven wells weren't read.
 - Over the last 30 years, more wells fell than rose, and over the last 10 years, most of them rose. Check more than one window before you
   describe a trend.
