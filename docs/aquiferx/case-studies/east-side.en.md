@@ -35,18 +35,22 @@ the August level is typically about 40 ft lower. This is common where wells pump
 
 ## Trends
 
-In November 2026, **Analyze Trends** with its 30-year window puts 19 of the 41 wells in Decline, 9 in Static, 7 in Increase and 6 in
-Extreme Increase (see [Trend Analysis](../timeseries/trends.md)). Their median rate is −0.35 ft a year, so the aquifer is classed as Decline.
+Click **Analyze Trends** at the top right (see [Trend Analysis](../timeseries/trends.md)). Each well takes a color that shows how fast its
+level has risen or fallen over the last 30 years:
 
 ![The wells colored by their trends over 30 years](../../static/images/aquiferx/case-trends-30.webp)
 
-With the window cut to 10 years, it starts in November 2016, near the lows of the storage curve below, and 34 wells are rising: 16 in
-Extreme Increase and 18 in Increase, against 4 Static, 1 Decline and 1 Extreme Decline. One well has no readings two years apart in the
-window, so it shows as Insufficient data. The median rate is +1.58 ft a year, Extreme Increase. The 30-year window takes in the fall from
-1998 to those lows and the rise since. The 10-year window takes in only the rise. The window always ends on the day you open it, so your
-counts may differ a little.
+More wells are falling than rising: 19 of the 41 are in Decline, and 13 are in Increase or Extreme Increase. Of the two wells above, 10410 is
+in Static, and 901 is in Increase, because its lowest levels came before these 30 years.
+
+To look at the last 10 years, click the **−** next to **Window**, beside the Analyze Trends button, until it shows **10 yr**:
 
 ![The same wells over 10 years](../../static/images/aquiferx/case-trends-10.webp)
+
+Now 34 of the 41 wells are rising. Water levels in the aquifer fell from 1998 to 2014, stayed low for a few years, and have risen since. The
+30-year window covers both the fall and the rise, and the 10-year window covers mostly the rise.
+
+The window always ends on the day you open it, so your counts may differ a little.
 
 ## Maps from the measurements
 
@@ -149,4 +153,5 @@ The steps above show four things about the East Side Aquifer and about the app's
 - The largest step on the curve came from wells joining the maps with readings held from ten years later. Active Wells finds such a step
   in a few clicks.
 - Gap filling changed the curve most where wells read only in August and December went years without a reading.
-- A 30-year trend window and a 10-year one give opposite signs here, and both are right about their own years.
+- Over the last 30 years, more wells fell than rose, and over the last 10 years, most of them rose. Check more than one window before you
+  describe a trend.
