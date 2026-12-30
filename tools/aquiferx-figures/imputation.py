@@ -55,7 +55,7 @@ def steps():
         return out
     every = np.ones_like(t, bool)
     body = []
-    for n, (x0, title) in enumerate(zip(xs, ('1. Find the neighbors', '2. Fill their gaps', '3. Learn from the readings', "4. Fill the well's gap"))):
+    for n, (x0, title) in enumerate(zip(xs, ('1. Find the neighbors', "2. Fill the neighbors' gaps", '3. Learn from the readings', "4. Fill the well's gap"))):
         body.append(text(x0 + pw / 2, top - 16, title, size=15, anchor='middle', weight='bold', fill='navy'))
         body.append(f'<rect x="{x0}" y="{top}" width="{pw}" height="{ph}" rx="6" fill="{C["sky"]}" stroke="{C["lightgray"]}" stroke-width="1.2"/>')
         for k, g in enumerate(blanks):
@@ -73,10 +73,11 @@ def steps():
         if n < 3:
             body += arrow(x0 + pw + 5, top + ph / 2, x0 + pw + 26, top + ph / 2)
     # Legend
-    lx, ly = 250, H - 10
-    body += [f'<circle cx="{lx}" cy="{ly - 4}" r="4.5" fill="{C["navy"]}"/>', text(lx + 11, ly, "The well's readings", size=13),
-             line(lx + 160, ly - 4, lx + 188, ly - 4, 'teal', 2.4), text(lx + 196, ly, 'Neighbors', size=13),
-             line(lx + 290, ly - 4, lx + 318, ly - 4, 'blue', 2.8), text(lx + 326, ly, 'MC+LNN estimate', size=13)]
+    ly = H - 10
+    body += [f'<circle cx="124" cy="{ly - 4}" r="4.5" fill="{C["navy"]}"/>', text(135, ly, "The well's readings", size=13),
+             line(284, ly - 4, 312, ly - 4, 'teal', 2.4), text(320, ly, 'Neighbors', size=13),
+             line(414, ly - 4, 442, ly - 4, 'teal', 2.4, '3 4'), text(450, ly, "Neighbors' gaps, filled", size=13),
+             line(628, ly - 4, 656, ly - 4, 'blue', 2.8), text(664, ly, 'MC+LNN estimate', size=13)]
     save('impute-steps', svg_doc(W, H, '\n'.join(body), 'MC+LNN in four steps: find the neighbors, fill their gaps, learn from the readings, fill the gap of the well'))
 
 

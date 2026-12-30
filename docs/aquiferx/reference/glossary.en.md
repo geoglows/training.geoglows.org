@@ -113,7 +113,7 @@ over a window of months (see [The Time Series Chart](../timeseries/chart.md#movi
 ## N–R
 
 **Neighbors.** In MC+LNN, the 15 wells of the aquifer whose monthly levels correlate most strongly with a well's own, at any distance
-(see [How MC+LNN Works](../imputation/method.md#neighbors)).
+(see [How MC+LNN Works](../imputation/method.md#step-1-find-the-neighbors)).
 
 **Nested wells.** Wells finished at different depths in one borehole or a few feet apart (see
 [Running a Spatial Analysis](../spatial/running.md#nested-wells)).
@@ -145,7 +145,7 @@ their median for water quality, and the gear adds bands that show their spread (
 [Regions and Aquifers](../data/regions-aquifers.md)).
 
 **Reservoir.** In MC+LNN, a network of random units, fixed once drawn, that takes the inputs month by month and keeps a fading memory of
-them (see [How MC+LNN Works](../imputation/method.md#the-reservoirs)).
+them (see [How MC+LNN Works](../imputation/method.md#step-3-learn-from-the-readings)).
 
 **Resolution.** The number of columns in a map's grid across the aquifer, 50 to start with (see
 [Running a Spatial Analysis](../spatial/running.md#spatial)).
