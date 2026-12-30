@@ -6,8 +6,9 @@ Reads method-data.json, which method-data.ts writes from the Utah Sample Data wi
 
   mclnn-neighbors.png   a well, a neighbor 26 km away with the same rise, and a well 1.4 km away without it
   mclnn-table.png       the table of the neighbors before and after matrix completion
-  mclnn-network.png     from the neighbors' records through the reservoirs to the regression, fitted to the well's readings
-  mclnn-filled.png      the well with the estimate across its gap
+  mclnn-learn.png       step 3: the neighbors and the well, with the months when the well was read marked
+  mclnn-fill.png        step 4: the same with the gap marked, and filled
+  mclnn-network.png     from the neighbors' records through the reservoirs to the well's water level
   mclnn-tests.png       the readings each of the two tests leaves out
 """
 import json
@@ -19,7 +20,7 @@ import numpy as np
 from shapely.geometry import shape
 
 from diagrams import C, FONT, Projection, line, path, save, svg_doc, text
-from imputation import arrow
+from imputation import BAND, arrow
 
 HERE = Path(__file__).resolve().parent
 D = json.loads((HERE / 'method-data.json').read_text())
@@ -135,7 +136,7 @@ def table():
 def network():
     W, H, top, bottom = 940, 372, 44, 356
     b = []
-    cols = ((14, 240, 'What goes in'), (320, 270, 'The network'), (656, 270, 'The regression'))
+    cols = ((14, 240, 'What goes in'), (320, 270, 'The network'), (656, 270, "The well's level"))
     for x, w, name in cols:
         b.append(text(x + w / 2, 24, name, size=16, anchor='middle', weight='bold', fill='navy'))
     panel = lambda x, y, w, h: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{C["sky"]}" stroke="{C["lightgray"]}" stroke-width="1.2"/>'
@@ -156,48 +157,59 @@ def network():
         y = top + k * (h + 12)
         b += [panel(x, y, w, h), text(x + 12, y + 21, name, size=13), spark((x + 12, y + 32, w - 24, h - 44), MONTHS, v, 'purple', 1.5)]
         b += arrow(cols[0][0] + cols[0][1] + 6, y + h / 2, x - 6, y + h / 2) + arrow(x + w + 6, y + h / 2, cols[2][0] - 6, y + h / 2)
-    # The regression, fitted to the readings: its line only in the years with readings
+    # The well's level
     r = [(year(t), v) for t, v in D['well']['readings']]
     lo, hi = min(v for _, v in r) - 2, max(v for _, v in r) + 2
-    ga, gb = GAP
     x, w = cols[2][:2]
     box = (x + 16, top + 112, w - 32, 120)
-    b += [panel(x, top, w, bottom - top), text(x + w / 2, top + 66, "Turns the network's output into", size=13, anchor='middle'),
-          text(x + w / 2, top + 84, "levels that follow the well's readings", size=13, anchor='middle')]
-    for t0, t1 in ((r[0][0], ga), (gb, r[-1][0])):
-        sx = lambda t: box[0] + (t - 1950) / 76 * box[2]
-        b.append(spark((sx(t0), box[1], sx(t1) - sx(t0), box[3]), MONTHS, D['estimate'], 'blue', 2, (lo, hi), t0, t1))
+    b += [panel(x, top, w, bottom - top), text(x + w / 2, top + 66, "The rule turns the network's output", size=13, anchor='middle'),
+          text(x + w / 2, top + 84, "into the well's level in each month", size=13, anchor='middle'),
+          spark(box, MONTHS, D['estimate'], 'blue', 1.8, (lo, hi))]
     b += [dot(box[0] + (t - 1950) / 76 * box[2], box[1] + box[3] - (v - lo) / (hi - lo) * box[3], 'navy', 2.4) for t, v in r]
     y = bottom - 22
-    b += [dot(x + 34, y - 4, 'navy', 3.6), text(x + 44, y, 'Readings', size=12), line(x + 124, y - 4, x + 146, y - 4, 'blue', 2.4), text(x + 153, y, 'Regression', size=12)]
-    save('mclnn-network', svg_doc(W, H, '\n'.join(b), "The neighbors' records, the season and a steady trend go into reservoirs with short and long memories, and a regression turns their output into levels that follow the well's readings"))
+    b += [dot(x + 34, y - 4, 'navy', 3.6), text(x + 44, y, 'Readings', size=12), line(x + 124, y - 4, x + 146, y - 4, 'blue', 2.4), text(x + 153, y, 'MC+LNN estimate', size=12)]
+    save('mclnn-network', svg_doc(W, H, '\n'.join(b), "The neighbors' records, the season and a steady trend go into reservoirs with short and long memories, and the rule turns their output into the well's level in each month"))
 
 
-def filled():
-    W, H, L, R, T, B = 940, 372, 78, 24, 70, 322
+def step(name, fill, title):
+    """Steps 3 and 4 in the same layout: three neighbors above, the well below, and the months the step works with marked."""
+    W, H, L, R, T, B = 940, 430, 78, 24, 218, 384
     x0, x1, lo, hi = 1950, 2026, 4180, 4240
     r = [(year(t), v) for t, v in D['well']['readings']]
     ga, gb = GAP
     X = lambda t: L + (t - x0) / (x1 - x0) * (W - L - R)
     Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
-    b = [f'<rect x="{X(ga):.1f}" y="{T}" width="{X(gb) - X(ga):.1f}" height="{B - T}" fill="{C["faint"]}"/>',
-         text((X(ga) + X(gb)) / 2, T - 9, 'no readings', size=13, anchor='middle', italic=True)]
+    b = []
+    spans = ((ga, gb, ('Well A was not read:', 'use the rule')),) if fill else (
+        (r[0][0] - .6, ga, ('Well A was read:', 'learn the rule')), (gb, r[-1][0] + .6, ('Well A was read:', 'learn the rule')))
+    for s, e, label in spans:
+        b.append(f'<rect x="{X(s):.1f}" y="44" width="{X(e) - X(s):.1f}" height="{B - 44}" fill="{BAND}"/>')
+        b += [text((X(s) + X(e)) / 2, 18 + 17 * k, q, size=13, anchor='middle', weight='bold' if k else 'normal', fill='navy') for k, q in enumerate(label)]
+        m = (X(s) + X(e)) / 2
+        b += arrow(m, 176, m, 206, 'navy') + ([] if fill else arrow(m, 206, m, 176, 'navy'))
+    for k, v in enumerate(D['inputs']):
+        b.append(spark((L, 54 + k * 40, W - L - R, 30), MONTHS, v, 'teal', 1.8))
+    b += [text(L - 8, 108, 'Neighbors', size=13, anchor='end', fill='teal'), text(L - 8, 124, '(3 of 15)', size=12, anchor='end', fill='gray'),
+          text(L + 4, T - 6, 'Well A', size=13, weight='bold', fill='navy')]
     for v in range(lo, hi + 1, 20):
-        b += [line(L, Y(v), W - R, Y(v), 'lightgray', 1), text(L - 8, Y(v) + 4, f'{v:,}', size=12, anchor='end', fill='gray')]
+        b += [line(L, Y(v), W - R, Y(v), '#c3cfdd', .8), text(L - 8, Y(v) + 4, f'{v:,} ft', size=12, anchor='end', fill='gray')]
     b.append(line(L, B, W - R, B, 'gray', 1))
     for t in range(x0, x1, 10):
         b += [line(X(t), B, X(t), B + 5, 'gray', 1), text(X(t), B + 20, t, size=12, anchor='middle', fill='gray')]
-    k = (MONTHS >= r[0][0]) & (MONTHS <= r[-1][0])
-    e = np.array(D['estimate'])
-    b.append(path('M' + ' L'.join(f'{X(t):.1f},{Y(v):.1f}' for t, v in zip(MONTHS[k], e[k])), 'blue', 2.2))
+    if fill:
+        k = (MONTHS >= ga) & (MONTHS <= gb)
+        b.append(path('M' + ' L'.join(f'{X(t):.1f},{Y(v):.1f}' for t, v in zip(MONTHS[k], np.array(D['estimate'])[k])), 'blue', 2.4))
     b += [dot(X(t), Y(v), 'navy', 4) for t, v in r]
-    b += [dot(L + 6, 24, 'navy', 4.5), text(L + 18, 28, "Well A's readings", size=13), line(L + 160, 24, L + 190, 24, 'blue', 2.8), text(L + 198, 28, 'MC+LNN estimate', size=13)]
-    b.append(f'<text transform="translate(20 {(T + B) / 2:.0f}) rotate(-90)" font-family="{FONT}" font-size="12" text-anchor="middle" fill="{C["gray"]}">Water table elevation (ft)</text>')
-    save('mclnn-filled', svg_doc(W, H, '\n'.join(b), "Well A's readings, and the MC+LNN estimate rising across the gap from 1961 to 1984"))
-    at = lambda q: float(np.interp(q, MONTHS, e))
-    print('gap', round(ga, 2), round(gb, 2), 'readings at its ends', [v for t, v in r if t in GAP], 'estimate', [(q, round(at(q), 1)) for q in (ga, 1965, 1970, 1975, 1980, gb)])
-    f = [(year(t), v) for t, v in D['far']['readings']]
-    print('well B, yearly means', [(y, round(np.mean([v for t, v in f if y <= t < y + 2]), 1)) for y in (1961, 1965, 1970, 1975, 1980, 1984)])
+    save(name, svg_doc(W, H, '\n'.join(b), title))
+
+
+def slope():
+    """How much well A rises when well B rises 1 ft, from the months when both were read."""
+    mean = lambda one: {m: np.mean([v for t, v in one['readings'] if t[:7] == m]) for m in {t[:7] for t, _ in one['readings']}}
+    a, f = mean(D['well']), mean(D['far'])
+    both = sorted(set(a) & set(f))
+    p, q = np.array([f[m] for m in both]), np.array([a[m] for m in both])
+    print('months with both', len(both), 'well A per ft of well B', round(float(np.polyfit(p, q, 1)[0]), 2), 'r', round(float(np.corrcoef(p, q)[0, 1]), 3))
 
 
 TIMES = [year(t) for t, _ in D['well']['readings']]
@@ -229,6 +241,8 @@ def tests():
 if __name__ == '__main__':
     neighbors()
     table()
+    step('mclnn-learn', False, 'Three neighbors above and well A below. The months when well A was read, before 1961 and after 1984, are marked: here the app learns the rule')
+    step('mclnn-fill', True, 'The same wells with the gap from 1961 to 1984 marked: here the app uses the rule, and a blue line fills the gap in well A')
     network()
-    filled()
+    slope()
     tests()

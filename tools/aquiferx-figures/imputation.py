@@ -22,6 +22,7 @@ import numpy as np
 from diagrams import C, FONT, line, path, save, svg_doc, text
 
 HERE = Path(__file__).resolve().parent
+BAND = '#d3e5f8'       # behind the months a step works with
 
 
 def arrow(x1, y1, x2, y2, col='gray'):
@@ -58,13 +59,13 @@ def steps():
     for n, (x0, title) in enumerate(zip(xs, ('1. Find the neighbors', "2. Fill the neighbors' gaps", '3. Learn from the readings', "4. Fill the well's gap"))):
         body.append(text(x0 + pw / 2, top - 16, title, size=15, anchor='middle', weight='bold', fill='navy'))
         body.append(f'<rect x="{x0}" y="{top}" width="{pw}" height="{ph}" rx="6" fill="{C["sky"]}" stroke="{C["lightgray"]}" stroke-width="1.2"/>')
+        for a, z in ((), (), ((0, gap[0]), (gap[1], 1)), (gap,))[n]:      # the months the step works with
+            body.append(f'<rect x="{X(x0, a) - (6 if a == 0 else 0):.1f}" y="{top + 8}" width="{X(x0, z) - X(x0, a) + (6 if n == 2 else 0):.1f}" height="{ph - 16}" rx="3" fill="{BAND}"/>')
         for k, g in enumerate(blanks):
             y = nb(k, level)
             body += curve(x0, y, ~inside(g), 'teal', 2)
             if n:
                 body += curve(x0, y, inside(g), 'teal', 2, '3 4')
-        if n >= 2:
-            body += curve(x0, well(level), ~inside(gap), 'blue', 2.6)
         if n == 3:
             body += curve(x0, well(level), inside(gap) | (np.abs(t - gap[0]) < .01) | (np.abs(t - gap[1]) < .01), 'blue', 2.6)
         for v in np.arange(.02, 1, .055):
@@ -74,10 +75,11 @@ def steps():
             body += arrow(x0 + pw + 5, top + ph / 2, x0 + pw + 26, top + ph / 2)
     # Legend
     ly = H - 10
-    body += [f'<circle cx="124" cy="{ly - 4}" r="4.5" fill="{C["navy"]}"/>', text(135, ly, "The well's readings", size=13),
-             line(284, ly - 4, 312, ly - 4, 'teal', 2.4), text(320, ly, 'Neighbors', size=13),
-             line(414, ly - 4, 442, ly - 4, 'teal', 2.4, '3 4'), text(450, ly, "Neighbors' gaps, filled", size=13),
-             line(628, ly - 4, 656, ly - 4, 'blue', 2.8), text(664, ly, 'MC+LNN estimate', size=13)]
+    body += [f'<circle cx="24" cy="{ly - 4}" r="4.5" fill="{C["navy"]}"/>', text(35, ly, "The well's readings", size=13),
+             line(178, ly - 4, 206, ly - 4, 'teal', 2.4), text(214, ly, 'Neighbors', size=13),
+             line(302, ly - 4, 330, ly - 4, 'teal', 2.4, '3 4'), text(338, ly, "Neighbors' gaps, filled", size=13),
+             f'<rect x="502" y="{ly - 12}" width="28" height="15" rx="2" fill="{BAND}"/>', text(538, ly, 'Months used in the step', size=13),
+             line(710, ly - 4, 738, ly - 4, 'blue', 2.8), text(746, ly, "The well's gap, filled", size=13)]
     save('impute-steps', svg_doc(W, H, '\n'.join(body), 'MC+LNN in four steps: find the neighbors, fill their gaps, learn from the readings, fill the gap of the well'))
 
 

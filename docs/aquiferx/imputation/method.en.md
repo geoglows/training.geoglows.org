@@ -6,7 +6,7 @@ but knowing the steps helps you judge the results. It fills one well at a time, 
 ![Four steps: find the neighbors of a well with a gap, fill the gaps in the neighbors' records, learn from the well's readings, and fill the well's gap](../../static/images/aquiferx/impute-steps.png)
 
 The name comes from the methods in steps 2 and 3. **Matrix completion** (MC) fills the neighbors' gaps, and a **liquid neural network** (LNN)
-learns how the well's water level is related to its neighbors'.
+helps learn how the well's water level is related to its neighbors'.
 
 ## Step 1: Find the neighbors
 
@@ -25,7 +25,7 @@ because in step 3 the app learns how the neighbors are related to the well.
 
 ## Step 2: Fill the neighbors' gaps
 
-The neighbors have gaps of their own, and step 3 needs a level from every neighbor in every month. So the app fills their gaps first, shown as
+The neighbors have gaps of their own, and the next steps need a level from every neighbor in every month. So the app fills their gaps first, shown as
 the dotted parts of the green lines in the diagram at the top of the page. The PCHIP curve fills gaps of up to two years, and matrix
 completion fills the rest.
 
@@ -40,32 +40,25 @@ On the left, the white cells are the years when a neighbor has no level. On the 
 
 ## Step 3: Learn from the readings
 
-Now the app learns how the well's water level is related to its neighbors'. It does this in two parts, a network and a regression. This is how
-they work for well A, with three of its neighbors:
+In the months when the well was read, the app knows both the well's level and its neighbors' levels. It uses these months to work out a rule
+that gives the well's level from the neighbors' levels. For well A, they are the months before the gap and after it, in blue here:
 
-![The neighbors' records, the season and a steady trend go into the network, and the regression turns the network's output into levels that follow well A's readings](../../static/images/aquiferx/mclnn-network.png)
+![Three neighbors above and well A below, with the years when well A was read marked: here the app learns the rule](../../static/images/aquiferx/mclnn-learn.png)
 
-First, the neighbors' records go through a network that remembers, because a water level depends on the months before as well as on the month
-itself. The records go in one month at a time, together with the season and a steady trend. The network is made of parts called **reservoirs**.
-Some remember a few months and others several years. In the diagram, the reservoir with the short memory goes up and down with every season,
-and the one with the long memory changes slowly. The reservoirs run through the records both forward and backward, so a month inside a gap is
-described by what came before it and what came after.
-
-Then the app compares the network's output with the well's own readings, in the months when the well was read, and fits a regression between
-them. The regression turns the output into water levels that follow the readings, the blue line in the diagram. It is the only part that is
-fitted to the well, so each well takes only seconds. The same readings and settings always give the same result.
+The lowest of the three green lines is well B. When its level rises 1 ft, well A's typically rises about 3 ft. The app's rule works in the same
+way, but it uses all 15 neighbors together.
 
 ## Step 4: Fill the well's gap
 
-The regression was fitted in the months with readings, but it gives a water level for every month. So the blue line now continues across the
-gap. This is the result for well A:
+In the gap, the app knows only the neighbors' levels. It puts them into the rule from step 3, and the rule gives the well's level:
 
-![Well A's readings, and the MC+LNN estimate rising across the gap from 1961 to 1984](../../static/images/aquiferx/mclnn-filled.png)
+![The same wells with the gap from 1961 to 1984 marked: here the app uses the rule, and a blue line fills the gap in well A's record](../../static/images/aquiferx/mclnn-fill.png)
 
-In the gap, the estimate rises over the years, as well B does, and it goes up and down with the seasons. When the readings start again in 1984,
-the estimate is close to them.
+The blue line is the MC+LNN estimate. It rises over the years as the neighbors do. When the readings start again in 1984, the estimate is close
+to them.
 
-The app uses this estimate only where the well needs it. Each month in the filled record is filled in one of three ways:
+The rule can give a level for every month, but the app uses it only where the well needs it. Each month in the filled record is filled in one
+of three ways:
 
 - **PCHIP** in gaps shorter than 6 months
 - **MC+LNN** in longer gaps, and beyond the record, where it is averaged with the first or last reading
@@ -74,10 +67,26 @@ The app uses this estimate only where the well needs it. Each month in the fille
 The estimate isn't moved to meet the readings on either side of a gap, so you may see a small jump there. At Escalante, the typical jump is
 less than 1 ft.
 
+## The network
+
+A water level depends on the months before as well as on the month itself. So the app doesn't put the neighbors' levels straight into the rule.
+They first go through a network that remembers, the liquid neural network in the method's name. This is how it works for well A, with three of
+its neighbors:
+
+![The neighbors' records, the season and a steady trend go into the network, and the rule turns the network's output into well A's level in each month](../../static/images/aquiferx/mclnn-network.png)
+
+The neighbors' records go in one month at a time, together with the season and a steady trend. The network is made of parts called
+**reservoirs**. Some remember a few months and others several years. In the diagram, the reservoir with the short memory goes up and down with
+every season, and the one with the long memory changes slowly. The reservoirs run through the records both forward and backward, so a month
+inside a gap is described by what came before it and what came after.
+
+The rule is a regression that turns the network's output into the well's level. It is the only part that is fitted to the well, so each well
+takes only seconds. The same readings and settings always give the same result.
+
 ## Beyond the record
 
-The same steps give the estimate before a well's first reading and after its last, with one change. The app leaves the steady trend out of
-step 3, because a trend that keeps going for years can end up far from the real water level. The estimate follows only the neighbors and the
+The same steps give the estimate before a well's first reading and after its last, with one change. The app leaves out the steady trend that
+goes into the network, because a trend that keeps going for years can end up far from the real water level. The estimate follows only the neighbors and the
 season.
 
 Even then, the estimate can go too far, mostly at wells with few readings. So the app uses the average of the estimate and the well's first
@@ -92,7 +101,7 @@ last level it had.
 meters. An R² close to 1 means the estimates follow the readings well.
 
 To make the test fair, the app never compares a reading with an estimate that used it. It leaves out one sixth of the record at a time,
-fits the regression of step 3 to the rest, and estimates the part it left out. Even so, the scores can look better than the filled gaps really are,
+works out the rule of step 3 from the rest, and estimates the part it left out. Even so, the scores can look better than the filled gaps really are,
 because the neighbors were often read in the same months as the well.
 
 ## The hidden-readings check
@@ -119,7 +128,7 @@ $$
 
 until they stop changing. Here **U S V**<sup>T</sup> is the singular value decomposition of **X**, and λ removes the weak patterns.
 
-Each reservoir in step 3 has 64 units with random weights that never change. In month *t*, it combines the inputs **u**<sub>t</sub> with its own state
+Each reservoir of the network has 64 units with random weights that never change. In month *t*, it combines the inputs **u**<sub>t</sub> with its own state
 from the month before, **h**<sub>t−1</sub>:
 
 $$
@@ -130,7 +139,7 @@ $$
 \end{aligned}
 $$
 
-The gate **g**<sub>t</sub> sets how much of the old state each unit keeps. The regression at the end of step 3 is a ridge regression on the states and the inputs
+The gate **g**<sub>t</sub> sets how much of the old state each unit keeps. The rule of step 3 is a ridge regression on the states and the inputs
 in the months with readings, **F**, fitted to the readings, **y**, after both are centered on their means:
 
 $$
