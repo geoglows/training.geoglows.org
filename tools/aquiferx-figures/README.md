@@ -100,7 +100,7 @@ python3 imputed-maps.py # imputed-maps.png and imputed-wells.png
 Utah sample data with the app's own code. Run both again if the data or the app's MC+LNN changes. The commands are at the top of each.
 
 ```
-python3 method.py       # mclnn-neighbors.png, mclnn-table.png, mclnn-learn.png, mclnn-fill.png, mclnn-network.png, mclnn-beyond.png and mclnn-tests.png
+python3 method.py       # mclnn-neighbors.png, mclnn-table.png, mclnn-learn.png, mclnn-fill.png, mclnn-network.png, mclnn-beyond.png, mclnn-sixths.png and mclnn-hidden.png
 ```
 
 `imputation.py` draws the steps of MC+LNN for How MC+LNN Works, and two tests with hidden readings for Gaps in Well Records. The tests'

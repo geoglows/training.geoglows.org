@@ -10,7 +10,8 @@ Reads method-data.json, which method-data.ts writes from the Utah Sample Data wi
   mclnn-fill.png        step 4: the same with the gap marked, and filled
   mclnn-network.png     from the neighbors' records through the reservoirs to the rule, fitted to the well's readings
   mclnn-beyond.png      the well before its first reading: the estimate, its average with the reading, and the repeated level
-  mclnn-tests.png       the readings each of the two tests leaves out
+  mclnn-sixths.png      the first test: a sixth of the readings left out in each of six rounds
+  mclnn-hidden.png      the second test: five years of a well's readings hidden, with the estimate and the PCHIP curve
 """
 import json
 import math
@@ -258,26 +259,48 @@ TIMES = [year(t) for t, _ in D['well']['readings']]
 GAP = max(zip(TIMES, TIMES[1:]), key=lambda g: g[1] - g[0])     # the well's longest gap
 
 
-def tests():
-    W, H, L, R, x0, x1 = 940, 344, 196, 24, 1960, 2027
+def sixths():
+    W, H, L, R, x0, x1 = 940, 268, 104, 24, 1960, 2027
     e = D['even']
     t = [year(d) for d, _ in e['readings']]
     X = lambda q: L + (q - x0) / (x1 - x0) * (W - L - R)
-    b = [text(14, 34, 'R² and RMSE', size=16, weight='bold', fill='navy'), text(14, 54, 'One sixth left out', size=13), text(14, 71, 'at a time', size=13)]
-    dots = lambda y, out: [line(X(x0), y, X(x1), y, 'lightgray', 1)] + [dot(X(q), y, 'orange' if o else 'navy', 4.4, o) for q, o in zip(t, out)]
+    b = [dot(L + 6, 18, 'navy', 4.8), text(L + 19, 23, 'Reading the app uses', size=13),
+         dot(L + 200, 18, 'orange', 4.8, True), text(L + 213, 23, 'Reading left out, then estimated', size=13)]
     for k in range(6):
-        b += dots(30 + k * 27, [g == k for g in e['block']])
-    b += [text(14, 240, 'Hidden readings', size=16, weight='bold', fill='navy'), text(14, 260, 'Five years hidden', size=13)]
-    lo, hi = year(e['from']), year(e['to'])
-    b += dots(236, [lo < q < hi for q in t])
-    y = 272
+        y = 54 + k * 28
+        b += [text(L - 14, y + 5, f'Round {k + 1}', size=13, anchor='end', weight='bold', fill='navy'), line(X(x0), y, X(x1), y, 'lightgray', 1)]
+        b += [dot(X(q), y, 'orange' if g == k else 'navy', 4.4, g == k) for q, g in zip(t, e['block'])]
+    y = 222
     b.append(line(X(x0), y, X(x1), y, 'gray', 1))
     for q in range(x0, x1, 10):
         b += [line(X(q), y, X(q), y + 5, 'gray', 1), text(X(q), y + 20, q, size=12, anchor='middle', fill='gray')]
-    b += [dot(L + 130, H - 18, 'navy', 4.8), text(L + 143, H - 13, 'Reading used', size=13),
-          dot(L + 280, H - 18, 'orange', 4.8, True), text(L + 293, H - 13, 'Reading left out, then estimated', size=13)]
-    save('mclnn-tests', svg_doc(W, H, '\n'.join(b), 'Two tests on one well: a sixth of its readings left out at a time, six times, and five years in the middle hidden once'))
-    print('tests', e['name'], len(t), 'readings, hidden', sum(lo < q < hi for q in t))
+    save('mclnn-sixths', svg_doc(W, H, '\n'.join(b), 'Six rounds on one well: in each round, a different sixth of its readings is left out and estimated from the rest'))
+    print('sixths', e['name'], len(t), 'readings')
+
+
+def hidden():
+    W, H, L, R, T, B = 940, 400, 78, 24, 84, 350
+    x0, x1, lo, hi = 1970, 1990, 5310, 5360
+    c = D['checked']
+    kept, hid, est, cur = ([(year(d), v) for d, v in c[k] if x0 <= year(d) <= x1] for k in ('kept', 'hidden', 'estimate', 'pchip'))
+    X = lambda q: L + (q - x0) / (x1 - x0) * (W - L - R)
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    a, z = hid[0][0] - .15, kept[0][0] - .08
+    b = [f'<rect x="{X(a):.1f}" y="{T}" width="{X(z) - X(a):.1f}" height="{B - T}" fill="{BAND}"/>',
+         text((X(a) + X(z)) / 2, T - 10, 'five years hidden', size=13, anchor='middle', weight='bold', fill='navy')]
+    for v in range(lo, hi + 1, 10):
+        b += [line(L, Y(v), W - R, Y(v), '#c3cfdd', .8), text(L - 8, Y(v) + 4, f'{v:,}', size=12, anchor='end', fill='gray')]
+    b.append(line(L, B, W - R, B, 'gray', 1))
+    for q in range(x0, x1 + 1, 5):
+        b += [line(X(q), B, X(q), B + 5, 'gray', 1), text(X(q), B + 20, q, size=12, anchor='middle', fill='gray')]
+    pts = lambda s: 'M' + ' L'.join(f'{X(q):.1f},{Y(v):.1f}' for q, v in s)
+    b += [path(pts(cur), 'orange', 2.6), path(pts(est), 'blue', 2.6)]
+    b += [dot(X(q), Y(v), 'navy', 4.6, True) for q, v in hid] + [dot(X(q), Y(v), 'navy', 4.4) for q, v in kept]
+    b += [dot(L + 6, 22, 'navy', 4.5), text(L + 18, 26, 'Readings', size=13), dot(L + 106, 22, 'navy', 4.8, True), text(L + 118, 26, 'Hidden readings', size=13),
+          line(L + 252, 22, L + 282, 22, 'blue', 3), text(L + 290, 26, 'MC+LNN estimate', size=13), line(L + 428, 22, L + 458, 22, 'orange', 3), text(L + 466, 26, 'PCHIP curve', size=13)]
+    b.append(f'<text transform="translate(20 {(T + B) / 2:.0f}) rotate(-90)" font-family="{FONT}" font-size="12" text-anchor="middle" fill="{C["gray"]}">Water table elevation (ft)</text>')
+    save('mclnn-hidden', svg_doc(W, H, '\n'.join(b), 'Five years of readings hidden at one well: the MC+LNN estimate stays close to them, and the PCHIP curve is far above most of them'))
+    print('hidden', c['name'], c['rmse'])
 
 
 if __name__ == '__main__':
@@ -288,4 +311,5 @@ if __name__ == '__main__':
     network()
     slope()
     beyond()
-    tests()
+    sixths()
+    hidden()

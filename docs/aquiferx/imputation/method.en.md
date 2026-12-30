@@ -93,32 +93,39 @@ the months before that, it repeats the level of October 1944. It stops in 1943, 
 
 ## Testing the estimates
 
-In a gap, there are no readings to show how good the estimate is. So the app tests MC+LNN in the years when the well was read. It leaves out
-some of the readings, estimates them from the rest, and compares the estimates with the readings it left out. It does this in two ways, and
-you see the results above the well's chart (see [Reading the Results](results.md#checking-one-well)). This diagram shows which readings each
-test leaves out, at a well that was read about once a year:
-
-![Two tests on one well: a sixth of its readings left out at a time, six times, and five years in the middle hidden once](../../static/images/aquiferx/mclnn-tests.png)
-
-### R² and RMSE
-
-The first test covers the whole record. The app leaves out one sixth of the readings, works out the rule of step 3 from the rest, and
-estimates the ones it left out. It does this six times, until every reading has been compared with an estimate made without it.
-
-Two numbers sum up the comparison. **RMSE** is the typical size of the error, in feet or meters. **R²** tells you how well the estimates
-follow the ups and downs of the readings, and a value close to 1 is good.
-
-These numbers can look better than the filled gaps really are. When the well was read, its neighbors were often read too, and in a gap, there
-may be fewer readings at the neighbors to follow.
+In a gap, there are no readings to show how good the estimate is. So the app tests MC+LNN in years when the well was read. It sets some of the
+readings aside, as if the well had never been read then, and estimates the levels without them. Then it compares the estimates with the
+readings it set aside. The app does this in two tests, and you see the results of both above the well's chart (see
+[Reading the Results](results.md#checking-one-well)).
 
 ### Hidden readings
 
-The second test is harder, because it makes a real gap. The app hides five years of readings from the middle of the record and goes through all
-four steps again without them. Then it compares the filled values with the hidden readings, and does the same with the PCHIP curve. A well can
-be tested this way only if it has enough readings around the middle of its record.
+The first test makes a gap in the middle of the record. The app hides five years of the well's readings and fills those years twice, with all
+four steps of MC+LNN and with the PCHIP curve. Then it compares both with the **hidden readings**. This is the test at (C-37-17)14dcd- 2, the
+well in Reading the Results:
 
-At Escalante, 109 of the 213 wells could be tested, and MC+LNN was closer than PCHIP at 87 of them. In three other aquifers in the Sample
-Data, it was closer at 67 to 80% of the wells tested.
+![Five years of readings hidden at one well: the MC+LNN estimate stays close to them, and the PCHIP curve is far above most of them](../../static/images/aquiferx/mclnn-hidden.png)
+
+The white dots are the hidden readings. The MC+LNN estimate follows them down and back up, and it is typically 4.91 ft off. The PCHIP curve
+misses the low levels and is typically 18.91 ft off. Both lines start before the hidden years, because the well wasn't read from 1962 to 1976.
+
+A well can be tested this way only if it has enough readings around the middle of its record. At Escalante, 109 of the 213 wells could be
+tested, and MC+LNN was closer than PCHIP at 87 of them. In three other aquifers in the Sample Data, it was closer at 67 to 80% of the wells
+tested.
+
+### R² and RMSE
+
+The second test covers the whole record. The app leaves out one sixth of the readings, works out the rule of step 3 from the rest, and
+estimates the ones it left out. It does this in six rounds, until every reading has been left out once. These are the rounds at a well that was
+read once or twice a year:
+
+![Six rounds on one well: in each round, a different sixth of its readings is left out and estimated from the rest](../../static/images/aquiferx/mclnn-sixths.png)
+
+Two numbers sum up how close the estimates are to the readings that were left out. **RMSE** is the typical size of the error, in feet or
+meters. **R²** tells you how well the estimates follow the ups and downs of the readings, and a value close to 1 is good.
+
+These numbers can look better than the filled gaps really are. When the well was read, its neighbors were often read too, and in a gap, there
+may be fewer readings at the neighbors to follow.
 
 ## The equations
 

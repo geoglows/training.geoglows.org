@@ -3,16 +3,18 @@
 //   ../../../aquiferx/node_modules/.bin/esbuild method-data.ts --bundle --platform=node --format=esm --outfile=raw/method-data.mjs
 //   node raw/method-data.mjs
 // The well is (B- 4- 2) 8dcc- 1 in the East Shore Area: not read from 1961 to 1984, with a neighbor 26 km away that follows it (FAR)
-// and a well 1.4 km away that doesn't (NEAR). The tests are drawn on EVEN, a well read about once a year.
+// and a well 1.4 km away that doesn't (NEAR). The first test is drawn on EVEN, a well read about once a year, and the hidden readings on
+// CHECKED, the well of Reading the Results; both are in Escalante Valley.
 import * as fs from 'fs';
 import { EigenvalueDecomposition, Matrix } from '../../../aquiferx/node_modules/ml-matrix';
 import { planImputation, basinOf, fillTask } from '../../../aquiferx/services/imputationPipeline';
 import { rankNeighbours, softImpute, N_ANCHORS, N_UNITS, N_XFIT, RHOS } from '../../../aquiferx/services/mclnn/core';
 import { Pcg64 } from '../../../aquiferx/services/mclnn/rng';
+import { interpolatePCHIP } from '../../../aquiferx/utils/interpolation';
 import { checkWindow } from '../../../aquiferx/utils/imputationSeries';
 
 const DIR = '../../../aquiferx/public/data/utah', AQUIFER = '3';
-const WELL = '410523112053301', FAR = '411835111593001', NEAR = '410520112043101', EVEN = '374344113322403';
+const WELL = '410523112053301', FAR = '411835111593001', NEAR = '410520112043101', EVEN = '374344113322403', CHECKED = '373338113431502';
 
 const csv = (file: string) => {
   const [head, ...rows] = fs.readFileSync(`${DIR}/${file}`, 'utf8').trim().split(/\r?\n/);
@@ -86,18 +88,34 @@ const own = (id: string) => all.filter(r => r.wellId === id).map(r => [r.date, r
 const well = (id: string) => { const w = wells.find(x => x.well_id === id)!; return { name: w.well_name.trim(), lng: +w.long, lat: +w.lat, readings: own(id) }; };
 const pos = (id: string) => { const w = here.find(x => x.well_id === id)!; return [+w.long, +w.lat]; };
 
-// The two tests on the evenly read well: six blocks of its months with readings, and the five years the check hides
+// The first test on the evenly read well: six blocks of its months with readings
 const even = (() => {
   const w = well(EVEN), k = w.readings.length, base = Math.floor(k / N_XFIT), extra = k % N_XFIT;
   const block: number[] = []; for (let b = 0; b < N_XFIT; b++) for (let q = 0; q < base + (b < extra ? 1 : 0); q++) block.push(b);
+  return { ...w, block };
+})();
+
+// The hidden readings of a well: the app's check, with the estimate and the PCHIP curve of the years it hides
+const checked = (() => {
+  const A = '17', w = well(CHECKED), day = (ts: number) => new Date(ts).toISOString().slice(0, 10);
+  const p = planImputation({ title: 'x', minObservations: 5, minTimeSpan: 5, holdYears: 10, check: true },
+    wells.filter(q => q.aquifer_id === A).map(q => ({ id: q.well_id, name: q.well_name, aquiferId: A })) as any, all.filter(r => r.aquifer === A) as any);
+  const f = fillTask(basinOf(p), p.tasks.find(t => t.id === `${CHECKED}|check`)!)!;
   const { from, to } = checkWindow(w.readings.map(r => Date.parse(r[0])));
-  return { ...w, months: new Set(w.readings.map(r => r[0].slice(0, 7))).size, block, from: new Date(from).toISOString().slice(0, 10), to: new Date(to).toISOString().slice(0, 10) };
+  const hid = (r: [string, number]) => Date.parse(r[0]) > from && Date.parse(r[0]) < to, kept = w.readings.filter(r => !hid(r)), hidden = w.readings.filter(hid);
+  const last = Date.parse(kept.filter(r => Date.parse(r[0]) <= from).pop()![0]), next = Date.parse(kept.find(r => Date.parse(r[0]) >= to)![0]);
+  const pchip = (ts: number[]) => interpolatePCHIP(kept.map(r => Date.parse(r[0])), kept.map(r => r[1]), ts);
+  const inGap = p.monthTs.map((ts, k) => [ts, k]).filter(([ts]) => ts > last && ts < next), at = (d: string) => f.inside[p.months.findIndex(m => m.slice(0, 7) === d.slice(0, 7))];
+  const rmse = (e: number[]) => +Math.sqrt(e.reduce((q, x) => q + x * x, 0) / e.length).toFixed(2), curve = pchip(hidden.map(r => Date.parse(r[0])));
+  return { name: w.name, kept, hidden, estimate: inGap.map(([ts, k]) => [day(ts), +f.inside[k].toFixed(2)]), pchip: pchip(inGap.map(([ts]) => ts)).map((v, k) => [day(inGap[k][0]), +v.toFixed(2)]),
+    rmse: { estimate: rmse(hidden.map(r => at(r[0]) - r[1])), pchip: rmse(hidden.map((r, k) => curve[k] - r[1])) } };
 })();
 
 fs.writeFileSync('method-data.json', JSON.stringify({
   months: plan.months.map(m => m.slice(0, 7)), well: well(WELL), far: well(FAR), near: well(NEAR), rankOfFar: nb.indexOf(ids.indexOf(FAR)) + 1,
   matrixWells: ids.map(pos), neighbors: nb.map(j => pos(ids[j])), tableWells: n,
   signs: nb.map(sign),
-  before: nb.map((_, c) => yearly(X, c)), after: nb.map((_, c) => yearly(C, c)), inputs: [2, 3, 4].map(c => column(C, c)), states, estimate: Array.from(fill.inside, v => +v.toFixed(2)), even,
+  before: nb.map((_, c) => yearly(X, c)), after: nb.map((_, c) => yearly(C, c)), inputs: [2, 3, 4].map(c => column(C, c)), states, estimate: Array.from(fill.inside, v => +v.toFixed(2)), even, checked,
 }) + '\n');
+console.log('hidden readings', checked.name, checked.hidden.length, checked.rmse);
 console.log('neighbors', nb.length, 'table', n, 'months', T, 'far is neighbor', nb.indexOf(ids.indexOf(FAR)) + 1, 'near among them', nb.includes(ids.indexOf(NEAR)), 'opposite', nb.filter(j => sign(j) < 0).length);
