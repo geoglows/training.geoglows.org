@@ -130,8 +130,8 @@ when a well wasn't read, its neighbors were often read less too.
 
 ## The equations
 
-This section is for readers who want the math. Matrix completion, in step 2, uses SoftImpute (Mazumder et al., 2010). Each well's record is a row of
-the matrix **X**, scaled to a mean of 0 and a standard deviation of 1. The empty cells start at 0 and are replaced again and again by
+Step 2 fills the neighbors' gaps with a matrix completion method called SoftImpute (Mazumder et al., 2010). Each well's record is a row of the
+matrix **X**, scaled to a mean of 0 and a standard deviation of 1. The empty cells start at 0 and are replaced again and again by
 
 $$
 \mathbf{Z} = \mathbf{U}\,\max(\mathbf{S} - \lambda, 0)\,\mathbf{V}^\mathsf{T}
