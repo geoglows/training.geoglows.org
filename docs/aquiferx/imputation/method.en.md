@@ -77,7 +77,8 @@ of three ways:
 
 - **PCHIP** in gaps shorter than 6 months
 - **MC+LNN** in longer gaps, and beyond the record, where it is averaged with the first or last reading
-- **A held level** beyond the record, in months when MC+LNN isn't used
+- **A held level**, which is the same level repeated month after month. The app uses it before the well's first reading or after its last, when
+  too few of the neighbors have data to make an estimate (see [Beyond the record](#beyond-the-record))
 
 The estimate isn't moved to meet the readings on either side of a gap, so you may see a small jump there. At Escalante, the typical jump is
 less than 1 ft.
