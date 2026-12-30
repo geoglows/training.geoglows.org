@@ -17,7 +17,7 @@ takes the water level at the well from that curve, in the gaps too.
 
 The second way takes an extra step, but the maps should be more accurate, especially for the years when many wells weren't read. In our tests,
 the levels Impute Gaps put in long gaps were usually closer to the real ones (see
-[How close the filled values come](#how-close-the-filled-values-come)).
+[Accuracy with and without imputation](#accuracy-with-and-without-imputation)).
 
 Imputation works only on water levels. It can't fill gaps in water quality data.
 
@@ -50,7 +50,7 @@ The PCHIP curve joins the last reading before the gap to the first one after it.
 down for the season, so the curve stays low for all five years. It is typically 12 ft off the hidden readings. The MC+LNN estimate rises and
 falls every year and declines slowly, as the hidden readings do, and it is typically less than 2 ft off.
 
-## How close the filled values come
+## Accuracy with and without imputation
 
 We ran the same kind of test on more than 4,400 wells in 51 aquifers, with gaps of different lengths. This table compares MC+LNN with the
 PCHIP curve:
