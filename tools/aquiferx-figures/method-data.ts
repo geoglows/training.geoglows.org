@@ -3,8 +3,8 @@
 //   ../../../aquiferx/node_modules/.bin/esbuild method-data.ts --bundle --platform=node --format=esm --outfile=raw/method-data.mjs
 //   node raw/method-data.mjs
 // The well is (B- 4- 2) 8dcc- 1 in the East Shore Area: not read from 1961 to 1984, with a neighbor 26 km away that follows it (FAR)
-// and a well 1.4 km away that doesn't (NEAR). The first test is drawn on EVEN, a well read about once a year, and the hidden readings on
-// CHECKED, the well of Reading the Results; both are in Escalante Valley.
+// and a well 1.4 km away that doesn't (NEAR). The six rounds are drawn on EVEN, a well in Escalante Valley read once or twice a
+// year, and the hidden readings on CHECKED, (C-23- 2)30bcc- 1 in Central Sevier Valley, read once a year.
 import * as fs from 'fs';
 import { EigenvalueDecomposition, Matrix } from '../../../aquiferx/node_modules/ml-matrix';
 import { planImputation, basinOf, fillTask } from '../../../aquiferx/services/imputationPipeline';
@@ -14,7 +14,7 @@ import { interpolatePCHIP } from '../../../aquiferx/utils/interpolation';
 import { checkWindow } from '../../../aquiferx/utils/imputationSeries';
 
 const DIR = '../../../aquiferx/public/data/utah', AQUIFER = '3';
-const WELL = '410523112053301', FAR = '411835111593001', NEAR = '410520112043101', EVEN = '374344113322403', CHECKED = '373338113431502';
+const WELL = '410523112053301', FAR = '411835111593001', NEAR = '410520112043101', EVEN = '374344113322403', CHECKED = '384635112040801';
 
 const csv = (file: string) => {
   const [head, ...rows] = fs.readFileSync(`${DIR}/${file}`, 'utf8').trim().split(/\r?\n/);
@@ -97,7 +97,7 @@ const even = (() => {
 
 // The hidden readings of a well: the app's check, with the estimate and the PCHIP curve of the years it hides
 const checked = (() => {
-  const A = '17', w = well(CHECKED), day = (ts: number) => new Date(ts).toISOString().slice(0, 10);
+  const A = '12', w = well(CHECKED), day = (ts: number) => new Date(ts).toISOString().slice(0, 10);
   const p = planImputation({ title: 'x', minObservations: 5, minTimeSpan: 5, holdYears: 10, check: true },
     wells.filter(q => q.aquifer_id === A).map(q => ({ id: q.well_id, name: q.well_name, aquiferId: A })) as any, all.filter(r => r.aquifer === A) as any);
   const f = fillTask(basinOf(p), p.tasks.find(t => t.id === `${CHECKED}|check`)!)!;

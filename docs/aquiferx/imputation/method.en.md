@@ -101,13 +101,13 @@ readings it set aside. The app does this in two tests, and you see the results o
 ### Hidden readings
 
 The first test makes a gap in the middle of the record. The app hides five years of the well's readings and fills those years twice, with all
-four steps of MC+LNN and with the PCHIP curve. Then it compares both with the **hidden readings**. This is the test at (C-37-17)14dcd- 2, the
-well in Reading the Results:
+four steps of MC+LNN and with the PCHIP curve. Then it compares both with the **hidden readings**. This is the test at (C-23- 2)30bcc- 1, a well in
+Central Sevier Valley that was read once a year:
 
-![Five years of readings hidden at one well: the MC+LNN estimate stays close to them, and the PCHIP curve is far above most of them](../../static/images/aquiferx/mclnn-hidden.png)
+![Five years of readings hidden at one well: the MC+LNN estimate rises and falls with them, and the PCHIP curve runs below them](../../static/images/aquiferx/mclnn-hidden.png)
 
-The white dots are the hidden readings. The MC+LNN estimate follows them down and back up, and it is typically 4.91 ft off. The PCHIP curve
-misses the low levels and is typically 18.91 ft off. Both lines start before the hidden years, because the well wasn't read from 1962 to 1976.
+The white dots are the hidden readings. They show a rise in 2012 that the app doesn't know about during the test. The MC+LNN estimate shows the
+rise too, and it is typically 0.85 ft off the hidden readings. The PCHIP curve misses it and is typically 5.19 ft off.
 
 A well can be tested this way only if it has enough readings around the middle of its record. At Escalante, 109 of the 213 wells could be
 tested, and MC+LNN was closer than PCHIP at 87 of them. In three other aquifers in the Sample Data, it was closer at 67 to 80% of the wells

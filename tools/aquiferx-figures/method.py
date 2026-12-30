@@ -280,15 +280,15 @@ def sixths():
 
 def hidden():
     W, H, L, R, T, B = 940, 400, 78, 24, 84, 350
-    x0, x1, lo, hi = 1970, 1990, 5310, 5360
+    x0, x1, lo, hi = 2000, 2026, 5285, 5310
     c = D['checked']
     kept, hid, est, cur = ([(year(d), v) for d, v in c[k] if x0 <= year(d) <= x1] for k in ('kept', 'hidden', 'estimate', 'pchip'))
     X = lambda q: L + (q - x0) / (x1 - x0) * (W - L - R)
     Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
-    a, z = hid[0][0] - .15, kept[0][0] - .08
+    a, z = est[0][0], est[-1][0]
     b = [f'<rect x="{X(a):.1f}" y="{T}" width="{X(z) - X(a):.1f}" height="{B - T}" fill="{BAND}"/>',
-         text((X(a) + X(z)) / 2, T - 10, 'five years hidden', size=13, anchor='middle', weight='bold', fill='navy')]
-    for v in range(lo, hi + 1, 10):
+         text((X(a) + X(z)) / 2, T - 10, '2011 to 2015 hidden', size=13, anchor='middle', weight='bold', fill='navy')]
+    for v in range(lo, hi + 1, 5):
         b += [line(L, Y(v), W - R, Y(v), '#c3cfdd', .8), text(L - 8, Y(v) + 4, f'{v:,}', size=12, anchor='end', fill='gray')]
     b.append(line(L, B, W - R, B, 'gray', 1))
     for q in range(x0, x1 + 1, 5):
@@ -299,7 +299,7 @@ def hidden():
     b += [dot(L + 6, 22, 'navy', 4.5), text(L + 18, 26, 'Readings', size=13), dot(L + 106, 22, 'navy', 4.8, True), text(L + 118, 26, 'Hidden readings', size=13),
           line(L + 252, 22, L + 282, 22, 'blue', 3), text(L + 290, 26, 'MC+LNN estimate', size=13), line(L + 428, 22, L + 458, 22, 'orange', 3), text(L + 466, 26, 'PCHIP curve', size=13)]
     b.append(f'<text transform="translate(20 {(T + B) / 2:.0f}) rotate(-90)" font-family="{FONT}" font-size="12" text-anchor="middle" fill="{C["gray"]}">Water table elevation (ft)</text>')
-    save('mclnn-hidden', svg_doc(W, H, '\n'.join(b), 'Five years of readings hidden at one well: the MC+LNN estimate stays close to them, and the PCHIP curve is far above most of them'))
+    save('mclnn-hidden', svg_doc(W, H, '\n'.join(b), 'Five years of readings hidden at one well: the MC+LNN estimate rises and falls with them, and the PCHIP curve runs below them'))
     print('hidden', c['name'], c['rmse'])
 
 
