@@ -66,9 +66,12 @@ the model in the region tree and choose **Get Info**. The result is at the botto
 
 ![The Hidden Readings Check in Get Info: MC+LNN closer at 87 of the 109 wells checked](../../static/images/aquiferx/model-info.webp){ width="480" }
 
-At Escalante, 109 wells had enough readings for the check, and MC+LNN came closer to the hidden readings at 87 of them. So for this aquifer,
-maps made from the model should be more accurate than maps made from the measurements, mostly in years when many wells weren't read. If PCHIP
-comes closer at most of your wells, maps made from the measurements are the better choice.
+At Escalante, 109 wells had enough readings for the check, and MC+LNN came closer to the hidden readings at 87 of them. So imputation should
+make the maps of this aquifer more accurate, mostly in years when many wells weren't read. To use the model, set **Data Source** to
+**Imputed Data** when you run Spatial Analysis (see [Making Maps from Imputed Data](maps.md)).
+
+If PCHIP comes closer at most of your wells, imputation doesn't help in your aquifer. Leave **Data Source** on **Measurements**, and the maps
+will use the PCHIP curve in the gaps instead of the model.
 
 ## Managing models
 
