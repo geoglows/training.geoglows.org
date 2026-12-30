@@ -53,8 +53,9 @@ wells and aquifers by how fast their water levels change.
 **Part 4, Spatial Analysis,** [maps the water table or a water quality parameter](spatial/running.md) between wells over time, and
 computes [how much water the aquifer has gained or lost](spatial/storage.md).
 
-**Part 5, Filling Gaps,** shows [what gaps in water level records do to the maps](imputation/gaps.md), how Impute Gaps fills them with
-[MC+LNN](imputation/method.md), and how to [make maps from the filled records](imputation/maps.md).
+**Part 5, Filling Gaps,** shows [what gaps in water level records do to the maps](imputation/gaps.md), how to
+[fill them with Impute Gaps](imputation/running.md), how to [make maps from the filled records](imputation/maps.md), and how the method,
+[MC+LNN](imputation/method.md), works.
 
 **Part 6, Case Studies,** follows [the East Side Aquifer](case-studies/east-side.md) of the Salinas Valley from its wells to maps and
 storage change.

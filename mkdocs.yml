@@ -238,9 +238,9 @@ nav:
       - Part 5 Filling Gaps:
           - Gaps in Well Records: aquiferx/imputation/gaps.md
           - Running an Imputation: aquiferx/imputation/running.md
-          - How MC+LNN Works: aquiferx/imputation/method.md
           - Reading the Results: aquiferx/imputation/results.md
           - Making Maps from Imputed Data: aquiferx/imputation/maps.md
+          - How MC+LNN Works: aquiferx/imputation/method.md
       - Part 6 Case Studies:
           - The East Side Aquifer: aquiferx/case-studies/east-side.md
       - Reference:

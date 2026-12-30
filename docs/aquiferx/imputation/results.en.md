@@ -23,7 +23,8 @@ This lets you compare the two. Here they are close together where the well was r
 ## The filled series
 
 Check **Combined** to see the filled record, the one that maps are made from. The colors show how each part was filled: red for PCHIP, blue
-for MC+LNN, and dashed gray for a held level (see [How MC+LNN Works](method.md#the-saved-series)).
+for MC+LNN, and dashed gray for a held level. A held level is one that is repeated, before the first reading or after the last, in months
+when the app has no MC+LNN estimate to use (see [How MC+LNN Works](method.md#the-saved-series)).
 
 ![The filled record of (C-36-16) 3ddc- 1 with Combined checked](../../static/images/aquiferx/impute-combined.webp)
 
@@ -34,9 +35,10 @@ To save the record to a file, click **Export CSV**.
 The numbers above the chart tell you how good the estimates are. The most useful one is **Hidden readings**. The app hid five years of this
 well's readings, filled them again, and compared. The typical error was 1.22 ft for MC+LNN and 2.04 ft for PCHIP, so MC+LNN did better here.
 
-**R²** and **RMSE** compare the estimates with all of the well's readings (see
-[How MC+LNN Works](method.md#the-fit-statistics)). To see where the errors are, uncheck **Combined** and check **Test values**. Each hollow
-dot is an estimate made without the reading next to it. Where the dots are far from the readings, don't rely on the filled values nearby.
+**R²** and **RMSE** compare the estimates with all of the well's readings. RMSE is the typical size of the error, and an R² close to 1 means
+the estimates follow the readings well (see [How MC+LNN Works](method.md#the-fit-statistics)). To see where the errors are, uncheck
+**Combined** and check **Test values**. Each hollow dot is an estimate made without the reading next to it. Where the dots are far from the
+readings, don't rely on the filled values nearby.
 
 To see the check for the whole aquifer, click the three dots next to the model and choose **Get Info**. At Escalante, MC+LNN was closer than
 PCHIP at 87 of the 109 wells checked. If it is closer at most of your wells too, the model fills long gaps better than the maps you made from
