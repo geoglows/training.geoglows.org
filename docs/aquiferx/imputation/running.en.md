@@ -1,12 +1,18 @@
 # Running an Imputation
 
-Impute Gaps fills the well records of one aquifer at a time. To start, open an aquifer in My Data, with water table elevation as the data
-type, and click **Impute Gaps** at the top right of the map.
+Impute Gaps fills the well records of one aquifer at a time.
 
-The Sample Data can't be changed. If you click **Impute Gaps** there, the app offers to copy the region to My Data. Click
-**Copy to My Data**, open the aquifer in the copy, and click **Impute Gaps** again.
+![The Impute Gaps icon, a magic wand](../../static/images/aquiferx/button-impute.webp){ align=left width="44" style="margin: 0 18px 12px 0" }
 
-The window has two steps.
+To start, open an aquifer in My Data, with water table elevation as the data type. Then click the **Impute Gaps** icon, the magic wand shown
+here, at the top right of the window.
+
+<div style="clear: both"></div>
+
+The Sample Data can't be changed. If you click the icon there, the app offers to copy the region to My Data. Click **Copy to My Data**, open
+the aquifer in the copy, and click the icon again.
+
+The icon opens the Impute Gaps window, which has two steps.
 
 ## Wells and options
 
