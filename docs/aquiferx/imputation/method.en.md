@@ -48,9 +48,24 @@ that gives the well's level from the neighbors' levels. For well A, they are the
 The lowest of the three green lines is well B. When its level rises 1 ft, well A's typically rises about 3 ft. The app's rule works in the same
 way, but it uses all 15 neighbors together.
 
+The rule also has to take time into account, because a water level depends on the months before as well as on the month itself. So the app
+doesn't put the neighbors' levels straight into the rule. They first go through a network that remembers, the liquid neural network in the
+method's name. This is how it works for well A, with the same three neighbors:
+
+![The neighbors' records, the season and a steady trend go into the network, and the rule turns the network's output into levels that follow well A's readings](../../static/images/aquiferx/mclnn-network.png)
+
+The neighbors' records go in one month at a time, together with the season and a steady trend. The network is made of parts called
+**reservoirs**. Some remember a few months and others several years. In the diagram, the reservoir with the short memory goes up and down with
+every season, and the one with the long memory changes slowly. The reservoirs run through the records both forward and backward, so a month
+inside a gap is described by what came before it and what came after.
+
+The rule is a regression that turns the network's output into the well's level. It is the only part that is fitted to the well, so each well
+takes only seconds. The same readings and settings always give the same result.
+
 ## Step 4: Fill the well's gap
 
-In the gap, the app knows only the neighbors' levels. It puts them into the rule from step 3, and the rule gives the well's level:
+In the gap, the app knows only the neighbors' levels. It puts them through the same network and into the rule from step 3, and the rule gives
+the well's level:
 
 ![The same wells with the gap from 1961 to 1984 marked: here the app uses the rule, and a blue line fills the gap in well A's record](../../static/images/aquiferx/mclnn-fill.png)
 
@@ -66,22 +81,6 @@ of three ways:
 
 The estimate isn't moved to meet the readings on either side of a gap, so you may see a small jump there. At Escalante, the typical jump is
 less than 1 ft.
-
-## The network
-
-A water level depends on the months before as well as on the month itself. So the app doesn't put the neighbors' levels straight into the rule.
-They first go through a network that remembers, the liquid neural network in the method's name. This is how it works for well A, with three of
-its neighbors:
-
-![The neighbors' records, the season and a steady trend go into the network, and the rule turns the network's output into well A's level in each month](../../static/images/aquiferx/mclnn-network.png)
-
-The neighbors' records go in one month at a time, together with the season and a steady trend. The network is made of parts called
-**reservoirs**. Some remember a few months and others several years. In the diagram, the reservoir with the short memory goes up and down with
-every season, and the one with the long memory changes slowly. The reservoirs run through the records both forward and backward, so a month
-inside a gap is described by what came before it and what came after.
-
-The rule is a regression that turns the network's output into the well's level. It is the only part that is fitted to the well, so each well
-takes only seconds. The same readings and settings always give the same result.
 
 ## Beyond the record
 

@@ -8,7 +8,7 @@ Reads method-data.json, which method-data.ts writes from the Utah Sample Data wi
   mclnn-table.png       the table of the neighbors before and after matrix completion
   mclnn-learn.png       step 3: the neighbors and the well, with the months when the well was read marked
   mclnn-fill.png        step 4: the same with the gap marked, and filled
-  mclnn-network.png     from the neighbors' records through the reservoirs to the well's water level
+  mclnn-network.png     from the neighbors' records through the reservoirs to the rule, fitted to the well's readings
   mclnn-tests.png       the readings each of the two tests leaves out
 """
 import json
@@ -136,7 +136,7 @@ def table():
 def network():
     W, H, top, bottom = 940, 372, 44, 356
     b = []
-    cols = ((14, 240, 'What goes in'), (320, 270, 'The network'), (656, 270, "The well's level"))
+    cols = ((14, 240, 'What goes in'), (320, 270, 'The network'), (656, 270, 'The rule'))
     for x, w, name in cols:
         b.append(text(x + w / 2, 24, name, size=16, anchor='middle', weight='bold', fill='navy'))
     panel = lambda x, y, w, h: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{C["sky"]}" stroke="{C["lightgray"]}" stroke-width="1.2"/>'
@@ -157,18 +157,21 @@ def network():
         y = top + k * (h + 12)
         b += [panel(x, y, w, h), text(x + 12, y + 21, name, size=13), spark((x + 12, y + 32, w - 24, h - 44), MONTHS, v, 'purple', 1.5)]
         b += arrow(cols[0][0] + cols[0][1] + 6, y + h / 2, x - 6, y + h / 2) + arrow(x + w + 6, y + h / 2, cols[2][0] - 6, y + h / 2)
-    # The well's level
+    # The rule, fitted to the readings: its line only in the years with readings
     r = [(year(t), v) for t, v in D['well']['readings']]
     lo, hi = min(v for _, v in r) - 2, max(v for _, v in r) + 2
     x, w = cols[2][:2]
-    box = (x + 16, top + 112, w - 32, 120)
-    b += [panel(x, top, w, bottom - top), text(x + w / 2, top + 66, "The rule turns the network's output", size=13, anchor='middle'),
-          text(x + w / 2, top + 84, "into the well's level in each month", size=13, anchor='middle'),
-          spark(box, MONTHS, D['estimate'], 'blue', 1.8, (lo, hi))]
-    b += [dot(box[0] + (t - 1950) / 76 * box[2], box[1] + box[3] - (v - lo) / (hi - lo) * box[3], 'navy', 2.4) for t, v in r]
-    y = bottom - 22
-    b += [dot(x + 34, y - 4, 'navy', 3.6), text(x + 44, y, 'Readings', size=12), line(x + 124, y - 4, x + 146, y - 4, 'blue', 2.4), text(x + 153, y, 'MC+LNN estimate', size=12)]
-    save('mclnn-network', svg_doc(W, H, '\n'.join(b), "The neighbors' records, the season and a steady trend go into reservoirs with short and long memories, and the rule turns their output into the well's level in each month"))
+    box = (x + 18, top + 88, w - 36, 160)
+    sx = lambda t: box[0] + (t - 1950) / 76 * box[2]
+    b += [panel(x, top, w, bottom - top), text(x + w / 2, top + 30, "Turns the network's output into", size=13, anchor='middle'),
+          text(x + w / 2, top + 48, "levels that follow the well's readings", size=13, anchor='middle')]
+    spans = ((r[0][0], GAP[0]), (GAP[1], r[-1][0]))
+    b += [f'<rect x="{sx(s) - 4:.1f}" y="{box[1] - 14}" width="{sx(e) - sx(s) + 8:.1f}" height="{box[3] + 28}" rx="3" fill="{BAND}"/>' for s, e in spans]
+    b += [spark((sx(s), box[1], sx(e) - sx(s), box[3]), MONTHS, D['estimate'], 'blue', 2, (lo, hi), s, e) for s, e in spans]
+    b += [dot(sx(t), box[1] + box[3] - (v - lo) / (hi - lo) * box[3], 'navy', 2.4) for t, v in r]
+    y = bottom - 16
+    b += [dot(x + 34, y - 4, 'navy', 3.6), text(x + 44, y, 'Readings', size=12), line(x + 124, y - 4, x + 146, y - 4, 'blue', 2.4), text(x + 153, y, 'Level from the rule', size=12)]
+    save('mclnn-network', svg_doc(W, H, '\n'.join(b), "The neighbors' records, the season and a steady trend go into reservoirs with short and long memories, and the rule turns their output into levels that follow the well's readings"))
 
 
 def step(name, fill, title):

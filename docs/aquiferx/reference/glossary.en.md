@@ -145,7 +145,7 @@ their median for water quality, and the gear adds bands that show their spread (
 [Regions and Aquifers](../data/regions-aquifers.md)).
 
 **Reservoir.** In MC+LNN, a network of random units, fixed once drawn, that takes the inputs month by month and keeps a fading memory of
-them (see [How MC+LNN Works](../imputation/method.md#the-network)).
+them (see [How MC+LNN Works](../imputation/method.md#step-3-learn-from-the-readings)).
 
 **Resolution.** The number of columns in a map's grid across the aquifer, 50 to start with (see
 [Running a Spatial Analysis](../spatial/running.md#spatial)).
