@@ -27,12 +27,12 @@ Between two readings, the PCHIP curve stays between their two levels, so it does
 read often, that is what you want. In a long gap, the real water level can go well above or below the two readings, and the curve doesn't
 show it.
 
-This example well was read every year until 1978, and then not again until 1990:
+For example, we took a well in Utah that was read at least once a year, and hid its readings from 1980 through 1991:
 
-![An example well: during a 12-year gap, the level the maps use misses a drought](../../static/images/aquiferx/gap-one-well.png)
+![A well with 12 years of its readings hidden: the level the maps use misses a rise of about 45 ft](../../static/images/aquiferx/gap-one-well.png)
 
-During the gap, the water level fell in a drought and came back up. The curve goes smoothly from the 1978 reading to the 1990 reading, so the
-maps from the mid-1980s show a level that is much too high at this well.
+In the wet years of the mid-1980s, the water level rose about 45 ft, and then it came back down. The curve misses all of it, because the
+readings on the two sides of the gap are only 12 ft apart. Maps from 1984 to 1987 would show the water level at this well about 35 ft too low.
 
 ## With imputation
 

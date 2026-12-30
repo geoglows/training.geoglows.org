@@ -62,7 +62,8 @@ python3 diagrams.py     # files-map.png and files-links.png
 
 The aquifer names on the map are placed by hand for the practice region, so check them if the practice files change.
 
-`gaps.py` draws the made-up examples on Gaps in Well Records and Running a Spatial Analysis with the same helpers, and also needs numpy and scipy.
+`gaps.py` draws the well with hidden readings on Gaps in Well Records, from the Utah sample data in the app repo next to this one, and the
+made-up example on Running a Spatial Analysis. It uses the same helpers, and also needs numpy and scipy.
 
 ```
 python3 gaps.py         # gap-one-well.png and gap-map.png
