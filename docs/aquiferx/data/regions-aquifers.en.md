@@ -1,0 +1,100 @@
+# Regions and Aquifers
+
+This page shows how to import a region and its aquifers from outline files, in the **Add Data** window.
+
+## The Add Data window
+
+Any region or aquifer you add goes into My Data. To open the **Add Data** window, switch the panel to **My Data** and click **Add Data**.
+To add to a Sample Data region, copy it to My Data first (see [Sample Data and My Data](../start/my-data.md#sample-data)).
+
+![The Add Data window with three regions in My Data and Oregon chosen](../../static/images/aquiferx/data-hub.webp){ width="800" }
+
+The buttons along the top are your My Data regions. Click one to choose it, or click **Add Region** to make a new one. The three boxes
+below add aquifers, wells and measurements to the chosen region. Each box shows how many the region has, and the **Measurements** box
+breaks them down by data type.
+
+A box you can't use yet is dimmed, with the reason under it. All three are dimmed until you choose a region. **Aquifers** stays dimmed
+in a single-unit region, marked *(single)*, which has no aquifers. In a region with aquifers, **Wells** and **Measurements** stay dimmed until you add
+aquifers, because each well has to belong to one.
+
+This window only adds data. To rename or delete, use the menus in the region tree (see [Editing a region](#editing-a-region)).
+
+## Creating a region
+
+![Creating a region](../../static/images/aquiferx/data-new-region.webp){ align=right width="480" }
+
+Click **Add Region** to open the **Create New Region** window, and fill in the following:
+
+- **Region Name.** The name the region has in the region list, such as "Monterey County". Under it is the folder name the region will
+  have in backups.
+- **Length Unit.** Feet or meters. It applies to ground surface elevations, water table elevations, and the maps and storage figures
+  made from them.
+- **Single-unit region.** Off by default. See the next section.
+
+Click **Next** and pick the outline, a GeoJSON file or a zipped shapefile (see [Preparing Your Files](preparing-files.md#outlines)).
+Then click **Create Region**. The app saves the region and selects it in the Add Data window, ready for the next step.
+
+<div style="clear: both"></div>
+
+### Single-unit or with aquifers
+
+A **single-unit** region is one aquifer. Its outline is also the aquifer's outline, and wells go straight into it. Check **Single-unit
+region** for a study area you treat as a whole, such as one basin.
+
+Leave single-unit off when the region holds several aquifers, such as a state or a large river basin, and you want to explore and map each
+one separately. The region then needs an aquifer file before it can take wells. Maps, storage change and gap filling all work on one aquifer
+at a time, so draw the aquifers the way you want those results split.
+
+You can change this setting and the length unit in **Edit** until the region has wells. After that they are fixed, because the saved
+wells and measurements depend on them.
+
+## Adding aquifers
+
+Under **Aquifers**, click **Add Aquifers**. In the **Add Aquifers** window, click **Choose File** and pick a GeoJSON file or a
+zipped shapefile with one shape per aquifer.
+
+![The Add Aquifers window with a file chosen](../../static/images/aquiferx/data-aquifers.webp){ width="480" }
+
+When you pick the file, the **Map Aquifer Columns** window opens. Choose the attribute that holds each aquifer's name (required) and the
+one that holds its ID (optional), then click **Done**.
+
+![Choosing the attribute that names each aquifer](../../static/images/aquiferx/data-aquifer-columns.webp){ width="544" }
+
+You are then back in the **Add Aquifers** window. Click **Save Aquifers** to add the aquifers to the region. If you picked the wrong
+attribute, click **Edit Column Mapping** before you save.
+
+Aquifers without an ID are numbered 1, 2, 3 and so on, after the highest number already in use. If your wells or measurements files say
+which aquifer each row belongs to, give the aquifers those same IDs so they match.
+
+When the region already has aquifers, the **Add Aquifers** window asks what to do with them:
+
+- **Append** adds the new aquifers and skips any whose ID the region already has.
+- **Replace All** deletes every aquifer in the region, with all their wells and measurements, and saves the new ones instead. The app
+  asks you to confirm. This cannot be undone.
+
+### Aquifers at different depths
+
+Some places have wells at different depths, such as in the shallow and deep zones of a layered aquifer. These wells can stay in one aquifer,
+and a map then uses one of them at each place (see [Running a Spatial Analysis](../spatial/running.md#nested-wells)). To map each depth separately, make each depth its
+own aquifer, with its own wells and maps.
+
+To do that, put the outline in the aquifer file once for each depth, as separate shapes with their own names and IDs, such as
+`Salinas 180 ft` and `Salinas 400 ft`. Then add the wells from a file with an Aquifer ID column that gives each well the ID of its depth,
+and choose **Use aquifer_id column from CSV** (see [Wells](wells.md#uploading-a-wells-file)). The other ways
+of adding wells go by location, and a well inside both outlines could belong to either aquifer (see
+[Wells](wells.md#wells-inside-two-aquifer-outlines)).
+
+A single-unit region has only one aquifer, so leave single-unit off for a region you will split by depth.
+
+## Editing a region
+
+![The Edit Region window of a region that has wells](../../static/images/aquiferx/data-edit-region.webp){ align=right width="416" }
+
+To edit a My Data region, point at its name in the tree, click the three dots that appear beside it, and pick **Edit**. In the window you can change the region's name,
+length unit and single-unit setting. The unit and single-unit setting are fixed once the region has wells. Turning single-unit on
+removes the region's aquifers. Turning it off leaves the region with no aquifers until you add some.
+For the rest of the region's menu, see [Exploring a Region](../start/exploring.md#the-region-menu).
+
+<div style="clear: both"></div>
+
+To rename or delete an aquifer, point at its name in the tree, click the three dots, and choose **Rename** or **Delete**. Deleting an aquifer also deletes its wells and their measurements.

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="440" viewBox="0 0 940 440">
+<title>One cell of the Escalante map of March 1, 1997, the wells around it, and the kriging weight of each</title>
+<rect width="940" height="440" fill="white"/>
+<rect x="30" y="15" width="450" height="410" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="45.5" y1="15.0" x2="45.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="72.5" y1="15.0" x2="72.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="99.5" y1="15.0" x2="99.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="126.5" y1="15.0" x2="126.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="153.5" y1="15.0" x2="153.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="180.5" y1="15.0" x2="180.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="207.5" y1="15.0" x2="207.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="234.5" y1="15.0" x2="234.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="261.5" y1="15.0" x2="261.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="288.5" y1="15.0" x2="288.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="315.5" y1="15.0" x2="315.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="342.5" y1="15.0" x2="342.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="369.5" y1="15.0" x2="369.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="396.5" y1="15.0" x2="396.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="423.5" y1="15.0" x2="423.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="450.5" y1="15.0" x2="450.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="477.5" y1="15.0" x2="477.5" y2="425.0" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="24.5" x2="480.0" y2="24.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="51.5" x2="480.0" y2="51.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="78.5" x2="480.0" y2="78.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="105.5" x2="480.0" y2="105.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="132.5" x2="480.0" y2="132.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="159.5" x2="480.0" y2="159.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="186.5" x2="480.0" y2="186.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="213.5" x2="480.0" y2="213.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="240.5" x2="480.0" y2="240.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="267.5" x2="480.0" y2="267.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="294.5" x2="480.0" y2="294.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="321.5" x2="480.0" y2="321.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="348.5" x2="480.0" y2="348.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="375.5" x2="480.0" y2="375.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="30.0" y1="402.5" x2="480.0" y2="402.5" stroke="#e2e8f0" stroke-width="0.8" stroke-linecap="round" opacity="1"/>
+<line x1="275.0" y1="200.0" x2="219.1" y2="254.8" stroke="#2b6cb0" stroke-width="6.226180876427031" stroke-linecap="round" opacity="0.55"/>
+<line x1="275.0" y1="200.0" x2="303.4" y2="132.5" stroke="#2b6cb0" stroke-width="5.9713518682536995" stroke-linecap="round" opacity="0.55"/>
+<line x1="275.0" y1="200.0" x2="327.5" y2="131.6" stroke="#2b6cb0" stroke-width="1.804549342138393" stroke-linecap="round" opacity="0.55"/>
+<line x1="275.0" y1="200.0" x2="204.4" y2="254.8" stroke="#2b6cb0" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+<line x1="275.0" y1="200.0" x2="372.3" y2="329.9" stroke="#2b6cb0" stroke-width="1.6514694852150762" stroke-linecap="round" opacity="0.55"/>
+<rect x="261.5" y="186.5" width="27.0" height="27.0" fill="#dd6b20"/>
+<circle cx="208.1" cy="401.2" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="208.1" y="420.2" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">−1%</text>
+<circle cx="414.8" cy="395.7" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="414.8" y="414.7" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">−2%</text>
+<circle cx="439.7" cy="376.2" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="439.7" y="395.2" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">−1%</text>
+<circle cx="279.9" cy="376.2" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="279.9" y="395.2" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">3%</text>
+<circle cx="92.3" cy="365.1" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="92.3" y="384.1" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">0%</text>
+<circle cx="162.7" cy="351.2" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="162.7" y="370.2" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">−1%</text>
+<circle cx="443.3" cy="333.6" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="443.3" y="352.6" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">2%</text>
+<circle cx="130.4" cy="303.9" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="130.4" y="322.9" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">−2%</text>
+<circle cx="85.0" cy="277.1" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="85.0" y="296.1" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">−1%</text>
+<circle cx="132.6" cy="237.2" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="132.6" y="256.2" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">3%</text>
+<circle cx="91.6" cy="229.8" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="91.6" y="248.8" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">0%</text>
+<circle cx="122.3" cy="128.8" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="122.3" y="147.8" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">6%</text>
+<circle cx="71.8" cy="108.4" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="71.8" y="127.4" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">−1%</text>
+<circle cx="282.8" cy="36.1" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="282.8" y="55.1" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">−1%</text>
+<circle cx="419.2" cy="35.2" r="4.5" fill="#718096" stroke="white" stroke-width="1.2"/>
+<text x="419.2" y="54.2" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#718096">−2%</text>
+<text x="293.5" y="217.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#1f3a5f">the cell</text>
+<circle cx="219.1" cy="254.8" r="7" fill="#2b6cb0" stroke="white" stroke-width="2"/>
+<text x="231.1" y="267.8" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f3a5f">A</text>
+<circle cx="303.4" cy="132.5" r="7" fill="#2b6cb0" stroke="white" stroke-width="2"/>
+<text x="290.4" y="136.5" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1f3a5f">B</text>
+<circle cx="327.5" cy="131.6" r="7" fill="#2b6cb0" stroke="white" stroke-width="2"/>
+<text x="340.5" y="135.6" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f3a5f">C</text>
+<circle cx="204.4" cy="254.8" r="7" fill="#2b6cb0" stroke="white" stroke-width="2"/>
+<text x="191.4" y="255.8" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1f3a5f">D</text>
+<circle cx="372.3" cy="329.9" r="7" fill="#2b6cb0" stroke="white" stroke-width="2"/>
+<text x="385.3" y="334.9" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f3a5f">E</text>
+<line x1="46.0" y1="413.0" x2="106.0" y2="413.0" stroke="#4a5568" stroke-width="3" stroke-linecap="round" opacity="1"/>
+<text x="76.0" y="406.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#4a5568">2 km</text>
+<text x="540.0" y="95.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f3a5f">Well</text>
+<text x="720.0" y="95.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#1f3a5f">From the cell</text>
+<text x="880.0" y="95.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#1f3a5f">Weight</text>
+<line x1="540.0" y1="106.0" x2="880.0" y2="106.0" stroke="#718096" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<text x="540.0" y="133.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f3a5f">A</text>
+<text x="720.0" y="133.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="end" fill="#4a5568">2.6 km</text>
+<text x="880.0" y="133.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1f3a5f">39%</text>
+<text x="540.0" y="165.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f3a5f">B</text>
+<text x="720.0" y="165.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="end" fill="#4a5568">2.4 km</text>
+<text x="880.0" y="165.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1f3a5f">37%</text>
+<text x="540.0" y="197.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f3a5f">C</text>
+<text x="720.0" y="197.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="end" fill="#4a5568">2.9 km</text>
+<text x="880.0" y="197.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1f3a5f">11%</text>
+<text x="540.0" y="229.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f3a5f">D</text>
+<text x="720.0" y="229.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="end" fill="#4a5568">3.0 km</text>
+<text x="880.0" y="229.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1f3a5f">3%</text>
+<text x="540.0" y="261.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f3a5f">E</text>
+<text x="720.0" y="261.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="end" fill="#4a5568">5.4 km</text>
+<text x="880.0" y="261.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1f3a5f">10%</text>
+<line x1="540.0" y1="273.0" x2="880.0" y2="273.0" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<text x="540.0" y="299.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#718096">The numbers under the gray wells are</text>
+<text x="540.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#718096">their weights.</text>
+</svg>
