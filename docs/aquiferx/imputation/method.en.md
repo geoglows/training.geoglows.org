@@ -72,13 +72,7 @@ the well's level:
 The blue line is the MC+LNN estimate. It rises over the years as the neighbors do. When the readings start again in 1984, the estimate is close
 to them.
 
-The rule can give a level for every month, but the app uses it only where the well needs it. What fills a month depends on where it is in the
-record:
-
-- **In a gap shorter than 6 months:** the PCHIP curve.
-- **In a longer gap:** the MC+LNN estimate.
-- **Before the first reading or after the last:** the average of the MC+LNN estimate and that reading. When too few of the neighbors have data
-  to make an estimate, the app repeats the last level it had instead (see [Beyond the record](#beyond-the-record)).
+The app uses the estimate in gaps of 6 months or longer. In shorter gaps, it keeps the PCHIP curve.
 
 The estimate isn't moved to meet the readings on either side of a gap, so you may see a small jump there. At Escalante, the typical jump is
 less than 1 ft.
