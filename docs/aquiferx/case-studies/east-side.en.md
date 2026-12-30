@@ -148,13 +148,9 @@ near Salinas. Then check **GSE** (see [Cross Sections](../spatial/cross-sections
 
 ![A cross section of the model's maps along the valley in December 1992, with the ground surface](../../static/images/aquiferx/case-section.webp)
 
-The blue area shows the water table, and the brown line is the ground. The section is about 22 miles long, from A near Gonzales to A' near
-Salinas. The water table slopes down toward Salinas. It falls below sea level more than a third of the way along, and its lowest point, near
-Salinas, is 76 ft below sea level.
-
-The space between the two lines is the depth to water. Point at the chart to read it. It is up to 250 ft under the higher ground near A, and
-between about 105 and 180 ft in the second half of the section. The section follows the slider, so you can move through the dates to watch the
-water table rise and fall.
+The brown line is the ground, and the top of the blue area is the water table. The water table slopes down toward Salinas, and for more than
+half of the way it is below sea level. The ground slopes down too, so the water is deep all along the line, about 100 to 250 ft below the
+ground. Point at the chart to see the depth at any place, and move the slider to see how the water table changed over the years.
 
 ## What the case study shows
 
