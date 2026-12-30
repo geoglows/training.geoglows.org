@@ -8,8 +8,12 @@ records, and how to tell how far you can trust them.
 Click a model in the region tree to open it, and click it again to close it. To try one from the Sample Data, open
 **Escalante Valley-Beryl-Enterprise** in the Utah region and click **mc_lnn**.
 
-The colors of the wells on the map show how each one was filled: blue for wells filled by MC+LNN, red for wells it couldn't fill, which have
-only the PCHIP curve and held readings, and gray for wells that aren't in the model. Click a well to see its record in the chart.
+The colors of the wells on the map show how each one was filled:
+
+![The wells at Escalante with the model open, colored by how each was filled](../../static/images/aquiferx/model-wells.webp){ width="600" }
+
+Blue wells were filled by MC+LNN. Red wells couldn't be, so they have only the PCHIP curve and held readings. Gray wells aren't in the model.
+Click a well to see its record in the chart.
 
 ## MC+LNN's estimate
 
