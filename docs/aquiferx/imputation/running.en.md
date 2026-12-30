@@ -34,8 +34,19 @@ them:
 
 ## Title and run
 
-In the second step, keep the suggested title or type your own, and click **Run Imputation**. For the 213 wells at Escalante, the run took
-about a minute on a laptop.
+In the second step, give the model a title and check your options:
 
-When it finishes, the window tells you how many wells were filled and how the check came out. The result is saved as a **model**, listed
-under the aquifer in the region tree. Click **View Results** to open it (see [Reading the Results](results.md)).
+![The second step of the Impute Gaps window: the title, a summary of the options, and Run Imputation](../../static/images/aquiferx/impute-title.webp){ width="640" }
+
+You can keep the suggested title. Here it is `mc_lnn_2`, because the copy of the Utah sample already has a model named `mc_lnn`. Then click
+**Run Imputation**. For the 213 wells at Escalante, the run took about a minute on a laptop.
+
+When it finishes, the window tells you how many wells were filled and how the check came out:
+
+![Imputation Complete: 213 wells filled, and MC+LNN closer than PCHIP at 87 of the 109 wells checked](../../static/images/aquiferx/impute-done.webp){ width="640" }
+
+In this run, MC+LNN filled 155 of the 213 wells. The other 58 couldn't be filled that way, so they have the PCHIP curve in their gaps. In the
+check, MC+LNN was closer to the hidden readings than the PCHIP curve at 87 of the 109 wells that could be checked.
+
+The result is saved as a **model**, listed under the aquifer in the region tree. Click **View Results** to open it (see
+[Reading the Results](results.md)).

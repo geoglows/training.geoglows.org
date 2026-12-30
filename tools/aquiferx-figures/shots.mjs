@@ -517,11 +517,10 @@ if (want('trendwindow')) {
   });
   await shot('trends-window', control);
 }
-if (want('impute')) {
-  // Part 5: the Escalante model saved in Sample Data, on a well with a ten-year gap, first with MC+LNN's estimate beside the
-  // readings (the chart's default), then combined; then the Impute Gaps wizard on a My Data copy of Utah, in a taller window
-  // so the whole first step shows
-  const GAP_WELL = { name: '(C-36-16) 3ddc- 1', lat: 37.67802916, lng: -113.6271865 };
+if (want('impute') || want('imputechart')) {
+  // Part 5: the Escalante model saved in Sample Data, on a well with a 14-year gap where the estimate and the PCHIP curve
+  // differ, first with MC+LNN's estimate beside the readings (the chart's default), then combined
+  const GAP_WELL = { name: '(C-37-17)14dcd- 2', lat: 37.56053149, lng: -113.7216329 };
   await load();
   await treeItem(REGION); await treeItem(AQUIFER); await clearFilters();
   await treeItem('mc_lnn');
@@ -532,7 +531,9 @@ if (want('impute')) {
   await page.evaluate(() => [...document.querySelectorAll('label')].find(x => x.textContent.trim() === 'Combined').querySelector('input').click());
   await page.mouse.move(5, 5); await sleep(2500);
   await shot('impute-combined', await chartBox());
-
+}
+if (want('impute')) {
+  // The Impute Gaps wizard on a My Data copy of Utah, in a taller window so the whole first step shows
   await clearMyData();
   await page.evaluate(n => [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === n).nextElementSibling.click(), REGION);
   await sleep(600);
@@ -748,6 +749,37 @@ if (want('wizardshot')) {
   await shot('impute-wizard', await rect('div.fixed.inset-0 > div', 16));
   await clickButton('Cancel'); await sleep(500);
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+}
+if (want('modelwells')) {
+  // The wells' colors with a model open, for Reading the Results: a small window, so the legend is readable in a small picture
+  await load();
+  await treeItem(REGION); await treeItem(AQUIFER); await clearFilters();
+  await treeItem('mc_lnn'); await sleep(2500);
+  await page.setViewport({ width: 1080, height: 760, deviceScaleFactor: 2 }); await sleep(1500);
+  await fitAquifer();
+  for (let i = 0; i < 2; i++) { await page.click('.leaflet-control-zoom-in'); await sleep(900); }
+  await tiles(); await page.mouse.move(5, 5); await sleep(1500);
+  const m = await rect('#map-container', 0);
+  await shot('model-wells', { x: m.x, y: m.y + 118, width: 600, height: 462 });   // the legend and the aquifer
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+}
+if (want('imputerun')) {
+  // The Impute Gaps window's second step, and the window when the run has finished, in a fresh My Data copy of Utah
+  await (await page.createCDPSession()).send('Emulation.setHardwareConcurrencyOverride', { hardwareConcurrency: 2 });   // leave the computer free
+  await clearMyData();
+  await page.evaluate(n => [...document.querySelectorAll('span.truncate')].find(x => x.textContent.trim() === n).nextElementSibling.click(), REGION);
+  await sleep(600);
+  await clickButton('Copy to My Data'); await sleep(15000);   // the app switches to My Data and opens the copy
+  await treeItem(AQUIFER); await sleep(1500);
+  await page.click('button[aria-label="Impute Gaps"]');
+  await waitText('wells will be filled'); await sleep(1500);
+  await clickButton('Next'); await sleep(1500);
+  await shot('impute-title', await rect('div.fixed.inset-0 > div', 16));
+  await clickButton('Run Imputation');
+  await waitText('Imputation Complete', 900000); await sleep(1500);
+  await page.mouse.move(5, 5); await sleep(500);
+  await shot('impute-done', await rect('div.fixed.inset-0 > div', 16));
+  console.log((await page.evaluate(() => document.querySelector('div.fixed.inset-0').innerText)).replace(/\s+/g, ' ').slice(0, 400));
 }
 if (want('filter')) {
   // Only the Show on map boxes and the Filter wells settings under them: the whole window adds nothing the page needs
