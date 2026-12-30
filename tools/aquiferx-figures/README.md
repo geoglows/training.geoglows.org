@@ -96,6 +96,13 @@ which holds the two maps of the case study, and two wells' readings and filled r
 python3 imputed-maps.py # imputed-maps.png and imputed-wells.png
 ```
 
+`method.py` draws the diagrams of the steps and the tests in How MC+LNN Works, from `method-data.json`, which `method-data.ts` makes from the
+Utah sample data with the app's own code. Run both again if the data or the app's MC+LNN changes. The commands are at the top of each.
+
+```
+python3 method.py       # mclnn-neighbors.png, mclnn-table.png, mclnn-network.png and mclnn-tests.png
+```
+
 `imputation.py` draws the steps of MC+LNN for How MC+LNN Works, and two tests with hidden readings for Gaps in Well Records. The tests'
 numbers are in `hidden-check.json` (readings hidden inside a record) and `ends-check.json` (10 years hidden before or after a record), which
 `hidden-check.ts` and `ends-check.ts` make with the app's own code. Run them again if the Utah sample data or the app's MC+LNN

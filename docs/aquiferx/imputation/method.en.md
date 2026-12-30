@@ -10,37 +10,55 @@ learns how the well's water level is related to its neighbors'.
 
 ## Step 1: Find the neighbors
 
-The app starts by looking for wells that behave like the well it is filling. These are the well's **neighbors**, the green lines in the
-diagram. The app compares the well with every other well in the aquifer, using the months when both were read, and picks the 15 wells with the
-strongest correlation. Distance doesn't matter. A well 20 km away that follows the well closely is a better neighbor than one next door that
-doesn't.
+The app starts by looking for wells whose water levels are related to those of the well it is filling. These are the well's **neighbors**,
+the green lines in the diagram at the top of the page. The app compares the well with every other well in the aquifer, using the months when
+both were read, and picks the 15 wells with the strongest correlation. Distance doesn't matter, as this example from the East Shore Area in
+the Sample Data shows:
+
+![Well A rose about 50 ft from 1953 to 2020. Well B, 26 km away, rose too and is a neighbor. Well C, 1.4 km away, did not rise and is not a neighbor](../../static/images/aquiferx/mclnn-neighbors.png)
+
+Well A wasn't read from 1961 to 1984. Well B is 26 km away, but its water level rose over the same years as well A's, so it is one of the
+neighbors. Well C is only 1.4 km away, but its level didn't rise, so it isn't one.
+
+A neighbor can also move the opposite way. At 7 of well A's 15 neighbors, the level went down as well A's went up. These wells are useful too,
+because in step 3 the app learns how the neighbors are related to the well.
 
 ## Step 2: Fill the neighbors' gaps
 
 The neighbors have gaps of their own, and step 3 needs a level from every neighbor in every month. So the app fills their gaps first, shown as
-the dotted parts of the green lines. The PCHIP curve fills gaps of up to two years, and matrix completion fills the rest.
+the dotted parts of the green lines in the diagram at the top of the page. The PCHIP curve fills gaps of up to two years, and matrix
+completion fills the rest.
 
 Matrix completion puts the neighbors in a table with the 60 wells that have the most complete records, one row for each well and one column
 for each month. Wells in one aquifer share a few patterns, such as a wet decade or a long decline. Matrix completion finds these patterns and
-uses them to fill the empty cells.
+uses them to fill the empty cells. Here is the table for well A, with only its 15 neighbors and with one cell for each year, to keep it
+readable:
+
+![The table of well A's 15 neighbors: on the left, many cells are empty, and on the right, matrix completion has filled them](../../static/images/aquiferx/mclnn-table.png)
+
+On the left, the white cells are the years when a neighbor has no level. On the right, matrix completion has filled them.
 
 ## Step 3: Learn from the readings
 
-Now the app learns how the well's water level is related to its neighbors'. It does this in two parts.
+Now the app learns how the well's water level is related to its neighbors'. It does this in two parts, a network and a regression. This is how
+they work for well A, with three of its neighbors:
+
+![The neighbors' records, the season and a steady trend go into the network, and the regression turns the network's output into well A's water level in every month](../../static/images/aquiferx/mclnn-network.png)
 
 First, the neighbors' records go through a network that remembers, because a water level depends on the months before as well as on the month
 itself. The records go in one month at a time, together with the season and a steady trend. The network is made of parts called **reservoirs**.
-Some remember a few months and others several years. They run through the records both forward and backward, so a month inside a gap is
+Some remember a few months and others several years. In the diagram, the reservoir with the short memory goes up and down with every season,
+and the one with the long memory changes slowly. The reservoirs run through the records both forward and backward, so a month inside a gap is
 described by what came before it and what came after.
 
 Then the app compares the network's output with the well's own readings, in the months when the well was read, and fits a regression between
-them. The regression turns the output into water levels that follow the readings, the blue line in the diagram. It is the only part that is
+them. The regression turns the output into water levels that follow the readings, the blue line in both diagrams. It is the only part that is
 fitted to the well, so each well takes only seconds. The same readings and settings always give the same result.
 
 ## Step 4: Fill the well's gap
 
-The regression gives a water level for every month, including the months when the well wasn't read. In the diagram, the blue line now crosses
-the gap, and it goes down and comes back up as the neighbors do.
+The regression gives a water level for every month, including the months when the well wasn't read. In the diagram at the top of the page, the
+blue line now crosses the gap, and it goes down and comes back up as the neighbors do.
 
 The app uses this estimate only where the well needs it. Each month in the filled record is filled in one of three ways:
 
@@ -77,6 +95,10 @@ because the neighbors were often read in the same months as the well.
 The check is a harder test, because it makes a real gap. For each well, the app hides five years of readings from the middle of the record
 and goes through all four steps again without them. Then it compares the filled values with the hidden readings, and does the same with the PCHIP curve.
 A well can be checked only if it has enough readings around the middle of its record.
+
+This diagram compares the two tests at a well that was read about once a year. It shows which readings each test leaves out:
+
+![Two tests on one well: a sixth of its readings left out at a time, six times, and five years in the middle hidden once](../../static/images/aquiferx/mclnn-tests.png)
 
 At Escalante, 109 of the 213 wells could be checked, and MC+LNN was closer than PCHIP at 87 of them. In three other aquifers in the Sample
 Data, it was closer at 67 to 80% of the wells checked.

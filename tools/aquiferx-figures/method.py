@@ -1,0 +1,202 @@
+"""Draw the diagrams of the steps and the tests in How MC+LNN Works.
+
+    python3 method.py
+
+Reads method-data.json, which method-data.ts writes from the Utah Sample Data with the app's own code.
+
+  mclnn-neighbors.png   a well, a neighbor 26 km away with the same rise, and a well 1.4 km away without it
+  mclnn-table.png       the table of the neighbors before and after matrix completion
+  mclnn-network.png     from the neighbors' records through the reservoirs and the regression to the well's water levels
+  mclnn-tests.png       the readings each of the two tests leaves out
+"""
+import json
+import math
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+from shapely.geometry import shape
+
+from diagrams import C, FONT, Projection, line, path, save, svg_doc, text
+from imputation import arrow
+
+HERE = Path(__file__).resolve().parent
+D = json.loads((HERE / 'method-data.json').read_text())
+UTAH = HERE.parents[2] / 'aquiferx' / 'public' / 'data' / 'utah'
+MONTHS = np.array([int(m[:4]) + (int(m[5:]) - 1) / 12 for m in D['months']])
+
+
+def year(day):
+    d = date.fromisoformat(day)
+    return d.year + (d.timetuple().tm_yday - 1) / 365.25
+
+
+def dot(x, y, col, r=4.5, hollow=False):
+    c = C.get(col, col)
+    return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{"white" if hollow else c}" stroke="{c if hollow else "white"}" '
+            f'stroke-width="{1.8 if hollow else 1.1 if r > 3 else .4}"/>')
+
+
+def km(a, b):
+    return math.hypot((a['lat'] - b['lat']) * 111.2, (a['lng'] - b['lng']) * 111.2 * math.cos(math.radians(a['lat'])))
+
+
+def spark(box, t, v, col, w=1.8, lim=None, t0=1950, t1=2026):
+    """A small line without axes in box (x, y, w, h)."""
+    x, y, bw, bh = box
+    t, v = np.asarray(t, float), np.asarray(v, float)
+    k = (t >= t0) & (t <= t1)
+    lo, hi = lim or (np.nanmin(v[k]), np.nanmax(v[k]))
+    X, Y = x + (t[k] - t0) / (t1 - t0) * bw, y + bh - (v[k] - lo) / (hi - lo) * bh
+    return path('M' + ' L'.join(f'{a:.1f},{b:.1f}' for a, b in zip(X, Y)), col, w)
+
+
+def neighbors():
+    W, H = 940, 500
+    well, far, near = D['well'], D['far'], D['near']
+    outline = shape(next(f for f in json.loads((UTAH / 'aquifers.geojson').read_text())['features']
+                         if str(f['properties'].get('aquifer_id')) == '3')['geometry'])
+    box = (14, 40, 330, 410)
+    m = Projection(outline.bounds, box)
+    b = [text(box[0] + box[2] / 2, 24, 'The wells of the aquifer', size=16, anchor='middle', weight='bold', fill='navy'),
+         path(m.d(outline), 'gray', 1.4, fill='sky')]
+    b += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="#a0aec0"/>' for x, y in (m(*p) for p in D['matrixWells'])]
+    b += [dot(*m(*p), 'teal', 4.6) for p in D['neighbors']]
+    for one, col in ((far, 'teal'), (near, 'orange'), (well, 'navy')):
+        b.append(dot(*m(one['lng'], one['lat']), col, 5.2))
+    for one, letter, dx, anchor in ((well, 'A', -12, 'end'), (far, 'B', 12, 'start'), (near, 'C', 12, 'start')):
+        x, y = m(one['lng'], one['lat'])
+        b.append(f'<text x="{x + dx:.1f}" y="{y + 5.5:.1f}" font-family="{FONT}" font-size="16" font-weight="bold" text-anchor="{anchor}" '
+                 f'fill="black" stroke="white" stroke-width="3.5" paint-order="stroke">{letter}</text>')
+    lx, ly = 40, H - 14
+    b += [dot(lx, ly - 4, 'teal', 4.6), text(lx + 11, ly, "Neighbors of well A", size=13),
+          f'<circle cx="{lx + 165}" cy="{ly - 4}" r="2.4" fill="#a0aec0"/>', text(lx + 175, ly, 'Other wells', size=13)]
+    L, w, h, x0, x1 = 440, 480, 92, 1950, 2026
+    for k, (one, col, name) in enumerate(((well, 'navy', 'Well A'), (far, 'teal', f'Well B, a neighbor, {km(well, far):.0f} km away'),
+                                         (near, 'orange', f'Well C, not a neighbor, {km(well, near):.1f} km away'))):
+        top = 40 + k * 148
+        r = [(year(t), v) for t, v in one['readings']]
+        r = [(t, v) for t, v in r if x0 <= t <= x1]
+        v = [q for _, q in r]
+        step = 20 if max(v) - min(v) > 30 else 10 if max(v) - min(v) > 12 else 4
+        lo, hi = step * math.floor(min(v) / step), step * math.ceil(max(v) / step)
+        X = lambda t: L + (t - x0) / (x1 - x0) * w
+        Y = lambda q: top + h - (q - lo) / (hi - lo) * h
+        b.append(text(L, top - 16, name, size=15, weight='bold', fill='navy'))
+        for q in range(lo, hi + 1, step):
+            b += [line(L, Y(q), L + w, Y(q), 'lightgray', 1), text(L - 8, Y(q) + 4, f'{q:,}', size=11.5, anchor='end', fill='gray')]
+        b.append(line(L, top + h, L + w, top + h, 'gray', 1))
+        for t in range(x0, x1, 10):
+            b += [line(X(t), top + h, X(t), top + h + 4, 'gray', 1), text(X(t), top + h + 17, t, size=11.5, anchor='middle', fill='gray')]
+        b += [dot(X(t), Y(q), col, 3.4) for t, q in r]
+        print(name, one['name'], 'first', r[0], 'last', r[-1], 'range', min(v), max(v))
+    b.append(f'<text transform="translate({L - 58} 234) rotate(-90)" font-family="{FONT}" font-size="12" text-anchor="middle" '
+             f'fill="{C["gray"]}">Water table elevation (ft)</text>')
+    save('mclnn-neighbors', svg_doc(W, H, '\n'.join(b), 'Well A rises about 50 ft from 1953 to 2020. Well B, 26 km away, rises too and is a neighbor. Well C, 1.4 km away, does not'))
+
+
+LIGHT, DARK = np.array([207, 227, 245.]), np.array([23, 62, 117.])
+
+
+def shade(v, lo, hi):
+    return 'rgb(%d,%d,%d)' % tuple(np.round(LIGHT + (DARK - LIGHT) * np.clip((v - lo) / (hi - lo), 0, 1)))
+
+
+def table():
+    W, H, top, w, rh = 940, 372, 62, 400, 16
+    y0, y1 = 1950, 2025
+    first = int(D['months'][0][:4])
+    b = []
+    for x, key, name in ((44, 'before', 'Before'), (508, 'after', 'After matrix completion')):
+        cw = w / (y1 - y0 + 1)
+        b.append(text(x + w / 2, 24, name, size=16, anchor='middle', weight='bold', fill='navy'))
+        for r, row in enumerate(D[key]):
+            seen = [q for q in D['before'][r][y0 - first:y1 - first + 1] if q is not None]
+            lo, hi = np.percentile(seen, [3, 97])
+            for c, v in enumerate(row[y0 - first:y1 - first + 1]):
+                if v is not None:
+                    b.append(f'<rect x="{x + c * cw:.2f}" y="{top + r * rh}" width="{cw + .25:.2f}" height="{rh - 2}" fill="{shade(v, lo, hi)}"/>')
+            b.append(f'<rect x="{x}" y="{top + r * rh}" width="{w}" height="{rh - 2}" fill="none" stroke="#cbd5e1" stroke-width="0.8"/>')
+        for t in range(y0, y1, 10):
+            b.append(text(x + (t - y0) * cw, top - 9, t, size=11.5, anchor='middle', fill='gray'))
+    n = len(D['before'])
+    mid = top + n * rh / 2
+    b.append(f'<text transform="translate(28 {mid:.0f}) rotate(-90)" font-family="{FONT}" font-size="13" text-anchor="middle" fill="{C["gray"]}">One row for each neighbor</text>')
+    b += arrow(456, mid, 494, mid)
+    ly = H - 20
+    b.append(f'<defs><linearGradient id="level"><stop offset="0" stop-color="{shade(0, 0, 1)}"/><stop offset="1" stop-color="{shade(1, 0, 1)}"/></linearGradient></defs>')
+    b += [text(262, ly, 'Low for the well', size=13, anchor='end'), f'<rect x="272" y="{ly - 11}" width="150" height="13" fill="url(#level)"/>',
+          text(432, ly, 'High for the well', size=13), f'<rect x="590" y="{ly - 11}" width="26" height="13" fill="white" stroke="#a0aec0" stroke-width="1"/>',
+          text(624, ly, 'No level', size=13)]
+    save('mclnn-table', svg_doc(W, H, '\n'.join(b), "The table of the 15 neighbors, one row each, with empty cells where they weren't read, and the same table with every cell filled"))
+
+
+def network():
+    W, H, top, bottom = 940, 372, 44, 356
+    b = []
+    cols = ((14, 206, 'What goes in'), (270, 226, 'The network'), (546, 150, 'The regression'), (746, 180, 'What comes out'))
+    for x, w, name in cols:
+        b.append(text(x + w / 2, 24, name, size=16, anchor='middle', weight='bold', fill='navy'))
+    panel = lambda x, y, w, h: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{C["sky"]}" stroke="{C["lightgray"]}" stroke-width="1.2"/>'
+    mid = (top + bottom) / 2
+    # In: three of the neighbors, the season, the trend
+    x, w = cols[0][:2]
+    b += [panel(x, top, w, bottom - top), text(x + 12, top + 22, "Neighbors' records", size=13)]
+    for k, v in enumerate(D['inputs']):
+        b.append(spark((x + 12, top + 32 + k * 46, w - 24, 36), MONTHS, v, 'teal', 1.6))
+    b += [text(x + 12, top + 196, 'Season', size=13), text(x + 12, top + 256, 'Steady trend', size=13)]
+    t = np.linspace(0, 8, 400)
+    b.append(path('M' + ' L'.join(f'{x + 12 + q / 8 * (w - 24):.1f},{top + 216 - 10 * math.sin(2 * math.pi * q):.1f}' for q in t), 'gray', 1.6))
+    b.append(line(x + 12, top + 292, x + w - 12, top + 268, 'gray', 1.8))
+    # The reservoirs
+    x, w = cols[1][:2]
+    h = (bottom - top - 24) / 3
+    for k, (v, name) in enumerate(zip(D['states'], ('Remembers a few months', 'Remembers about a year', 'Remembers several years'))):
+        y = top + k * (h + 12)
+        b += [panel(x, y, w, h), text(x + 12, y + 21, name, size=13), spark((x + 12, y + 32, w - 24, h - 44), MONTHS, v, 'purple', 1.5)]
+        b += arrow(cols[0][0] + cols[0][1] + 6, y + h / 2, x - 6, y + h / 2) + arrow(x + w + 6, y + h / 2, cols[2][0] - 6, y + h / 2)
+    # The regression, fitted to the readings
+    r = [(year(t), v) for t, v in D['well']['readings']]
+    lo, hi = min(v for _, v in r) - 2, max(v for _, v in r) + 2
+    def dots(box, size):
+        bx, by, bw, bh = box
+        return [dot(bx + (t - 1950) / 76 * bw, by + bh - (v - lo) / (hi - lo) * bh, 'navy', size) for t, v in r if t >= 1950]
+    x, w = cols[2][:2]
+    b += [panel(x, top, w, bottom - top), text(x + w / 2, top + 84, 'Fitted to the', size=13, anchor='middle'),
+          text(x + w / 2, top + 101, "well's readings", size=13, anchor='middle')] + dots((x + 14, top + 124, w - 28, 80), 2.3)
+    # Out
+    x0, (x, w) = x + w, cols[3][:2]
+    b += arrow(x0 + 6, mid, x - 6, mid)
+    b += [panel(x, top, w, bottom - top), text(x + w / 2, top + 84, "The well's water level", size=13, anchor='middle'),
+          text(x + w / 2, top + 101, 'in every month', size=13, anchor='middle'),
+          spark((x + 12, top + 124, w - 24, 80), MONTHS, D['estimate'], 'blue', 1.7, (lo, hi))] + dots((x + 12, top + 124, w - 24, 80), 2)
+    save('mclnn-network', svg_doc(W, H, '\n'.join(b), "The neighbors' records, the season and a steady trend go into reservoirs with short and long memories, and a regression fitted to the well's readings turns their output into the well's water level in every month"))
+
+
+def tests():
+    W, H, L, R, x0, x1 = 940, 344, 196, 24, 1960, 2027
+    e = D['even']
+    t = [year(d) for d, _ in e['readings']]
+    X = lambda q: L + (q - x0) / (x1 - x0) * (W - L - R)
+    b = [text(14, 34, 'R² and RMSE', size=16, weight='bold', fill='navy'), text(14, 54, 'One sixth left out', size=13), text(14, 71, 'at a time', size=13)]
+    dots = lambda y, out: [line(X(x0), y, X(x1), y, 'lightgray', 1)] + [dot(X(q), y, 'orange' if o else 'navy', 4.4, o) for q, o in zip(t, out)]
+    for k in range(6):
+        b += dots(30 + k * 27, [g == k for g in e['block']])
+    b += [text(14, 240, 'Hidden readings', size=16, weight='bold', fill='navy'), text(14, 260, 'Five years hidden', size=13)]
+    lo, hi = year(e['from']), year(e['to'])
+    b += dots(236, [lo < q < hi for q in t])
+    y = 272
+    b.append(line(X(x0), y, X(x1), y, 'gray', 1))
+    for q in range(x0, x1, 10):
+        b += [line(X(q), y, X(q), y + 5, 'gray', 1), text(X(q), y + 20, q, size=12, anchor='middle', fill='gray')]
+    b += [dot(L + 130, H - 18, 'navy', 4.8), text(L + 143, H - 13, 'Reading used', size=13),
+          dot(L + 280, H - 18, 'orange', 4.8, True), text(L + 293, H - 13, 'Reading left out, then estimated', size=13)]
+    save('mclnn-tests', svg_doc(W, H, '\n'.join(b), 'Two tests on one well: a sixth of its readings left out at a time, six times, and five years in the middle hidden once'))
+    print('tests', e['name'], len(t), 'readings, hidden', sum(lo < q < hi for q in t))
+
+
+if __name__ == '__main__':
+    neighbors()
+    table()
+    network()
+    tests()
