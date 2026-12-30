@@ -14,9 +14,6 @@ buttons.
 The rest of the steps are the same as in Part 4, except for these settings:
 
 - **Wells.** You don't choose wells here, because you already chose them when you ran Impute Gaps. The maps use the wells in the model.
-- **Start Year and End Year.** The app suggests the same years as it does without imputation, and you can change them. A model ends at the
-  last reading the aquifer had when you ran Impute Gaps. If you add newer readings later, run Impute Gaps again before you make maps of those
-  years.
 - **Temporal Method.** Keep **Direct** to map the water level in the month of each map, taken from the filled records. To map the longer-term
   change, choose **Moving Average**, which averages the levels over several months first.
 - **Title.** The app suggests `kriging`, as it does without imputation. Add the name of the model, as in `kriging_mc_lnn`, so you can tell the
