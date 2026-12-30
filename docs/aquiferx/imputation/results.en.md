@@ -19,10 +19,11 @@ Click a well to see its record in the chart.
 
 The chart first shows the MC+LNN estimate in blue, the PCHIP curve in red, and the readings as green dots:
 
-![MC+LNN's estimate for (C-36-16) 3ddc- 1, beside the readings and their PCHIP curve](../../static/images/aquiferx/impute-separate.webp)
+![MC+LNN's estimate for (C-37-17)14dcd- 2, beside the readings and their PCHIP curve](../../static/images/aquiferx/impute-separate.webp)
 
-This lets you compare the two. Here they are close together where the well was read often, and they differ most in the gap from 1961 to
-1971.
+This lets you compare the two. Where the well was read often, they are close together. The well wasn't read from 1962 to 1976, and there they
+differ. The PCHIP curve runs flat across the gap, because the readings on its two sides are at the same level. The MC+LNN estimate shows
+the water level rising 8 to 10 ft in 1969 and again in 1973, because two of the well's neighbors rose in those years.
 
 ## The filled series
 
@@ -30,14 +31,14 @@ Check **Combined** to see the filled record, the one that maps are made from. Th
 for MC+LNN, and dashed gray for a held level. A held level is one that is repeated, before the first reading or after the last, in months
 when the app has no MC+LNN estimate to use (see [How MC+LNN Works](method.md#the-saved-series)).
 
-![The filled record of (C-36-16) 3ddc- 1 with Combined checked](../../static/images/aquiferx/impute-combined.webp)
+![The filled record of (C-37-17)14dcd- 2 with Combined checked](../../static/images/aquiferx/impute-combined.webp)
 
 To save the record to a file, click **Export CSV**.
 
 ## The hidden-readings check
 
 The numbers above the chart tell you how good the estimates are. The most useful one is **Hidden readings**. The app hid five years of this
-well's readings, filled them again, and compared. The typical error was 1.22 ft for MC+LNN and 2.04 ft for PCHIP, so MC+LNN did better here.
+well's readings, filled them again, and compared. The typical error was 4.91 ft for MC+LNN and 18.91 ft for PCHIP, so MC+LNN did much better here.
 
 **R²** and **RMSE** compare the estimates with all of the well's readings. RMSE is the typical size of the error, and an R² close to 1 means
 the estimates follow the readings well (see [How MC+LNN Works](method.md#the-fit-statistics)). To see where the errors are, uncheck
