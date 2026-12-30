@@ -74,8 +74,8 @@ to them.
 
 The app uses the estimate in gaps of 6 months or longer. In shorter gaps, it keeps the PCHIP curve.
 
-The estimate isn't moved to meet the readings on either side of a gap, so you may see a small jump there. At Escalante, the typical jump is
-less than 1 ft.
+The estimate comes from the neighbors, so it may not match the last reading before the gap or the first one after it exactly. In the filled
+record, you may see the level step up or down a little where the gap starts and ends. At Escalante, this step is typically less than 1 ft.
 
 ## Beyond the record
 
